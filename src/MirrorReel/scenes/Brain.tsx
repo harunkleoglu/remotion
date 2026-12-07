@@ -133,7 +133,7 @@ const PartA: React.FC = () => {
 	);
 };
 
-// B: Tanıdıklık etkisi (mere-exposure): ne kadar çok görürsek o kadar severiz.
+// B: Salt maruz kalma etkisi (mere-exposure): ne kadar çok görürsek o kadar severiz.
 const PartB: React.FC = () => {
 	const frame = useCurrentFrame();
 	const draw = interpolate(frame, [20, 90], [0, 1], {...clamp, easing: Easing.inOut(Easing.quad)});
@@ -147,8 +147,8 @@ const PartB: React.FC = () => {
 	const visible = pts.slice(0, Math.max(2, Math.round(draw * 41)));
 	return (
 		<AbsoluteFill style={{alignItems: 'center'}}>
-			<div style={{marginTop: 330, fontFamily: SERIF, fontStyle: 'italic', fontWeight: 700, fontSize: 96, color: COLORS.text, textShadow: '0 0 40px rgba(255,210,150,0.5)', opacity: interpolate(frame, [0, 14], [0, 1], clamp)}}>
-				Tanıdıklık etkisi
+			<div style={{marginTop: 330, fontFamily: SERIF, fontStyle: 'italic', fontWeight: 700, fontSize: 80, color: COLORS.text, textShadow: '0 0 40px rgba(255,210,150,0.5)', opacity: interpolate(frame, [0, 14], [0, 1], clamp)}}>
+				Salt maruz kalma etkisi
 			</div>
 			<div style={{fontFamily: SANS, fontSize: 38, color: 'rgba(255,255,255,0.7)', marginTop: 8, opacity: interpolate(frame, [8, 22], [0, 1], clamp)}}>
 				(mere-exposure effect)

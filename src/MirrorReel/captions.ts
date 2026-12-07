@@ -1,25 +1,24 @@
 // Altyazılar. Her satırın başlangıç/bitiş zamanı (saniye), seslendirmedeki
 // konuşma bölümlerinin ses dalgasından ölçülen sınırlarıdır.
 //
-// ÖNEMLİ: Metinler sahne akışına göre yazılmıştır. Seslendirmede söylenen
-// cümleler farklıysa yalnızca `text` alanlarını değiştirmen yeterli; uzun
-// satırlar otomatik olarak 2-3 kelimelik kısa altyazılara bölünür.
+// Metinler seslendirmenin transkriptinden alınmıştır. Uzun satırlar otomatik
+// olarak 2-3 kelimelik kısa altyazılara bölünür.
 export type Cue = {start: number; end: number; text: string};
 
 export const CUES: Cue[] = [
-	{start: 0.0, end: 2.83, text: 'Aynada kendini çok beğeniyorsun…'},
-	{start: 3.23, end: 5.0, text: 'Peki fotoğrafta neden'},
-	{start: 5.28, end: 6.05, text: 'tuhaf görünüyorsun?'},
-	{start: 6.97, end: 10.03, text: 'Her gün aynaya bakarak hazırlanıyoruz'},
-	{start: 10.44, end: 13.75, text: 'Ama hiçbir yüz tam simetrik değil'},
-	{start: 14.12, end: 16.43, text: 'Kaş, ben, gülüş: küçük farklar'},
-	{start: 17.48, end: 23.32, text: 'Ayna yüzünü ters çevrilmiş gösterir, fotoğraf ise başkalarının gördüğü hali'},
-	{start: 23.79, end: 27.81, text: 'Yani bütün asimetriler yer değiştirir'},
-	{start: 28.36, end: 32.74, text: 'Beyin en sık gördüğü yüzü daha doğal bulur'},
-	{start: 33.12, end: 36.79, text: 'Buna tanıdıklık etkisi denir'},
-	{start: 37.09, end: 41.35, text: 'Biz ayna hâlimizi, arkadaşlarımız gerçek hâlimizi seviyor'},
-	{start: 41.81, end: 44.58, text: 'Yani fotoğraftaki sen tuhaf değilsin'},
-	{start: 44.87, end: 47.93, text: 'Sadece henüz alışık olmadığın sensin'},
+	{start: 0.0, end: 2.83, text: 'Aynada kendini çok beğenip fotoğraf çekildiğinde'},
+	{start: 3.23, end: 5.0, text: '“Ben gerçekten böyle mi görünüyorum?”'},
+	{start: 5.28, end: 6.05, text: 'dediğin oldu mu?'},
+	{start: 6.97, end: 10.03, text: 'Aslında bunun nedeni sandığından çok daha ilginç.'},
+	{start: 10.44, end: 13.75, text: 'Her gün aynada kendinin yansıtılmış görüntüsünü görüyorsun.'},
+	{start: 14.12, end: 16.43, text: 'Beynin de zamanla bu görüntüye alışıyor.'},
+	{start: 17.48, end: 23.32, text: 'Ancak fotoğrafın yansıtılmadığında yüzündeki küçük asimetriler alıştığının tersinde görünüyor.'},
+	{start: 23.79, end: 27.81, text: 'Beynin bu farklılığı hemen fark ediyor ve görüntüyü yabancı bulabiliyor.'},
+	{start: 28.36, end: 32.74, text: 'Psikolojide buna katkıda bulunan etkiye salt maruz kalma etkisi deniyor.'},
+	{start: 33.12, end: 36.79, text: 'Yani aşina olduğumuz şeyleri daha çok beğenme eğilimindeyiz.'},
+	{start: 37.09, end: 41.35, text: 'Üstelik kameranın açısı ve çekim mesafesi de görünüşünü değiştirebiliyor.'},
+	{start: 41.81, end: 44.58, text: 'Kısacası, fotoğrafta kötü görünmüyor olabilirsin.'},
+	{start: 44.87, end: 47.93, text: 'Sadece kendini görmeye alıştığın şekilde görmüyorsun!'},
 ];
 
 export type Chunk = {start: number; end: number; text: string};
