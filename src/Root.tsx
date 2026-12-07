@@ -1,8 +1,9 @@
-import { Composition, Folder } from "remotion";
+import { Composition, Folder, Still } from "remotion";
 import { HelloWorld } from "./HelloWorld";
 import { Logo } from "./HelloWorld/Logo";
 import { Title } from "./HelloWorld/Title";
 import { MirrorReel } from "./MirrorReel/MirrorReel";
+import { Thumbnail } from "./MirrorReel/Thumbnail";
 import { DURATION_IN_FRAMES, FPS, HEIGHT, WIDTH } from "./MirrorReel/constants";
 
 // Each <Composition> is an entry in the sidebar!
@@ -18,6 +19,7 @@ export const RemotionRoot: React.FC = () => {
         width={WIDTH}
         height={HEIGHT}
       />
+      <Still id="AynaVsFotografKapak" component={Thumbnail} width={WIDTH} height={HEIGHT} />
       <Folder name="Elements">
         <Composition
           id="Logo"
