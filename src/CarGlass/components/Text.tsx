@@ -1,13 +1,13 @@
 import React, {useMemo} from 'react';
 import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
-import {CUES, buildChunks} from '../captions';
+import {CUES, Cue, buildChunks} from '../captions';
 import {C, SANS} from '../constants';
 
 // 3–4 kelimelik altyazılar; önemli kelimeler sarı ve hafif büyük.
-export const Captions: React.FC = () => {
+export const Captions: React.FC<{cues?: Cue[]; top?: number}> = ({cues = CUES, top = 1420}) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
-	const chunks = useMemo(() => buildChunks(CUES), []);
+	const chunks = useMemo(() => buildChunks(cues), [cues]);
 	const t = frame / fps;
 	const cur = chunks.find((c) => t >= c.start && t < c.end + 0.1);
 	if (!cur) return null;
@@ -15,7 +15,7 @@ export const Captions: React.FC = () => {
 	const pop = spring({frame: local, fps, config: {damping: 14, stiffness: 240, mass: 0.6}});
 	const dur = (cur.end - cur.start) * fps;
 	return (
-		<AbsoluteFill style={{top: 1420, alignItems: 'center', justifyContent: 'flex-start', pointerEvents: 'none'}}>
+		<AbsoluteFill style={{top, alignItems: 'center', justifyContent: 'flex-start', pointerEvents: 'none'}}>
 			<div
 				style={{
 					display: 'flex',
