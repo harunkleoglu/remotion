@@ -4,6 +4,8 @@ import { Logo } from "./HelloWorld/Logo";
 import { Title } from "./HelloWorld/Title";
 import { MirrorReel } from "./MirrorReel/MirrorReel";
 import { Thumbnail } from "./MirrorReel/Thumbnail";
+import { CarReel } from "./CarGlass/CarReel";
+import * as Car from "./CarGlass/constants";
 import { DURATION_IN_FRAMES, FPS, HEIGHT, WIDTH } from "./MirrorReel/constants";
 
 // Each <Composition> is an entry in the sidebar!
@@ -20,6 +22,7 @@ export const RemotionRoot: React.FC = () => {
         height={HEIGHT}
       />
       <Still id="AynaVsFotografKapak" component={Thumbnail} width={WIDTH} height={HEIGHT} />
+      <Composition id="ArabaCamiNoktalar" component={CarReel} durationInFrames={Car.DURATION_IN_FRAMES} fps={Car.FPS} width={Car.WIDTH} height={Car.HEIGHT} />
       <Folder name="Elements">
         <Composition
           id="Logo"
