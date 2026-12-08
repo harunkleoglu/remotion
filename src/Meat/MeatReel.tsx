@@ -59,29 +59,28 @@ export const MeatReel: React.FC = () => {
 
 			{/* SES */}
 			<Audio src={staticFile('meat/voiceover.mp3')} volume={1} />
-			<Audio src={staticFile('meat/music.mp3')} volume={0.3} />
+			<Audio src={staticFile('meat/music.mp3')} volume={0.17} />
 
 			{/* 1 · Hook */}
 			<Sfx at={8} src="tension.wav" volume={0.5} />
 			<Sfx at={HOOK_SHOTS.split + 4} src="sizzle.wav" volume={0.12} />
-			<Sfx at={HOOK_SHOTS.steak - 6} src="whoosh.wav" volume={0.35} />
-			<Sfx at={HOOK_SHOTS.patty - 6} src="whoosh.wav" volume={0.35} />
+			<Sfx at={HOOK_SHOTS.steak - 6} src="whoosh.wav" volume={0.12} />
+			<Sfx at={HOOK_SHOTS.patty - 6} src="whoosh.wav" volume={0.12} />
 			<Sfx at={HOOK_SHOTS.rewind} src="rewind.wav" volume={0.5} />
 			{/* 2 · Kasap */}
 			<Sfx at={bu + 16} src="knife.wav" volume={0.7} />
-			<Sfx at={bu + BUTCHER_SHOTS.paths} src="whoosh.wav" volume={0.35} />
+			<Sfx at={bu + BUTCHER_SHOTS.paths} src="whoosh.wav" volume={0.12} />
 			{/* 3 · Yüzey */}
 			<Sfx at={su} src="zoom.wav" volume={0.45} />
 			<Sfx at={su + SURFACE_SHOTS.micro + 10} src="pop.wav" volume={0.35} />
 			{/* 4 · Kıyma */}
-			<Sfx at={gr} src="grinder.wav" volume={0.45} />
 			<Sfx at={gr + 22} src="squelch.mp3" volume={0.9} />
 			<Sfx at={gr + GRIND_SHOTS.plate} src="squelch.mp3" volume={1} />
-			<Sfx at={gr + GRIND_SHOTS.mix} src="whoosh.wav" volume={0.4} />
+			<Sfx at={gr + GRIND_SHOTS.mix} src="whoosh.wav" volume={0.12} />
 			{/* GRIND_SHOTS.center = müzikteki değişim anı (vuruş müzikte) */}
 			{/* 5 · Pişirme */}
 			<Sfx at={co} src="sizzle.wav" volume={0.45} />
-			<Sfx at={co + COOK_SHOTS.heat - 6} src="whoosh.wav" volume={0.3} />
+			<Sfx at={co + COOK_SHOTS.heat - 6} src="whoosh.wav" volume={0.12} />
 			<Sfx at={co + COOK_SHOTS.probe + 14} src="beep.wav" volume={0.45} />
 			<Sfx at={co + COOK_SHOTS.steak + 76} src="beep.wav" volume={0.5} />
 			<Sfx at={co + COOK_SHOTS.steak + 30} src="pop.wav" volume={0.35} />
