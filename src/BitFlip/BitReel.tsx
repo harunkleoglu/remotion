@@ -69,7 +69,7 @@ export const BitReel: React.FC = () => {
 			<Sfx at={0} src="crt_hum.wav" volume={0.22} dur={iv + 10} />
 			<Sfx at={24} src="keys.wav" volume={0.25} />
 			<Sfx at={JUMP} src="beep.wav" volume={0.25} />
-			<Sfx at={FREEZE - 4} src="boom.wav" volume={0.8} />
+			<Sfx at={FREEZE - 4} src="boom.wav" volume={0.5} />
 			{/* 2 · Soruşturma */}
 			<Sfx at={iv} src="rain.wav" volume={0.3} dur={ma - iv} />
 			<Sfx at={iv + INV_SHOTS.inside} src="keys.wav" volume={0.15} />
