@@ -8,6 +8,8 @@ import { CarReel } from "./CarGlass/CarReel";
 import { CarThumbnail } from "./CarGlass/Thumbnail";
 import { MeatReel } from "./Meat/MeatReel";
 import { MeatThumbnail } from "./Meat/Thumbnail";
+import { BitReel } from "./BitFlip/BitReel";
+import * as Bit from "./BitFlip/constants";
 import * as Meat from "./Meat/constants";
 import * as Car from "./CarGlass/constants";
 import { DURATION_IN_FRAMES, FPS, HEIGHT, WIDTH } from "./MirrorReel/constants";
@@ -30,6 +32,7 @@ export const RemotionRoot: React.FC = () => {
       <Still id="ArabaCamiNoktalarKapak" component={CarThumbnail} width={1080} height={1920} />
       <Composition id="EtKiymaBiftek" component={MeatReel} durationInFrames={Meat.DURATION_IN_FRAMES} fps={Meat.FPS} width={Meat.WIDTH} height={Meat.HEIGHT} />
       <Still id="EtKiymaBiftekKapak" component={MeatThumbnail} width={1080} height={1920} />
+      <Composition id="BitFlip" component={BitReel} durationInFrames={Bit.DURATION_IN_FRAMES} fps={Bit.FPS} width={Bit.WIDTH} height={Bit.HEIGHT} />
       <Folder name="Elements">
         <Composition
           id="Logo"
