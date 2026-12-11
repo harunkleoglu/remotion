@@ -171,7 +171,7 @@ const Word: React.FC<{t: number}> = ({t}) => {
 };
 
 // ---------- mutfak dünyası (1080×1920 dünya koordinatı; kanca A ile birebir aynı ilk kare) ----------
-const Kitchen: React.FC<{t: number}> = ({t}) => {
+export const Kitchen: React.FC<{t: number; word?: React.ReactNode}> = ({t, word}) => {
 	// lamba: hep çok hafif, sessizlikte belirgin salınım
 	const sway = Math.sin(t * 1.3) * (0.25 + 1.1 * Math.min(ramp(t, T.sessizlik, T.sessizlik + 0.8), ramp(t, T.geri + 1, T.geri + 3, 1, 0)));
 	const g = glowAt(t);
@@ -202,7 +202,7 @@ const Kitchen: React.FC<{t: number}> = ({t}) => {
 				<Signals t={t} />
 				<Spoon x={560} y={1220} rot={-8} />
 			</svg>
-			<Word t={t} />
+			{word ?? <Word t={t} />}
 		</AbsoluteFill>
 	);
 };
