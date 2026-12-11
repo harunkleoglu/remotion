@@ -57,7 +57,7 @@ export const ClockDigits: React.FC<{time: string; x: number; y: number; h: numbe
 };
 
 /** Komodin saati: siyah gövde + parlayan ekran + ışığın çevreye yayılması. (x, y) gövdenin sol üstü. */
-export const AlarmClock: React.FC<{x: number; y: number; s?: number; time: string; glow?: number}> = ({x, y, s = 1, time, glow = 1}) => (
+export const AlarmClock: React.FC<{x: number; y: number; s?: number; time: string; glow?: number; color?: string; colon?: boolean}> = ({x, y, s = 1, time, glow = 1, color = LED, colon = true}) => (
 	<g transform={`translate(${x} ${y}) scale(${s})`}>
 		<defs>
 			<linearGradient id="ac-body" x1="0" y1="0" x2="0" y2="1">
@@ -69,8 +69,8 @@ export const AlarmClock: React.FC<{x: number; y: number; s?: number; time: strin
 		<rect x={0} y={0} width={480} height={250} rx={34} fill="url(#ac-body)" />
 		<rect x={4} y={4} width={472} height={30} rx={16} fill="#3a3436" opacity={0.35} />
 		<rect x={34} y={40} width={412} height={170} rx={14} fill="#0b0405" />
-		<g style={{filter: `drop-shadow(0 0 ${10 * glow}px ${LED}) drop-shadow(0 0 ${28 * glow}px rgba(255,80,50,0.55))`}}>
-			<ClockDigits time={time} x={62} y={62} h={126} />
+		<g style={glow > 0 ? {filter: `drop-shadow(0 0 ${10 * glow}px ${color}) drop-shadow(0 0 ${28 * glow}px rgba(255,80,50,${0.55 * glow}))`} : undefined}>
+			<ClockDigits time={time} x={62} y={62} h={126} color={color} colon={colon} />
 		</g>
 		{/* camın üstünde ince yansıma */}
 		<path d="M 40 46 L 200 46 L 120 204 L 40 204 Z" fill="#fff" opacity={0.035} />
@@ -78,7 +78,7 @@ export const AlarmClock: React.FC<{x: number; y: number; s?: number; time: strin
 );
 
 // Gece penceresi: lacivert gökyüzü, alt kenarda şafaktan önceki çok soluk açılma
-const NightWindow: React.FC<{x: number; y: number; w: number; h: number; dawn?: number; blur?: number}> = ({x, y, w, h, dawn = 0.15, blur = 0}) => (
+export const NightWindow: React.FC<{x: number; y: number; w: number; h: number; dawn?: number; blur?: number}> = ({x, y, w, h, dawn = 0.15, blur = 0}) => (
 	<g style={blur ? {filter: `blur(${blur}px)`} : undefined}>
 		<defs>
 			<linearGradient id={`nw-${x}`} x1="0" y1="0" x2="0" y2="1">
