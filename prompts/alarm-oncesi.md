@@ -57,7 +57,15 @@ Puanlar 1–5. Ölçütler `docs/kanal-ilkeleri.md` §1'de.
   - En büyük merak boşluğu ("bir saat mi?") ve metaforu doğrudan açan kanca.
   - Risk: kendini görme daha zayıf; izleyici anı değil bilgiyi duyuyor.
 
-**Seçilen:** (sahibi seçecek) · **İlk 3 saniye (kare kare):** seçimden sonra.
+**Seçilen:** A (#2) · **Başlık:** Alarmdan önce neden uyanırsın? ⏰
+
+**Not:** Ekranda "05:59" yazar; seslendirmede daha doğal olan "Saat altıya bir var." söylenir (aynı an, daha kısa).
+
+**İlk 3 saniye (kare kare):**
+- **0. kare:** taslak A'nın aynısı. Karanlıkta açık göz, gözbebeğinde 05:59, önde odak dışı saat ekranı, üstte ekran yazısı.
+- **0–0,6 sn:** çok ağır itme (1,00 → 1,04). Saatin iki noktası bir kez yanıp söner. Ses ilk karede girer.
+- **~1,2 sn ("Alarm altıda."):** kesme: komodin saatinin yakını, köşede küçük alarm zili simgesi 06:00.
+- **~2 sn ("Ve sen… uyanıksın."):** göze geri kesme; göz bir kez yavaşça kırpar.
 **Başlık önerileri:**
 - A: Alarmdan önce neden uyanırsın? ⏰
 - B: Alarm çalmadan neden gözlerin açılır?
@@ -65,17 +73,32 @@ Puanlar 1–5. Ölçütler `docs/kanal-ilkeleri.md` §1'de.
 
 ## Kapı 3: Çekim listesi
 
+Tek metafor baştan sona: **içerideki şafak**. Tek mekân: **kış sabahı, küçük yatak odası**. Tek motive ışık: önce saatin kırmızı ekranı, sonra göğüsten doğan kehribar ışık. Pencere sona kadar gece kalır; gerçek şafak gelmeden içerideki şafak gelir.
+
 | İşaret | Seslendirme | Ölçek / açı | Kamera | Işık | Ses |
 |---|---|---|---|---|---|
-| {hook} | | | | | |
-| … | | | | | |
-| {yorum} | "… Yorumlara yaz…" | | | | |
-| {begen} | "… bir beğeni bırak…" | | | | |
-| {takip} | "… takip et." | | | | Döngüye geçiş |
+| {hook} | "Saat altıya bir var." | Makro: göz (taslak A) | Çok ağır itme | Saatin kırmızısı alttan | Oda uğultusu, uzak şehir sesi |
+| {alarm} | "Alarm altıda." | Yakın: komodin saati, köşede zil 06:00 | Sabit, iki nokta yanıp söner | Kırmızı ekran, yüzeyde yansıma | Tek yumuşak piyano notası |
+| {uyanik} | "Ve sen… uyanıksın." | Makro: göz | Sabit; göz bir kez kırpar | Aynı | Nefes |
+| {tesaduf} | "Tesadüf mü?" | Geniş: yatak odası yandan (taslak C kadrajı, şafaksız) | Ağır yanal kayma | Pencere lacivert, saat küçük kırmızı nokta | Uğultu |
+| {sanki} | "Sanki içinde biri saati biliyormuş gibi." | Orta: yorganın altındaki göğüs | Ağır itme | Göğüste bir kez, kalp atışı gibi soluk kehribar nabız (ön işaret) | Alçak tek vuruş |
+| {ben} | "Ben de bunu yaşadığımda hep şaşırırım." | Orta: pencere ve camdaki yansıma | Sabit | Gece, yıldızlar | Piyano başlar |
+| {deney} | "Bir araştırmada, sabah kaçta uyandırılacaklarını bilen insanlarda…" | Geniş: oda, hızlandırılmış zaman | Sabit, yıldızlar kayar | Saat 04:30 → 05:00 akar; köşede küçük ince yazı: NATURE · 1999 | Hızlı, yumuşak tik takımsı ritim |
+| {hormon} | "…uyanmaya hazırlayan bir hormon, alarmdan yaklaşık bir saat önce yükselmeye başlamış." | Orta: göğüs | Ağır itme | Saat 05:00'e gelince yorganın altında kehribar şafak doğar; yanında ince etiket ACTH | Isınan akor |
+| {iceride} | "Yani dışarısı hâlâ geceyken, içeride sabah çoktan başlıyor." | Geniş: pencere (gece) + yatak (şafak) aynı kadrajda | Ağır geri çekilme | İki ışık karşı karşıya: soğuk mavi pencere, sıcak göğüs | Akor açılır |
+| {sessiz} | "Sen uyurken, bedenin seni sessizce hazırlıyor." | Yakın: gölgedeki yüz, ışık aşağıdan yüze ulaşıyor | Sabit, yorgan nefesle iner kalkar | Kehribar yüze tırmanır | Nefes, piyano |
+| {saat} | "Hep aynı saatte kalkıyorsan, bu iç saat daha düzenli işleyebiliyor." | Yakın: saat; üstünde gün yazısı değişir (PZT, SAL, ÇAR…), saat hep 05:59 | Sabit | Her günde aynı sıcak ışık | Her günde aynı yumuşak not |
+| {durust} | "Ama belki de…" | Geniş: karanlıkta bir duvar dolusu küçük alarm saati | Ağır geri çekilme | Hepsi gri, 06:00'da çalıyor | Boğuk, üst üste alarm sesleri (alçak) |
+| {unutma} | "…alarmla uyandığın yüzlerce sabahı hatırlamıyorsun." | Aynı | Sabit | Gri saatler birer birer söner | Alarm sesleri kısılır |
+| {akilda} | "Akılda kalan, hep o tuhaf bir dakika." | Duvarda tek bir saat kalır: 05:59, sıcak | İtme | Tek sıcak ekran | Sessizlik + tek sıcak nota |
+| {kapanis} | "Yine de güzel değil mi? Sen uyurken bile, içinde biri sabahı bekliyor." | Orta → yakın: yatak, şafak yüze ulaşır, gözler açılır | Ağır itme | Pencere hâlâ gece; içerisi aydınlık | Müzik en sıcak hâlinde |
+| {yorum} | "Sen kaçta uyanıyorsun? Alarmdan önce uyananlar, yorumlara yazsın." | Makro: göz (ilk kareye dönüş) | Ağır geri çekilme | Saatin kırmızısı | Müzik alçak, ses önde |
+| {begen} | "Sende de oluyorsa bir beğeni bırak." | Aynı | Sabit | Engage: kalp dolar | |
+| {takip} | "Bedenin böyle küçük sırlarını seviyorsan, takip et." | Taslak A kadrajı | İlk kareye döner | Engage: takip | Döngüye geçiş (son kare = ilk kare) |
 
 ## Seslendirme metni
 
-İçtenlik kontrolü: önce his sonra bilgi · somut duyu ayrıntısı · "biz/ben de" · ders kitabı cümlesi yok · liste yerine hikâye · duygusal çözülme.
+İçtenlik kontrolü: önce his sonra bilgi ✔ · somut duyu ayrıntısı (karanlık oda, 05:59) ✔ · "ben de" ✔ · ders kitabı cümlesi yok ✔ · liste yerine hikâye ✔ · dürüst göz kırpma ve duygusal çözülme ("içinde biri sabahı bekliyor") ✔.
 `{sahne}` = sahne başlangıcı, `*kelime*` = altyazı vurgusu (ikisi de sese gitmez).
 1. Temiz metin + karakter sayısı: `npm run zamanlama -- text prompts/alarm-oncesi.md`
 2. ElevenLabs (Mustafa Silici, eleven_v4): önce `estimate_only`, sonra tek çekim. Kelime hizalaması → `public/alarm-oncesi/words.json`.
@@ -83,7 +106,17 @@ Puanlar 1–5. Ölçütler `docs/kanal-ilkeleri.md` §1'de.
 4. Etkileşim: `ShortReel engage={[T.yorum, T.begen, T.takip]}`
 
 ```seslendirme
-{hook} [softly] …
+{hook} [softly] Saat altıya bir var. {alarm} Alarm *altıda.* {uyanik} Ve sen… *uyanıksın.*
 
-{yorum} [warmly] Sende en son ne zaman oldu? Yorumlara yaz, gerçekten merak ediyorum. {begen} Sen de yaşadıysan bir beğeni bırak. {takip} Böyle küçük ama tuhaf anları seviyorsan, takip et.
+[curious] {tesaduf} *Tesadüf* mü? {sanki} Sanki içinde biri saati *biliyormuş* gibi.
+
+[warmly] {ben} Ben de bunu yaşadığımda hep *şaşırırım.* {deney} Bir araştırmada, sabah kaçta uyandırılacaklarını bilen insanlarda, {hormon} uyanmaya hazırlayan bir hormon, alarmdan yaklaşık *bir* *saat* önce yükselmeye başlamış.
+
+{iceride} Yani dışarısı hâlâ geceyken, *içeride* sabah çoktan başlıyor. {sessiz} Sen uyurken, bedenin seni sessizce *hazırlıyor.* {saat} Hep aynı saatte kalkıyorsan, bu iç saat daha *düzenli* işleyebiliyor.
+
+[softly] {durust} Ama belki de… {unutma} alarmla uyandığın yüzlerce sabahı *hatırlamıyorsun.* {akilda} Akılda kalan, hep o tuhaf *bir* *dakika.*
+
+[warmly] {kapanis} Yine de güzel değil mi? Sen uyurken bile, içinde biri *sabahı* bekliyor.
+
+{yorum} Sen kaçta uyanıyorsun? Alarmdan önce uyananlar, *yorumlara* yazsın. {begen} Sende de oluyorsa bir *beğeni* bırak. {takip} Bedenin böyle küçük sırlarını seviyorsan, *takip* et.
 ```
