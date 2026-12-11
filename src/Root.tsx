@@ -17,6 +17,7 @@ import { DoorThumbnail } from "./Door2/Thumbnail";
 import { EfferReel, DURATION as EFFER_DUR } from "./Effer/Reel";
 import { EfferThumbnail } from "./Effer/Thumbnail";
 import { HypnicReel, DURATION as HYPNIC_DUR } from "./Hypnic/Reel";
+import { HookA as KelimeA, HookB as KelimeB, HookC as KelimeC } from "./Semantic/Hooks";
 // KIT:IMPORTS (scripts/kit/new.py buraya ekler)
 import * as Bit from "./BitFlip/constants";
 import * as Meat from "./Meat/constants";
@@ -49,6 +50,9 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="KolektifCosku" component={EfferReel} durationInFrames={EFFER_DUR} fps={30} width={1080} height={1920} />
       <Still id="KolektifCoskuKapak" component={EfferThumbnail} width={1080} height={1920} />
       <Composition id="HipnikSarsilma" component={HypnicReel} durationInFrames={HYPNIC_DUR} fps={30} width={1080} height={1920} />
+      <Still id="KelimeKancaA" component={KelimeA} width={1080} height={1920} />
+      <Still id="KelimeKancaB" component={KelimeB} width={1080} height={1920} />
+      <Still id="KelimeKancaC" component={KelimeC} width={1080} height={1920} />
       {/* KIT:COMPOSITIONS (scripts/kit/new.py buraya ekler) */}
       <Folder name="Elements">
         <Composition
