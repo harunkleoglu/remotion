@@ -118,3 +118,40 @@ export const Brain: React.FC<{x: number; y: number; s: number; lit: number; alar
 		</g>
 	);
 };
+
+// ---------- Etkileşim kapanışı: yorum · beğen · takip et ----------
+
+/**
+ * Sade, ince çizgili üç simge; seslendirmedeki çağrıyla eş zamanlı sırayla yanar, döngüden hemen önce söner.
+ * `at`: her simgenin yandığı kare (video karesi). `hideAt`: sönmeye başladığı kare (genelde döngü başlangıcı).
+ * Kapı Eşiği (sinematik) videosundaki kapanıştan alındı.
+ */
+export const Engage: React.FC<{at: [number, number, number]; hideAt: number; top?: number; labels?: [string, string, string]}> = ({at, hideAt, top = 1150, labels = ['yorum', 'beğen', 'takip et']}) => {
+	const frame = useCurrentFrame();
+	const icons: React.ReactNode[] = [
+		<path key="c" d="M4 5h16v11H9l-5 4z" />,
+		<path key="h" d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />,
+		<g key="f">
+			<circle cx="10" cy="8" r="3.5" />
+			<path d="M3.5 19c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5" />
+			<path d="M19 8v6M16 11h6" />
+		</g>,
+	];
+	return (
+		<AbsoluteFill style={{top, height: 'auto', flexDirection: 'row', justifyContent: 'center', gap: 100, pointerEvents: 'none'}}>
+			{icons.map((d, i) => {
+				const p = interpolate(frame, [at[i], at[i] + 10], [0, 1], clamp);
+				const a = interpolate(frame, [at[i] - 14, at[i] - 2], [0, 1], clamp) * interpolate(frame, [hideAt - 6, hideAt + 8], [1, 0], clamp);
+				const on = frame >= at[i];
+				return (
+					<div key={i} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, opacity: a}}>
+						<svg width={70} height={70} viewBox="0 0 24 24" fill={on && i === 1 ? 'rgba(255,255,255,0.95)' : 'none'} stroke="rgba(255,255,255,0.92)" strokeWidth={1.4} strokeLinecap="round" strokeLinejoin="round" style={{transform: `scale(${1 + 0.12 * Math.sin(p * Math.PI)})`, filter: on ? 'drop-shadow(0 0 10px rgba(255,210,150,0.7))' : undefined}}>
+							{d}
+						</svg>
+						<div style={{fontFamily: SANS, fontWeight: 600, fontSize: 22, letterSpacing: '0.22em', color: 'rgba(255,255,255,0.8)', textTransform: 'uppercase'}}>{labels[i]}</div>
+					</div>
+				);
+			})}
+		</AbsoluteFill>
+	);
+};

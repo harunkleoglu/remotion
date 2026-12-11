@@ -1,38 +1,56 @@
-# {{BASLIK}}: Video Planı (kanal şablonu v1)
+# {{BASLIK}}: Video Planı (kanal ilkeleri v2)
 
-**Başlık önerisi:** (izleyicinin kendi sorusu, jargonsuz) … #shorts
-**Kompozisyon:** {{COMP}} · **Ses klasörü:** public/{{SLUG}}/
+İlkeler: `docs/kanal-ilkeleri.md` · Referans: `prompts/kapi-esigi-v2.md`
+**Kompozisyon:** {{COMP}} · **Ses klasörü:** public/{{SLUG}}/ · **Süre:** 40–55 sn (etkileşim kapanışı dahil)
 
-## Kanal kuralları
-- Süre: 35–45 sn. Konu: izleyicinin kendi yaşadığı bir an.
-- İlk kare: soru büyük metin olarak, durum görsel olarak (karartmayla açılış yok).
-- İlk cümle "sen" ile başlar. Cevap 15–20. saniyede verilir.
-- Kapanış: tek, somut bir soru; ardından ilk kareye loop.
-- Görüntü en geç 2–3 sn'de bir değişsin; tek sahne 6 sn'yi geçmesin.
-- Az etiket: en fazla 3–4 duygu etiketi, [pause] az. Gülme/kıkırdama yok.
+## Kapı 1: Ana fikir
+- **Tek cümle:** (İzleyici bu videodan ne hissederek ve ne bilerek çıkacak?)
+- **Görsel metafor:** (Hikâyeyi taşıyan tek görsel fikir.)
+- **Karakter:** (Kim, nerede, hangi an?)
+- **Duygusal yay:** (Başta ne hissediyor, sonda ne hissediyor?)
+
+## Kapı 2: Kanca atölyesi
+
+| # | Tür | İlk cümle (≤ 2 sn) | Ekran yazısı (≤ 6 kelime) | İlk kare | Kendini görme | Merak | Sessiz test | Hız | Vaat | Toplam |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | An | | | | | | | | | |
+| 2 | An | | | | | | | | | |
+| 3 | Ters köşe | | | | | | | | | |
+| 4 | Ters köşe | | | | | | | | | |
+| 5 | Soru | | | | | | | | | |
+| 6 | Soru | | | | | | | | | |
+| 7 | Görsel sürpriz | | | | | | | | | |
+| 8 | Görsel sürpriz | | | | | | | | | |
+
+**Seçilen:** # · **İlk 3 saniye (kare kare):** 0. kare … / 0,5 sn hareket … / ilk kelimede ses vurgusu …
+**Başlık (kancayı tamamlar):** … #shorts
 
 ## Bilgi sınırları (uydurma yok)
-- (Kesin bilinenler)
-- (Teori olanlar: metinde "bir teoriye göre", "-ebiliyor" diye temkinli)
-- (Söylenmeyecekler: kesin yüzde, kaynaksız rakam…)
+- Kesin bilinen:
+- Teori / tahmin (konuşma diliyle temkinli):
+- Söylenmeyecek:
 
-## Sahneler
+## Kapı 3: Çekim listesi
 
-| Sahne işareti | Ses | Görsel |
-|---|---|---|
-| {hook} | … | İlk kare: kanca metni + durum |
-| {isim} | … | … |
-| {kapanis} | … | Kapanış sorusu, ilk kareye loop |
+| İşaret | Seslendirme | Ölçek / açı | Kamera | Işık | Ses |
+|---|---|---|---|---|---|
+| {hook} | | | | | |
+| … | | | | | |
+| {yorum} | "… Yorumlara yaz…" | | | | |
+| {begen} | "… bir beğeni bırak…" | | | | |
+| {takip} | "… takip et." | | | | Döngüye geçiş |
 
 ## Seslendirme metni
 
+İçtenlik kontrolü: önce his sonra bilgi · somut duyu ayrıntısı · "biz/ben de" · ders kitabı cümlesi yok · liste yerine hikâye · duygusal çözülme.
 `{sahne}` = sahne başlangıcı, `*kelime*` = altyazı vurgusu (ikisi de sese gitmez).
 1. Temiz metin + karakter sayısı: `npm run zamanlama -- text prompts/{{SLUG}}.md`
-2. ElevenLabs (Mustafa Silici, eleven_v4): önce `estimate_only`, sonra tek çekim. Kelime hizalamasını `public/{{SLUG}}/words.json` olarak kaydet.
+2. ElevenLabs (Mustafa Silici, eleven_v4): önce `estimate_only`, sonra tek çekim. Kelime hizalaması → `public/{{SLUG}}/words.json`.
 3. Zamanlama: `npm run zamanlama -- build prompts/{{SLUG}}.md public/{{SLUG}}/words.json src/{{DIR}}/timing.ts`
+4. Etkileşim: `ShortReel engage={[T.yorum, T.begen, T.takip]}`
 
 ```seslendirme
-{hook} [curious] Sen hiç … *…* mı? {isim} Bunun bir adı var: *…*
+{hook} [softly] …
 
-{kapanis} [curious] Sen en son ne zaman …?
+{yorum} [warmly] Sende en son ne zaman oldu? Yorumlara yaz, gerçekten merak ediyorum. {begen} Sen de yaşadıysan bir beğeni bırak. {takip} Böyle küçük ama tuhaf anları seviyorsan, takip et.
 ```

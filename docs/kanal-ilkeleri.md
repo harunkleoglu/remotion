@@ -1,0 +1,106 @@
+# Kanal ilkeleri (v2): "Nasıl Yani? – Günlük Farkındalıklar"
+
+Öncelik sırası: **kanca → içtenlik → sinematik görüntü → doğruluk → hız.** Hızlı üretim hedef değil; izlenmeyen video boşa emektir.
+Referans iş: `prompts/kapi-esigi-v2.md` (Kapı Eşiği, sinematik).
+
+## 1. Kanca (ilk 3 saniye)
+
+Kanca, videonun en çok emek verilen kısmıdır. Her video için **kanca atölyesi** yapılır:
+
+1. **8 aday** yazılır, dört türden ikişer:
+   - *An*: izleyicinin kendini hemen gördüğü somut an ("Tam dalmışken yatağında bir an düştüğünü sandın.")
+   - *Ters köşe*: bildiğini sandığını bozan cümle ("O sıçrama bir hata değil.")
+   - *Doğrudan soru*: izleyicinin kendi sorusu, jargonsuz
+   - *Görsel sürpriz*: sessiz izlense bile ilk karede merak uyandıran görüntü
+2. Her aday şu ölçütlerle puanlanır (1–5):
+   - Kendini görme: izleyici "bu benim" der mi?
+   - Merak boşluğu: cevabı almadan kaydırmak zor mu?
+   - Sessiz test: ses kapalıyken ilk kare + ekran yazısı tek başına anlaşılıyor mu?
+   - Hız: ilk cümle 2 sn'yi geçmiyor mu? Ekran yazısı 6 kelimeyi geçmiyor mu?
+   - Vaat: video bu soruyu gerçekten cevaplıyor mu? (Tık tuzağı yok.)
+3. En iyi 3 aday için **ilk kare taslağı** çizilir (ElevenLabs kredisi harcamaz). Sahibi seçer.
+4. İlk 3 saniye kare kare planlanır:
+   - 0. kare kapak kadar güçlü olmalı.
+   - İlk yarım saniyede hareket başlamalı.
+   - İlk kelimeyle birlikte bir ses vurgusu gelmeli.
+5. Başlık kancayı tekrar etmez, tamamlar.
+
+Yayından sonra "izlemeye devam edenler" oranı not edilir. %45'in altında kalan kancaların neden tutmadığı bu dosyaya yazılır.
+
+## 2. İçten metin
+
+Anlatıcı bir sunucu değil; gece yanında oturan, bunu kendisi de yaşamış bir arkadaş.
+
+- **Önce his, sonra bilgi.** O anın nasıl hissettirdiği (utanç, ürperti, şaşkınlık) bilgiden önce gelir.
+- **Somut duyu ayrıntısı.** "Uykuya dalarken" yerine "Gözlerin kapanmış, yorgan ılık, tam gidiyorsun…"
+- **"Biz" ve "ben de" dili.** "Hepimizin başına geliyor." / "Ben de geçen hafta…" gibi küçük itiraflar izleyiciyi yalnız bırakmaz.
+- **Ders kitabı cümlesi yok.** "Bir teoriye göre beyin…" yerine "Bilim insanlarının bir tahmini var:…" Temkin korunur, dil konuşma dilidir.
+- **Liste yok, hikâye var.** Etkenler bir sayım olarak değil, izleyicinin gününden anlar olarak anlatılır ("Akşam o son kahve… o stresli gün…").
+- **Duygusal çözülme.** Sonda izleyici bir şey hisseder: rahatlama, şefkat, hayret. Bilgi özeti ile bitmez.
+- **Kısa cümle, nefes.** Etiketler az (3–4), ama duraklamalar anlamlı yerlerde.
+- Kaçınılanlar: dolgu cümleleri ("İşte o sıçrama bu."), jargon (adı dışında), abartı, gülme/kıkırdama etiketleri.
+
+**Örnek (Hipnik):**
+- Önce: "Uykuya geçerken kasların yavaş yavaş gevşer. Ama beyninin bir kısmı hâlâ uyanıktır."
+- Sonra: "Sen dalarken bedenin yavaşça gevşiyor… Ama beyninin küçük bir kısmı hâlâ nöbette. Ve o gevşemeyi görünce… bir an, düştüğünü sanıyor."
+
+## 3. Sinematik görüntü
+
+Konuyu hızlıca anlatan birkaç SVG şekil değil; üzerine düşünülmüş, filmden bir sahne gibi kareler.
+
+- **Tek görsel metafor.** Bilgi grafiği yerine hikâyeyi taşıyan tek bir görsel fikir. Örnek: Kapı Eşiği'nde "niyet ışığı".
+- **Karakter ve yüz.** Tutarlı bir karakter. Duygu, yakın planda yüzden okunur.
+- **Motive ışık.** Her ışığın kaynağı sahnede var: pencere, lamba, ekran, ay. Hacimsel huzme, havada toz, kenar ışığı.
+- **Kamera dili.** Her çekimin bir kamera hareketi ve gerekçesi var:
+  - push-in, dolly
+  - yer seviyesi, omuz üstü
+  - aşırı yakın plan (göz, el)
+  - odak kaydırma, yavaşlayan zaman
+- **Renk.** Düşük doygunluk, derin gölgeler, sıcak–soğuk karşıtlığı, film greni, vinyet.
+- **Tipografi.** İnce, harf aralığı açık. İnfografik ikon, renkli kutu ve büyük simge yok. İstisna: kancadaki vurgu, okunurluk için.
+- **Çekim listesi zorunlu.** Her satırda süre, seslendirme, çekim ölçeği ve açısı, kamera hareketi, ışık ve ses olur.
+- **Ölü an yok.** Aynı kare 2–3 sn'den uzun durmaz. Hareket, ışık ya da odak mutlaka değişir.
+
+## 4. Ses
+
+- Seslendirme her zaman önde; müzik onu bastırmaz.
+- Müzik hikâyeyle nefes alır: kilit cümleden önce kısa bir sessizlik, cevapta sıcak bir açılış.
+- Efektler gerçek dünyadan: ayak sesi, kumaş hışırtısı, oda ambiyansı, kalp atışı.
+
+## 5. Etkileşim kapanışı (her videoda)
+
+Sonda, döngüden hemen önce, yaklaşık 5–7 sn:
+
+1. **Yorum.** Tek, somut, kişisel bir soru, sıcak bir davetle. Örnek: "Sende en son ne zaman oldu? Yorumlara yaz, gerçekten merak ediyorum."
+2. **Beğeni.** Satış dili değil. Örnek: "Sen de yaşadıysan bir beğeni bırak, yalnız olmadığını görelim."
+3. **Takip.** Kanalın vaadi. Örnek: "Böyle küçük ama tuhaf anları merak ediyorsan takip et."
+
+Ekranda `Engage` bileşeni çalışır: ince çizgili yorum, beğen ve takip et simgeleri, her biri kendi cümlesiyle eş zamanlı yanar. Ardından ilk kareye kesintisiz döngü gelir.
+
+## 6. Doğruluk
+
+- Uydurma yok. Kesin bilinen, teori olan ve söylenmeyecek bilgiler her senaryoda ayrı ayrı listelenir.
+- Temkin konuşma diliyle anlatılır: "bir tahmin var", "-ebiliyor".
+- Görseller temsilîdir; gerçek görüntü gibi sunulmaz.
+
+## 7. Süre
+
+40–55 sn (etkileşim kapanışı dahil). Kanal verisi kısa videoların daha iyi tutulduğunu gösteriyor. Uzunluk ancak her saniye hak ediliyorsa kabul edilir.
+
+## 8. Üretim kapıları (onaysız bir sonraki adıma geçilmez)
+
+| Kapı | Ne onaylanır | Kredi |
+|---|---|---|
+| 1 | Konu + tek cümlelik ana fikir + görsel metafor | yok |
+| 2 | Kanca atölyesi: 3 aday ve ilk kare taslakları | yok |
+| 3 | Senaryo (içtenlik ölçütleri) + çekim listesi | yok |
+| 4 | Seslendirme: önce tahmin, sonra tek çekim | ElevenLabs |
+| 5 | Storyboard: her çekimden bir kare | yok |
+| 6 | Render + otomatik kalite kontrolü (`npm run qc`) + baştan sona izleme | yok |
+
+Kapı 6'daki izleme listesi:
+- İlk 3 sn'de kaydırma isteği doğuyor mu?
+- Metin içten mi?
+- Ölü an var mı?
+- Etkileşim kapanışı doğal mı?
+- Döngü fark ediliyor mu?

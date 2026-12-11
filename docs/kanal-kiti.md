@@ -2,6 +2,8 @@
 
 Her Shorts videosu aynı iskeletle üretilir: senaryo → tek çekim seslendirme → otomatik zamanlama → sahneler → tek komutla kalite kontrolü.
 
+**Önce `docs/kanal-ilkeleri.md`:** kanca atölyesi, içten metin, sinematik çekim listesi, etkileşim kapanışı ve onay kapıları. Kit hız için değil, bu kaliteyi her videoda tekrarlanabilir kılmak için var.
+
 ## Akış
 
 | # | Adım | Komut / yer |
@@ -34,7 +36,7 @@ Not: ElevenLabs kelime hizalaması akış sonucunda ücretsiz gelir; ayrı trans
 | Dosya | İçerik |
 |---|---|
 | `ShortReel.tsx` | Video iskeleti: sahne listesi (`{at, node, fade}`), çapraz geçiş, renk düzeltme, vinyet, gren, altyazı, ses/müzik/efektler, ilk kareye döngü. `reelFrames(VO_END)` süreyi verir. |
-| `Scenes.tsx` | `HookCard` (ilk kare sorusu), `NameCard` (adı var kartı), `ListCard` (etkenler/adımlar), `Brain`, hareket yardımcıları `impulse`, `shake`, `sec` |
+| `Scenes.tsx` | `HookCard` (ilk kare sorusu), `NameCard` (adı var kartı), `Engage` (yorum · beğen · takip et kapanışı; `ShortReel engage={[...]}`), `ListCard`, `Brain`, hareket yardımcıları `impulse`, `shake`, `sec`. Not: `ListCard`/simgeler infografik dilidir; ilkeler v2'ye göre ana anlatımda kullanılmaz. |
 | `Icons.tsx` | `CoffeeIcon`, `StressIcon`, `TiredEyeIcon` (220×220) |
 | `Look.tsx` | Renkler, yazı tipleri, `Person` silüeti, `Grade`, `Embers`, `Title`, `Label`, `Captions` |
 | `safe.ts` | Platform arayüzü bölgeleri. Altyazı alttan hizalı; alt kenarı 1500 px'i geçmez. |

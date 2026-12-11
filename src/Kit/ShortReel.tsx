@@ -3,6 +3,7 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Freeze, interpolate, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {Captions, clamp, Grade} from './Look';
+import {Engage} from './Scenes';
 import type {Chunk} from './types';
 
 export type Shot = {
@@ -31,7 +32,9 @@ export const ShortReel: React.FC<{
 	musicVolume?: number;
 	sfx?: Sfx[];
 	vignette?: number;
-}> = ({dir, shots, chunks, duration, loopFrom = duration - 29, voice = 'voiceover.mp3', music = 'music.mp3', musicVolume = 0.22, sfx = [], vignette = 0.6}) => {
+	/** Etkileşim kapanışı: yorum/beğen/takip simgelerinin yandığı anlar (sn), seslendirmedeki çağrıyla eş zamanlı. */
+	engage?: [number, number, number];
+}> = ({dir, shots, chunks, duration, loopFrom = duration - 29, voice = 'voiceover.mp3', music = 'music.mp3', musicVolume = 0.22, sfx = [], vignette = 0.6, engage}) => {
 	const frame = useCurrentFrame();
 	const starts = shots.map((s) => Math.round(s.at * 30));
 	return (
@@ -53,6 +56,7 @@ export const ShortReel: React.FC<{
 			</Sequence>
 			<Grade vignette={vignette} />
 			<AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0) 66%, rgba(0,0,0,0.5) 80%, rgba(0,0,0,0.3) 100%)', pointerEvents: 'none'}} />
+			{engage ? <Engage at={engage.map((t) => Math.round(t * 30)) as [number, number, number]} hideAt={loopFrom} /> : null}
 			<Captions chunks={chunks} hideFrom={loopFrom - 6} />
 			<Audio src={staticFile(`${dir}/${voice}`)} />
 			{music ? <Audio src={staticFile(`${dir}/${music}`)} volume={musicVolume} /> : null}
