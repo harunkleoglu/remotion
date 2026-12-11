@@ -32,14 +32,17 @@ Kanal verilerinden çıkan şablon:
 
 ## Seslendirme metni
 
-```
-[curious] Tam uykuya dalarken… birden düşüyormuş gibi sıçradın mı? Bunun bir adı var: hipnik sarsılma. Ve insanların çoğu bunu yaşıyor.
+Kanal kiti biçimi: `{sahne}` sahne başlangıcını, `*kelime*` altyazı vurgusunu işaretler; ikisi de sese gitmez.
+Temiz metin: `python3 scripts/kit/timing.py text prompts/hipnik-sarsilma.md`
 
-[serious] Uykuya geçerken kasların yavaş yavaş gevşer. Ama beyninin bir kısmı hâlâ uyanıktır. Bir teoriye göre beyin, bu ani gevşemeyi düşmek sanıyor ve seni korumak için bütün kaslarını bir anda kasıyor. İşte o sıçrama bu.
+```seslendirme
+{hook} [curious] Tam uykuya dalarken… birden düşüyormuş gibi {sicrama} *sıçradın* mı? {dusus} Bunun bir adı var: {isim} *hipnik* *sarsılma.* {cogu} Ve insanların *çoğu* bunu yaşıyor.
 
-Tam nedeni hâlâ kesin bilinmiyor. Ama kafein, stres ve uykusuzluk bunu daha sık yaşatabiliyor.
+[serious] {gevseme} Uykuya geçerken kasların yavaş yavaş *gevşer.* Ama beyninin bir kısmı hâlâ *uyanıktır.* {alarm} Bir teoriye göre beyin, bu ani gevşemeyi {dusmek} *düşmek* sanıyor ve seni korumak için bütün kaslarını bir {kasilma} anda *kasıyor.* {isteo} İşte o *sıçrama* bu.
 
-[softly] Yani o an düşmüyorsun. Beynin seni yakalamaya çalışıyor.
+{neden} Tam nedeni hâlâ kesin *bilinmiyor.* Ama {kafein} *kafein,* {stres} *stres* ve {uykusuzluk} *uykusuzluk* bunu daha sık yaşatabiliyor.
 
-[curious] Sen en son ne zaman böyle sıçrayarak uyandın?
+[softly] {yakalama} Yani o an *düşmüyorsun.* Beynin seni {isik} *yakalamaya* çalışıyor.
+
+[curious] {kapanis} Sen en son ne zaman böyle sıçrayarak *uyandın?*
 ```

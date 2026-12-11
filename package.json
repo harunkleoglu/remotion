@@ -31,7 +31,11 @@
     "dev": "remotion studio",
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
-    "lint": "eslint src && tsc"
+    "lint": "eslint src && tsc",
+    "qc": "python3 scripts/kit/qc.py",
+    "zamanlama": "python3 scripts/kit/timing.py",
+    "yeni": "python3 scripts/kit/new.py",
+    "kareler": "bash scripts/kit/stills.sh"
   },
   "allowScripts": {
     "esbuild": false

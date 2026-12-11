@@ -1,28 +1,9 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, random, useCurrentFrame} from 'remotion';
-import {C, clamp, ease, mix, Person, SANS, SERIF} from '../Effer/Look';
+import {C, clamp, mix, Person, SANS} from '../Kit/Look';
+import {Brain, impulse as jolt, outline} from '../Kit/Scenes';
 
-// İrkilme darbesi: t anında 0→1→0 (hızlı yükseliş, sönümlü salınım)
-export const jolt = (f: number, at: number) => {
-	const d = f - at;
-	if (d < 0 || d > 24) return 0;
-	if (d < 1) return d;
-	return Math.exp(-(d - 1) / 3.5) * Math.cos((d - 1) * 0.75);
-};
-
-const outline: React.CSSProperties = {fontFamily: SANS, fontWeight: 800, color: '#fff', textShadow: '0 6px 30px rgba(0,0,0,0.9)', WebkitTextStroke: '10px rgba(0,0,0,0.75)', paintOrder: 'stroke fill'};
-
-// İlk karede görünen soru (kanca). Solma yok: 0. karede tam görünür.
-export const HookText: React.FC<{opacity?: number}> = ({opacity = 1}) => (
-	<AbsoluteFill style={{top: 300, alignItems: 'center', opacity}}>
-		<div style={{...outline, fontSize: 80, lineHeight: 1.06, textAlign: 'center'}}>
-			UYKUYA DALARKEN
-			<br />
-			NEDEN DÜŞÜYORMUŞ
-		</div>
-		<div style={{marginTop: 16, fontFamily: SANS, fontWeight: 800, fontSize: 92, lineHeight: 1, color: '#16120e', background: C.accent, padding: '10px 28px 16px', borderRadius: 18, transform: 'rotate(-2deg)', boxShadow: `0 0 50px ${C.accent}66, 0 16px 40px rgba(0,0,0,0.6)`}}>GİBİ OLURSUN?</div>
-	</AbsoluteFill>
-);
+// Hipnik sarsılmaya özel sahneler. Ortak sahneler (kanca, isim kartı, liste, beyin) src/Kit'te.
 
 // ---------- Yatak odası (yandan) ----------
 export const Bedroom: React.FC<{j?: number; push?: number; lamp?: number}> = ({j = 0, push = 1, lamp = 0}) => {
@@ -122,22 +103,6 @@ export const Fall: React.FC<{speed?: (f: number) => number; catchLight?: (f: num
 	);
 };
 
-// ---------- İsim kartı ----------
-export const NameCard: React.FC = () => {
-	const frame = useCurrentFrame();
-	const j = jolt(frame, 0);
-	const p = ease(interpolate(frame, [0, 10], [0, 1], clamp));
-	return (
-		<AbsoluteFill style={{background: 'radial-gradient(60% 40% at 50% 45%, #1a2550 0%, #070a16 75%)', alignItems: 'center'}}>
-			<div style={{position: 'absolute', top: 640, width: '100%', textAlign: 'center', transform: `scale(${1 + 0.25 * (1 - p)}) translate(${Math.sin(frame * 2.7) * 18 * j}px, 0)`}}>
-				<div style={{...outline, fontSize: 130, lineHeight: 1}}>HİPNİK</div>
-				<div style={{...outline, fontSize: 130, lineHeight: 1.05, color: C.accent}}>SARSILMA</div>
-				<div style={{marginTop: 26, fontFamily: SERIF, fontStyle: 'italic', fontSize: 44, color: 'rgba(220,230,255,0.85)', opacity: interpolate(frame, [8, 20], [0, 1], clamp)}}>hypnic jerk</div>
-			</div>
-		</AbsoluteFill>
-	);
-};
-
 // ---------- Çoğu insan yaşıyor: uyuyan şehir ----------
 export const ManySleepers: React.FC = () => {
 	const frame = useCurrentFrame();
@@ -167,37 +132,6 @@ export const ManySleepers: React.FC = () => {
 			</svg>
 			<AbsoluteFill style={{background: 'radial-gradient(70% 50% at 50% 45%, rgba(0,0,0,0) 50%, rgba(0,0,0,0.7) 100%)'}} />
 		</AbsoluteFill>
-	);
-};
-
-// ---------- Beyin simgesi ----------
-const Brain: React.FC<{x: number; y: number; s: number; lit: number; alarm?: number}> = ({x, y, s, lit, alarm = 0}) => {
-	const frame = useCurrentFrame();
-	const col = alarm > 0 ? `rgb(${Math.round(mix(255, 255, alarm))},${Math.round(mix(190, 90, alarm))},${Math.round(mix(150, 80, alarm))})` : '#ffbfa0';
-	return (
-		<g transform={`translate(${x} ${y}) scale(${s})`}>
-			{alarm > 0
-				? [0, 1, 2].map((k) => {
-						const p = ((frame / 18 + k / 3) % 1);
-						return <circle key={k} cx={0} cy={0} r={120 + p * 160} fill="none" stroke="#ff5a4a" strokeWidth={8 * (1 - p)} opacity={alarm * (1 - p)} />;
-					})
-				: null}
-			<circle cx={0} cy={0} r={150} fill={col} opacity={0.12 + 0.25 * lit} style={{filter: 'blur(20px)'}} />
-			<path d="M -110 10 C -140 -60 -90 -120 -30 -110 C -10 -140 50 -140 70 -105 C 130 -100 150 -30 120 10 C 140 60 90 110 40 95 C 10 120 -50 115 -70 90 C -120 90 -140 50 -110 10 Z" fill="#2a1e2e" stroke={col} strokeWidth={6} />
-			{/* kıvrımlar: sol yarı "uyanık" */}
-			{[
-				'M -80 -40 Q -50 -70 -20 -45',
-				'M -95 20 Q -60 0 -30 25',
-				'M -60 70 Q -30 50 -5 75',
-				'M -20 -90 Q -5 -50 -25 -10',
-				'M 20 -80 Q 50 -60 80 -75',
-				'M 30 -20 Q 70 -40 100 -10',
-				'M 20 50 Q 60 30 90 60',
-				'M 5 -40 Q 10 0 0 40',
-			].map((d, i) => (
-				<path key={i} d={d} stroke={col} strokeWidth={6} fill="none" strokeLinecap="round" opacity={i < 4 ? 0.35 + 0.65 * lit : 0.25 + 0.75 * alarm} />
-			))}
-		</g>
 	);
 };
 
@@ -267,66 +201,6 @@ export const Alarm: React.FC<{alarmAt: number; fireAt: number}> = ({alarmAt, fir
 				</div>
 			</AbsoluteFill>
 			{j > 0.4 ? <AbsoluteFill style={{background: `rgba(255,240,220,${(j - 0.4) * 0.4})`}} /> : null}
-		</AbsoluteFill>
-	);
-};
-
-// ---------- Sıklığı artırabilenler ----------
-const Cup: React.FC = () => {
-	const frame = useCurrentFrame();
-	return (
-		<svg width={220} height={220} viewBox="0 0 220 220">
-			{[0, 1, 2].map((k) => (
-				<path key={k} d={`M ${80 + k * 26} 70 q -14 -20 0 -40 q 14 -20 0 -40`} stroke="#d8d8e8" strokeWidth={5} fill="none" opacity={0.3 + 0.3 * Math.sin(frame / 6 + k)} transform={`translate(0 ${-(frame % 30) * 0.4})`} />
-			))}
-			<path d="M 50 90 L 170 90 L 156 190 Q 154 200 144 200 L 76 200 Q 66 200 64 190 Z" fill="#f0e6d8" />
-			<path d="M 168 110 Q 205 110 200 140 Q 196 168 160 165" stroke="#f0e6d8" strokeWidth={12} fill="none" />
-			<rect x={56} y={90} width={108} height={14} fill="#6b3f22" />
-		</svg>
-	);
-};
-const Stress: React.FC = () => {
-	const frame = useCurrentFrame();
-	return (
-		<svg width={220} height={220} viewBox="0 0 220 220">
-			<circle cx={110} cy={120} r={62} fill="#c99a78" />
-			<path d="M 60 70 l 20 -30 l 10 25 l 18 -32 l 10 30 l 20 -28 l 10 30 l 18 -22" stroke="#ff6a55" strokeWidth={7} fill="none" strokeLinejoin="round" transform={`translate(${Math.sin(frame * 1.7) * 3} 0)`} />
-			<path d="M 85 112 l 16 6 M 135 112 l -16 6" stroke="#3a2418" strokeWidth={6} strokeLinecap="round" />
-			<path d="M 90 150 q 20 -12 40 0" stroke="#3a2418" strokeWidth={6} fill="none" strokeLinecap="round" />
-		</svg>
-	);
-};
-const Sleepless: React.FC = () => (
-	<svg width={220} height={220} viewBox="0 0 220 220">
-		<path d="M 20 110 Q 110 30 200 110 Q 110 190 20 110 Z" fill="#e8ecf8" />
-		<circle cx={110} cy={110} r={36} fill="#3a5a9a" />
-		<circle cx={110} cy={110} r={16} fill="#0b0f1e" />
-		{[0, 1, 2, 3].map((k) => (
-			<path key={k} d={`M ${60 + k * 30} 120 Q ${62 + k * 30} 136 ${58 + k * 30} 150`} stroke="#ff7a6a" strokeWidth={3} fill="none" opacity={0.7} />
-		))}
-	</svg>
-);
-
-export const Factors: React.FC<{at: [number, number, number]}> = ({at}) => {
-	const frame = useCurrentFrame();
-	const items = [
-		{node: <Cup />, label: 'KAFEİN'},
-		{node: <Stress />, label: 'STRES'},
-		{node: <Sleepless />, label: 'UYKUSUZLUK'},
-	];
-	return (
-		<AbsoluteFill style={{background: 'radial-gradient(70% 50% at 50% 45%, #141a33 0%, #070912 80%)'}}>
-			<div style={{position: 'absolute', top: 330, width: '100%', textAlign: 'center', fontFamily: SANS, fontWeight: 600, fontSize: 32, letterSpacing: '0.22em', color: 'rgba(220,230,255,0.75)', opacity: interpolate(frame, [0, 10], [0, 1], clamp)}}>KESİN NEDENİ BİLİNMİYOR</div>
-			<div style={{position: 'absolute', top: 410, width: '100%', textAlign: 'center', fontFamily: SANS, fontWeight: 600, fontSize: 28, letterSpacing: '0.16em', color: 'rgba(255,207,90,0.85)', opacity: interpolate(frame, [at[0] - 6, at[0] + 4], [0, 1], clamp)}}>SIKLIĞI ARTIRABİLENLER</div>
-			{items.map((it, i) => {
-				const a = interpolate(frame, [at[i], at[i] + 8], [0, 1], clamp);
-				return (
-					<div key={i} style={{position: 'absolute', top: 520 + i * 300, width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 40, opacity: a, transform: `translateX(${(1 - ease(a)) * 80}px) scale(${0.9 + 0.1 * ease(a)})`}}>
-						<div style={{width: 220, height: 220}}>{it.node}</div>
-						<div style={{width: 420, fontFamily: SANS, fontWeight: 800, fontSize: 64, color: '#fff', letterSpacing: '0.04em'}}>{it.label}</div>
-					</div>
-				);
-			})}
 		</AbsoluteFill>
 	);
 };
