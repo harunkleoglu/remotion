@@ -6,8 +6,8 @@ import React from 'react';
 import {AbsoluteFill, random} from 'remotion';
 import {Grade, Person, SANS} from '../Kit/Look';
 
-const HAND = '"Caveat", cursive';
-const WARM = '#ffcf8a';
+export const HAND = '"Caveat", cursive';
+export const WARM = '#ffcf8a';
 
 // ---------- Kanca metni: büyük, sade, sıcak vurgu (renkli kutu yok) ----------
 export const HookLines: React.FC<{pre?: string; lines: string[]; accent?: string; top?: number; size?: number}> = ({pre, lines, accent, top = 250, size = 96}) => {
@@ -26,7 +26,7 @@ export const HookLines: React.FC<{pre?: string; lines: string[]; accent?: string
 };
 
 // Havada asılı toz (ışık huzmesinin içinde)
-const Dust: React.FC<{n?: number; seed: string; box: [number, number, number, number]; color?: string}> = ({n = 60, seed, box, color = '#ffe2b8'}) => {
+export const Dust: React.FC<{n?: number; seed: string; box: [number, number, number, number]; color?: string}> = ({n = 60, seed, box, color = '#ffe2b8'}) => {
 	const [x, y, w, h] = box;
 	return (
 		<svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
@@ -41,7 +41,7 @@ const Dust: React.FC<{n?: number; seed: string; box: [number, number, number, nu
 
 // ---------- A: "İçinden 'kaşık' de. Durma." ----------
 // Sarkıt lambanın altında masada bir kaşık; havada ışıklı el yazısı "kaşık"; aralarında anlam ipliği.
-const Spoon: React.FC<{x: number; y: number; rot: number; s?: number}> = ({x, y, rot, s = 1}) => (
+export const Spoon: React.FC<{x: number; y: number; rot: number; s?: number}> = ({x, y, rot, s = 1}) => (
 	<g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
 		<defs>
 			<linearGradient id="sp-metal" x1="0" y1="0" x2="0" y2="1">

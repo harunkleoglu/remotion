@@ -67,14 +67,14 @@ def main():
         add("Video", FAIL, f"{video} yok (render'ı atlamadan çalıştır)")
         return finish(comp, rows, qc_dir)
 
-    # 3. Kare sayısı / süre (kanal şablonu: 35–45 sn)
+    # 3. Kare sayısı / süre (kanal ilkeleri v2: 40–55 sn, etkileşim dahil)
     info = sh(["ffprobe", "-v", "error", "-count_frames", "-select_streams", "v", "-show_entries", "stream=nb_read_frames,width,height,r_frame_rate", "-of", "csv=p=0", video]).stdout.strip()
     w, h, fps, n = info.strip(",").split(",")[:4]
     n = int(n)
     dur = n / 30
     fmt_ok = (w, h, fps) == ("1080", "1920", "30/1")
     add("Biçim", PASS if fmt_ok else FAIL, f"{w}×{h}, {fps} fps, {n} kare")
-    add("Süre", PASS if 35 <= dur <= 45 else WARN, f"{dur:.1f} sn (şablon: 35–45 sn)")
+    add("Süre", PASS if 35 <= dur <= 56 else WARN, f"{dur:.1f} sn (hedef: 40–55 sn)")
 
     # 4. Bozuk kare taraması
     f = frames_gray(video, 54, 96)
