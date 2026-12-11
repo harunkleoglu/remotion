@@ -107,6 +107,28 @@ Notlar:
 - #5 (Hipnik) hazır ama metni ilkeler v2'ye göre baştan yazılmalı: içten dil, sinematik çekimler, etkileşim kapanışı. Seslendirme yeniden yapılır (yaklaşık 600–750 kredi).
 - Bilgi puanı 2–3 olan konularda (#3, #12, #15) bilim kesin değil. Anlatım "bir tahmin var" dilinde kalır, kesin hüküm verilmez.
 
+### Konu havuzu v2 (daha özgün; ölçüt: "bunu hiç bilmiyordum" + her gün yaşanan an + sağlam kaynak)
+
+İlk havuz izleyiciye fazla tanıdık bulundu. v2'de "Şaşırtma" ölçütü öne alındı. Kaynak sütunu, metin yazılmadan önce teyit edilecek dayanağı gösterir.
+
+| # | Konu | Kanca cümlesi | Seri | Şaşırtma | Kendini görme | Katılım | Kaynak |
+|---|---|---|---|---|---|---|---|
+| 1 | Alarmdan önce uyanmak | "Alarm çalmadan bir dakika önce neden uyanırsın?" | Beden | 5 | 5 | 3 | Born ve ark. 1999 (Nature): uyanma saatini bilen kişilerde stres hormonu önceden yükseldi |
+| 2 | Duran saniye ibresi (kronostazis) | "Saate ilk baktığın an, saniye ibresi durdu mu?" | Zihin | 5 | 5 | 4 | Göz sıçraması ve görsel bastırma araştırmaları |
+| 3 | Ayağınla imza (motor eşdeğerlik) | "Adını ayağınla havaya yaz. El yazın oradaydı." | Beden | 5 | 3 | 5 | Raibert 1977; el yazısı üslubu başka uzuvlarla da korunuyor |
+| 4 | Gözündeki delik (kör nokta) | "Gözünde bir delik var. Şu an bile." | Beden | 4 | 4 | 5 | Kör nokta, temel fizyoloji |
+| 5 | Marketteki öğretmen | "Öğretmenini markette görünce neden tanıyamadın?" | Zihin | 4 | 5 | 3 | Bağlama bağlı tanıma ("otobüsteki kasap", Mandler 1980) |
+| 6 | Kapalı gözdeki karanlık | "Gözlerini kapat. Gördüğün şey gerçekten siyah mı?" | Beden | 5 | 4 | 5 | Eigengrau / "karanlık ışık"; temkinli anlatım |
+| 7 | Ekmek buzdolabında daha çabuk bayatlar | "Ekmeği buzdolabına koymak onu daha çabuk bayatlatır." | Mutfak | 5 | 4 | 2 | Nişastanın yeniden kristalleşmesi (retrogradasyon) |
+| 8 | Yeni kelime her yerde (frekans yanılsaması) | "Yeni öğrendiğin kelimeyi neden birden her yerde görürsün?" | Zihin | 4 | 5 | 3 | Zwicky 2005; adı tuhaf: "Baader-Meinhof" |
+| 9 | Sessizliği duymak | "Buzdolabı durunca neden birden sessizliği duyarsın?" | Zihin | 4 | 5 | 2 | Duyusal alışma |
+| 10 | Kendi evinin kokusu | "Kendi evinin kokusunu neden hiç alamazsın?" | Beden | 4 | 5 | 2 | Koku alışması |
+| 11 | Üç kase su | "Aynı su, bir elin için sıcak, diğeri için soğuk." | Beden | 4 | 3 | 5 | Weber'in klasik deneyi |
+| 12 | Olmayan basamak | "Merdivende olmayan basamağa basınca neden irkilirsin?" | Zihin | 4 | 5 | 2 | Beynin tahmin hatası; temkinli anlatım |
+| 13 | Uçak camındaki minik delik | "Uçak penceresindeki o minik delik ne işe yarar?" | Tasarım | 4 | 4 | 2 | Katmanlı camda basınç dengeleme |
+| 14 | Sahte düğmeler | "Bastığın bazı düğmeler hiçbir şeye bağlı değil." | Tasarım | 5 | 4 | 2 | Belgelenmiş örnekler; Türkiye'ye genellenmez |
+| 15 | Mor renk aslında yok | "Pembe-mor renk gökkuşağında yok. Beynin onu uyduruyor." | Zihin | 5 | 3 | 3 | Magenta tayf dışı bir renk |
+
 ---
 
 ## 5. Kanca sistemi
