@@ -4,7 +4,7 @@ import '@fontsource/inter/700.css';
 import '@fontsource/inter/800.css';
 import React from 'react';
 import {AbsoluteFill, interpolate, random, useCurrentFrame, useVideoConfig} from 'remotion';
-import {CHUNKS} from './captions';
+import {CHUNKS, Chunk} from './captions';
 
 export const SANS = 'Inter, "Helvetica Neue", Arial, sans-serif';
 export const SERIF = 'Georgia, "Times New Roman", serif';
@@ -111,13 +111,13 @@ export const Label: React.FC<{text: string; start: number; end: number; x?: numb
 	);
 };
 
-export const Captions: React.FC<{top?: number; hideFrom?: number}> = ({top = 1450, hideFrom = 1e9}) => {
+export const Captions: React.FC<{top?: number; hideFrom?: number; chunks?: Chunk[]}> = ({top = 1450, hideFrom = 1e9, chunks = CHUNKS}) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
 	const t = frame / fps;
 	if (frame >= hideFrom) return null;
-	const i = CHUNKS.findIndex((c, k) => t >= c.start - 0.03 && t < Math.min(c.end + 0.35, CHUNKS[k + 1] ? CHUNKS[k + 1].start - 0.03 : 1e9));
-	const cur = CHUNKS[i];
+	const i = chunks.findIndex((c, k) => t >= c.start - 0.03 && t < Math.min(c.end + 0.35, chunks[k + 1] ? chunks[k + 1].start - 0.03 : 1e9));
+	const cur = chunks[i];
 	if (!cur) return null;
 	const local = frame - cur.start * fps;
 	const a = interpolate(local, [0, 5], [0, 1], clamp);
