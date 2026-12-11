@@ -19,7 +19,7 @@
   - Bu olgunun adı "anlamsal doyum" (semantic satiation). Terim 1962'de psikolog Leon Jakobovits James'in doktora çalışmasında kullanıldı.
   - Bir kelimeyi kısa sürede çok kez söylemek, duymak ya da yazmak, anlamının geçici olarak "boşaldığı" hissini doğurabiliyor. Etki kısa sürüyor ve ara verince geçiyor.
   - Aynı his yazıda da oluyor: çok bakılan ya da yazılan kelime "yanlış yazılmış gibi" görünmeye başlıyor.
-  - Aynı kelimeyi tekrar tekrar yazdıran bir araştırma (Moulin, O'Connor ve ekibi) 2023'te Ig Nobel Edebiyat Ödülü aldı. Katılımcıların çoğu, bir süre sonra kelimenin tuhaflaştığını bildirdi. *(Yayından önce kaynak bir kez daha teyit edilecek; teyit edilemezse metinden çıkar.)*
+  - Aynı kelimeyi tekrar tekrar yazdıran bir araştırma (Moulin, O'Connor ve ekibi) 2023'te Ig Nobel Edebiyat Ödülü aldı. Katılımcıların çoğu, bir süre sonra kelimenin tuhaflaştığını bildirdi. *(Teyit edildi: makale "The the the the induction of jamais vu in the laboratory: word alienation and semantic satiation", Memory dergisi; St Andrews Üniversitesi duyurusu: news.st-andrews.ac.uk/?p=23545. Metinde sayı verilmeyecek, yalnızca "çoğu" denecek.)*
 - **Teori / tahmin (konuşma diliyle, temkinli):**
   - Bir açıklamaya göre aynı sinir yolu art arda uyarıldığında tepkisi geçici olarak azalıyor; beyin değişmeyen sinyali "önemsiz" sayıp kısıyor.
   - Araştırmacıların bir yorumu: tanıdık olanın tuhaf gelmesi, beynin "otomatiğe bağladın, dikkat et" uyarısı olabilir.
@@ -56,8 +56,59 @@ Puanlar 1–5. Ölçütler `docs/kanal-ilkeleri.md` §1'de.
   - Yazarken yaşanan şüphe; hemen herkes tanır.
   - Risk: imla karışıklığıyla (yalnız/yanlız) karıştırılabilir. Bu yüzden imlası tartışmasız bir kelime seçildi ("kalem").
 
-**Seçilen:** (sahibi seçecek) · **İlk 3 saniye (kare kare):** seçimden sonra.
-**Başlık önerileri:**
-- A: Bir Kelimeyi Çok Söyleyince Neden Anlamı Kaybolur? #shorts
-- B: Kendi Adın Neden Bir An Yabancı Gelir? #shorts
-- C: Bu Kelime Hep Böyle Miydi? 🤔 #shorts
+**Seçilen:** A (#6) · **Başlık:** Bir Kelimeyi Çok Söyleyince Neden Anlamı Kaybolur? #shorts
+
+**İlk 3 saniye (kare kare):**
+- **0. kare:** taslak A'nın aynısı. Lamba konisi, ışıklı "kaşık" yazısı, ince ışık ipliği, kaşık. Üstte ekran yazısı.
+- **0–0,5 sn:** ağır bir itme (1,00 → 1,03). İplik bir kez nabız gibi parlar. Sese "İçinden" ile girilir, sessiz boşluk olmaz.
+- **1,2 sn ("Durma."):** ekran yazısındaki DURMA vurgusu yanar, lamba çok hafif titrer.
+- **2–3 sn (ilk "Kaşık"lar):** her tekrarda kelime aynı biçimde parlar, iplik bir parça incelir. İzleyici içinden sayıyla birlikte tekrar eder.
+
+## Kapı 3: Çekim listesi
+
+Tek metafor baştan sona: **anlam ipliği**, tek mekân: **gece mutfak masası**. Yeni mekân yok; yalnızca ölçek, ışık ve kamera değişir. Hareketsiz an yok: her karede en az bir şey yaşıyor (iplik, toz, lamba salınımı, kamera).
+
+| İşaret | Seslendirme | Ölçek / açı | Kamera | Işık | Ses |
+|---|---|---|---|---|---|
+| {hook} | "İçinden 'kaşık' de." | Geniş-orta, hafif üstten (taslak A) | Ağır itme | Sarkıt lamba konisi, toz | Oda uğultusu, buzdolabı vınlaması |
+| {durma} | "Durma." | Aynı | İtme sürer | DURMA vurgusu, lamba tek titreme | Yumuşak piyano tek nota |
+| {tekrar} | "Kaşık. Kaşık. Kaşık. Kaşık…" | Orta: kelime + kaşık | Her tekrarda çok küçük itme (ritmik) | Kelime her seferinde aynı biçimde parlar, iplik her seferinde incelir | Her tekrarda aynı, gittikçe donuklaşan bir "tık" |
+| {tuhaf} | "Bir noktada… tuhaf bir şey oluyor, değil mi?" | Yakın: ipliğin ortası | Yanal kayma (iplik boyunca) | İplik titrer, lifleri açılır | Müzik hafifçe akortsuzlaşır |
+| {bos} | "Kelime hâlâ orada, ama içi boşalıyor." | Yakın: kelime | Sabit, nefes gibi sallantı | İplik ince bir sesle kopar; kelimenin ışığı söner, gri mürekkebe döner | Yumuşak "tin" (glitch değil) |
+| {sekil} | "Sadece bir ses kalıyor geriye." | Makro: harfler | Ağır geri çekilme | Harfler birbirinden hafifçe ayrılır, şekle dönüşür; kaşık sıradan bir metal parçası gibi görünür | Uğultu öne çıkar |
+| {ben} | "İlk fark ettiğimde ben de ürpermiştim." | Orta: masa kenarında bir el, kaşığa dokunmadan duruyor | Sabit, sığ alan derinliği | Elin üstünde sıcak kenar ışığı | Piyano geri gelir |
+| {adi} / {isim} | "Meğer bir adı varmış: anlamsal doyum." | Geniş: masa + lamba | Ağır itme | Masanın üstünde ince yazı: ANLAMSAL DOYUM | Tek sıcak akor |
+| {neden} | "Bir açıklamaya göre beynin, aynı sinyali art arda alınca ona tepkisini bir süreliğine kısıyor." | Yakın: iplik yeniden (sönük hâli) ve üzerinde ilerleyen ışık boncukları | Boncuklarla birlikte yanal kayma | Kelimeden kaşığa giden her boncuk bir öncekinin aynısı ve her biri biraz daha sönük | Her boncukta aynı ton, gittikçe kısılıyor |
+| {degismeyen} | "Hiç değişmeyeni, önemsiz sayıyor." | Aynı | Sabit | Son boncuklar neredeyse görünmez | Ton kaybolur, oda sesi kalır |
+| {deney} | "Aynı kelimeyi tekrar tekrar yazdıran bir deney, İg Nobel bile aldı." (ekranda küçük ve ince: IG NOBEL · 2023) | Aynı masada açık defter (taslak C dili), üstten | Satırlar boyunca aşağı kayma | Lamba ışığı sayfada aşağı doğru düşüyor | Kalem hışırtısı |
+| {cogu} | "Katılımcıların çoğunda kelime, bir süre sonra yabancılaştı." | Yakın: son satırlar | Ağır itme | Son satırlarda harfler çözülüyor | Hışırtı yavaşlar |
+| {sessizlik} | "Ama sonra… biraz susunca," | Geniş: boş masa, kaşık, sönük kelime | Kamera durur (tek bilinçli durgun an: 1 sn) | Lamba çok hafif salınır, toz süzülür | Müzik susar, yalnız oda sesi |
+| {geri} | "anlam yavaşça geri geliyor." | Orta: kelime + kaşık | Ağır itme | İplik kaşıktan kelimeye doğru yeniden örülür, kelime sıcak ışıkla dolar | Piyano geri gelir, sıcak |
+| {bozuk} | "Yani beynin bozulmuyor." | Orta | Hafif geri çekilme | Işık tam | Akor çözülür |
+| {kapat} | "Sadece hiç değişmeyene, bir süreliğine kulağını kapatıyor." | Geniş: masa, lamba, iplik nabız gibi parlıyor | Ağır geri çekilme | Sıcak, sakin | Müzik alçak |
+| {yorum} | "Sen hangi kelimeyle denedin? Yorumlara yaz, merak ediyorum." | Geniş | Sabit | Engage: yorum ikonu | Müzik alçak, ses önde |
+| {begen} | "Sende de olduysa bir beğeni bırak." | Aynı | Sabit | Engage: kalp dolar | |
+| {takip} | "Böyle küçük tuhaflıkları seviyorsan, takip et." | Geniş → taslak A kadrajı | İtme, ilk kareye döner | Engage: takip | Döngüye geçiş (son kare = ilk kare) |
+
+## Seslendirme metni
+
+İçtenlik kontrolü: önce his sonra bilgi ✔ · somut duyu ayrıntısı (kaşık, ses, ürperti) ✔ · "ben de" ✔ · ders kitabı cümlesi yok ✔ · liste yerine hikâye ✔ · duygusal çözülme ("beynin bozulmuyor") ✔.
+Not: "Kaşık" tekrarları her seferinde biraz daha düz ve donuk okunmalı; seslendirmede bu, noktalarla ve kısa duraklarla sağlanıyor.
+
+```seslendirme
+{hook} [softly] İçinden *"kaşık"* de. {durma} *Durma.* {tekrar} Kaşık. Kaşık. Kaşık. Kaşık…
+
+[curious] {tuhaf} Bir noktada… *tuhaf* bir şey oluyor, değil mi? {bos} Kelime hâlâ orada, ama içi *boşalıyor.* {sekil} Sadece bir *ses* kalıyor geriye.
+
+[warmly] {ben} İlk fark ettiğimde ben de *ürpermiştim.* {adi} Meğer bir adı varmış: {isim} *anlamsal* *doyum.*
+
+[serious] {neden} Bir açıklamaya göre beynin, aynı sinyali art arda alınca ona tepkisini bir süreliğine *kısıyor.* {degismeyen} Hiç değişmeyeni, *önemsiz* sayıyor.
+
+{deney} Aynı kelimeyi tekrar tekrar *yazdıran* bir deney, İg Nobel bile aldı. {cogu} Katılımcıların *çoğunda* kelime, bir süre sonra *yabancılaştı.*
+
+[softly] {sessizlik} Ama sonra… biraz susunca, {geri} anlam *yavaşça* geri geliyor.
+
+[warmly] {bozuk} Yani beynin *bozulmuyor.* {kapat} Sadece hiç değişmeyene, bir süreliğine *kulağını* kapatıyor.
+
+{yorum} Sen hangi kelimeyle *denedin?* Yorumlara yaz, merak ediyorum. {begen} Sende de olduysa bir *beğeni* bırak. {takip} Böyle küçük tuhaflıkları seviyorsan, *takip* et.
+```
