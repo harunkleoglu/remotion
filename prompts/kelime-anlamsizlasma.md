@@ -112,3 +112,64 @@ Not: "Kaşık" tekrarları her seferinde biraz daha düz ve donuk okunmalı; ses
 
 {yorum} Sen hangi kelimeyle *denedin?* Yorumlara yaz, merak ediyorum. {begen} Sende de olduysa bir *beğeni* bırak. {takip} Böyle küçük tuhaflıkları seviyorsan, *takip* et.
 ```
+
+## Yayın paketi
+
+**Kapak:** `out/kelime-anlamsizlasma-kapak.jpg` (Still: `KelimeAnlamsizlasmaKapak`)
+**İlgili video bağlantısı (YouTube):** Kapı Eşiği Etkisi (aynı seri: Zihnin Oyunları)
+**Oynatma listesi:** Zihnin Oyunları
+
+### YouTube Shorts
+
+**Başlık** (38 karakter):
+```
+Bir kelime neden birden anlamsızlaşır?
+```
+Yedek: `Kelimeyi çok söyleyince ne oluyor? 🤔` (36)
+
+**Açıklama:**
+```
+Bir kelimeyi üst üste söyle… bir noktada sadece bir sese dönüşüyor. Neden?
+
+Bunun adı anlamsal doyum (semantic satiation). Bir açıklamaya göre beyin, art arda gelen aynı sinyale verdiği tepkiyi bir süreliğine kısıyor. Aynı kelimeyi tekrar tekrar yazdıran bir araştırma 2023'te Ig Nobel Edebiyat Ödülü'nü aldı (Moulin, O'Connor ve ekibi, Memory dergisi).
+
+🧠 Zihnin Oyunları: Her gün yaşadığın küçük tuhaflıkların arkasındaki nedenler. Nasıl Yani? - Günlük Farkındalıklar
+
+#shorts #psikoloji #beyin
+```
+
+**Sabitlenmiş ilk yorum (bizden):**
+```
+Sen hangi kelimeyle denedin? Kaçıncı tekrarda tuhaflaşmaya başladı? 👇
+```
+
+### Instagram Reels
+
+**Açıklama:**
+```
+Hiç bir kelimeyi o kadar çok söyledin ki birden tanıyamaz oldun mu? 🥄
+
+İçinden "kaşık" de. Durmadan. Bir noktada kelime orada duruyor ama içi boşalıyor. Bunun bir adı var: anlamsal doyum.
+
+İyi haber: beynin bozulmuyor. Sadece hiç değişmeyene bir süreliğine kulağını kapatıyor. Biraz susunca anlam geri geliyor.
+
+Senin kelimen hangisiydi? Yorumlara yaz, merak ediyorum 👇
+Bu tuhaflığı yaşayan birine gönder 📩
+
+#psikoloji #beyin #bilgi #farkındalık #ilginçbilgiler
+```
+
+**İlk yorum (bizden):**
+```
+Bizim için en tuhafı "kaşık" oldu. Seninki? 👇
+```
+
+### TikTok
+
+```
+İçinden "kaşık" de. Durma… 🥄 Kaçıncı tekrarda anlamı kayboldu? #psikoloji #beyin #bilgi #öğren #keşfet
+```
+
+**Notlar:**
+- Ig Nobel bilgisi teyit edildi (St Andrews Üniversitesi duyurusu). Açıklamada sayı verilmiyor.
+- Yayından sonra 7. günde `docs/video-takip.csv` satırı doldurulur: görüntüleme, izlemeye devam %, ortalama izlenme %, beğeni, yorum, abone.
