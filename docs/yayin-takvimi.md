@@ -1,5 +1,13 @@
 # Yayın takvimi: 14 Aralık 2026 – 10 Ocak 2027
 
+> **Güncelleme (12 Ara):** Kanal sahibinin kararıyla tempo **her gün** olacak.
+> - 14–20 Aralık: **günde 1** video. Bu hafta stok birikir (hedef: 20 Aralık'ta 4 hazır video).
+> - 21 Aralık'tan itibaren: **günde 2** video, öğle (12:30) ve akşam (20:00). Her iki slot da hipotezdir; 2 hafta sonra veriye göre kaydırılır.
+> - Onaylar toplu yapılır. Haftada bir oturumda sonraki haftanın 7–14 konusu için kapı 1–2 (fikir, metafor, kanca) birlikte seçilir. Video başına yalnızca kapı 3 (metin) onayı kalır.
+> - Konu ihtiyacı ayda ~50–60. Havuz v2'de 14 konu kaldı, 21 Aralık'tan önce havuz v3 (≥30 konu) hazırlanır.
+> - Seslendirme: ücretsiz planın ticari kullanım hakkı yok ve başlıkta ElevenLabs atfı istiyor. Kanal para kazanacaksa ücretli plan gerekir.
+> - Aşağıdaki tablo konu **sırasını** göstermeye devam eder. Tarihler yeni tempoya göre öne kayar.
+
 > Dayanak: `buyume-plani.md` §8 (haftada 3 video, 2 video stok) ve `kanal-ilkeleri.md` §5b (elde tutma dersleri).
 > Saatler Türkiye saatidir (UTC+3). Her video YouTube Shorts, Instagram Reels ve TikTok'ta **aynı saatte** yayınlanır.
 
