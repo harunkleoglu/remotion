@@ -126,3 +126,73 @@ Kaşık videosunun 1 saatlik Reels eğrisine göre ses dosyasından iki kesim ya
 - "Ben de bunu yaşadığımda hep şaşırırım." çıkarıldı → tempo, deneye 2,35 sn erken varıyor.
 - "Alarmdan önce uyananlar, yorumlara yazsın." çıkarıldı → kapanış kuyruğu kısaldı.
 Süre 56,2 → 51,4 sn. Özgün ses: git geçmişi (48000e0).
+
+## Yayın paketi
+
+**Yayın:** Pzt 14 Aralık, 19:00 (`docs/yayin-takvimi.md`)
+**Kapak:** İlk kare (göz + 05:59) zaten kapak işlevi görüyor. Ayrı kapak istenirse hazırlanır.
+**İlgili video bağlantısı (YouTube):** Kendi Sesin Sana Neden Yabancı Geliyor? (aynı seri, kanalın en iyi tutan videosu)
+**Oynatma listesi:** Bedenin Tuhaflıkları
+
+### YouTube Shorts
+
+**Başlık** (33 karakter; soru biçimi, aramada bulunur):
+```
+Alarmdan önce neden uyanırsın? ⏰
+```
+Yedekler:
+- `Alarm çalmadan neden gözlerin açılır?` (37)
+- `Saat 05:59 ve sen uyanıksın. Neden?` (35)
+
+**Açıklama:**
+```
+Alarm 06:00'da. Saat 05:59. Ve sen uyanıksın. Tesadüf mü?
+
+1999'da Nature dergisinde yayımlanan bir araştırmada, sabah kaçta uyandırılacaklarını bilen katılımcılarda uyanmaya hazırlayan ACTH hormonu, uyanmadan yaklaşık bir saat önce yükselmeye başladı. Araştırmacılar bunu, bedenin uykunun sonuna önceden hazırlanması olarak yorumladı. Hep aynı saatte kalkanlarda iç saat daha düzenli işleyebiliyor.
+
+Bir de dürüst kısmı var: alarmla uyandığın yüzlerce sıradan sabahı hatırlamıyoruz. Akılda kalan hep o tuhaf bir dakika.
+
+Kaynak: Born, Hansen, Marshall, Mölle, Fehm (1999). Timing the end of nocturnal sleep. Nature 397, 29–30.
+
+⏰ Bedenin Tuhaflıkları: Her gün yaşadığın küçük tuhaflıkların arkasındaki nedenler. Nasıl Yani? - Günlük Farkındalıklar
+
+#shorts #uyku #beden #bilgi
+```
+
+**Sabitlenmiş ilk yorum (bizden):**
+```
+Alarmın kaçta, sen kaçta uyanıyorsun? Saat yaz yeter 👇 ⏰
+```
+
+### Instagram Reels
+
+**Açıklama:**
+```
+Alarm 06:00'da. Saat 05:59. Ve sen uyanıksın. ⏰
+
+Tesadüf değil gibi. Bir araştırmada, sabah kaçta uyandırılacağını bilen insanlarda uyanmaya hazırlayan bir hormon, alarmdan yaklaşık bir saat önce yükselmeye başlamış. Yani dışarısı hâlâ geceyken içeride sabah çoktan başlıyor.
+
+Sen uyurken bile içinde biri sabahı bekliyor. 🌅
+
+Sen kaçta uyanıyorsun? Saati yorumlara yaz 👇
+Her sabah alarmdan önce uyanan birine gönder 📩
+
+#uyku #beden #bilgi #farkındalık #ilginçbilgiler #sabah
+```
+
+**İlk yorum (bizden):**
+```
+Bizimki 06:00'a kurulu, ama hep 05:5x 😅 Seninki?
+```
+
+### TikTok
+
+```
+Alarm 06:00. Saat 05:59. Neden hep bir dakika önce? ⏰ Sen kaçta uyanıyorsun? #uyku #beden #bilgi #öğren #keşfet
+```
+
+**Notlar:**
+- Bilgi sınırlarına uyuldu: kesin dakika ya da yüzde yok, mekanizma "yorumladı" ve "-ebiliyor" diliyle anlatıldı, sağlık tavsiyesi yok.
+- Yorum sorusu tek ve 2–5 karakterlik bir cevap istiyor (saat). YouTube'da şimdiye kadar hiç yorum gelmedi, bu bir deney.
+- İlk saat: gelen her yoruma kısa ve kişisel yanıt ver (ör. "05:45 mi! Senin iç saatin bizimkinden erken kalkıyor 😄").
+- Yayından 1, 24 ve 7×24 saat sonra `docs/video-takip.csv` doldurulur. API ile: `python3 scripts/kit/yt_analiz.py`.
