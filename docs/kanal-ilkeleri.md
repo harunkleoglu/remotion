@@ -77,6 +77,15 @@ Sonda, döngüden hemen önce, yaklaşık 5–7 sn:
 
 Ekranda `Engage` bileşeni çalışır: ince çizgili yorum, beğen ve takip et simgeleri, her biri kendi cümlesiyle eş zamanlı yanar. Ardından ilk kareye kesintisiz döngü gelir.
 
+## 5b. Elde tutma dersleri (gerçek eğrilerden)
+
+Kaşık / anlamsal doyum, Reels, ilk 1 saat: 0–5 sn'de %34 kayıp. 5–11 sn sabit. İki büyük düşüş var. 11–17 sn'de onay ve yavaş betimleme %15 kaybettirdi. 19–21 sn'de olgunun adı verildi, %13 kayıp oldu. Deney kısmı sabit tuttu. Çözümden sonra %27'den %4'e düştü.
+
+- **Cevap ya da ad verilirken yeni bir merak aç.** Ad tek başına söylenirse izleyici "tamam" deyip gider. Aynı cümlede bir sonraki soruyu aç: "Meğer bir adı varmış. Ama asıl tuhafı…"
+- **Onay anından sonra tempo düşmez.** İzleyici "evet, bende de oluyor" dediği an en kırılgan an. Betimleme ve kişisel cümle bu noktadan önce gelir ya da hiç gelmez.
+- **Somut deney tutar.** İsimli, sayılı bir deney ("…bir deney İg Nobel aldı") düşüşü durduruyor. Mümkünse ortaya bir deney koy.
+- **Çözümden sonra kuyruk kısa olmalı.** Duygusal çözülme ile etkileşim cümleleri arasında en fazla 5–6 sn olmalı. Yorum sorusu tek cümledir.
+
 ## 6. Doğruluk
 
 - Uydurma yok. Kesin bilinen, teori olan ve söylenmeyecek bilgiler her senaryoda ayrı ayrı listelenir.

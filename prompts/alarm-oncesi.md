@@ -110,7 +110,7 @@ Tek metafor baştan sona: **içerideki şafak**. Tek mekân: **kış sabahı, k�
 
 [curious] {tesaduf} *Tesadüf* mü? {sanki} Sanki içinde biri saati *biliyormuş* gibi.
 
-[warmly] {ben} Ben de bunu yaşadığımda hep *şaşırırım.* {deney} Bir araştırmada, sabah kaçta uyandırılacaklarını bilen insanlarda, {hormon} uyanmaya hazırlayan bir hormon, alarmdan yaklaşık *bir* *saat* önce yükselmeye başlamış.
+{deney} Bir araştırmada, sabah kaçta uyandırılacaklarını bilen insanlarda, {hormon} uyanmaya hazırlayan bir hormon, alarmdan yaklaşık *bir* *saat* önce yükselmeye başlamış.
 
 {iceride} Yani dışarısı hâlâ geceyken, *içeride* sabah çoktan başlıyor. {sessiz} Sen uyurken, bedenin seni sessizce *hazırlıyor.* {saat} Hep aynı saatte kalkıyorsan, bu iç saat daha *düzenli* işleyebiliyor.
 
@@ -118,5 +118,11 @@ Tek metafor baştan sona: **içerideki şafak**. Tek mekân: **kış sabahı, k�
 
 [warmly] {kapanis} Yine de güzel değil mi? Sen uyurken bile, içinde biri *sabahı* bekliyor.
 
-{yorum} Sen kaçta uyanıyorsun? Alarmdan önce uyananlar, *yorumlara* yazsın. {begen} Sende de oluyorsa bir *beğeni* bırak. {takip} Bedenin böyle küçük sırlarını seviyorsan, *takip* et.
+{yorum} Sen kaçta *uyanıyorsun?* {begen} Sende de oluyorsa bir *beğeni* bırak. {takip} Bedenin böyle küçük sırlarını seviyorsan, *takip* et.
 ```
+
+## Kurgu notu (elde tutma verisinden sonra)
+Kaşık videosunun 1 saatlik Reels eğrisine göre ses dosyasından iki kesim yapıldı (yeni seslendirme yok):
+- "Ben de bunu yaşadığımda hep şaşırırım." çıkarıldı → tempo, deneye 2,35 sn erken varıyor.
+- "Alarmdan önce uyananlar, yorumlara yazsın." çıkarıldı → kapanış kuyruğu kısaldı.
+Süre 56,2 → 51,4 sn. Özgün ses: git geçmişi (48000e0).

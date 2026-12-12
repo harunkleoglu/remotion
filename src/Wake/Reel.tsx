@@ -9,7 +9,7 @@ export const DURATION = reelFrames(VO_END);
 const LEAD = 0.06;
 const at = (t: number) => t - LEAD;
 /** "Sen uyurken bile" (words.json) */
-const KAPANIS_EYE = 43.16;
+const KAPANIS_EYE = 40.81;
 
 // Yatak odası dünyası (1080×1920): baş ≈ (240, 1110), göğüs/yorgan ≈ (520, 1190), pencere ≈ (370, 775), saat ≈ (965, 1030)
 const SHOTS: Shot[] = [
@@ -19,9 +19,7 @@ const SHOTS: Shot[] = [
 	// "Tesadüf mü?": geniş, yandan
 	{at: at(T.tesaduf), fade: 8, node: <RoomShot t0={at(T.tesaduf)} keys={[[T.tesaduf, 1.12, 470, 1050], [T.sanki, 1.12, 560, 1050]]} />},
 	// "Sanki içinde biri saati biliyormuş gibi": göğüs; tek bir kehribar nabız
-	{at: at(T.sanki), node: <RoomShot t0={at(T.sanki)} keys={[[T.sanki, 1.9, 520, 1160], [T.ben, 2.1, 510, 1170]]} />},
-	// "Ben de bunu yaşadığımda…": gece penceresi
-	{at: at(T.ben), fade: 8, node: <RoomShot t0={at(T.ben)} keys={[[T.ben, 1.8, 380, 800], [T.deney, 1.9, 360, 800]]} />},
+	{at: at(T.sanki), node: <RoomShot t0={at(T.sanki)} keys={[[T.sanki, 1.9, 520, 1160], [T.deney, 2.1, 510, 1170]]} />},
 	// Araştırma: geniş, hızlandırılmış zaman (saat geri sarılır, sonra ileri akar)
 	{
 		at: at(T.deney),
@@ -59,6 +57,6 @@ const SHOTS: Shot[] = [
 
 export const AlarmdanOnceReel: React.FC = () => (
 	<AbsoluteFill>
-		<ShortReel dir="alarm-oncesi" shots={SHOTS} chunks={CHUNKS} duration={DURATION} engage={[T.yorum + 2.9, T.begen + 1.3, T.takip + 2.48]} engageTop={420} sfx={[{at: 0, src: 'fx.mp3', volume: 0.5}]} />
+		<ShortReel dir="alarm-oncesi" shots={SHOTS} chunks={CHUNKS} duration={DURATION} engage={[T.yorum + 1.3, T.begen + 1.3, T.takip + 2.48]} engageTop={420} sfx={[{at: 0, src: 'fx.mp3', volume: 0.5}]} />
 	</AbsoluteFill>
 );

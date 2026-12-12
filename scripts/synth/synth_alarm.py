@@ -55,7 +55,6 @@ def add(bl, br, sig, start, pan=0.0, gain=1.0):
 chords = [
     (0, 110.0, [0, 7, 14, 15]),            # Am(add9) gece
     (T['tesaduf'], 98.0, [0, 7, 10, 14]),
-    (T['ben'], 87.31, [0, 7, 11, 14]),     # Fmaj9
     (T['deney'], 110.0, [0, 7, 14, 15]),
     (T['hormon'], 130.81, [0, 7, 11, 14]), # Cmaj9: şafak
     (T['iceride'], 87.31, [0, 4, 7, 14]),  # F(add9)
