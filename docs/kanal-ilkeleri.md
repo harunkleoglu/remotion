@@ -84,6 +84,8 @@ Kaşık / anlamsal doyum, Reels, ilk 1 saat: 0–5 sn'de %34 kayıp. 5–11 sn s
 - **Cevap ya da ad verilirken yeni bir merak aç.** Ad tek başına söylenirse izleyici "tamam" deyip gider. Aynı cümlede bir sonraki soruyu aç: "Meğer bir adı varmış. Ama asıl tuhafı…"
 - **Onay anından sonra tempo düşmez.** İzleyici "evet, bende de oluyor" dediği an en kırılgan an. Betimleme ve kişisel cümle bu noktadan önce gelir ya da hiç gelmez.
 - **Somut deney tutar.** İsimli, sayılı bir deney ("…bir deney İg Nobel aldı") düşüşü durduruyor. Mümkünse ortaya bir deney koy.
+- **İkinci vuruş (YouTube API, 6 video).** En büyük kayıp her videoda 5–13. saniyede, kancadan açıklamaya geçerken oluyor. 4–6. saniyede vaat cümlesi ("sandığından çok daha ilginç", "her şey … başlıyor") olmaz, somut bir tırmanış gelir. Cevap videonun ortasından önce verilmez. Ayrıntı: `docs/analiz-2026-12-12.md`.
+- **Kısa video döngüye girer.** En iyi video 44 sn ile en kısasıydı ve yeniden izlenme alıyordu (eğrinin başı %131). Özet cümlesi kullanılmaz.
 - **Çözümden sonra kuyruk kısa olmalı.** Duygusal çözülme ile etkileşim cümleleri arasında en fazla 5–6 sn olmalı. Yorum sorusu tek cümledir.
 
 ## 6. Doğruluk

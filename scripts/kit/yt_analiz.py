@@ -50,17 +50,23 @@ def try_report(variants, **kw):
 
 
 out = {'aralik': [start, end]}
-ch = get(D + '/channels', part='snippet,statistics', mine='true')['items'][0]
-out['kanal'] = {'ad': ch['snippet']['title'], **ch['statistics']}
+try:  # Data API isteğe bağlı: Playground'un ortak kotası dolabiliyor
+    ch = get(D + '/channels', part='snippet,statistics', mine='true')['items'][0]
+    out['kanal'] = {'ad': ch['snippet']['title'], **ch['statistics']}
+except RuntimeError as e:
+    out['kanal'] = {'ad': '?', 'hata': str(e)[:120]}
 
 VM = ['views,engagedViews,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,likes,comments,shares,subscribersGained',
       'views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,likes,comments,shares,subscribersGained']
 vids = try_report(VM, dimensions='video', sort='-views', maxResults=50)
 ids = [v['video'] for v in vids]
 meta = {}
-for i in range(0, len(ids), 50):
-    for it in get(D + '/videos', part='snippet,contentDetails', id=','.join(ids[i:i + 50]))['items']:
-        meta[it['id']] = {'baslik': it['snippet']['title'], 'yayin': it['snippet']['publishedAt'], 'sure': it['contentDetails']['duration']}
+try:
+    for i in range(0, len(ids), 50):
+        for it in get(D + '/videos', part='snippet,contentDetails', id=','.join(ids[i:i + 50]))['items']:
+            meta[it['id']] = {'baslik': it['snippet']['title'], 'yayin': it['snippet']['publishedAt'], 'sure': it['contentDetails']['duration']}
+except RuntimeError as e:
+    out['baslik_hata'] = str(e)[:120]
 
 for v in vids:
     vid = v['video']
