@@ -169,6 +169,7 @@ Ayrıntılar `docs/kanal-ilkeleri.md` §1'de: 8 aday, puanlama, 3 ilk kare tasla
 
 - **Sıklık:** Kalite öncelikli olduğu için **haftada 3 video** (Pazartesi, Çarşamba, Cuma). Kalite kapıları korunarak 4–5'e çıkmak ancak 4. haftadan sonra değerlendirilir.
 - **Saat:** İlk 2 hafta 19:00 ve 21:00 dönüşümlü denenir. Ardından YouTube Analytics'teki "izleyicilerin YouTube'da olduğu zamanlar" verisine göre sabitlenir.
+- **Somut takvim:** `docs/yayin-takvimi.md` (14 Ara – 10 Oca; konu sırası, saat testi, kredi bütçesi).
 - **Tampon:** Her zaman yayına hazır 2 video stokta olur. Kalite baskı altında düşmesin diye.
 - **Mevcut videolar:** Yeniden yüklenmez (kopya içerik riski). Yalnızca başlık iyileştirmesi yapılır. Örnek: Kolektif → "Stadyumda Neden Tüylerin Diken Diken Olur?"
 
