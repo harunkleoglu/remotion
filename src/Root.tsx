@@ -25,6 +25,7 @@ import { AlarmdanOnceReel, DURATION as ALARMDANONCE_DUR } from "./Wake/Reel";
 import { HookA as WakeA, HookB as WakeB, HookC as WakeC } from "./Wake/Hooks";
 import { HookA as PhantomA, HookB as PhantomB, HookC as PhantomC } from "./Phantom/Hooks";
 import { PhantomThumbnail } from "./Phantom/Thumbnail";
+import { StilDuz, StilCizgi, StilKagit, StilRiso, StilSuluboya } from "./Styles2D/Styles";
 import { HayaletTitresimReel, DURATION as HAYALETTITRESIM_DUR } from "./Phantom/Reel";
 // KIT:IMPORTS (scripts/kit/new.py buraya ekler)
 import * as Bit from "./BitFlip/constants";
@@ -71,6 +72,11 @@ export const RemotionRoot: React.FC = () => {
       <Still id="HayaletKancaA" component={PhantomA} width={1080} height={1920} />
       <Still id="HayaletKancaB" component={PhantomB} width={1080} height={1920} />
       <Still id="HayaletKancaC" component={PhantomC} width={1080} height={1920} />
+      <Still id="Stil1Duz" component={StilDuz} width={1080} height={1920} />
+      <Still id="Stil2Cizgi" component={StilCizgi} width={1080} height={1920} />
+      <Still id="Stil3Kagit" component={StilKagit} width={1080} height={1920} />
+      <Still id="Stil4Riso" component={StilRiso} width={1080} height={1920} />
+      <Still id="Stil5Suluboya" component={StilSuluboya} width={1080} height={1920} />
       <Still id="HayaletTitresimKapak" component={PhantomThumbnail} width={1080} height={1920} />
       <Composition id="HayaletTitresim" component={HayaletTitresimReel} durationInFrames={HAYALETTITRESIM_DUR} fps={30} width={1080} height={1920} />
       {/* KIT:COMPOSITIONS (scripts/kit/new.py buraya ekler) */}
