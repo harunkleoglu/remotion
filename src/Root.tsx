@@ -1,3 +1,4 @@
+import React from "react";
 import { Composition, Folder, Still } from "remotion";
 import { HelloWorld } from "./HelloWorld";
 import { Logo } from "./HelloWorld/Logo";
@@ -25,7 +26,8 @@ import { AlarmdanOnceReel, DURATION as ALARMDANONCE_DUR } from "./Wake/Reel";
 import { HookA as WakeA, HookB as WakeB, HookC as WakeC } from "./Wake/Hooks";
 import { HookA as PhantomA, HookB as PhantomB, HookC as PhantomC } from "./Phantom/Hooks";
 import { PhantomThumbnail } from "./Phantom/Thumbnail";
-import { SheetEce, SheetKerem, SheetNermin, SheetArda, CastLineup } from "./Cast/Sheet";
+import { CharacterSheet, TurnSheet, PoseSheet, HandsSheet, CastLineup, Cutout, CutoutSeries, CUTOUTS } from "./Cast/Sheet";
+import { CastDemo, CAST_DEMO_FRAMES } from "./Cast/Demo";
 import { P1Cartoon, P2Editorial, P3Anime, P4Story, P5Pixel } from "./Styles2D/People";
 import { StilDuz, StilCizgi, StilKagit, StilRiso, StilSuluboya } from "./Styles2D/Styles";
 import { HayaletTitresimReel, DURATION as HAYALETTITRESIM_DUR } from "./Phantom/Reel";
@@ -84,11 +86,18 @@ export const RemotionRoot: React.FC = () => {
       <Still id="Insan3Anime" component={P3Anime} width={1080} height={1920} />
       <Still id="Insan4Masal" component={P4Story} width={1080} height={1920} />
       <Still id="Insan5Piksel" component={P5Pixel} width={1080} height={1920} />
-      <Still id="KarakterEce" component={SheetEce} width={1920} height={1080} />
-      <Still id="KarakterKerem" component={SheetKerem} width={1920} height={1080} />
-      <Still id="KarakterNermin" component={SheetNermin} width={1920} height={1080} />
-      <Still id="KarakterArda" component={SheetArda} width={1920} height={1080} />
+      {[["Ece", "ece"], ["Kerem", "kerem"], ["Nermin", "nermin"], ["Arda", "arda"]].map(([n, id]) => (
+        <React.Fragment key={id}>
+          <Still id={`Karakter${n}`} component={CharacterSheet} width={1920} height={1080} defaultProps={{ id }} />
+          <Still id={`Karakter${n}Donus`} component={TurnSheet} width={1920} height={1080} defaultProps={{ id }} />
+          <Still id={`Karakter${n}Poz`} component={PoseSheet} width={1920} height={1080} defaultProps={{ id }} />
+        </React.Fragment>
+      ))}
+      <Still id="KarakterEller" component={HandsSheet} width={1920} height={1080} />
       <Still id="KarakterKadro" component={CastLineup} width={1920} height={1080} />
+      <Composition id="KarakterKesitSeri" component={CutoutSeries} durationInFrames={CUTOUTS.length} fps={30} width={900} height={1400} />
+      <Composition id="KarakterHareketTesti" component={CastDemo} durationInFrames={CAST_DEMO_FRAMES} fps={30} width={1080} height={1920} />
+      <Still id="KarakterKesit" component={Cutout} width={900} height={1400} defaultProps={{ id: "ece", pose: "ayakta" as const, view: 0 as number | undefined, expr: undefined as number | undefined }} />
       <Still id="HayaletTitresimKapak" component={PhantomThumbnail} width={1080} height={1920} />
       <Composition id="HayaletTitresim" component={HayaletTitresimReel} durationInFrames={HAYALETTITRESIM_DUR} fps={30} width={1080} height={1920} />
       {/* KIT:COMPOSITIONS (scripts/kit/new.py buraya ekler) */}

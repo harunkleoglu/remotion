@@ -1,15 +1,18 @@
-// Karakter referans sayfaları (1920×1080): tam boy önden, 4 ifade, renk paleti, kişilik ve kullanım notları.
-// Ayrıca kadro sayfası: dört karakter yan yana, boy karşılaştırması.
+// Karakter referans sayfaları (1920×1080) ve şeffaf PNG kesitleri.
+// Sayfalar: ana sayfa (tam boy + ifadeler + palet), dönüş (5 açı), pozlar (8 poz), eller, kadro.
 import React from 'react';
-import {AbsoluteFill} from 'remotion';
+import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {SANS} from '../Kit/Look';
-import {ARDA, CAST, CharacterSpec, ECE, EXPRESSIONS, KEREM, NERMIN} from './characters';
-import {Figure, Head, resetIds} from './Figure';
+import {Character} from './Character';
+import {CAST, CharacterSpec, EXPRESSIONS} from './characters';
+import {Hand, HAND_SHAPES} from './hands';
+import {resetIds} from './paint';
+import {POSE_LIST, POSES, PoseId} from './poses';
 
 const INK = '#2a2430';
 const PAPER = '#f5f0e7';
-const SCALE = 1.2;
-const GROUND = 1010;
+export const byId = (id: string) => CAST.find((c) => c.id === id) ?? CAST[0];
+const MAXH = Math.max(...CAST.map((c) => c.body.H));
 
 const Grid: React.FC = () => (
 	<g opacity={0.5}>
@@ -19,6 +22,23 @@ const Grid: React.FC = () => (
 		{Array.from({length: 22}).map((_, i) => (
 			<line key={`h${i}`} x1={0} y1={i * 50} x2={1920} y2={i * 50} stroke="#e6dfd2" strokeWidth={1} />
 		))}
+	</g>
+);
+
+const Footer: React.FC<{text: string}> = ({text}) => (
+	<text x={60} y={36} fontFamily={SANS} fontSize={16} fill={INK} opacity={0.45}>
+		Nasıl Yani? · Karakter referansı v2 · yarı gerçekçi stil · ışık sol üstten · {text}
+	</text>
+);
+
+const Title: React.FC<{c: CharacterSpec; sub: string}> = ({c, sub}) => (
+	<g fontFamily={SANS} fill={INK}>
+		<text x={60} y={112} fontSize={60} fontWeight={800}>
+			{c.name}
+		</text>
+		<text x={64} y={150} fontSize={24} fontWeight={600} opacity={0.55}>
+			{sub}
+		</text>
 	</g>
 );
 
@@ -34,8 +54,12 @@ const Swatch: React.FC<{x: number; y: number; color: string; label: string}> = (
 	</g>
 );
 
-export const CharacterSheet: React.FC<{c: CharacterSpec}> = ({c}) => {
+/** Ana sayfa: tam boy önden, 4 ifade, kişilik, kullanım, palet */
+export const CharacterSheet: React.FC<{id: string}> = ({id}) => {
 	resetIds();
+	const c = byId(id);
+	const SCALE = 1.2;
+	const GROUND = 1010;
 	const H = c.body.H;
 	const top = GROUND - H * SCALE;
 	const fx = 360;
@@ -44,18 +68,15 @@ export const CharacterSheet: React.FC<{c: CharacterSpec}> = ({c}) => {
 		<AbsoluteFill style={{background: PAPER}}>
 			<svg width={1920} height={1080} viewBox="0 0 1920 1080">
 				<Grid />
-				{/* ölçek cetveli: baş birimi */}
 				<g>
-					{Array.from({length: Math.ceil(H / 100) + 1}).map((_, k) => {
-						const y = top + Math.min(k * 100, H) * SCALE;
+					{Array.from({length: Math.floor(H / 100) + 1}).map((_, k) => {
+						const y = top + k * 100 * SCALE;
 						return (
 							<g key={k}>
-								<line x1={70} y1={y} x2={k * 100 > H ? 70 : 96} y2={y} stroke={INK} strokeWidth={1.5} opacity={0.5} />
-								{k * 100 <= H ? (
-									<text x={60} y={y + 5} textAnchor="end" fontFamily={SANS} fontSize={14} fill={INK} opacity={0.5}>
-										{k}
-									</text>
-								) : null}
+								<line x1={70} y1={y} x2={96} y2={y} stroke={INK} strokeWidth={1.5} opacity={0.5} />
+								<text x={60} y={y + 5} textAnchor="end" fontFamily={SANS} fontSize={14} fill={INK} opacity={0.5}>
+									{k}
+								</text>
 							</g>
 						);
 					})}
@@ -64,31 +85,27 @@ export const CharacterSheet: React.FC<{c: CharacterSpec}> = ({c}) => {
 						BAŞ
 					</text>
 				</g>
-				<ellipse cx={fx} cy={GROUND + 4} rx={c.body.shW * SCALE * 1.15} ry={14} fill="#000" opacity={0.08} />
 				<line x1={120} y1={GROUND} x2={640} y2={GROUND} stroke={INK} strokeWidth={1.5} opacity={0.25} />
 				<g transform={`translate(${fx} ${top}) scale(${SCALE})`}>
-					<Figure c={c} e={EXPRESSIONS[0]} />
+					<Character c={c} expr={EXPRESSIONS[0]} />
 				</g>
 				<text x={fx} y={GROUND + 46} textAnchor="middle" fontFamily={SANS} fontSize={18} fontWeight={600} letterSpacing="0.2em" fill={INK} opacity={0.55}>
 					ÖNDEN · TAM BOY
 				</text>
-				{/* ifadeler */}
 				{EXPRESSIONS.map((e, i) => {
 					const cx = 860 + (i % 2) * 330;
 					const cy = 120 + Math.floor(i / 2) * 470;
 					const hs = 2.3;
+					const cid = `xc${i}`;
 					return (
 						<g key={e.name}>
 							<rect x={cx - 150} y={cy - 40} width={300} height={420} rx={26} fill="#fffdf8" stroke="#e4dccd" />
-							<clipPath id={`clip${i}`}>
+							<clipPath id={cid}>
 								<rect x={cx - 150} y={cy - 40} width={300} height={360} rx={26} />
 							</clipPath>
-							<g clipPath={`url(#clip${i})`}>
+							<g clipPath={`url(#${cid})`}>
 								<g transform={`translate(${cx} ${cy + 34}) scale(${hs})`}>
-									{/* omuz başlangıcı (ifade karesinde) */}
-									<path d={`M${-c.body.shW} ${c.body.sh + 40} Q${-c.body.shW} ${c.body.sh - 6} ${-c.body.neckW - 5} ${c.body.sh - 6} Q0 ${c.body.sh + 10} ${c.body.neckW + 5} ${c.body.sh - 6} Q${c.body.shW} ${c.body.sh - 6} ${c.body.shW} ${c.body.sh + 40} Z`} fill={col.top} />
-									{c.inner ? <path d={`M${-c.body.neckW - 1} ${c.body.sh - 4} Q0 ${c.body.sh + 14} ${c.body.neckW + 1} ${c.body.sh - 4} L8 ${c.body.sh + 40} L-8 ${c.body.sh + 40} Z`} fill={c.inner} /> : null}
-									<Head c={c} e={e} />
+									<Character c={c} expr={e} shadow={false} />
 								</g>
 							</g>
 							<text x={cx} y={cy + 360} textAnchor="middle" fontFamily={SANS} fontSize={24} fontWeight={700} fill={INK}>
@@ -97,7 +114,6 @@ export const CharacterSheet: React.FC<{c: CharacterSpec}> = ({c}) => {
 						</g>
 					);
 				})}
-				{/* sağ sütun */}
 				<g fontFamily={SANS} fill={INK}>
 					<text x={1420} y={150} fontSize={c.name.length > 8 ? 70 : 88} fontWeight={800}>
 						{c.name}
@@ -145,19 +161,137 @@ export const CharacterSheet: React.FC<{c: CharacterSpec}> = ({c}) => {
 				).map(([color, label], i) => (
 					<Swatch key={label} x={1424 + (i % 3) * 150} y={782 + Math.floor(i / 3) * 140} color={color} label={label} />
 				))}
-				<text x={60} y={36} fontFamily={SANS} fontSize={16} fill={INK} opacity={0.45}>
-					Nasıl Yani? · Karakter referansı v1 · yarı gerçekçi stil · ışık sol üstten · ölçü: 1 baş = 100 birim
-				</text>
+				<Footer text="ölçü: 1 baş = 100 birim" />
 			</svg>
 		</AbsoluteFill>
 	);
 };
 
-export const SheetEce: React.FC = () => <CharacterSheet c={ECE} />;
-export const SheetKerem: React.FC = () => <CharacterSheet c={KEREM} />;
-export const SheetNermin: React.FC = () => <CharacterSheet c={NERMIN} />;
-export const SheetArda: React.FC = () => <CharacterSheet c={ARDA} />;
+export const TURN_VIEWS: {v: number; name: string}[] = [
+	{v: 0, name: 'Ön'},
+	{v: 45, name: '3/4 ön'},
+	{v: 90, name: 'Yan'},
+	{v: 135, name: '3/4 arka'},
+	{v: 180, name: 'Arka'},
+];
 
+/** Dönüş sayfası: aynı karakter 5 açıdan, ortak zemin ve boy çizgileri */
+export const TurnSheet: React.FC<{id: string}> = ({id}) => {
+	resetIds();
+	const c = byId(id);
+	const sc = 1.05;
+	const ground = 990;
+	return (
+		<AbsoluteFill style={{background: PAPER}}>
+			<svg width={1920} height={1080} viewBox="0 0 1920 1080">
+				<Grid />
+				<Title c={c} sub="Dönüş · ayakta, nötr" />
+				{[0, 100, 200, 300, 400, 500, 600, 700].map((u) =>
+					u <= c.body.H ? <line key={u} x1={60} y1={ground - c.body.H * sc + u * sc} x2={1860} y2={ground - c.body.H * sc + u * sc} stroke={INK} strokeWidth={1} strokeDasharray="5 9" opacity={0.15} /> : null,
+				)}
+				<line x1={60} y1={ground} x2={1860} y2={ground} stroke={INK} strokeWidth={1.5} opacity={0.3} />
+				{TURN_VIEWS.map((t, i) => {
+					const x = 250 + i * 355;
+					return (
+						<g key={t.v}>
+							<g transform={`translate(${x} ${ground - c.body.H * sc}) scale(${sc})`}>
+								<Character c={c} pose={POSES.ayakta} view={t.v} expr={EXPRESSIONS[0]} />
+							</g>
+							<text x={x} y={ground + 50} textAnchor="middle" fontFamily={SANS} fontSize={26} fontWeight={700} fill={INK}>
+								{t.name}
+							</text>
+							<text x={x} y={ground + 78} textAnchor="middle" fontFamily={SANS} fontSize={17} fill={INK} opacity={0.5}>
+								view={t.v}°
+							</text>
+						</g>
+					);
+				})}
+				<Footer text="dönüş" />
+			</svg>
+		</AbsoluteFill>
+	);
+};
+
+/** Poz sayfası: 8 temel poz */
+export const PoseSheet: React.FC<{id: string}> = ({id}) => {
+	resetIds();
+	const c = byId(id);
+	const sc = 400 / MAXH;
+	return (
+		<AbsoluteFill style={{background: PAPER}}>
+			<svg width={1920} height={1080} viewBox="0 0 1920 1080">
+				<Grid />
+				<text x={60} y={36} fontFamily={SANS} fontSize={16} fill={INK} opacity={0.45}>
+					Nasıl Yani? · Karakter referansı v2 · {c.name} · temel pozlar (kod adıyla: POSES.ad)
+				</text>
+				{POSE_LIST.map((p, i) => {
+					const col = i % 4;
+					const row = Math.floor(i / 4);
+					const cx = 245 + col * 477;
+					const ground = 488 + row * 520;
+					return (
+						<g key={p.id}>
+							<rect x={cx - 225} y={ground - 430} width={450} height={500} rx={24} fill="#fffdf8" stroke="#e4dccd" />
+							<line x1={cx - 200} y1={ground} x2={cx + 200} y2={ground} stroke={INK} strokeWidth={1.2} opacity={0.18} />
+							<g transform={`translate(${cx} ${ground - c.body.H * sc}) scale(${sc})`}>
+								<Character c={c} pose={p} />
+							</g>
+							<text x={cx - 205} y={ground + 46} fontFamily={SANS} fontSize={24} fontWeight={700} fill={INK}>
+								{p.name}
+							</text>
+							<text x={cx + 205} y={ground + 46} textAnchor="end" fontFamily={SANS} fontSize={16} fill={INK} opacity={0.5}>
+								{p.id} · {p.view ?? 0}°
+							</text>
+						</g>
+					);
+				})}
+			</svg>
+		</AbsoluteFill>
+	);
+};
+
+/** El şekilleri: 5 şekil × 4 ten rengi */
+export const HandsSheet: React.FC = () => {
+	resetIds();
+	return (
+		<AbsoluteFill style={{background: PAPER}}>
+			<svg width={1920} height={1080} viewBox="0 0 1920 1080">
+				<Grid />
+				<text x={60} y={36} fontFamily={SANS} fontSize={16} fill={INK} opacity={0.45}>
+					Nasıl Yani? · Karakter referansı v2 · el şekilleri (hand: relaxed | open | point | fist | phone)
+				</text>
+				<text x={60} y={112} fontFamily={SANS} fontSize={60} fontWeight={800} fill={INK}>
+					Eller
+				</text>
+				{HAND_SHAPES.map((h, i) => (
+					<g key={h.id}>
+						<text x={420 + i * 300} y={170} textAnchor="middle" fontFamily={SANS} fontSize={24} fontWeight={700} fill={INK}>
+							{h.name}
+						</text>
+						<text x={420 + i * 300} y={196} textAnchor="middle" fontFamily={SANS} fontSize={16} fill={INK} opacity={0.5}>
+							{h.id}
+						</text>
+					</g>
+				))}
+				{CAST.map((c, r) => (
+					<g key={c.id}>
+						<line x1={60} y1={412 + r * 205} x2={1860} y2={412 + r * 205} stroke={INK} opacity={0.08} />
+						<text x={60} y={340 + r * 205} fontFamily={SANS} fontSize={24} fontWeight={700} fill={INK}>
+							{c.name}
+						</text>
+						{HAND_SHAPES.map((h, i) => (
+							<g key={h.id} transform={`translate(${420 + i * 300} ${400 + r * 205}) scale(2.2)`}>
+								<Hand c={c} shape={h.id} at={[0, 0]} angle={180} mirror={1} />
+							</g>
+						))}
+					</g>
+				))}
+			</svg>
+		</AbsoluteFill>
+	);
+};
+
+/** Kadro: dört karakter yan yana, boy karşılaştırması */
 export const CastLineup: React.FC = () => {
 	resetIds();
 	const sc = 1.08;
@@ -172,16 +306,13 @@ export const CastLineup: React.FC = () => {
 					Nasıl Yani? · Karakter kadrosu
 				</text>
 				{[0, 200, 400, 600, 800].map((u) => (
-					<g key={u}>
-						<line x1={80} y1={ground - u * sc} x2={1860} y2={ground - u * sc} stroke={INK} strokeWidth={1} strokeDasharray="6 8" opacity={0.18} />
-					</g>
+					<line key={u} x1={80} y1={ground - u * sc} x2={1860} y2={ground - u * sc} stroke={INK} strokeWidth={1} strokeDasharray="6 8" opacity={0.18} />
 				))}
 				<line x1={80} y1={ground} x2={1860} y2={ground} stroke={INK} strokeWidth={1.5} opacity={0.3} />
 				{CAST.map((c, i) => (
 					<g key={c.id}>
-						<ellipse cx={xs[i]} cy={ground + 4} rx={c.body.shW * sc * 1.1} ry={12} fill="#000" opacity={0.08} />
 						<g transform={`translate(${xs[i]} ${ground - c.body.H * sc}) scale(${sc})`}>
-							<Figure c={c} e={EXPRESSIONS[exprs[i]]} />
+							<Character c={c} expr={EXPRESSIONS[exprs[i]]} view={i % 2 ? -12 : 12} />
 						</g>
 						<text x={xs[i]} y={ground + 52} textAnchor="middle" fontFamily={SANS} fontSize={34} fontWeight={800} fill={INK}>
 							{c.name}
@@ -194,4 +325,33 @@ export const CastLineup: React.FC = () => {
 			</svg>
 		</AbsoluteFill>
 	);
+};
+
+/** Şeffaf PNG kesiti: tek karakter, tek poz/açı. 900×1400, zemin y=1330. */
+export const Cutout: React.FC<{id: string; pose: PoseId; view?: number; expr?: number}> = ({id, pose, view, expr}) => {
+	resetIds();
+	const c = byId(id);
+	const sc = 1240 / MAXH;
+	return (
+		<AbsoluteFill>
+			<svg width={900} height={1400} viewBox="0 0 900 1400">
+				<g transform={`translate(450 ${1330 - c.body.H * sc}) scale(${sc})`}>
+					<Character c={c} pose={POSES[pose]} view={view} expr={expr === undefined ? undefined : EXPRESSIONS[expr]} />
+				</g>
+			</svg>
+		</AbsoluteFill>
+	);
+};
+
+/** PNG kesit listesi: her karakter için 5 açı (ayakta) + 8 poz (önerilen açıyla) */
+export const CUTOUTS: {file: string; id: string; pose: PoseId; view?: number}[] = CAST.flatMap((c) => [
+	...TURN_VIEWS.map((t) => ({file: `${c.id}/aci-${String(t.v).padStart(3, '0')}.png`, id: c.id, pose: 'ayakta' as PoseId, view: t.v})),
+	...POSE_LIST.map((p) => ({file: `${c.id}/poz-${p.id}.png`, id: c.id, pose: p.id as PoseId})),
+]);
+
+/** Tüm kesitler sırayla (kare = CUTOUTS sırası); scripts/kit/karakter_png.sh ile dosyalara yazılır */
+export const CutoutSeries: React.FC = () => {
+	const f = useCurrentFrame();
+	const k = CUTOUTS[Math.min(f, CUTOUTS.length - 1)];
+	return <Cutout id={k.id} pose={k.pose} view={k.view} />;
 };
