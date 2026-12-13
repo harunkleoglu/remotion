@@ -42,8 +42,8 @@ export const SAHNE2_FRAMES = S2.son;
 const SLEEPY: Expression = {name: 'Uykulu', eyeOpen: 0.34, look: [2, -1.2], brows: [2, 2, -0.3, -1], mouth: 'neutral'};
 const ASLEEP: Expression = {...SLEEPY, eyeOpen: 0};
 const DEADPAN: Expression = {name: 'Kameraya düz bakış', eyeOpen: 0.62, look: [0, 0], brows: [1.5, 1.5, -0.6, 0.5], mouth: 'neutral'};
-const STERN: Expression = {name: 'Sert', eyeOpen: 1.0, look: [1.6, 0.8], brows: [1.5, 1.5, -0.8, 3], mouth: 'neutral'};
-const SKEPTIC: Expression = {name: 'Şüpheli', eyeOpen: 0.82, look: [1.6, 0.8], brows: [-3, 2, 0.6, 1], mouth: 'side'};
+export const STERN: Expression = {name: 'Sert', eyeOpen: 1.0, look: [1.6, 0.8], brows: [1.5, 1.5, -0.8, 3], mouth: 'neutral'};
+export const SKEPTIC: Expression = {name: 'Şüpheli', eyeOpen: 0.82, look: [1.6, 0.8], brows: [-3, 2, 0.6, 1], mouth: 'side'};
 
 // ---------- pozlar ----------
 const ANNE_DOOR: Pose = {
@@ -120,13 +120,21 @@ const TopDown: React.FC = () => {
 };
 
 /** Kapı: Kerem'in yatağından bakış. Kapı aralığında Anne, arkada sıcak koridor ışığı */
-const AnneDoor: React.FC<{start: number; push?: number; tilt?: number}> = ({start, push = 0, tilt = 0}) => {
+/** Kapı aralığında Anne (Kerem'in odasından bakış). Sahne 4'te de kullanılır: lines/expr/exit ile. exit: 0→1 Anne kapıdan çekilir */
+export const AnneDoor: React.FC<{start: number; push?: number; tilt?: number; lines?: Line[]; expr?: (f: number) => Expression; exit?: number}> = ({
+	start,
+	push = 0,
+	tilt = 0,
+	lines = L,
+	expr: exprFn,
+	exit = 0,
+}) => {
 	const lf = useCurrentFrame();
 	const f = lf + start;
 	const z = 1 + easeOut(lf / 30) * push;
-	const talk = talkAt(L, 'anne', f);
-	const expr = f >= fr(L[2].at) && f < fr(L[3].at) ? SKEPTIC : STERN;
-	const pose: Pose = {...ANNE_DOOR, head: {...ANNE_DOOR.head, roll: tilt}};
+	const talk = talkAt(lines, 'anne', f);
+	const expr = exprFn ? exprFn(f) : f >= fr(L[2].at) && f < fr(L[3].at) ? SKEPTIC : STERN;
+	const pose: Pose = {...ANNE_DOOR, view: ANNE_DOOR.view! + exit * 70, head: {...ANNE_DOOR.head, roll: tilt}};
 	return (
 		<AbsoluteFill style={{background: '#1b1e24', transform: `scale(${z})`, transformOrigin: '520px 640px'}}>
 			<Layer blur={6}>
@@ -153,7 +161,14 @@ const AnneDoor: React.FC<{start: number; push?: number; tilt?: number}> = ({star
 				<path d="M40 -20 L240 60 L240 1980 L40 2100 Z" fill="#000" opacity={0.12} />
 				<rect x={196} y={1020} width={34} height={14} rx={6} fill="#b8b2a6" />
 			</Layer>
-			<Actor c={ANNE} pose={pose} expr={expr} talk={talk} blink={(f % 97) < 4 ? 1 : 0} x={560} y={300} s={2.75} rim="rgba(255,214,160,0.5)" />
+			<Actor c={ANNE} pose={pose} expr={expr} talk={talk} blink={(f % 97) < 4 ? 1 : 0} x={560 + exit * 520} y={300} s={2.75} rim="rgba(255,214,160,0.5)" />
+			{exit > 0 ? (
+				<Layer>
+					{/* çekilirken sağdaki duvarın arkasına geçer */}
+					<rect x={850} y={0} width={W - 850} height={H} fill="#738090" />
+					<rect x={846} y={0} width={34} height={H} fill="#d7d3cb" />
+				</Layer>
+			) : null}
 			<Layer>
 				<rect width={W} height={H} fill="#7fa0c8" opacity={0.08} style={{mixBlendMode: 'multiply'}} />
 			</Layer>

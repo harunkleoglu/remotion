@@ -182,7 +182,7 @@ export const Hand: React.FC<{c: CharacterSpec; shape: HandShape; at: V2; angle: 
 			{sp.phone ? <PhoneBack L={L} /> : null}
 			{prop === 'teapot' || prop === 'bag' ? (
 				<g transform={`translate(0 ${0.45 * L}) scale(${mirror} ${1 / fore}) rotate(${-angle + propTilt})`}>
-					{prop === 'teapot' ? <Teapot L={L} /> : <Bag L={L} />}
+					{prop === 'teapot' ? <Teapot L={L} /> : <Bag L={L * 0.72} />}
 				</g>
 			) : null}
 			{prop === 'knife' ? <Knife L={L} /> : null}
