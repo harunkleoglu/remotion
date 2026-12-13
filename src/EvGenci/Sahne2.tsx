@@ -41,12 +41,12 @@ export const SAHNE2_FRAMES = S2.son;
 // ---------- ifadeler ----------
 const SLEEPY: Expression = {name: 'Uykulu', eyeOpen: 0.34, look: [2, -1.2], brows: [2, 2, -0.3, -1], mouth: 'neutral'};
 const ASLEEP: Expression = {...SLEEPY, eyeOpen: 0};
-const DEADPAN: Expression = {name: 'Kameraya düz bakış', eyeOpen: 0.62, look: [0, 0], brows: [1.5, 1.5, -0.6, 0.5], mouth: 'neutral'};
+export const DEADPAN: Expression = {name: 'Kameraya düz bakış', eyeOpen: 0.62, look: [0, 0], brows: [1.5, 1.5, -0.6, 0.5], mouth: 'neutral'};
 export const STERN: Expression = {name: 'Sert', eyeOpen: 1.0, look: [1.6, 0.8], brows: [1.5, 1.5, -0.8, 3], mouth: 'neutral'};
 export const SKEPTIC: Expression = {name: 'Şüpheli', eyeOpen: 0.82, look: [1.6, 0.8], brows: [-3, 2, 0.6, 1], mouth: 'side'};
 
 // ---------- pozlar ----------
-const ANNE_DOOR: Pose = {
+export const ANNE_DOOR: Pose = {
 	id: 'kapida',
 	name: 'Kapıda',
 	view: 22,
@@ -121,20 +121,22 @@ const TopDown: React.FC = () => {
 
 /** Kapı: Kerem'in yatağından bakış. Kapı aralığında Anne, arkada sıcak koridor ışığı */
 /** Kapı aralığında Anne (Kerem'in odasından bakış). Sahne 4'te de kullanılır: lines/expr/exit ile. exit: 0→1 Anne kapıdan çekilir */
-export const AnneDoor: React.FC<{start: number; push?: number; tilt?: number; lines?: Line[]; expr?: (f: number) => Expression; exit?: number}> = ({
+export const AnneDoor: React.FC<{start: number; push?: number; tilt?: number; lines?: Line[]; expr?: (f: number) => Expression; exit?: number; pose?: Pose; front?: React.ReactNode}> = ({
 	start,
 	push = 0,
 	tilt = 0,
 	lines = L,
 	expr: exprFn,
 	exit = 0,
+	pose: basePose = ANNE_DOOR,
+	front,
 }) => {
 	const lf = useCurrentFrame();
 	const f = lf + start;
 	const z = 1 + easeOut(lf / 30) * push;
 	const talk = talkAt(lines, 'anne', f);
 	const expr = exprFn ? exprFn(f) : f >= fr(L[2].at) && f < fr(L[3].at) ? SKEPTIC : STERN;
-	const pose: Pose = {...ANNE_DOOR, view: ANNE_DOOR.view! + exit * 70, head: {...ANNE_DOOR.head, roll: tilt}};
+	const pose: Pose = {...basePose, view: (basePose.view ?? 0) + exit * 70, head: {...basePose.head, roll: tilt}};
 	return (
 		<AbsoluteFill style={{background: '#1b1e24', transform: `scale(${z})`, transformOrigin: '520px 640px'}}>
 			<Layer blur={6}>
@@ -162,6 +164,7 @@ export const AnneDoor: React.FC<{start: number; push?: number; tilt?: number; li
 				<rect x={196} y={1020} width={34} height={14} rx={6} fill="#b8b2a6" />
 			</Layer>
 			<Actor c={ANNE} pose={pose} expr={expr} talk={talk} blink={(f % 97) < 4 ? 1 : 0} x={560 + exit * 520} y={300} s={2.75} rim="rgba(255,214,160,0.5)" />
+			{front ? <Layer>{front}</Layer> : null}
 			{exit > 0 ? (
 				<Layer>
 					{/* çekilirken sağdaki duvarın arkasına geçer */}

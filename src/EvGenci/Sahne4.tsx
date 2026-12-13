@@ -46,14 +46,14 @@ export const S4 = {
 export const SAHNE4_FRAMES = S4.son;
 
 // ---------- ifadeler ----------
-const FOCUS: Expression = {name: 'Odaklı', eyeOpen: 0.82, look: [0, 0.7], brows: [0.6, 0.6, -0.3, 1.4], mouth: 'neutral'};
-const INTERRUPTED: Expression = {name: 'Bölündü', eyeOpen: 0.95, look: [2.2, 0], brows: [-2, -2, 0.6, 0.5], mouth: 'neutral'};
-const FRUSTRATED: Expression = {name: 'Sitem', eyeOpen: 0.95, look: [2, -0.4], brows: [-1, -1, 0.3, 2.5], mouth: 'neutral'};
-const DEFLATED: Expression = {name: 'Söndü', eyeOpen: 0.7, look: [2, 0.4], brows: [0.5, 0.5, 0.3, -2.5], mouth: 'neutral'};
-const BLANK: Expression = {name: 'İfadesiz', eyeOpen: 0.6, look: [0, 0], brows: [1.2, 1.2, -0.5, 0.3], mouth: 'neutral'};
+export const FOCUS: Expression = {name: 'Odaklı', eyeOpen: 0.82, look: [0, 0.7], brows: [0.6, 0.6, -0.3, 1.4], mouth: 'neutral'};
+export const INTERRUPTED: Expression = {name: 'Bölündü', eyeOpen: 0.95, look: [2.2, 0], brows: [-2, -2, 0.6, 0.5], mouth: 'neutral'};
+export const FRUSTRATED: Expression = {name: 'Sitem', eyeOpen: 0.95, look: [2, -0.4], brows: [-1, -1, 0.3, 2.5], mouth: 'neutral'};
+export const DEFLATED: Expression = {name: 'Söndü', eyeOpen: 0.7, look: [2, 0.4], brows: [0.5, 0.5, 0.3, -2.5], mouth: 'neutral'};
+export const BLANK: Expression = {name: 'İfadesiz', eyeOpen: 0.6, look: [0, 0], brows: [1.2, 1.2, -0.5, 0.3], mouth: 'neutral'};
 
 // ---------- pozlar ----------
-const TYPE_BACK = (k: number): Pose => ({
+export const TYPE_BACK = (k: number): Pose => ({
 	id: 'yaziyor-arka',
 	name: 'Yazıyor (arkadan)',
 	view: 180,
@@ -64,7 +64,7 @@ const TYPE_BACK = (k: number): Pose => ({
 	r: {h: [-0.12, 0.5 + 0.02 * Math.sin(k), 0.72], pole: [1, 0.5, 0], hand: 'relaxed'},
 	l: {h: [-0.12, 0.5 + 0.02 * Math.cos(k * 1.3), 0.72], pole: [1, 0.5, 0], hand: 'relaxed'},
 });
-const TYPE_FRONT = (k: number, view = 0): Pose => ({
+export const TYPE_FRONT = (k: number, view = 0): Pose => ({
 	id: 'yaziyor-on',
 	name: 'Yazıyor (önden)',
 	view,
@@ -72,7 +72,7 @@ const TYPE_FRONT = (k: number, view = 0): Pose => ({
 	r: {h: [-0.1, 0.52 + 0.02 * Math.sin(k), 0.72], pole: [1, 0.5, -0.2], hand: 'relaxed', dir: [0.4, 0.2, 0.9]},
 	l: {h: [-0.1, 0.52 + 0.02 * Math.cos(k * 1.3), 0.72], pole: [1, 0.5, -0.2], hand: 'relaxed', dir: [0.4, 0.2, 0.9]},
 });
-const CHAIR_TURN = (gesture: number): Pose => ({
+export const CHAIR_TURN = (gesture: number): Pose => ({
 	id: 'yari-donuk',
 	name: 'Sandalyede yarı dönük',
 	view: 48,
@@ -94,7 +94,7 @@ const BAGS: Pose = {
 };
 
 // ---------- set: Kerem'in odası, gündüz ----------
-const Room: React.FC<{f: number; glow?: number}> = ({f, glow = 1}) => (
+export const Room: React.FC<{f: number; glow?: number; eve?: number}> = ({f, glow = 1, eve = 0}) => (
 	<>
 		<defs>
 			<linearGradient id="s4-wall" x1="0" y1="0" x2="1" y2="0">
@@ -105,6 +105,16 @@ const Room: React.FC<{f: number; glow?: number}> = ({f, glow = 1}) => (
 		<rect width={W} height={H} fill="url(#s4-wall)" />
 		{/* yan pencere (solda) */}
 		<rect x={-40} y={240} width={260} height={760} fill="#eef4f8" />
+		{eve > 0 ? (
+			<g opacity={eve}>
+				{/* akşam: lacivert pencere, karşı apartmanın ışıkları */}
+				<rect x={-40} y={240} width={260} height={760} fill="#22304d" />
+				<rect x={-40} y={640} width={200} height={360} fill="#161f33" />
+				{[[0, 690], [70, 690], [0, 790], [120, 790], [70, 890]].map(([x, y], i) => (
+					<rect key={i} x={x} y={y} width={40} height={54} fill="#f3c46e" opacity={0.75} />
+				))}
+			</g>
+		) : null}
 		<rect x={-60} y={220} width={120} height={820} fill="#c9b8a0" />
 		{/* poster, raf, kitaplar */}
 		<rect x={620} y={250} width={250} height={340} fill="#2f3a4c" />
@@ -121,13 +131,15 @@ const Room: React.FC<{f: number; glow?: number}> = ({f, glow = 1}) => (
 			<rect x={30} y={54} width={110} height={4} fill="#d0c4aa" />
 			<circle cx={85} cy={92} r={10} fill="#c0503c" opacity={0.7} />
 		</g>
+		{/* akşam karanlığı */}
+		<rect width={W} height={H} fill="#141a2b" opacity={0.42 * eve} />
 		{/* monitör ışığı odaya */}
 		<circle cx={600} cy={1050} r={520} fill="#9cc7ff" opacity={0.1 * glow + 0.02 * Math.sin(f / 7)} />
 	</>
 );
 
 /** Masa: üst yüzey çizgisi y'de, üstünde dizüstü (arkası ya da ekranı), lamba, kupa, defter */
-const Desk: React.FC<{y: number; screen: boolean; f: number}> = ({y, screen, f}) => (
+export const Desk: React.FC<{y: number; screen: boolean; f: number; eve?: number}> = ({y, screen, f, eve = 0}) => (
 	<>
 		<rect x={-40} y={y} width={W + 80} height={40} fill="#8a6a4e" />
 		<rect x={-40} y={y + 40} width={W + 80} height={H} fill="#6b5240" />
@@ -135,6 +147,15 @@ const Desk: React.FC<{y: number; screen: boolean; f: number}> = ({y, screen, f})
 		<rect x={120} y={y - 30} width={90} height={30} rx={8} fill="#2f3338" />
 		<path d={`M160 ${y - 30} L200 ${y - 230} L290 ${y - 260}`} fill="none" stroke="#2f3338" strokeWidth={12} strokeLinecap="round" />
 		<path d={`M260 ${y - 290} L330 ${y - 250} L300 ${y - 210} Z`} fill="#2f3338" />
+		{eve > 0 ? (
+			<g opacity={eve} style={{mixBlendMode: 'screen'}}>
+				{/* masa lambası: sıcak ışık konisi ve masada ışık havuzu */}
+				<path d={`M300 ${y - 225} L120 ${y} L560 ${y} Z`} fill="#ffcf7a" opacity={0.16} />
+				<ellipse cx={330} cy={y + 6} rx={260} ry={40} fill="#ffcf7a" opacity={0.35} />
+				<circle cx={305} cy={y - 222} r={26} fill="#fff3d6" />
+				<circle cx={300} cy={y - 200} r={260} fill="#ffcf7a" opacity={0.12} />
+			</g>
+		) : null}
 		{/* kupa */}
 		<rect x={880} y={y - 70} width={60} height={70} rx={8} fill="#e8d9c2" />
 		<path d={`M940 ${y - 55} q30 0 30 25 q0 25 -30 25`} fill="none" stroke="#e8d9c2" strokeWidth={9} />
@@ -344,15 +365,15 @@ const ShotFace: React.FC<{start: number; turn: boolean}> = ({start, turn}) => {
 };
 
 /** 4.6 / 4.8 Sandalyede yarı dönük, kapıya (sağa) konuşur */
-const ShotChair: React.FC<{start: number; expr: Expression; gesture?: boolean}> = ({start, expr, gesture}) => {
+export const ShotChair: React.FC<{start: number; expr: Expression; gesture?: boolean; lines?: Line[]; eve?: number}> = ({start, expr, gesture, lines = L, eve = 0}) => {
 	const lf = useCurrentFrame();
 	const f = lf + start;
 	const g = gesture ? smooth01(range(lf, 2, 9)) * (0.8 + 0.2 * Math.sin(lf / 4)) : 0;
 	return (
 		<AbsoluteFill>
 			<Layer blur={6}>
-				<Room f={f} glow={0.8} />
-				<Desk y={1260} screen={false} f={f} />
+				<Room f={f} glow={0.8} eve={eve} />
+				<Desk y={1260} screen={false} f={f} eve={eve} />
 				<rect x={120} y={1010} width={330} height={230} rx={12} fill="#1c2128" />
 				<rect x={134} y={1024} width={302} height={200} rx={4} fill="#cfe2ff" />
 			</Layer>
@@ -361,7 +382,7 @@ const ShotChair: React.FC<{start: number; expr: Expression; gesture?: boolean}> 
 				<rect x={250} y={980} width={260} height={620} rx={40} fill="#2c3036" />
 				<rect x={262} y={992} width={236} height={596} rx={34} fill="none" stroke="#4a5058" strokeWidth={6} />
 			</Layer>
-			<Actor c={KEREM_EV} pose={CHAIR_TURN(g)} expr={expr} talk={talkAt(L, 'kerem', f)} blink={(f % 89) < 4 ? 1 : 0} x={560} y={560} s={2.6} rim="rgba(156,199,255,0.45)" />
+			<Actor c={KEREM_EV} pose={CHAIR_TURN(g)} expr={expr} talk={talkAt(lines, 'kerem', f)} blink={(f % 89) < 4 ? 1 : 0} x={560} y={560} s={2.6} rim="rgba(156,199,255,0.45)" />
 			<Layer>
 				{/* oturak kenarı */}
 				<rect x={200} y={1880} width={700} height={80} rx={26} fill="#24282d" />

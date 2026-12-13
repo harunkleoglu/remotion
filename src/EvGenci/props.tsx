@@ -10,6 +10,7 @@ export const smooth01 = (x: number) => {
 	const t = clamp01(x);
 	return t * t * (3 - 2 * t);
 };
+export const easeIn = (x: number) => clamp01(x) ** 2.2;
 export const easeOut = (x: number) => 1 - (1 - clamp01(x)) ** 3;
 export const easeInOut = (x: number) => {
 	const t = clamp01(x);
