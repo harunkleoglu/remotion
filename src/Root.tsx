@@ -29,6 +29,7 @@ import { PhantomThumbnail } from "./Phantom/Thumbnail";
 import { CharacterSheet, TurnSheet, PoseSheet, HandsSheet, CastLineup, Cutout, CutoutSeries, CUTOUTS, EvGenciLineup, EvGenciFaces } from "./Cast/Sheet";
 import { CastDemo, CAST_DEMO_FRAMES } from "./Cast/Demo";
 import { Sahne1, SAHNE1_FRAMES } from "./EvGenci/Sahne1";
+import { Sahne2, SAHNE2_FRAMES } from "./EvGenci/Sahne2";
 import { P1Cartoon, P2Editorial, P3Anime, P4Story, P5Pixel } from "./Styles2D/People";
 import { StilDuz, StilCizgi, StilKagit, StilRiso, StilSuluboya } from "./Styles2D/Styles";
 import { HayaletTitresimReel, DURATION as HAYALETTITRESIM_DUR } from "./Phantom/Reel";
@@ -97,6 +98,7 @@ export const RemotionRoot: React.FC = () => {
       <Still id="KarakterEller" component={HandsSheet} width={1920} height={1080} />
       <Still id="KarakterKadro" component={CastLineup} width={1920} height={1080} />
       <Composition id="EvGenciSahne1" component={Sahne1} durationInFrames={SAHNE1_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="EvGenciSahne2" component={Sahne2} durationInFrames={SAHNE2_FRAMES} fps={30} width={1080} height={1920} />
       <Still id="EvGenciKadro" component={EvGenciLineup} width={1920} height={1080} />
       <Still id="EvGenciYuzler" component={EvGenciFaces} width={1920} height={1080} />
       {(["anne", "baba", "kerem-ev"] as const).map((id) => {

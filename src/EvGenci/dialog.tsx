@@ -1,0 +1,71 @@
+// Diyalog: her replik bir ses dosyasının [from, to] aralığıdır ve sahnede `at` saniyesinde başlar.
+// Ses, dudak hareketi (talk) ve altyazı aynı listeden üretilir; böylece hepsi birebir eş kalır.
+import React from 'react';
+import {AbsoluteFill, Audio, Sequence, staticFile} from 'remotion';
+import {SANS} from '../Kit/Look';
+import {ANNE_WORDS, BABA_WORDS, KEREM_WORDS, Word} from './words';
+
+export type Who = 'kerem' | 'anne' | 'baba';
+export type Line = {who: Who; from: number; to: number; at: number; text: string; ds?: boolean};
+
+const FILES: Record<Who, string> = {kerem: 'ev-genci-1/kerem.mp3', anne: 'ev-genci-1/anne.mp3', baba: 'ev-genci-1/baba.mp3'};
+const WORDS: Record<Who, Word[]> = {kerem: KEREM_WORDS, anne: ANNE_WORDS, baba: BABA_WORDS};
+const COLOR: Record<Who, string> = {kerem: '#ffffff', anne: '#ffe2bf', baba: '#d6dde6'};
+
+export const lineEnd = (l: Line) => l.at + (l.to - l.from);
+
+export const DialogAudio: React.FC<{lines: Line[]; volume?: number}> = ({lines, volume = 1}) => (
+	<>
+		{lines.map((l, i) => (
+			<Sequence key={i} from={Math.round(l.at * 30)} layout="none">
+				<Audio src={staticFile(FILES[l.who])} trimBefore={Math.max(0, Math.round(l.from * 30) - 1)} trimAfter={Math.round(l.to * 30) + 5} volume={volume} />
+			</Sequence>
+		))}
+	</>
+);
+
+/** Konuşanın ağız açıklığı (0…1): yalnızca kelime söylenirken açılır, hece ritminde salınır */
+export const talkAt = (lines: Line[], who: Who, f: number): number => {
+	const t = f / 30;
+	for (const l of lines) {
+		if (l.who !== who || l.ds) continue;
+		const local = t - l.at + l.from;
+		if (local < l.from - 0.02 || local > l.to + 0.04) continue;
+		const w = WORDS[who].find((x) => local >= x.start - 0.02 && local <= x.end + 0.02);
+		if (!w) return 0;
+		const p = (local - w.start) / Math.max(0.08, w.end - w.start);
+		const syll = Math.max(1, Math.round(w.w.replace(/[^aeıioöuüAEIİOÖUÜ]/g, '').length));
+		return 0.22 + 0.5 * Math.abs(Math.sin(p * Math.PI * syll));
+	}
+	return 0;
+};
+
+/** Altyazı: konuşanın rengiyle; dış ses italik */
+export const Subtitle: React.FC<{lines: Line[]; f: number; bottom?: number}> = ({lines, f, bottom = 420}) => {
+	const t = f / 30;
+	const l = lines.find((x, i) => t >= x.at - 0.05 && t < Math.min(lineEnd(x) + 0.45, lines[i + 1] ? lines[i + 1].at - 0.05 : 1e9));
+	if (!l) return null;
+	const a = Math.min(1, (t - l.at + 0.05) / 0.15);
+	return (
+		<AbsoluteFill style={{top: 'auto', bottom, height: 'auto', alignItems: 'center', pointerEvents: 'none'}}>
+			<div
+				style={{
+					maxWidth: 860,
+					textAlign: 'center',
+					fontFamily: SANS,
+					fontStyle: l.ds ? 'italic' : 'normal',
+					fontWeight: l.ds ? 600 : 700,
+					fontSize: 54,
+					lineHeight: 1.2,
+					color: COLOR[l.who],
+					opacity: a,
+					WebkitTextStroke: '6px rgba(0,0,0,0.78)',
+					paintOrder: 'stroke fill',
+					textShadow: '0 4px 22px rgba(0,0,0,0.85)',
+				}}
+			>
+				{l.text}
+			</div>
+		</AbsoluteFill>
+	);
+};
