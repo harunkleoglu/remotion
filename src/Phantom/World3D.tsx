@@ -315,7 +315,7 @@ const COUCH = {
 	arm: new RoundedBoxGeometry(0.9, 0.42, 0.18, 4, 0.07),
 };
 export const TABLE = {y: 0.45, x0: -0.25, x1: 0.85, z0: -0.32, z1: 0.32};
-export const Room: React.FC = () => {
+export const Room: React.FC<{bulb?: boolean}> = ({bulb = true}) => {
 	const wood = useMemo(woodTex, []);
 	return (
 		<group>
@@ -356,10 +356,12 @@ export const Room: React.FC = () => {
 			</mesh>
 			{/* sıcak abajur (kanepenin uzak ucu) + televizyonun soğuk ışığı (sağ ön) */}
 			<pointLight position={[-0.5, 1.45, -1.7]} color="#ffb070" intensity={4.2} distance={4.5} decay={2} castShadow shadow-mapSize={[1024, 1024]} shadow-bias={-0.0005} />
-			<mesh position={[-0.5, 1.45, -1.7]}>
-				<sphereGeometry args={[0.05, 16, 12]} />
-				<meshBasicMaterial color="#ffd2a0" toneMapped={false} />
-			</mesh>
+			{bulb ? (
+				<mesh position={[-0.5, 1.45, -1.7]}>
+					<sphereGeometry args={[0.05, 16, 12]} />
+					<meshBasicMaterial color="#ffd2a0" toneMapped={false} />
+				</mesh>
+			) : null}
 			<directionalLight position={[1.5, 1.2, 2]} color="#6f86ff" intensity={0.9} />
 			<hemisphereLight args={['#2c3858', '#0a0807', 0.45]} />
 		</group>

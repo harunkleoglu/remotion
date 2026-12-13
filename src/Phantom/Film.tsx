@@ -30,8 +30,8 @@ const qOf = (n: V3, up: V3) => {
 	const x = new THREE.Vector3().crossVectors(y, z);
 	return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z));
 };
-const PHONE_TABLE: V3 = [0.13, TABLE.y + PHONE.d / 2, -0.21];
-const Q_TABLE = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, -1.25, 0));
+export const PHONE_TABLE: V3 = [0.13, TABLE.y + PHONE.d / 2, -0.21];
+export const Q_TABLE = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, -1.25, 0));
 const LEAN_READ = 0.12;
 const EYE = headAt(LEAN_READ);
 const PHONE_HAND: V3 = [-0.09, 1.0, -0.47];
@@ -41,7 +41,7 @@ const HAND_N: V3 = (() => {
 })();
 const Q_READ = qOf(HAND_N, [1, 0.3, 0]);
 // cep (dünya koordinatı, yaklaşık)
-const POCKET: V3 = (() => {
+export const POCKET: V3 = (() => {
 	const o = new THREE.Object3D();
 	o.position.set(...THIGH_TOP.pos);
 	o.rotation.set(...THIGH_TOP.rot);
@@ -161,7 +161,7 @@ const DESK: [V3, THREE.Quaternion] = [PHONE_TABLE, Q_TABLE];
 const PUT = [6.75, 7.95] as const; // elden masaya
 const LIFT = [40.35, 41.25] as const; // masadan ele
 const DOWN = [44.1, 45.2] as const; // ve geri
-const phoneState = (t: number): PhoneState => {
+export const phoneState = (t: number): PhoneState => {
 	if (t >= T.gece && t < PUT[0]) return {pos: PHONE_HAND, q: Q_READ, screen: 'chat', glow: 1, onTable: 0};
 	if (t >= PUT[0] && t < T.bzz) {
 		const k = ramp(t, PUT[0], PUT[1]);
@@ -211,7 +211,7 @@ const R_REST: V3 = [-0.29, 0.55, -0.365];
 const L_REST: V3 = [-0.06, 0.665, -0.745];
 const G_READ = new THREE.Vector3(0, -0.018, PHONE.h / 2 + 0.025);
 const G_DESK = new THREE.Vector3(0, 0.05, PHONE.h / 2 + 0.03);
-const poseAt = (t: number, ph: PhoneState) => {
+export const poseAt = (t: number, ph: PhoneState) => {
 	const lean = keys(t, LEAN);
 	const hold = keys(t, HOLD);
 	const pat = keys(t, PAT);
