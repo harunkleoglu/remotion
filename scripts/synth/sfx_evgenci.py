@@ -117,8 +117,8 @@ s1.save('s1-sfx')
 
 # ---------- Sahne 2: gerçek, oda (17,24 sn) ----------
 s2 = Stem(17.24)
-s2.bed(load('oda-sabah'), 0.0, 15.2, -21)
-s2.bed(room_tone(6), 0.0, 15.2, -44)
+s2.bed(load('oda-sabah'), 0.0, 15.2, -28)
+s2.bed(room_tone(6), 0.0, 15.2, -52)
 s2.env([(0, 0), (11.6, 0), (12.1, -9), (14.6, -9), (15.2, -40)])  # kameraya bakış: ortam kısılır
 s2.put(load('yorgan'), 0.25, -11, 0.1, 1.05)
 s2.put(load('kapi-acilis'), 1.0, -7, 0, 0.85)
@@ -129,8 +129,8 @@ s2.save('s2-sfx')
 
 # ---------- Sahne 3: kahvaltı, mutfak (21,08 sn) ----------
 s3 = Stem(21.08)
-s3.bed(fridge(5), 0.0, 21.08, -36)
-s3.bed(load('oda-sabah'), 0.0, 21.08, -29)
+s3.bed(fridge(5), 0.0, 21.08, -46)
+s3.bed(load('oda-sabah'), 0.0, 21.08, -36)
 s3.env([(0, 0), (16.7, 0), (17.0, -10), (18.2, -10), (19.0, -4), (21.08, -4)])  # ekmek bırakılınca ortam düşer
 s3.put(load('kasik-masa'), 0.0, -10, 0, 2.9, fade_out=0.6)
 s3.put(load('bicak-surme'), 3.4, -9, 0.45, 2.3)
