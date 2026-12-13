@@ -65,6 +65,19 @@ export const KEREM_DIS = keremBase({
 	colors: {top: '#5a6346', topSh: '#3e4530', innerSh: '#b5b0a5', bottom: '#3a4a66', bottomSh: '#28344a'},
 });
 
+/** Hayal sahnesi: "başarılı Kerem" — lacivert ceket, beyaz tişört, bej pantolon */
+export const KEREM_SIK = keremBase({
+	id: 'kerem-sik',
+	name: 'Kerem',
+	outfit: 'Hayal: lacivert ceket, beyaz tişört, bej pantolon, beyaz spor ayakkabı',
+	inner: '#f4f2ee',
+	sneakers: true,
+	colors: {top: '#2c3a58', topSh: '#1b2540', innerSh: '#d3d0ca', bottom: '#c9b79a', bottomSh: '#a08e72', shoe: '#f6f4ef', shoeSh: '#d4cfc4', sole: '#e8e3d8'},
+});
+
+/** Mezuniyet, kep atıldıktan sonra */
+export const KEREM_CUBBE_KEPSIZ: CharacterSpec = {...KEREM_CUBBE, id: 'kerem-cubbe-kepsiz', cap: undefined};
+
 export const ANNE: CharacterSpec = {
 	id: 'anne',
 	name: 'Anne',

@@ -50,15 +50,26 @@ export const Mouth: React.FC<{c: CharacterSpec; e: Expression; talk?: number}> =
 	const lip = c.colors.lip;
 	const dark = '#4a1c22';
 	if (talk > 0.04 && e.mouth !== 'o') {
-		const ry = 1.6 + talk * 6.5;
-		const rx = 10 - talk * 2.5;
-		const cy = 82.5 + ry * 0.35;
-		const up = e.mouth === 'smile' ? -1.6 : 0;
-		const d = `M${-rx} ${cy + up} Q0 ${cy - ry * 0.9} ${rx} ${cy + up} Q0 ${cy + ry * 1.25} ${-rx} ${cy + up} Z`;
+		const laugh = e.mouth === 'smile';
+		// gülerken: geniş, alt dudağı aşağı sarkan "D" biçimli ağız
+		const ry = laugh ? 2.4 + talk * 6 : 1.6 + talk * 6.5;
+		const rx = laugh ? 13.5 - talk * 1.5 : 10 - talk * 2.5;
+		const cy = laugh ? 81 : 82.5 + ry * 0.35;
+		const up = laugh ? -1.8 : 0;
+		const d = laugh
+			? `M${-rx} ${cy + up} Q0 ${cy - ry * 0.35} ${rx} ${cy + up} Q${rx * 0.7} ${cy + ry * 1.9} 0 ${cy + ry * 1.95} Q${-rx * 0.7} ${cy + ry * 1.9} ${-rx} ${cy + up} Z`
+			: `M${-rx} ${cy + up} Q0 ${cy - ry * 0.9} ${rx} ${cy + up} Q0 ${cy + ry * 1.25} ${-rx} ${cy + up} Z`;
 		return (
 			<g>
 				<path d={d} fill={dark} />
-				<path d={`M${-rx * 0.7} ${cy - ry * 0.45} Q0 ${cy - ry * 0.75} ${rx * 0.7} ${cy - ry * 0.45} L${rx * 0.62} ${cy - ry * 0.2} Q0 ${cy - ry * 0.4} ${-rx * 0.62} ${cy - ry * 0.2} Z`} fill="#fbf7f0" opacity={talk > 0.25 ? 1 : 0} />
+				{laugh ? (
+					<>
+						<path d={`M${-rx * 0.86} ${cy + up + 0.8} Q0 ${cy - ry * 0.3 + 0.8} ${rx * 0.86} ${cy + up + 0.8} L${rx * 0.72} ${cy + up + 1 + ry * 0.42} Q0 ${cy + ry * 0.5} ${-rx * 0.72} ${cy + up + 1 + ry * 0.42} Z`} fill="#fbf7f0" />
+						<path d={`M${-rx * 0.45} ${cy + ry * 1.75} Q0 ${cy + ry * 1.1} ${rx * 0.45} ${cy + ry * 1.75} Z`} fill="#b8545c" opacity={0.8} />
+					</>
+				) : (
+					<path d={`M${-rx * 0.7} ${cy - ry * 0.45} Q0 ${cy - ry * 0.75} ${rx * 0.7} ${cy - ry * 0.45} L${rx * 0.62} ${cy - ry * 0.2} Q0 ${cy - ry * 0.4} ${-rx * 0.62} ${cy - ry * 0.2} Z`} fill="#fbf7f0" opacity={talk > 0.25 ? 1 : 0} />
+				)}
 				<path d={d} fill="none" stroke={lip} strokeWidth={2.4} strokeLinejoin="round" />
 			</g>
 		);
