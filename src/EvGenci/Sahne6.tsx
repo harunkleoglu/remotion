@@ -3,7 +3,7 @@
 // 6.4 yüzü düşer → donma → karartma · 6.5 "Devam edecek..."
 // Yüzün düşme sebebi bilerek gösterilmez: merak Bölüm 2'ye taşınır.
 import React from 'react';
-import {AbsoluteFill, Sequence, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {Expression} from '../Cast/characters';
 import {KEREM_EV} from '../Cast/evgenci';
 import {resetIds} from '../Cast/paint';
@@ -140,6 +140,7 @@ const ShotDevam: React.FC = () => {
 	const fade = 1 - smooth01(range(f, S6.son - S6.yazi - 10, S6.son - S6.yazi));
 	return (
 		<AbsoluteFill style={{background: '#000', alignItems: 'center', justifyContent: 'center', opacity: fade}}>
+			<Img src={staticFile('ev-genci-1/logo.png')} style={{width: 520, marginBottom: 50, opacity: smooth01(range(f, 20, 34)), transform: `scale(${0.94 + 0.06 * easeOut(range(f, 20, 34))})`}} />
 			<div style={{fontFamily: SERIF, fontStyle: 'italic', fontSize: 84, color: '#efe6d4', letterSpacing: '0.03em'}}>
 				{text.slice(0, n)}
 				<span style={{opacity: 0}}>{text.slice(n)}</span>

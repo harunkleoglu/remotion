@@ -2,7 +2,7 @@
 // Saat 11, Kerem'in odası. Perdeden sızan soğuk sabah ışığı, havada toz. Müzik yok: komedi sessizlikten doğar.
 // 2.1 tepeden uyuyan Kerem · 2.2/2.4/2.6 kapıda Anne · 2.3/2.5/2.7 yastıkta Kerem · 2.8 kameraya bakış · 2.9 dizi adı
 import React from 'react';
-import {AbsoluteFill, Sequence, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {Expression} from '../Cast/characters';
 import {ANNE, KEREM_PIJAMA} from '../Cast/evgenci';
 import {resetIds} from '../Cast/paint';
@@ -257,6 +257,8 @@ const TitleCard: React.FC = () => {
 	const f = useCurrentFrame();
 	const slide = easeOut(range(f, 0, 14));
 	const ink = range(f, 8, 30);
+	const pop = range(f, 8, 20); // çıkartma: büyük gelir, hafif sıçrar, oturur
+	const stamp = pop < 1 ? 1.35 - 0.4 * easeOut(pop) + 0.05 * Math.sin(pop * Math.PI) : 1;
 	const sub = smooth01(range(f, 26, 38));
 	return (
 		<AbsoluteFill style={{transform: `translateY(${(1 - slide) * 1920}px) rotate(${(1 - slide) * 4 - 1.2}deg)`, transformOrigin: '540px 960px'}}>
@@ -271,14 +273,17 @@ const TitleCard: React.FC = () => {
 				</svg>
 			</AbsoluteFill>
 			<AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', top: -60}}>
-				<div style={{clipPath: `inset(0 ${(1 - ink) * 100}% 0 0)`, textAlign: 'center'}}>
-					<div style={{fontFamily: SERIF, fontWeight: 700, fontSize: 92, lineHeight: 1.05, letterSpacing: '0.06em', color: '#1f2a44'}}>
-						EV GENCİNİN
-						<br />
-						GÜNLÜĞÜ
-					</div>
-				</div>
-				<div style={{marginTop: 40, fontFamily: SANS, fontWeight: 600, fontSize: 30, letterSpacing: '0.32em', color: '#1f2a44', opacity: sub * 0.75}}>BÖLÜM 1</div>
+				{/* dizi logosu: çıkartma gibi sayfaya yapışır */}
+				<Img
+					src={staticFile('ev-genci-1/logo.png')}
+					style={{
+						width: 820,
+						transform: `scale(${stamp}) rotate(${(1 - stamp) * -8 - 2}deg)`,
+						opacity: Math.min(1, ink * 3),
+						filter: 'drop-shadow(0 14px 18px rgba(60,40,20,0.28))',
+					}}
+				/>
+				<div style={{marginTop: 10, fontFamily: SANS, fontWeight: 600, fontSize: 30, letterSpacing: '0.32em', color: '#1f2a44', opacity: sub * 0.75}}>BÖLÜM 1</div>
 				<div style={{marginTop: 14, fontFamily: SERIF, fontStyle: 'italic', fontSize: 42, color: '#8a3b34', opacity: sub}}>Ben Böyle Hayal Etmemiştim</div>
 			</AbsoluteFill>
 		</AbsoluteFill>
