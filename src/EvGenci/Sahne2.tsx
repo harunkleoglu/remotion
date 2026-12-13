@@ -212,7 +212,7 @@ const KeremPillow: React.FC<{start: number; mode: 'konus' | 'sessiz' | 'kamera'}
 				<path d="M200 900 Q500 860 900 880" fill="none" stroke="#dcd8d0" strokeWidth={6} />
 			</Layer>
 			<AbsoluteFill style={{transform: 'translate(250px, 1000px) rotate(-90deg) scale(4.6)', transformOrigin: '0 0', filter: 'drop-shadow(-6px 4px 6px rgba(0,0,0,0.25))'}}>
-				<Actor c={KEREM_PIJAMA} pose={{...REST, id: 'yan', name: 'Yan yatış', view: 0, r: REST, l: REST}} expr={expr} talk={talk} blink={blink} cam={9} x={0} y={0} s={1} shadow={false} />
+				<Actor c={KEREM_PIJAMA} pose={{id: 'yan', name: 'Yan yatış', view: 0, r: REST, l: REST}} expr={expr} talk={talk} blink={blink} cam={9} x={0} y={0} s={1} shadow={false} />
 			</AbsoluteFill>
 			<Layer>
 				{/* yastığın öndeki kabarıklığı: yanak yastığa gömülür */}

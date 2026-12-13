@@ -403,7 +403,7 @@ export const Character: React.FC<CharacterProps> = ({c, pose = POSES.ayakta, exp
 					</>
 				) : null}
 				{c.rib && !c.shortSleeve ? <path d={hullPath([...circlePts(P(wr), rW + 0.5), ...circlePts(P(cuff), rW + 1)])} fill={sleeveSh} opacity={0.65} /> : null}
-				<Hand c={c} shape={ap.hand ?? 'relaxed'} at={W2} angle={ang} mirror={s * (ap.flip ? -1 : 1)} fore={Math.max(0.5, Math.min(1, fl))} />
+				<Hand c={c} shape={ap.hand ?? 'relaxed'} at={W2} angle={ang} mirror={s * (ap.flip ? -1 : 1)} fore={Math.max(0.5, Math.min(1, fl))} prop={ap.prop} propTilt={ap.propTilt} />
 			</g>,
 		);
 	}
