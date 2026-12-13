@@ -30,7 +30,7 @@
 | # | Tarih | Saat | Konu | Seri | Durum | Seslendirme en geç |
 |---|---|---|---|---|---|---|
 | 1 | Pzt 14 Ara | 19:00 | Alarmdan önce uyanmak | Beden | ✅ hazır (52 sn) | ✅ |
-| 2 | Çar 16 Ara | 21:00 | Duran saniye ibresi (kronostazis) | Zihin | Kapı 1'den başlar | 14 Ara |
+| 2 | Çar 16 Ara | 21:00 | Hayalet titreşim (3D) | Zihin | ✅ hazır (53 sn) | ✅ |
 | 3 | Cum 18 Ara | 19:00 | Ekmek buzdolabında daha çabuk bayatlar | Mutfak | | 16 Ara |
 | 4 | Pzt 21 Ara | 21:00 | Gözündeki delik (kör nokta) | Beden | | 18 Ara |
 | 5 | Çar 23 Ara | 19:00 | Mor renk aslında yok | Zihin | | 20 Ara |
@@ -42,6 +42,8 @@
 | 10 | Pzt 4 Oca | kazanan | Uçak camındaki minik delik | Tasarım | | 1 Oca |
 | 11 | Çar 6 Oca | kazanan | Olmayan basamak | Zihin | | 3 Oca |
 | 12 | Cum 8 Oca | kazanan | Üç kase su | Beden | | 5 Oca |
+
+Ertelenen: Duran saniye ibresi (kronostazis), ilk boş Zihin yuvasına.
 
 Yedek konular (alışma ailesi, Ocak'ın ikinci yarısına): Baader-Meinhof, sessizliği duymak, kendi evinin kokusu.
 

@@ -97,3 +97,75 @@ Puanlar 1–5. Ölçütler `docs/kanal-ilkeleri.md` §1'de. Analiz dersi: 4–6.
 - "Üçte iki" (%68) ve "taşımaya başladıktan aylar sonra" (çoğunda 1 ay ile 1 yıl arası) Rothberg 2010'dan.
 - "Beklediğin şey ne kadar önemliyse" bir yorum; "sanki" ile söyleniyor.
 - Açıklama "bir açıklamaya göre" diye temkinli veriliyor.
+
+## Yayın paketi
+
+**Yayın:** Çar 16 Aralık, 21:00 (`docs/yayin-takvimi.md`; gece videosu, gece saatine)
+**Kapak:** İlk kare (cepte parlayan hayalet + "Telefon titremedi. Titreyen beynindi.") kapak işlevi görüyor.
+**İlgili video bağlantısı (YouTube):** Alarmdan önce neden uyanırsın? (aynı hafta, beynin arka planda çalışması)
+**Oynatma listesi:** Zihnin Oyunları
+
+### YouTube Shorts
+
+**Başlık** (40 karakter):
+```
+Telefonun titremedi. Titreyen beynindi. 📳
+```
+Yedekler:
+- `Cebinde telefon yokken neden titrer? 📳` (39)
+- `Hayalet titreşimi sen de hissettin mi?` (38)
+
+**Açıklama:**
+```
+Telefon masada. Ama cebinde bir titreşim hissediyorsun. Cebin boş.
+
+Buna "hayalet titreşim" deniyor. 2010'da BMJ'de yayımlanan bir araştırmada, bir hastanede ankete katılan sağlık çalışanlarının yaklaşık üçte ikisi (%68) bunu yaşadığını söyledi. Çoğu için başlangıç, cihazı taşımaya başladıktan 1 ay ile 1 yıl sonraymış. 2012'deki başka bir araştırmada üniversite öğrencilerinin %89'u aynı şeyi anlattı.
+
+Bir açıklamaya göre beyin, cebindeki belirsiz kıpırtıları telefon diye yorumlamayı öğreniyor. Bir mesajı kaçırmak daha "pahalı" geldiği için yanlış alarm vermeyi seçiyor. Araştırmada bunu durdurmayı deneyenlerin işine yarayanlar: titreşimi kapatmak ya da telefonun yerini değiştirmek.
+
+Kaynaklar:
+Rothberg ve ark. (2010). Phantom vibration syndrome among medical staff. BMJ 341:c6914.
+Drouin, Kaiser, Miller (2012). Phantom vibrations among undergraduates. Computers in Human Behavior 28(4).
+
+🧠 Zihnin Oyunları: Her gün yaşadığın küçük tuhaflıkların arkasındaki nedenler. Nasıl Yani? - Günlük Farkındalıklar
+
+#shorts #beyin #telefon #bilgi
+```
+
+**Sabitlenmiş ilk yorum (bizden):**
+```
+Sen en son kimden mesaj beklerken hissettin? Bir isim ya da tek kelime yeter 👇 📳
+```
+
+### Instagram Reels
+
+**Açıklama:**
+```
+Telefon masada. Cebinde bir titreşim. Cebin boş. 📳
+
+Yalnız değilsin: bir araştırmada sağlık çalışanlarının üçte ikisi bunu yaşadığını söylemiş, çoğunda da telefonu taşımaya başladıktan aylar sonra başlamış.
+
+Beynin bozuk değil. Sadece seninle birlikte bekliyor. 🌙
+
+Sen en son kimden mesaj beklerken hissettin? Yorumlara yaz 👇
+Gece yarısı cevap bekleyen birine gönder 📩
+
+#beyin #telefon #bilgi #farkındalık #ilginçbilgiler #psikoloji
+```
+
+**İlk yorum (bizden):**
+```
+Bizde en çok kargo beklerken oluyor 😅 Seninki?
+```
+
+### TikTok
+
+```
+Telefon masada. Cebin titriyor. Cebin boş. 📳 Sen en son kimden mesaj beklerken hissettin? #beyin #telefon #bilgi #öğren #keşfet
+```
+
+**Notlar:**
+- Bilgi sınırlarına uyuldu: "sendrom" korkutması ve tıbbi tavsiye yok; sayılar o araştırmalardaki katılımcılar için söylendi; mekanizma "bir açıklamaya göre" diliyle anlatıldı.
+- Videoda üretim notu: tamamen kodla üretilmiş 3D (Three.js), dış görsel yok.
+- İlk saat: gelen her yoruma kısa ve kişisel yanıt ver.
+- Yayından 1, 24 ve 7×24 saat sonra `docs/video-takip.csv` doldurulur. API ile: `python3 scripts/kit/yt_analiz.py`.
