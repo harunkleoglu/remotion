@@ -20,6 +20,7 @@ import { HypnicReel, DURATION as HYPNIC_DUR } from "./Hypnic/Reel";
 import { HookA as KelimeA, HookB as KelimeB, HookC as KelimeC } from "./Semantic/Hooks";
 import { KelimeReel, DURATION as KELIME_DUR } from "./Semantic/Reel";
 import { KelimeThumbnail } from "./Semantic/Thumbnail";
+import { AlarmScene3D, SCENE3D_DUR } from "./Three3D/AlarmScene";
 import { AlarmdanOnceReel, DURATION as ALARMDANONCE_DUR } from "./Wake/Reel";
 import { HookA as WakeA, HookB as WakeB, HookC as WakeC } from "./Wake/Hooks";
 // KIT:IMPORTS (scripts/kit/new.py buraya ekler)
@@ -59,6 +60,7 @@ export const RemotionRoot: React.FC = () => {
       <Still id="KelimeKancaC" component={KelimeC} width={1080} height={1920} />
       <Composition id="KelimeAnlamsizlasma" component={KelimeReel} durationInFrames={KELIME_DUR} fps={30} width={1080} height={1920} />
       <Still id="KelimeAnlamsizlasmaKapak" component={KelimeThumbnail} width={1080} height={1920} />
+      <Composition id="Alarm3D" component={AlarmScene3D} durationInFrames={SCENE3D_DUR} fps={30} width={1080} height={1920} />
       <Composition id="AlarmdanOnce" component={AlarmdanOnceReel} durationInFrames={ALARMDANONCE_DUR} fps={30} width={1080} height={1920} />
       <Still id="AlarmKancaA" component={WakeA} width={1080} height={1920} />
       <Still id="AlarmKancaB" component={WakeB} width={1080} height={1920} />
