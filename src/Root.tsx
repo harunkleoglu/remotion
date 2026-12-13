@@ -25,6 +25,7 @@ import { AlarmdanOnceReel, DURATION as ALARMDANONCE_DUR } from "./Wake/Reel";
 import { HookA as WakeA, HookB as WakeB, HookC as WakeC } from "./Wake/Hooks";
 import { HookA as PhantomA, HookB as PhantomB, HookC as PhantomC } from "./Phantom/Hooks";
 import { PhantomThumbnail } from "./Phantom/Thumbnail";
+import { P1Cartoon, P2Editorial, P3Anime, P4Story, P5Pixel } from "./Styles2D/People";
 import { StilDuz, StilCizgi, StilKagit, StilRiso, StilSuluboya } from "./Styles2D/Styles";
 import { HayaletTitresimReel, DURATION as HAYALETTITRESIM_DUR } from "./Phantom/Reel";
 // KIT:IMPORTS (scripts/kit/new.py buraya ekler)
@@ -77,6 +78,11 @@ export const RemotionRoot: React.FC = () => {
       <Still id="Stil3Kagit" component={StilKagit} width={1080} height={1920} />
       <Still id="Stil4Riso" component={StilRiso} width={1080} height={1920} />
       <Still id="Stil5Suluboya" component={StilSuluboya} width={1080} height={1920} />
+      <Still id="Insan1Cizgifilm" component={P1Cartoon} width={1080} height={1920} />
+      <Still id="Insan2Yarigercekci" component={P2Editorial} width={1080} height={1920} />
+      <Still id="Insan3Anime" component={P3Anime} width={1080} height={1920} />
+      <Still id="Insan4Masal" component={P4Story} width={1080} height={1920} />
+      <Still id="Insan5Piksel" component={P5Pixel} width={1080} height={1920} />
       <Still id="HayaletTitresimKapak" component={PhantomThumbnail} width={1080} height={1920} />
       <Composition id="HayaletTitresim" component={HayaletTitresimReel} durationInFrames={HAYALETTITRESIM_DUR} fps={30} width={1080} height={1920} />
       {/* KIT:COMPOSITIONS (scripts/kit/new.py buraya ekler) */}
