@@ -31,6 +31,22 @@ type Sec = {y: number; rx: number; rz: number; zc: number};
 
 const HEAD_PIVOT: V3 = [0, 88, -8];
 
+/** a→b doğrultusunda, dik yönde half genişliğe yayılmış paralel çizgiler (desen için; şekle kırpılır) */
+const stripesAlong = (a: V2, b: V2, half: number, gap: number, ext = 0): string => {
+	const dx = b[0] - a[0];
+	const dy = b[1] - a[1];
+	const L = Math.hypot(dx, dy) || 1;
+	const u: V2 = [dx / L, dy / L];
+	const n: V2 = [-u[1], u[0]];
+	let d = '';
+	for (let o = -half; o <= half + 0.01; o += gap) {
+		const p0: V2 = [a[0] + n[0] * o - u[0] * ext, a[1] + n[1] * o - u[1] * ext];
+		const p1: V2 = [b[0] + n[0] * o + u[0] * ext, b[1] + n[1] * o + u[1] * ext];
+		d += `M${p0[0].toFixed(1)} ${p0[1].toFixed(1)} L${p1[0].toFixed(1)} ${p1[1].toFixed(1)} `;
+	}
+	return d;
+};
+
 /** Baş kesitleri: [y, genişlik oranı, ön z, arka z] */
 const headSections = (W: number, jaw: number) => {
 	const k = W / 36;
@@ -167,12 +183,27 @@ export const Character: React.FC<CharacterProps> = ({c, pose = POSES.ayakta, exp
 			hullPath([...circlePts(P(g.hipJ), rThigh, 22), ...circlePts(P(g.knee), rKnee, 22)]) + ' ' + hullPath([...circlePts(P(g.knee), rKnee, 22), ...circlePts(P(g.ankle), rAnk, 22)]);
 		const k = Z(g.knee) - 40;
 		maxLegK = Math.max(maxLegK, k);
+		const lsId = nextId('cls');
 		push(
 			k,
 			<g key={`leg${g.s}`}>
 				<path d={sole} fill={c.sneakers ? col.sole : col.shoeSh} />
 				<S d={upper} fill={col.shoe} sh={col.shoeSh} off={[-5, -5]} blur={3} />
 				<S d={legD} fill={legColor} sh={legShade} off={[-10, -7]} blur={7} />
+				{c.stripes && !c.skirt ? (
+					<>
+						<clipPath id={lsId}>
+							<path d={legD} />
+						</clipPath>
+						<path
+							clipPath={`url(#${lsId})`}
+							d={stripesAlong(P(g.hipJ), P(g.knee), rThigh + 6, 11, rKnee) + stripesAlong(P(g.knee), P(g.ankle), rKnee + 6, 11, rAnk)}
+							stroke={c.stripes}
+							strokeWidth={2.6}
+							opacity={0.7}
+						/>
+					</>
+				) : null}
 				{c.skirt ? null : (
 					<path
 						d={`M${P(mix(g.knee, g.hipJ, 0.18))[0] - 6} ${P(mix(g.knee, g.hipJ, 0.18))[1]} q6 5 12 1`}
@@ -192,7 +223,22 @@ export const Character: React.FC<CharacterProps> = ({c, pose = POSES.ayakta, exp
 			{y: b.hip, rx: b.hipW, rz: b.hipW * 0.64, zc: 0},
 			{y: b.crotch - 6, rx: b.hipW * 0.78, rz: b.hipW * 0.55, zc: 0},
 		];
-		push(Math.min(-6, torsoK - 6), <S key="pelvis" d={secHull(pel, pelvis)} fill={col.bottom} sh={col.bottomSh} off={[-12, -8]} blur={8} />);
+		const pelD = secHull(pel, pelvis);
+		const pcId = nextId('cpc');
+		push(
+			Math.min(-6, torsoK - 6),
+			<g key="pelvis">
+				<S d={pelD} fill={col.bottom} sh={col.bottomSh} off={[-12, -8]} blur={8} />
+				{c.stripes ? (
+					<>
+						<clipPath id={pcId}>
+							<path d={pelD} />
+						</clipPath>
+						<path clipPath={`url(#${pcId})`} d={stripesAlong(P(pelvis([0, b.waist - 20, 0])), P(pelvis([0, b.crotch + 20, 0])), b.hipW + 10, 11)} stroke={c.stripes} strokeWidth={2.6} opacity={0.7} />
+					</>
+				) : null}
+			</g>,
+		);
 	} else {
 		const skHem = c.skirt;
 		const skTop: Sec[] = [
@@ -249,6 +295,15 @@ export const Character: React.FC<CharacterProps> = ({c, pose = POSES.ayakta, exp
 				<path d={torsoD} />
 			</clipPath>
 			<g clipPath={`url(#${tid})`}>
+				{c.stripes ? (
+					<path
+						d={det(Array.from({length: Math.round((hemW * 2) / 11) + 1}, (_, i) => `M${-hemW + i * 11} ${b.sh - 14} V${b.hem + 6}`).join(' '))}
+						fill="none"
+						stroke={c.stripes}
+						strokeWidth={2.6}
+						opacity={0.7 * frontFacing}
+					/>
+				) : null}
 				{c.inner ? (
 					<g opacity={frontFacing}>
 						<S d={det(`M${-nk + 4} ${b.sh - 4} Q0 ${b.sh + 12} ${nk - 4} ${b.sh - 4} L${b.waistW * 0.32} ${b.hem} Q0 ${b.hem + 6} ${-b.waistW * 0.32} ${b.hem} Z`)} fill={c.inner} sh={col.innerSh} off={[-4, -4]} />
@@ -262,6 +317,20 @@ export const Character: React.FC<CharacterProps> = ({c, pose = POSES.ayakta, exp
 					<g opacity={frontFacing}>
 						<path d={det(rr(-b.waistW * 0.72, b.waist - 22, b.waistW * 1.44, 56, 12))} fill={col.topSh} opacity={0.55} />
 						<path d={det(`M-8 ${b.sh + 6} V${b.sh + 52} M8 ${b.sh + 6} V${b.sh + 46}`)} stroke={col.sole} strokeWidth={2.2} strokeLinecap="round" fill="none" />
+					</g>
+				) : null}
+				{c.stole ? (
+					<g opacity={frontFacing}>
+						{[-1, 1].map((sd) => (
+							<S
+								key={sd}
+								d={det(`M${sd * (nk - 3)} ${b.sh - 8} L${sd * (nk + 13)} ${b.sh - 4} L${sd * 30} ${b.hem + 10} L${sd * 10} ${b.hem + 10} Z`)}
+								fill={c.stole!}
+								sh={col.topSh}
+								off={[-3, -3]}
+								blur={3}
+							/>
+						))}
 					</g>
 				) : null}
 				{c.rib ? <path d={secHull([{y: b.hem - 12, rx: hemW + 1, rz: hemW * 0.66 + 1, zc: 0}, {y: b.hem + 1, rx: hemW + 1, rz: hemW * 0.66 + 1, zc: 0}], pelvis)} fill={col.topSh} opacity={0.7} /> : null}
@@ -309,11 +378,31 @@ export const Character: React.FC<CharacterProps> = ({c, pose = POSES.ayakta, exp
 		const fl = Math.hypot(d2[0], d2[1]) / 10;
 		const ang = fl < 0.08 ? 0 : (Math.atan2(d2[1], d2[0]) * 180) / Math.PI - 90;
 		const cuff = mix(wr, el, 0.12);
+		const sleeveC = col.sleeve ?? col.top;
+		const sleeveSh = col.sleeveSh ?? col.topSh;
+		const asId = nextId('cas');
+		const upperEnd = mix(sh, el, 0.55);
+		const sleeveD = c.shortSleeve ? hullPath([...circlePts(P(sh), rS + 3, 22), ...circlePts(P(upperEnd), rE + 4, 22)]) : armD;
 		push(
 			Z(wr) + 8,
 			<g key={`arm${s}`}>
-				<S d={armD} fill={col.top} sh={col.topSh} off={[-6, -6]} blur={5} />
-				{c.rib ? <path d={hullPath([...circlePts(P(wr), rW + 0.5), ...circlePts(P(cuff), rW + 1)])} fill={col.topSh} opacity={0.65} /> : null}
+				{c.shortSleeve ? <S d={armD} fill={col.skin} sh={col.skinSh} off={[-6, -6]} blur={5} /> : null}
+				<S d={sleeveD} fill={sleeveC} sh={sleeveSh} off={[-6, -6]} blur={5} />
+				{c.stripes ? (
+					<>
+						<clipPath id={asId}>
+							<path d={sleeveD} />
+						</clipPath>
+						<path
+							clipPath={`url(#${asId})`}
+							d={stripesAlong(P(sh), P(el), rS + 4, 11, rE) + (c.shortSleeve ? '' : stripesAlong(P(el), P(wr), rE + 4, 11, rW))}
+							stroke={c.stripes}
+							strokeWidth={2.6}
+							opacity={0.7}
+						/>
+					</>
+				) : null}
+				{c.rib && !c.shortSleeve ? <path d={hullPath([...circlePts(P(wr), rW + 0.5), ...circlePts(P(cuff), rW + 1)])} fill={sleeveSh} opacity={0.65} /> : null}
 				<Hand c={c} shape={ap.hand ?? 'relaxed'} at={W2} angle={ang} mirror={s * (ap.flip ? -1 : 1)} fore={Math.max(0.5, Math.min(1, fl))} />
 			</g>,
 		);
@@ -432,22 +521,24 @@ export const Character: React.FC<CharacterProps> = ({c, pose = POSES.ayakta, exp
 	};
 	const glassesEl = c.glasses
 		? (() => {
-				const lensR = faceAt(-17, 51, 5);
-				const lensL = faceAt(17, 51, 5);
+				const gy = c.glassesLow ? 58 : 51;
+				const gr = c.glassesLow ? 10.5 : 12.5;
+				const lensR = faceAt(-17, gy, 5);
+				const lensL = faceAt(17, gy, 5);
 				const g = c.glasses;
-				const bridge = warpPath('M-4.5 50 Q0 47 4.5 50', (x, y) => P(head(facePt(x, y, 6))));
+				const bridge = warpPath(`M-6.5 ${gy - 1} Q0 ${gy - 4} 6.5 ${gy - 1}`, (x, y) => P(head(facePt(x, y, 6))));
 				return (
 					<g fill="none" stroke={g} strokeWidth={2.2}>
 						{[lensR, lensL].map((ln, i) => (
 							<g key={i} transform={ln.m} opacity={ln.vis}>
-								<circle cx={i ? 17 : -17} cy={51} r={12.5} fill="#ffffff" fillOpacity={0.08} />
+								<circle cx={i ? 17 : -17} cy={gy} r={gr} fill="#ffffff" fillOpacity={0.08} />
 							</g>
 						))}
 						<path d={bridge} opacity={featuresOp} />
 						{ears.map((er, i) => {
 							const s = i ? 1 : -1;
 							if (er.nz < -0.1) return null;
-							const a = P(head(facePt(s * 29.5, 49, 4)));
+								const a = P(head(facePt(s * (17 + gr), gy - 2, 4)));
 							const z = P(head([s * (interp(hs, 50, (r) => r.w) + 0.5), 50, -6]));
 							return <path key={s} d={`M${a[0]} ${a[1]} L${z[0]} ${z[1]}`} />;
 						})}
@@ -457,6 +548,33 @@ export const Character: React.FC<CharacterProps> = ({c, pose = POSES.ayakta, exp
 		: null;
 
 	const neckShadowId = nextId('cns');
+	// mezuniyet kepi: kafatası takkesi + kare tabla + püskül
+	const capEl = c.cap
+		? (() => {
+				const [cc, tc] = c.cap;
+				const r0 = c.hair[0].r;
+				const skull = hullPath(ellipsoidPts([0, 40, -5], [r0[0] + 2.5, r0[1], r0[2] + 2.5], undefined, (p) => p[1] < 24, 26, 16).map((q) => P(head(q))));
+				const yb = -5;
+				const sq = (y: number) => ([[-56, -56], [56, -56], [56, 56], [-56, 56]] as const).map(([x, z]): V2 => P(head([x, y, -5 + z])));
+				const top = sq(yb);
+				const slab = hullPath([...top, ...sq(yb + 5)]);
+				const topD = 'M' + top.map((q) => `${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join(' L') + ' Z';
+				const t0 = P(head([0, yb - 1, -5]));
+				const t1 = P(head([52, yb - 0.5, 0]));
+				const t2 = P(head([54, yb + 30, 4]));
+				return (
+					<g key="cap">
+						<S d={skull} fill={cc} sh="#000000" off={[-6, -6]} blur={5} />
+						<path d={slab} fill="#000000" opacity={0.85} />
+						<path d={topD} fill={cc} />
+						<path d={topD} fill="#ffffff" opacity={0.06} />
+						<path d={`M${t0[0]} ${t0[1]} L${t1[0]} ${t1[1]} L${t2[0]} ${t2[1]}`} fill="none" stroke={tc} strokeWidth={2.6} strokeLinejoin="round" />
+						<path d={hullPath([...circlePts([t2[0], t2[1] - 2], 3), ...circlePts([t2[0], t2[1] + 9], 4.5)])} fill={tc} />
+						<circle cx={t0[0]} cy={t0[1]} r={3.5} fill={tc} />
+					</g>
+				);
+			})()
+		: null;
 	const fwdZ = dirV(mv(Rh, [0, 0, 1]))[2];
 	const earringsEl = ears.map((er, i) => (er.nz > -0.25 ? <circle key={`er${i}`} cx={er.lobe[0]} cy={er.lobe[1] + 1} r={2.4} fill={c.earrings} /> : null));
 	const headEl = (
@@ -487,7 +605,7 @@ export const Character: React.FC<CharacterProps> = ({c, pose = POSES.ayakta, exp
 					: null}
 				{c.stubble
 					? [-1, 1].map((sd) => (
-							<g key={sd} fill={col.hair} opacity={0.17 * faceAt(sd * 22, 84).vis} filter={`url(#${softId})`}>
+							<g key={sd} fill={col.hair} opacity={(typeof c.stubble === 'number' ? c.stubble : 0.17) * faceAt(sd * 22, 84).vis} filter={`url(#${softId})`}>
 								<path d={warpPath(`M${sd * (W - 2)} 62 C${sd * (W - 4)} 88 ${sd * 16} 101 0 101 L0 93 C${sd * 16} 93 ${sd * (W - 8)} 82 ${sd * (W - 2)} 62 Z`, fw)} />
 								<path d={warpPath(`M${sd * 13} 77.5 Q${sd * 6} 74.5 0 74.8 L0 78.6 Q${sd * 6} 79 ${sd * 13} 77.5 Z`, fw)} />
 							</g>
@@ -522,6 +640,19 @@ export const Character: React.FC<CharacterProps> = ({c, pose = POSES.ayakta, exp
 				<g transform={mouth.m} opacity={mouth.vis}>
 					<Mouth c={c} e={e} talk={talk} />
 				</g>
+				{c.mustache
+					? [-1, 1].map((sd) => (
+							<g key={`mu${sd}`} opacity={faceAt(sd * 8, 77).vis}>
+								<S
+									d={warpPath(`M0 74.6 C${sd * 6} 73.4 ${sd * 13} 74.4 ${sd * 16} 80.5 C${sd * 13} 79.6 ${sd * 7} 79.2 0 79.6 Z`, (x, y) => P(head(facePt(x, y, 1.2))))}
+									fill={c.mustache!}
+									sh={col.hairSh}
+									off={[-1.5, -1.5]}
+									blur={1.2}
+								/>
+							</g>
+						))
+					: null}
 			</g>
 			{noseOp > 0.01 ? (
 				<g opacity={noseOp * featuresOp}>
@@ -541,6 +672,7 @@ export const Character: React.FC<CharacterProps> = ({c, pose = POSES.ayakta, exp
 					opacity={0.75 * smooth(0.05, 0.45, dirV(mv(Rh, [0, -0.3, 1]))[2])}
 				/>
 			) : null}
+			{capEl}
 			{glassesEl}
 			{c.earrings && fwdZ > 0.8 ? earringsEl : null}
 		</g>

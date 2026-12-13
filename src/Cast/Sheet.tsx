@@ -5,13 +5,15 @@ import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {SANS} from '../Kit/Look';
 import {Character} from './Character';
 import {CAST, CharacterSpec, EXPRESSIONS} from './characters';
+import {EV_CAST} from './evgenci';
 import {Hand, HAND_SHAPES} from './hands';
 import {resetIds} from './paint';
 import {POSE_LIST, POSES, PoseId} from './poses';
 
 const INK = '#2a2430';
 const PAPER = '#f5f0e7';
-export const byId = (id: string) => CAST.find((c) => c.id === id) ?? CAST[0];
+const ALL = [...CAST, ...EV_CAST];
+export const byId = (id: string) => ALL.find((c) => c.id === id) ?? CAST[0];
 const MAXH = Math.max(...CAST.map((c) => c.body.H));
 
 const Grid: React.FC = () => (
@@ -354,4 +356,88 @@ export const CutoutSeries: React.FC = () => {
 	const f = useCurrentFrame();
 	const k = CUTOUTS[Math.min(f, CUTOUTS.length - 1)];
 	return <Cutout id={k.id} pose={k.pose} view={k.view} />;
+};
+
+/** Ev Gencinin Günlüğü kadrosu: Kerem'in 4 kıyafeti + Anne + Baba */
+export const EvGenciLineup: React.FC = () => {
+	resetIds();
+	const sc = 0.98;
+	const ground = 930;
+	const labels = ['Evde', 'Pijama', 'Mezuniyet', 'Dışarı', '', ''];
+	const exprs = [0, 3, 1, 0, 1, 0];
+	const views = [10, -10, 12, -12, 14, -14];
+	return (
+		<AbsoluteFill style={{background: PAPER}}>
+			<svg width={1920} height={1080} viewBox="0 0 1920 1080">
+				<Grid />
+				<text x={960} y={86} textAnchor="middle" fontFamily={SANS} fontSize={54} fontWeight={800} fill={INK}>
+					Ev Gencinin Günlüğü · Kadro
+				</text>
+				<text x={960} y={124} textAnchor="middle" fontFamily={SANS} fontSize={22} fontWeight={600} fill={INK} opacity={0.5}>
+					Kerem (26) dört kıyafetle · Anne (52) · Baba (57)
+				</text>
+				{[0, 200, 400, 600].map((u) => (
+					<line key={u} x1={60} y1={ground - u * sc} x2={1860} y2={ground - u * sc} stroke={INK} strokeWidth={1} strokeDasharray="6 8" opacity={0.16} />
+				))}
+				<line x1={60} y1={ground} x2={1860} y2={ground} stroke={INK} strokeWidth={1.5} opacity={0.3} />
+				<line x1={1235} y1={170} x2={1235} y2={ground + 90} stroke={INK} strokeWidth={1} opacity={0.15} />
+				{EV_CAST.map((c, i) => {
+					const x = 175 + i * 300 + (i >= 4 ? 40 : 0);
+					return (
+						<g key={c.id}>
+							<g transform={`translate(${x} ${ground - c.body.H * sc}) scale(${sc})`}>
+								<Character c={c} expr={EXPRESSIONS[exprs[i]]} view={views[i]} />
+							</g>
+							<text x={x} y={ground + 50} textAnchor="middle" fontFamily={SANS} fontSize={32} fontWeight={800} fill={INK}>
+								{labels[i] || c.name}
+							</text>
+							<text x={x} y={ground + 80} textAnchor="middle" fontFamily={SANS} fontSize={18} fontWeight={600} fill={INK} opacity={0.5}>
+								{c.id}
+							</text>
+						</g>
+					);
+				})}
+			</svg>
+		</AbsoluteFill>
+	);
+};
+
+/** Yüz yakın planları: 6 karakter × ön ve 3/4 */
+export const EvGenciFaces: React.FC = () => {
+	resetIds();
+	const ids = ['kerem-ev', 'anne', 'baba'];
+	return (
+		<AbsoluteFill style={{background: PAPER}}>
+			<svg width={1920} height={1080} viewBox="0 0 1920 1080">
+				<Grid />
+				<text x={60} y={36} fontFamily={SANS} fontSize={16} fill={INK} opacity={0.45}>
+					Ev Gencinin Günlüğü · yüz yakın planları (ön · 3/4 · profil)
+				</text>
+				{ids.map((id, r) => {
+					const c = byId(id);
+					return [0, 35, 90].map((v, k) => {
+						const cx = 330 + k * 620 + 0;
+						const cy = 70 + r * 335;
+						const cid = `fc${r}${k}`;
+						return (
+							<g key={`${id}${v}`}>
+								<rect x={cx - 280} y={cy} width={560} height={315} rx={22} fill="#fffdf8" stroke="#e4dccd" />
+								<clipPath id={cid}>
+									<rect x={cx - 280} y={cy} width={560} height={315} rx={22} />
+								</clipPath>
+								<g clipPath={`url(#${cid})`}>
+									<g transform={`translate(${cx} ${cy + 62}) scale(2.2)`}>
+										<Character c={c} view={v} expr={EXPRESSIONS[k === 1 ? 1 : 0]} shadow={false} />
+									</g>
+								</g>
+								<text x={cx - 260} y={cy + 36} fontFamily={SANS} fontSize={24} fontWeight={800} fill={INK}>
+									{k === 0 ? c.name : ''}
+								</text>
+							</g>
+						);
+					});
+				})}
+			</svg>
+		</AbsoluteFill>
+	);
 };

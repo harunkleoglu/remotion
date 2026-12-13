@@ -12,6 +12,8 @@ export type Colors = {
 	hair: string; hairSh: string; hairHi: string;
 	top: string; topSh: string; innerSh?: string; bottom: string; bottomSh: string; legs?: string; legsSh?: string;
 	shoe: string; shoeSh: string; sole: string;
+	/** kol rengi üstten farklıysa (ör. yelek + gömlek) */
+	sleeve?: string; sleeveSh?: string;
 };
 export type CharacterSpec = {
 	id: string; name: string; age: string; role: string;
@@ -23,8 +25,21 @@ export type CharacterSpec = {
 	curls?: {r: number; pts: V3[]};
 	/** saç parlaklık çizgileri (önden koordinat, saç kabuğuna yansıtılır) */
 	hairLines?: string;
-	jaw?: number; browW: number; lashes?: boolean; stubble?: boolean; wrinkles?: boolean; freckles?: boolean;
+	/** stubble: true ya da yoğunluk (varsayılan 0.17) */
+	jaw?: number; browW: number; lashes?: boolean; stubble?: boolean | number; wrinkles?: boolean; freckles?: boolean;
 	glasses?: string; earrings?: string; skirt?: number; inner?: string; hood?: boolean; rib?: boolean; sneakers?: boolean; seams?: string;
+	/** bıyık rengi */
+	mustache?: string;
+	/** okuma gözlüğü: burnun ucunda, küçük camlar */
+	glassesLow?: boolean;
+	/** kısa kollu üst (ön kol ten rengi) */
+	shortSleeve?: boolean;
+	/** pijama çizgileri rengi (gövde, kollar, bacaklar) */
+	stripes?: string;
+	/** mezuniyet şalı rengi */
+	stole?: string;
+	/** mezuniyet kepi: [kep rengi, püskül rengi] */
+	cap?: [string, string];
 };
 export type HairPiece = {c: V3; r: V3; rot?: V3; keep?: (p: V3) => boolean};
 export type Expression = {

@@ -26,7 +26,7 @@ import { AlarmdanOnceReel, DURATION as ALARMDANONCE_DUR } from "./Wake/Reel";
 import { HookA as WakeA, HookB as WakeB, HookC as WakeC } from "./Wake/Hooks";
 import { HookA as PhantomA, HookB as PhantomB, HookC as PhantomC } from "./Phantom/Hooks";
 import { PhantomThumbnail } from "./Phantom/Thumbnail";
-import { CharacterSheet, TurnSheet, PoseSheet, HandsSheet, CastLineup, Cutout, CutoutSeries, CUTOUTS } from "./Cast/Sheet";
+import { CharacterSheet, TurnSheet, PoseSheet, HandsSheet, CastLineup, Cutout, CutoutSeries, CUTOUTS, EvGenciLineup, EvGenciFaces } from "./Cast/Sheet";
 import { CastDemo, CAST_DEMO_FRAMES } from "./Cast/Demo";
 import { P1Cartoon, P2Editorial, P3Anime, P4Story, P5Pixel } from "./Styles2D/People";
 import { StilDuz, StilCizgi, StilKagit, StilRiso, StilSuluboya } from "./Styles2D/Styles";
@@ -95,6 +95,17 @@ export const RemotionRoot: React.FC = () => {
       ))}
       <Still id="KarakterEller" component={HandsSheet} width={1920} height={1080} />
       <Still id="KarakterKadro" component={CastLineup} width={1920} height={1080} />
+      <Still id="EvGenciKadro" component={EvGenciLineup} width={1920} height={1080} />
+      <Still id="EvGenciYuzler" component={EvGenciFaces} width={1920} height={1080} />
+      {(["anne", "baba", "kerem-ev"] as const).map((id) => {
+        const n = id === "kerem-ev" ? "Kerem26" : id[0].toUpperCase() + id.slice(1);
+        return (
+          <React.Fragment key={id}>
+            <Still id={`EvGenci${n}`} component={CharacterSheet} width={1920} height={1080} defaultProps={{ id }} />
+            <Still id={`EvGenci${n}Donus`} component={TurnSheet} width={1920} height={1080} defaultProps={{ id }} />
+          </React.Fragment>
+        );
+      })}
       <Composition id="KarakterKesitSeri" component={CutoutSeries} durationInFrames={CUTOUTS.length} fps={30} width={900} height={1400} />
       <Composition id="KarakterHareketTesti" component={CastDemo} durationInFrames={CAST_DEMO_FRAMES} fps={30} width={1080} height={1920} />
       <Still id="KarakterKesit" component={Cutout} width={900} height={1400} defaultProps={{ id: "ece", pose: "ayakta" as const, view: 0 as number | undefined, expr: undefined as number | undefined }} />

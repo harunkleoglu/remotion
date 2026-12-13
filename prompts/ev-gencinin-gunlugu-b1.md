@@ -20,7 +20,7 @@
 
 | Karakter | Kaynak | Yapılacak |
 |---|---|---|
-| **Kerem** (23, yeni mezun) | Mevcut `KEREM` (31) | Gençleştirilmiş varyant: daha ince yüz, sakal gölgesi çok hafif ya da yok, kırışık yok, saç biraz daha dağınık. 4 kıyafet: **cübbe + kep**, **pijama** (gri-mavi çizgili), **evde** (eşofman + tişört), **dışarı** (mont + market poşetleri). Yeni ifadeler: uykulu, bıkkın, kameraya düz bakış, umutlu, "yüz düşmesi". |
+| **Kerem** (26, yeni mezun) ✅ | Mevcut `KEREM` (31) → `src/Cast/evgenci.ts` | 26 yaş varyantı: daha ince yüz, sakal gölgesi çok hafif ya da yok, kırışık yok, saç biraz daha dağınık. 4 kıyafet: **cübbe + kep**, **pijama** (gri-mavi çizgili), **evde** (eşofman + tişört), **dışarı** (mont + market poşetleri). Yeni ifadeler: uykulu, bıkkın, kameraya düz bakış, umutlu, "yüz düşmesi". |
 | **Anne** (~50) | Yeni | Sıcak ama pratik. Kısa ve dalgalı kumral saç, hırka, ev elbisesi ya da pantolon, terlik. Kapı aralığında görünme pozu, eli belde poz, tepsi tutma pozu. |
 | **Baba** (~55) | Yeni | Kır saçlar, hafif açılmış alın, bıyık, yelek ya da düğmeli gömlek, okuma gözlüğü burnunun ucunda. Masada oturma, çay bardağı, gazete veya telefon tutma pozları. |
 | Mezunlar (figüran) | Mevcut Ece, Arda | Sahne 1'de arka planda, cübbeli ve odak dışı. |
@@ -157,7 +157,7 @@ Süreler senaryodaki aralıklara göre hesaplandı. Kesin zamanlar seslendirmeni
 
 ## 6. Açık kararlar
 
-1. **Kerem'in yaşı:** Referans sayfasında 31 yaşında. Senaryo 22'de mezuniyet ve 26 yaş hedefinden söz ediyor. **Öneri:** 23–24 yaşında gençleştirilmiş varyant. Mevcut 31 yaşındaki Kerem başka videolar için korunur.
+1. ✅ **Kerem'in yaşı:** 26 (S5'teki "26 yaşında kendi evime çıkmayı planlıyordum" repliği birebir oturuyor). Referans sayfaları: `docs/karakterler/evgenci/`.
 2. **Süre:** Kanal kuralı 40–55 sn. Bölüm 90 sn. **Öneri:** Dizi için istisna; hikâye her saniyeyi taşıyor. Alternatif olarak iki parçaya bölmek (S1–S3 / S4–S6) mümkün ama Bölüm 1'in akışı bozulur.
 3. **Etkileşim kapanışı ve döngü:** "Devam edecek…" bir kapanış. Sonuna kapanış eklemek dizi hissini zayıflatabilir. **Öneri:** E.1–E.3'teki kısa kapanışı Kerem kameraya söylesin (karakterin içinden). Son kare kep sahnesine döner.
 4. **6.3'te yüzün düşme nedeni:** "5 yıl deneyim" mi, belirsiz mi?
