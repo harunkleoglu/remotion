@@ -15,7 +15,7 @@ import {Actor, Bokeh, CarKey, CoffeeCup, Confetti, easeInOut, easeOut, H, Laptop
 export const S1 = {kep: 0, gulus: 72, anahtar: 189, ev: 258, ofis: 326, kesim: 405, son: 450} as const;
 /** Kerem'in seslendirmesi (public/ev-genci-1/kerem.mp3) bu sahnede 0,5 sn'de başlar; dosyanın ilk 12,2 sn'si bu sahnenin */
 export const S1_VO_AT = 15;
-const VO_END = 12.2;
+const VO_END = 11.85;
 const vo = (t: number) => Math.round(S1_VO_AT + t * 30);
 export const SAHNE1_FRAMES = S1.son;
 
@@ -67,10 +67,10 @@ const WINDOW: Pose = {
 
 // ---------- planlayıcı listesi (üstte birikir) ----------
 const PLAN: {at: number; age: string; label: string}[] = [
-	{at: vo(3.92), age: '22', label: 'Mezuniyet'},
-	{at: vo(5.92), age: '24', label: 'Araba'},
-	{at: vo(8.16), age: '26', label: 'Kendi evim'},
-	{at: vo(10.4), age: '26', label: 'Kariyer'},
+	{at: vo(3.76), age: '22', label: 'Mezuniyet'},
+	{at: vo(5.76), age: '24', label: 'Araba'},
+	{at: vo(8.0), age: '26', label: 'Kendi evim'},
+	{at: vo(10.16), age: '26', label: 'Kariyer'},
 ];
 const PlanList: React.FC<{f: number; dim: number}> = ({f, dim}) => (
 	<AbsoluteFill style={{top: 190, left: 80, width: 600, height: 'auto', pointerEvents: 'none', opacity: 1 - dim}}>
@@ -97,11 +97,11 @@ const PlanList: React.FC<{f: number; dim: number}> = ({f, dim}) => (
 // ---------- altyazı (dış ses, italik) ----------
 // seslendirmenin kelime hizalamasından (public/ev-genci-1/kerem-words.json)
 const LINES: {from: number; to: number; text: string}[] = [
-	{from: vo(0.1), to: vo(3.85), text: 'Üniversiteye başladığımda hayatımı çok güzel planlamıştım.'},
-	{from: vo(3.88), to: vo(5.85), text: '22 yaşında mezun olacaktım.'},
-	{from: vo(5.88), to: vo(8.12), text: '24 yaşında arabamı alacaktım.'},
-	{from: vo(8.14), to: vo(10.34), text: '26 yaşında kendi evime çıkmış,'},
-	{from: vo(10.36), to: vo(12.4), text: 'kariyerimde ilerlemiş olacaktım.'},
+	{from: vo(0.05), to: vo(3.7), text: 'Üniversiteye başladığımda hayatımı çok güzel planlamıştım.'},
+	{from: vo(3.72), to: vo(5.7), text: '22 yaşında mezun olacaktım.'},
+	{from: vo(5.72), to: vo(7.95), text: '24 yaşında arabamı alacaktım.'},
+	{from: vo(7.98), to: vo(10.1), text: '26 yaşında kendi evime çıkmış,'},
+	{from: vo(10.12), to: vo(12.2), text: 'kariyerimde ilerlemiş olacaktım.'},
 ];
 const VoiceCaption: React.FC<{f: number}> = ({f}) => {
 	const l = LINES.find((x) => f >= x.from && f < x.to);

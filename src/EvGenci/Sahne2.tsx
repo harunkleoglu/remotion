@@ -14,11 +14,11 @@ import {Actor, Bokeh, easeInOut, easeOut, H, Layer, range, smooth01, W} from './
 // ---------- diyalog (from/to: ses dosyasındaki sn, at: sahnedeki sn) ----------
 export const S2_LINES: Line[] = [
 	{who: 'anne', from: 0.08, to: 2.06, at: 1.5, text: 'Kalk artık, saat on bir oldu!'},
-	{who: 'kerem', from: 12.48, to: 15.45, at: 3.95, text: 'Anne, dün gece üçe kadar iş ilanlarına baktım.'},
+	{who: 'kerem', from: 12.02, to: 14.87, at: 3.95, text: 'Anne, dün gece üçe kadar iş ilanlarına baktım.'},
 	{who: 'anne', from: 2.49, to: 3.22, at: 7.15, text: 'İş buldun mu?'},
-	{who: 'kerem', from: 16.25, to: 16.43, at: 8.2, text: 'Hayır.'},
+	{who: 'kerem', from: 15.5, to: 15.88, at: 8.2, text: 'Hayır.'},
 	{who: 'anne', from: 3.6, to: 5.07, at: 8.85, text: 'O zaman niye üçe kadar oturdun?'},
-	{who: 'kerem', from: 17.04, to: 19.67, at: 12.1, text: 'Evet… Planımda ufak bir sapma oldu.', ds: true},
+	{who: 'kerem', from: 16.19, to: 18.71, at: 12.1, text: 'Evet… Planımda ufak bir sapma oldu.', ds: true},
 ];
 const L = S2_LINES;
 const fr = (s: number) => Math.round(s * 30);

@@ -131,7 +131,7 @@ Süreler senaryodaki aralıklara göre hesaplandı. Kesin zamanlar seslendirmeni
 ## 4. Ses planı
 
 **Seslendirme (ElevenLabs, kredi kuralları geçerli: önce tahmin, sonra tek çekim):**
-- **Kerem:** ✅ **Tugay Özay Asan - Young Turkish Male** (`voice_id: 0yPH5QBdN7W2kpLjfaL4`, İstanbul aksanı, profesyonel kütüphane sesi). Doğal, hafif ironik okunacak. Dış ses ve diyalog aynı ses olur; dış ses daha alçak ve yakın tonda.
+- **Kerem:** ✅ **Kaya – Friendly and Powerful** (`voice_id: Vv1QW9Yx3WB2mLKFmyZG`, İstanbul aksanı, genç erkek; ilk tercih Tugay Özay Asan'dı, sahibi değiştirdi). Doğal, hafif ironik okunacak. Dış ses ve diyalog aynı ses olur; dış ses daha alçak ve yakın tonda.
 - **Anne:** ✅ **Gizem – Peppy and Candid** (`voice_id: 9qwBNIvACdPAhDJU7Ig6`). Sıcak, hızlı, pratik; hafif dırdır.
 - **Baba:** ✅ **Alparslan – Deep, Calm, Natural** (`voice_id: C6X7MvMd1a1C6vJsixHV`). Tok, kısa cümleler, "bilir kişi" tonu.
 - Kredi verimi: her karakterin bütün replikleri **tek üretimde** toplanır (repliklerin arasında duraklarla). Kelime hizalamasıyla parçalara bölünür. Toplam 3 üretim olur.
@@ -161,4 +161,4 @@ Süreler senaryodaki aralıklara göre hesaplandı. Kesin zamanlar seslendirmeni
 2. **Süre:** Kanal kuralı 40–55 sn. Bölüm 90 sn. **Öneri:** Dizi için istisna; hikâye her saniyeyi taşıyor. Alternatif olarak iki parçaya bölmek (S1–S3 / S4–S6) mümkün ama Bölüm 1'in akışı bozulur.
 3. **Etkileşim kapanışı ve döngü:** "Devam edecek…" bir kapanış. Sonuna kapanış eklemek dizi hissini zayıflatabilir. **Öneri:** E.1–E.3'teki kısa kapanışı Kerem kameraya söylesin (karakterin içinden). Son kare kep sahnesine döner.
 4. **6.3'te yüzün düşme nedeni:** "5 yıl deneyim" mi, belirsiz mi?
-5. **Sesler:** ✅ Kerem: Tugay Özay Asan · Anne: Gizem · Baba: Alparslan.
+5. **Sesler:** ✅ Kerem: Kaya · Anne: Gizem · Baba: Alparslan.
