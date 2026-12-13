@@ -159,6 +159,60 @@ def timer_click() -> np.ndarray:
 	return y / np.abs(y).max() * db(-1)
 
 
+def distant_tv(seconds: float) -> np.ndarray:
+	"""Duvarın ardından TV: hece ritminde dalgalanan, boğuk konuşma bandı + arada kahkaha benzeri kabarma yok."""
+	n = int(seconds * SR)
+	t = np.arange(n) / SR
+	w = rng.standard_normal((2, n)).astype(np.float32)
+	w = Pedalboard([HighpassFilter(180), LowpassFilter(700)])(w, SR)
+	syl = np.clip(np.sin(2 * np.pi * 4.2 * t + 2 * np.sin(2 * np.pi * 0.7 * t)), 0, None) ** 0.8
+	phr = (np.sin(2 * np.pi * 0.23 * t) > -0.7).astype(np.float32)
+	y = w * (0.3 + 0.7 * syl) * phr
+	return (y / (np.abs(y).max() + 1e-9) * db(-1)).astype(np.float32)
+
+
+def lamp_hum(seconds: float) -> np.ndarray:
+	"""Masa lambası / trafo vızıltısı: 100 Hz ve harmonikleri."""
+	t = np.arange(int(seconds * SR)) / SR
+	y = sum(a * np.sin(2 * np.pi * f * t) for f, a in [(100, 1), (200, 0.35), (300, 0.2), (400, 0.08)])
+	y = np.vstack([y, y]).astype(np.float32)
+	return y / np.abs(y).max() * db(-1)
+
+
+def switch_click() -> np.ndarray:
+	"""Lamba düğmesi: tek kuru tık."""
+	n = int(0.12 * SR)
+	t = np.arange(n) / SR
+	y = (np.sin(2 * np.pi * 2200 * t) * 0.4 + rng.standard_normal(n) * 0.6) * np.exp(-t * 500)
+	y = np.vstack([y, y]).astype(np.float32)
+	return y / np.abs(y).max() * db(-1)
+
+
+def cloth_thump() -> np.ndarray:
+	"""Katlı çarşafın yatağa düşmesi: yumuşak, boğuk 'puf'."""
+	n = int(0.5 * SR)
+	t = np.arange(n) / SR
+	w = rng.standard_normal((2, n)).astype(np.float32)
+	w = Pedalboard([LowpassFilter(1400), HighpassFilter(50)])(w, SR)
+	body = np.sin(2 * np.pi * 75 * t) * np.exp(-t * 30) * 0.8
+	y = (w * np.exp(-t * 18) + body).astype(np.float32)
+	return (y / np.abs(y).max() * db(-1)).astype(np.float32)
+
+
+def door_close() -> np.ndarray:
+	"""Oda kapısı kapanır: kanadın gövde vuruşu + dil 'klik'i, kısa oda yankısı."""
+	n = int(0.9 * SR)
+	t = np.arange(n) / SR
+	thump = np.sin(2 * np.pi * 62 * t) * np.exp(-t * 22) + rng.standard_normal(n) * np.exp(-t * 60) * 0.35
+	latch = np.zeros(n)
+	i = int(0.035 * SR)
+	tt = t[: n - i]
+	latch[i:] = (np.sin(2 * np.pi * 1800 * tt) * 0.5 + rng.standard_normal(n - i) * 0.5) * np.exp(-tt * 380) * 0.6
+	y = np.vstack([thump + latch, thump + latch]).astype(np.float32)
+	y = Pedalboard([LowpassFilter(5000), Reverb(room_size=0.3, wet_level=0.18, dry_level=1)])(y, SR)
+	return y / np.abs(y).max() * db(-1)
+
+
 # ---------- Sahne 1: hayal (15 sn) ----------
 s1 = Stem(15.0)
 s1.put(load('mezuniyet-alkis'), 0.0, -15, 0, 3.8, fade_in=0.05, fade_out=1.4)
@@ -206,4 +260,18 @@ s4.put(bag_rustle(0.9), 14.66, -20, fade_in=0.01, fade_out=0.3)
 s4.put(bag_rustle(0.5), 15.7, -27, fade_in=0.05, fade_out=0.2, pan=0.15)
 s4.put(timer_click(), 16.5, -12, fade_in=0.0005)
 s4.save('s4-sfx')
+
+# ---------- Sahne 5: akşam, oda (15,87 sn) ----------
+s5 = Stem(15.87)
+s5.bed(distant_tv(8), 0.0, 15.87, -40, xfade=1.0)                          # uzakta TV
+s5.bed(lamp_hum(4), 0.65, 15.87, -54)                                      # lamba yanınca vızıltı
+s5.bed(room_tone(6), 0.0, 15.87, -54)
+s5.env([(0, 0), (9.4, 0), (9.9, -10), (15.87, -10)])                       # kameraya dönüş: ortam kısılır (2.8 imzası)
+for k, t in enumerate([0.1, 0.42, 0.68, 0.88, 1.03, 1.15, 1.25, 1.33]):   # zaman geçişi: hızlanan saat
+	s5.put(tick(bool(k % 2)), t, -24 + k * 0.6, fade_in=0.0005)
+s5.put(load('klavye'), 0.0, -24, 2.0, 3.8, fade_in=0.3, fade_out=0.4)
+s5.put(switch_click(), 0.62, -16, fade_in=0.0005)
+s5.put(cloth_thump(), 9.27, -9, fade_in=0.0005)
+s5.put(door_close(), 9.78, -8, fade_in=0.0005, pan=0.35)
+s5.save('s5-sfx')
 print('ok')
