@@ -23,6 +23,8 @@ import { KelimeThumbnail } from "./Semantic/Thumbnail";
 import { AlarmScene3D, SCENE3D_DUR } from "./Three3D/AlarmScene";
 import { AlarmdanOnceReel, DURATION as ALARMDANONCE_DUR } from "./Wake/Reel";
 import { HookA as WakeA, HookB as WakeB, HookC as WakeC } from "./Wake/Hooks";
+import { HookA as PhantomA, HookB as PhantomB, HookC as PhantomC } from "./Phantom/Hooks";
+import { HayaletTitresimReel, DURATION as HAYALETTITRESIM_DUR } from "./Phantom/Reel";
 // KIT:IMPORTS (scripts/kit/new.py buraya ekler)
 import * as Bit from "./BitFlip/constants";
 import * as Meat from "./Meat/constants";
@@ -65,6 +67,10 @@ export const RemotionRoot: React.FC = () => {
       <Still id="AlarmKancaA" component={WakeA} width={1080} height={1920} />
       <Still id="AlarmKancaB" component={WakeB} width={1080} height={1920} />
       <Still id="AlarmKancaC" component={WakeC} width={1080} height={1920} />
+      <Still id="HayaletKancaA" component={PhantomA} width={1080} height={1920} />
+      <Still id="HayaletKancaB" component={PhantomB} width={1080} height={1920} />
+      <Still id="HayaletKancaC" component={PhantomC} width={1080} height={1920} />
+      <Composition id="HayaletTitresim" component={HayaletTitresimReel} durationInFrames={HAYALETTITRESIM_DUR} fps={30} width={1080} height={1920} />
       {/* KIT:COMPOSITIONS (scripts/kit/new.py buraya ekler) */}
       <Folder name="Elements">
         <Composition
