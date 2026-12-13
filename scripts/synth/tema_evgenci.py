@@ -193,6 +193,30 @@ def gercek():
 	save(x, 's2-gercek', -3)
 
 
+# ---------- Sahne 4: kariyer mesaisi (84 bpm, 17,03 sn) ----------
+def mesai():
+	"""Dış ses altında temanın kararlı hâli: naylon gitar arpej + piyano melodi, yaylılar yavaşça kabarır.
+	Annenin seslenişinde (8,0 sn) kesilir; geriye yalnız yankı kuyruğu kalır."""
+	s = Song(84)
+	s.program(0, 24, 95, 58, 45)  # naylon gitar arpej
+	s.program(1, 0, 80, 72, 55)   # piyano melodi
+	s.program(2, 48, 55, 64, 70)  # yaylılar
+	for b, ch in enumerate(CHORDS[:3]):
+		for k in range(8):
+			s.note(0, b * 4 + k * .5, .5, p(ch[ARP[k]]), 54 if k % 2 else 64)
+		for nt in ch[1:4]:
+			s.note(2, b * 4, 4, p(nt), 30 + 10 * b)
+	for beat, dur, nt in MELODY[:12]:
+		s.note(1, beat, dur, p(nt) - 12, 52 + int(beat * 1.2))
+	x = render(s, 's4-mesai')
+	x = master(x, 0.5)
+	x = fit(x, 17.03, fade_out=0.02)
+	# hafif başlar, kabarır; "Markete gider misin?" ile kesilir (yankı kuyruğu 0,35 sn)
+	x *= gain_curve(x.shape[1], [(0, 0.0), (0.4, 0.55), (6.5, 0.9), (7.95, 0.95), (8.0, 0.18), (8.35, 0.0)])
+	save(x, 's4-mesai', -3)
+
+
 hayal()
 gercek()
+mesai()
 print('ok', OUT)

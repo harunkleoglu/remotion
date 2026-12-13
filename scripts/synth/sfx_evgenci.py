@@ -108,6 +108,57 @@ def paper_slide() -> np.ndarray:
 	return (y / np.abs(y).max() * db(-1)).astype(np.float32)
 
 
+def mouse_click() -> np.ndarray:
+	"""Fare tıkı: iki çok kısa plastik vuruş (basma + bırakma)."""
+	n = int(0.09 * SR)
+	t = np.arange(n) / SR
+	y = np.zeros(n)
+	for t0, f in [(0, 3800), (0.055, 3200)]:
+		m = t >= t0
+		tt = t[m] - t0
+		y[m] += (np.sin(2 * np.pi * f * tt) * 0.5 + rng.standard_normal(m.sum()) * 0.5) * np.exp(-tt * 420)
+	y = np.vstack([y, y]).astype(np.float32)
+	return y / np.abs(y).max() * db(-1)
+
+
+def pen_scratch(seconds: float) -> np.ndarray:
+	"""Kalemin defterde gezinmesi: bant geçiren gürültü, harf vuruşlarıyla dalgalanır."""
+	n = int(seconds * SR)
+	t = np.arange(n) / SR
+	w = rng.standard_normal((2, n)).astype(np.float32)
+	w = Pedalboard([HighpassFilter(2500), LowpassFilter(9000)])(w, SR)
+	strokes = np.clip(np.sin(2 * np.pi * 5.3 * t) + 0.6 * np.sin(2 * np.pi * 2.1 * t + 1), 0, None) ** 1.5
+	gaps = (np.sin(2 * np.pi * 0.9 * t) > -0.6).astype(np.float32)  # kelime araları
+	y = w * strokes * gaps
+	return (y / (np.abs(y).max() + 1e-9) * db(-1)).astype(np.float32)
+
+
+def bag_rustle(seconds: float) -> np.ndarray:
+	"""Market poşeti hışırtısı: rastgele çıtırtı patlamaları + yumuşak sürtünme."""
+	n = int(seconds * SR)
+	y = rng.standard_normal((2, n)).astype(np.float32) * 0.15
+	for _ in range(int(seconds * 38)):
+		i = int(rng.uniform(0, n - 4000))
+		L = int(rng.uniform(300, 3500))
+		e = np.exp(-np.arange(L) / (L / 4))
+		y[:, i:i + L] += rng.standard_normal((2, L)).astype(np.float32) * e * rng.uniform(0.3, 1)
+	y = Pedalboard([HighpassFilter(1800), LowpassFilter(11000)])(y, SR)
+	t = np.arange(n) / SR
+	y *= np.clip(np.sin(np.pi * t / seconds), 0, 1) ** 0.6
+	return (y / np.abs(y).max() * db(-1)).astype(np.float32)
+
+
+def timer_click() -> np.ndarray:
+	"""Merdiven otomatiği: duvardaki rölenin kuru 'tık'ı, kısa koridor yankısı."""
+	n = int(0.35 * SR)
+	t = np.arange(n) / SR
+	y = (np.sin(2 * np.pi * 1400 * t) * 0.4 + rng.standard_normal(n) * 0.6) * np.exp(-t * 260)
+	y += np.sin(2 * np.pi * 90 * t) * np.exp(-t * 60) * 0.5  # röle gövdesi
+	y = np.vstack([y, y]).astype(np.float32)
+	y = Pedalboard([Reverb(room_size=0.55, wet_level=0.25, dry_level=1, damping=0.4)])(y, SR)
+	return y / np.abs(y).max() * db(-1)
+
+
 # ---------- Sahne 1: hayal (15 sn) ----------
 s1 = Stem(15.0)
 s1.put(load('mezuniyet-alkis'), 0.0, -15, 0, 3.8, fade_in=0.05, fade_out=1.4)
@@ -138,4 +189,21 @@ s3.put(load('bicak-surme'), 5.15, -11, 0.55, 1.4, fade_out=0.3)
 s3.put(load('cay-dokme'), 14.85, -7, 0, 1.75, fade_out=0.35, pan=0.25)
 s3.put(load('ekmek-tabak'), 17.66, -3, 0, 0.5)
 s3.save('s3-sfx')
+# ---------- Sahne 4: kariyer mesaisi, oda (17,03 sn) ----------
+s4 = Stem(17.03)
+s4.bed(load('oda-sabah'), 0.0, 14.63, -38)
+s4.bed(room_tone(6), 0.0, 14.63, -54)
+s4.env([(0, 0), (7.6, 0), (8.0, -6), (14.63, -6)])
+s4.put(load('klavye'), 0.0, -18, 0.3, 3.3, fade_in=0.4, fade_out=0.3)    # geniş: sırtı dönük yazıyor
+s4.put(load('klavye'), 3.35, -13, 0.6, 4.4, fade_out=0.2)                  # ekran yakın: beceriler yazılıyor
+s4.put(mouse_click(), 4.87, -11)                                           # "Başvur"
+s4.put(pen_scratch(0.95), 5.2, -22, fade_in=0.05, fade_out=0.15, pan=-0.2)  # defter notu
+s4.put(load('klavye'), 6.2, -21, 1.0, 2.4, fade_in=0.15, fade_out=0.35)    # yüz: yazmaya devam, anne seslenince durur
+# kapı önü: koridor sessizliği, poşet hışırtısı, otomatik söner
+hall = room_tone(3, warm=False)
+s4.put(hall, 14.63, -50, 0, 2.4, fade_in=0.02, fade_out=0.05)
+s4.put(bag_rustle(0.9), 14.66, -20, fade_in=0.01, fade_out=0.3)
+s4.put(bag_rustle(0.5), 15.7, -27, fade_in=0.05, fade_out=0.2, pan=0.15)
+s4.put(timer_click(), 16.5, -10)
+s4.save('s4-sfx')
 print('ok')
