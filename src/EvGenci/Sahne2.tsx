@@ -16,7 +16,7 @@ export const S2_LINES: Line[] = [
 	{who: 'anne', from: 0.08, to: 2.06, at: 1.5, text: 'Kalk artık, saat on bir oldu!'},
 	{who: 'kerem', from: 12.02, to: 14.87, at: 3.95, text: 'Anne, dün gece üçe kadar iş ilanlarına baktım.'},
 	{who: 'anne', from: 2.49, to: 3.22, at: 7.15, text: 'İş buldun mu?'},
-	{who: 'kerem', from: 15.5, to: 15.88, at: 8.2, text: 'Hayır.'},
+	{who: 'kerem', from: 15.25, to: 15.92, at: 8.2, text: 'Hayır.', gain: 2.5},
 	{who: 'anne', from: 3.6, to: 5.07, at: 8.85, text: 'O zaman niye üçe kadar oturdun?'},
 	{who: 'kerem', from: 16.19, to: 18.71, at: 12.1, text: 'Evet… Planımda ufak bir sapma oldu.', ds: true},
 ];

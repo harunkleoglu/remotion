@@ -35,7 +35,7 @@ export const KEREM_WORDS: Word[] = [
 	{w: "iş", start: 13.84, end: 13.92},
 	{w: "ilanlarına", start: 14.08, end: 14.48},
 	{w: "baktım.", start: 14.56, end: 14.87},
-	{w: "Hayır.", start: 15.547, end: 15.88},
+	{w: "Hayır.", start: 15.3, end: 15.88},
 	{w: "Evet…", start: 16.24, end: 16.89},
 	{w: "Planımda", start: 17.04, end: 17.6},
 	{w: "ufak", start: 17.68, end: 17.92},

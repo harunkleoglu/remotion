@@ -6,7 +6,7 @@ import {SANS} from '../Kit/Look';
 import {ANNE_WORDS, BABA_WORDS, KEREM_WORDS, Word} from './words';
 
 export type Who = 'kerem' | 'anne' | 'baba';
-export type Line = {who: Who; from: number; to: number; at: number; text: string; ds?: boolean};
+export type Line = {who: Who; from: number; to: number; at: number; text: string; ds?: boolean; gain?: number};
 
 const FILES: Record<Who, string> = {kerem: 'ev-genci-1/kerem.mp3', anne: 'ev-genci-1/anne.mp3', baba: 'ev-genci-1/baba.mp3'};
 const WORDS: Record<Who, Word[]> = {kerem: KEREM_WORDS, anne: ANNE_WORDS, baba: BABA_WORDS};
@@ -18,7 +18,7 @@ export const DialogAudio: React.FC<{lines: Line[]; volume?: number}> = ({lines, 
 	<>
 		{lines.map((l, i) => (
 			<Sequence key={i} from={Math.round(l.at * 30)} layout="none">
-				<Audio src={staticFile(FILES[l.who])} trimBefore={Math.max(0, Math.round(l.from * 30) - 1)} trimAfter={Math.round(l.to * 30) + 5} volume={volume} />
+				<Audio src={staticFile(FILES[l.who])} trimBefore={Math.max(0, Math.round(l.from * 30) - 1)} trimAfter={Math.round(l.to * 30) + 5} volume={volume * (l.gain ?? 1)} />
 			</Sequence>
 		))}
 	</>
