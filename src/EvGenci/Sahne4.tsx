@@ -230,7 +230,7 @@ const ShotScreen: React.FC = () => {
 		</g>
 	);
 	return (
-		<AbsoluteFill style={{background: '#0d1117', transform: `scale(${z})`}}>
+		<AbsoluteFill style={{background: '#0d1117', transform: `scale(${z * 0.82})`}}>
 			<Layer>
 				<rect x={40} y={300} width={1000} height={1300} rx={24} fill="#e9eff8" />
 				<rect x={40} y={300} width={1000} height={80} rx={24} fill="#3d6fb6" />

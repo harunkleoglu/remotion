@@ -121,7 +121,7 @@ Süreler senaryodaki aralıklara göre hesaplandı. Kesin zamanlar seslendirmeni
 
 > 6.3 notu: ✅ Yüzün düşme sebebi **gösterilmez**; merak Bölüm 2'ye taşınır.
 
-### Etkileşim kapanışı (öneri, 91–97 sn)
+### Etkileşim kapanışı (iptal: bölüm "Devam edecek..." ile biter)
 | # | Ses | Ekran |
 |---|---|---|
 | E.1 | Kerem (kameraya, sıcak): "Sen mezun olunca kaç yaşında ne yapacağını planlamıştın? Yorumlara yaz." | `Engage` yorum simgesi |
@@ -159,6 +159,6 @@ Süreler senaryodaki aralıklara göre hesaplandı. Kesin zamanlar seslendirmeni
 
 1. ✅ **Kerem'in yaşı:** 26 (S5'teki "26 yaşında kendi evime çıkmayı planlıyordum" repliği birebir oturuyor). Referans sayfaları: `docs/karakterler/evgenci/`.
 2. ✅ **Süre:** ~90 sn (dizi için kanal kuralına istisna, kullanıcı onayı).
-3. **Etkileşim kapanışı ve döngü:** "Devam edecek…" bir kapanış. Sonuna kapanış eklemek dizi hissini zayıflatabilir. **Öneri:** E.1–E.3'teki kısa kapanışı Kerem kameraya söylesin (karakterin içinden). Son kare kep sahnesine döner.
+3. ✅ **Etkileşim kapanışı:** Bu dizide yok (kullanıcı kararı). Bölüm "Devam edecek..." ile biter.
 4. ✅ **6.3'te yüzün düşme nedeni:** gösterilmez, Bölüm 2 için merak unsuru.
 5. **Sesler:** ✅ Kerem: Kaya · Anne: Gizem · Baba: Alparslan.
