@@ -2,6 +2,7 @@
 """Kanal kiti: tek komutla kalite kontrolü.
 
   npm run qc -- <Kompozisyon> [cikti.mp4] [--no-render]
+  3D (Three.js) için: GL=swangle npm run qc -- ...
 
 Adımlar: tip kontrolü → render → kare sayısı/süre → bozuk kare taraması → ses seviyesi →
 döngü (ilk kare = son kare) → güvenli alan (platform arayüzü altında kalan metin) → özet kare sayfası.
@@ -58,7 +59,7 @@ def main():
     # 2. Render
     if render:
         t0 = time.time()
-        r = sh(["npx", "remotion", "render", comp, video, f"--browser-executable={CHROME}", "--crf=18", "--log=error"])
+        r = sh(["npx", "remotion", "render", comp, video, f"--browser-executable={CHROME}", "--crf=18", "--log=error"] + ([f"--gl={os.environ['GL']}"] if os.environ.get("GL") else []))
         ok = r.returncode == 0 and os.path.exists(video)
         add("Render", PASS if ok else FAIL, f"{time.time() - t0:.0f} sn → {os.path.relpath(video, ROOT)}" if ok else (r.stdout + r.stderr).strip()[-600:])
         if not ok:

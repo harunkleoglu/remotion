@@ -23,7 +23,7 @@ export const useFontsReady = () => {
 	return ready;
 };
 
-const canvasTex = (w: number, h: number, draw: (c: CanvasRenderingContext2D) => void, srgb = true) => {
+export const canvasTex = (w: number, h: number, draw: (c: CanvasRenderingContext2D) => void, srgb = true) => {
 	const cv = document.createElement('canvas');
 	cv.width = w;
 	cv.height = h;
@@ -34,7 +34,7 @@ const canvasTex = (w: number, h: number, draw: (c: CanvasRenderingContext2D) => 
 	return t;
 };
 
-const rr = (c: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) => {
+export const rr = (c: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) => {
 	c.beginPath();
 	c.moveTo(x + r, y);
 	c.arcTo(x + w, y, x + w, y + h, r);
@@ -92,9 +92,19 @@ const lockTex = (time: string, date: string, note: string) =>
 		c.fill();
 	});
 
-export const Phone: React.FC<{position: V3; rotation?: V3; screen?: 'off' | 'lock'; lock?: {time: string; date: string; note: string}}> = ({position, rotation = [0, 0, 0], screen = 'off', lock}) => {
+export const Phone: React.FC<{
+	position: V3;
+	rotation?: V3;
+	screen?: 'off' | 'lock';
+	lock?: {time: string; date: string; note: string};
+	/** Ekran dokusu (verilirse screen/lock yok sayılır) ve parlaklığı 0–1 */
+	tex?: THREE.Texture | null;
+	glow?: number;
+	glowColor?: string;
+}> = ({position, rotation = [0, 0, 0], screen = 'off', lock, tex: given, glow = 1, glowColor = '#9fb4ff'}) => {
 	const body = useMemo(() => new RoundedBoxGeometry(PHONE.w, PHONE.d, PHONE.h, 6, 0.0035), []);
-	const tex = useMemo(() => (screen === 'lock' && lock ? lockTex(lock.time, lock.date, lock.note) : null), [screen, lock]);
+	const own = useMemo(() => (screen === 'lock' && lock ? lockTex(lock.time, lock.date, lock.note) : null), [screen, lock]);
+	const tex = given !== undefined ? given : own;
 	return (
 		<group position={position} rotation={rotation}>
 			<mesh geometry={body} castShadow receiveShadow>
@@ -103,8 +113,15 @@ export const Phone: React.FC<{position: V3; rotation?: V3; screen?: 'off' | 'loc
 			{/* ekran: üst yüz (+y) */}
 			<mesh position={[0, PHONE.d / 2 + 0.0002, 0]} rotation={[-Math.PI / 2, 0, 0]}>
 				<planeGeometry args={[PHONE.w - 0.004, PHONE.h - 0.004]} />
-				{tex ? <meshBasicMaterial map={tex} toneMapped={false} /> : <meshStandardMaterial color="#030306" roughness={0.08} metalness={0.2} />}
+				<meshStandardMaterial color="#030306" roughness={0.08} metalness={0.2} />
 			</mesh>
+			{tex && glow > 0.001 ? (
+				<mesh position={[0, PHONE.d / 2 + 0.0004, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+					<planeGeometry args={[PHONE.w - 0.004, PHONE.h - 0.004]} />
+					<meshBasicMaterial map={tex} transparent opacity={glow} toneMapped={false} />
+				</mesh>
+			) : null}
+			{tex && glow > 0.001 ? <pointLight position={[0, 0.06, 0]} color={glowColor} intensity={0.12 * glow} distance={1.2} decay={2} /> : null}
 		</group>
 	);
 };
@@ -195,22 +212,22 @@ export const Thigh: React.FC = () => {
 const ghostTex = () =>
 	canvasTex(256, 512, (c) => {
 		c.clearRect(0, 0, 256, 512);
-		c.shadowColor = 'rgba(120,250,255,1)';
+		c.shadowColor = 'rgba(255,255,255,1)';
 		for (const [blur, a, lw] of [
 			[40, 0.5, 16],
 			[18, 0.8, 8],
 			[0, 1, 4],
 		] as [number, number, number][]) {
 			c.shadowBlur = blur;
-			c.strokeStyle = `rgba(150,250,255,${a})`;
+			c.strokeStyle = `rgba(255,255,255,${a})`;
 			c.lineWidth = lw;
 			rr(c, 48, 48, 160, 416, 26);
 			c.stroke();
 		}
 		c.shadowBlur = 0;
 		const g = c.createRadialGradient(128, 256, 0, 128, 256, 230);
-		g.addColorStop(0, 'rgba(120,240,255,0.28)');
-		g.addColorStop(1, 'rgba(120,240,255,0)');
+		g.addColorStop(0, 'rgba(255,255,255,0.3)');
+		g.addColorStop(1, 'rgba(255,255,255,0)');
 		c.fillStyle = g;
 		rr(c, 48, 48, 160, 416, 26);
 		c.fill();
@@ -218,36 +235,63 @@ const ghostTex = () =>
 const ringTex = () =>
 	canvasTex(512, 512, (c) => {
 		const g = c.createRadialGradient(256, 256, 200, 256, 256, 256);
-		g.addColorStop(0, 'rgba(120,240,255,0)');
-		g.addColorStop(0.55, 'rgba(140,245,255,0.9)');
-		g.addColorStop(1, 'rgba(120,240,255,0)');
+		g.addColorStop(0, 'rgba(255,255,255,0)');
+		g.addColorStop(0.55, 'rgba(255,255,255,0.9)');
+		g.addColorStop(1, 'rgba(255,255,255,0)');
 		c.fillStyle = g;
 		c.fillRect(0, 0, 512, 512);
 	});
+let GT: THREE.Texture | null = null;
+let RT: THREE.Texture | null = null;
+export const ghostTexture = () => (GT ??= ghostTex());
+export const ringTexture = () => (RT ??= ringTex());
 
-/** Uyluğun üst yüzüne yapışık hayalet telefon + yayılan halkalar. strength 0–1, rings: [yarıçap, opaklık][] */
-export const Ghost: React.FC<{strength: number; rings?: [number, number][]}> = ({strength, rings = []}) => {
-	const gt = useMemo(ghostTex, []);
-	const rt = useMemo(ringTex, []);
-	// cep: uyluğun üstü, kalçaya yakın (−x)
-	const top = THIGH.pos[1] + THIGH.r * 0.82 + 0.004;
-	const add = {transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false} as const;
-	return (
-		<group position={[THIGH.pos[0] - 0.06, top, THIGH.pos[2] + 0.012]} rotation={[-Math.PI / 2 + 0.25, 0, 0.35]}>
-			<mesh renderOrder={5}>
-				<planeGeometry args={[0.1, 0.2]} />
-				<meshBasicMaterial map={gt} opacity={strength} {...add} />
-			</mesh>
-			{rings.map(([r, o], i) => (
-				<mesh key={i} renderOrder={6}>
-					<planeGeometry args={[r * 2, r * 2]} />
-					<meshBasicMaterial map={rt} opacity={o * strength} {...add} />
-				</mesh>
-			))}
-			<pointLight position={[0, 0, 0.05]} color={GHOST} intensity={0.05 * strength} distance={0.6} decay={2} />
-		</group>
-	);
+export type Pulse = {t: number; s?: number};
+/** Bir titreşim anından yayılan halka(lar): [yarıçap, opaklık][] */
+export const ringsAt = (t: number, pulses: Pulse[], speed = 0.13, life = 1.4): [number, number][] => {
+	const out: [number, number][] = [];
+	for (const p of pulses) {
+		const a = t - p.t;
+		if (a < 0 || a > life) continue;
+		const s = p.s ?? 1;
+		for (const lag of [0, 0.22]) {
+			const b = a - lag;
+			if (b < 0) continue;
+			out.push([0.04 + b * speed * (0.6 + 0.4 * s), Math.pow(1 - b / life, 1.6) * s * (lag ? 0.5 : 1)]);
+		}
+	}
+	return out;
 };
+export const flashAt = (t: number, pulses: Pulse[]) => pulses.reduce((m, p) => (t >= p.t ? Math.max(m, Math.exp(-(t - p.t) * 4) * (p.s ?? 1)) : m), 0);
+
+/** Uyluğun üst yüzü: yerel düzlem (x: uyluk boyunca, y: enine). Cep, x ≈ −0.06. */
+export const THIGH_TOP: {pos: V3; rot: V3} = {pos: [THIGH.pos[0], THIGH.pos[1] + THIGH.r * 0.82 + 0.004, THIGH.pos[2] + 0.012], rot: [-Math.PI / 2 + 0.25, 0, 0]};
+
+const ADD = {transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false} as const;
+export const SurfaceRing: React.FC<{x: number; y: number; r: number; o: number; color?: string}> = ({x, y, r, o, color = GHOST}) => (
+	<mesh position={[x, y, 0]} renderOrder={6}>
+		<planeGeometry args={[r * 2, r * 2]} />
+		<meshBasicMaterial map={ringTexture()} color={color} opacity={o} {...ADD} />
+	</mesh>
+);
+
+/** Uyluğun üstündeki hayalet telefon + halkalar. strength 0–1; color: camgöbeği → kehribar */
+export const Ghost: React.FC<{strength: number; rings?: [number, number][]; color?: string; light?: boolean}> = ({strength, rings = [], color = GHOST, light = true}) => (
+	<group position={THIGH_TOP.pos} rotation={THIGH_TOP.rot}>
+		<group position={[-0.06, 0, 0]} rotation={[0, 0, 0.35]}>
+			{strength > 0.001 ? (
+				<mesh renderOrder={5}>
+					<planeGeometry args={[0.1, 0.2]} />
+					<meshBasicMaterial map={ghostTexture()} color={color} opacity={Math.min(1, strength)} {...ADD} />
+				</mesh>
+			) : null}
+			{rings.map(([r, o], i) => (
+				<SurfaceRing key={i} x={0} y={0} r={r} o={o * Math.min(1, Math.max(strength, 0.6))} color={color} />
+			))}
+			{light ? <pointLight position={[0, 0, 0.05]} color={color} intensity={0.05 * strength} distance={0.6} decay={2} /> : null}
+		</group>
+	</group>
+);
 
 // ---------- oda ----------
 const woodTex = () =>
