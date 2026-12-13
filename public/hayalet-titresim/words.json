@@ -1,0 +1,662 @@
+[
+{
+"text": "[softly]",
+"type": "word",
+"start": 0.0,
+"end": 0.133
+},
+{
+"text": "Telefonun",
+"type": "word",
+"start": 0.16,
+"end": 0.64
+},
+{
+"text": "titremedi.",
+"type": "word",
+"start": 0.72,
+"end": 1.6
+},
+{
+"text": "Titreyen",
+"type": "word",
+"start": 1.84,
+"end": 2.32
+},
+{
+"text": "beynindi.",
+"type": "word",
+"start": 2.4,
+"end": 3.28
+},
+{
+"text": "Gece",
+"type": "word",
+"start": 3.6,
+"end": 3.84
+},
+{
+"text": "yarısı.",
+"type": "word",
+"start": 3.92,
+"end": 4.52
+},
+{
+"text": "Ondan",
+"type": "word",
+"start": 4.72,
+"end": 5.04
+},
+{
+"text": "bir",
+"type": "word",
+"start": 5.08,
+"end": 5.12
+},
+{
+"text": "cevap",
+"type": "word",
+"start": 5.2,
+"end": 5.44
+},
+{
+"text": "bekliyorsun.",
+"type": "word",
+"start": 5.52,
+"end": 6.4
+},
+{
+"text": "Bakmamak",
+"type": "word",
+"start": 6.44,
+"end": 6.88
+},
+{
+"text": "için",
+"type": "word",
+"start": 6.96,
+"end": 7.2
+},
+{
+"text": "telefonu",
+"type": "word",
+"start": 7.28,
+"end": 7.68
+},
+{
+"text": "masaya",
+"type": "word",
+"start": 7.8,
+"end": 8.08
+},
+{
+"text": "bıraktın.",
+"type": "word",
+"start": 8.107,
+"end": 8.88
+},
+{
+"text": "Ve",
+"type": "word",
+"start": 8.96,
+"end": 9.04
+},
+{
+"text": "cebinde…",
+"type": "word",
+"start": 9.12,
+"end": 9.88
+},
+{
+"text": "bir",
+"type": "word",
+"start": 10.08,
+"end": 10.24
+},
+{
+"text": "titreşim.",
+"type": "word",
+"start": 10.4,
+"end": 10.88
+},
+{
+"text": "Cebin",
+"type": "word",
+"start": 11.28,
+"end": 11.6
+},
+{
+"text": "boş.",
+"type": "word",
+"start": 11.68,
+"end": 12.0
+},
+{
+"text": "[curious]",
+"type": "word",
+"start": 12.4,
+"end": 12.46
+},
+{
+"text": "Yalnız",
+"type": "word",
+"start": 12.48,
+"end": 12.8
+},
+{
+"text": "değilsin.",
+"type": "word",
+"start": 12.88,
+"end": 13.6
+},
+{
+"text": "Bir",
+"type": "word",
+"start": 13.627,
+"end": 13.68
+},
+{
+"text": "hastanede",
+"type": "word",
+"start": 13.76,
+"end": 14.32
+},
+{
+"text": "sağlık",
+"type": "word",
+"start": 14.4,
+"end": 14.64
+},
+{
+"text": "çalışanlarının",
+"type": "word",
+"start": 14.72,
+"end": 15.52
+},
+{
+"text": "üçte",
+"type": "word",
+"start": 15.6,
+"end": 15.92
+},
+{
+"text": "ikisi",
+"type": "word",
+"start": 16.0,
+"end": 16.32
+},
+{
+"text": "bunu",
+"type": "word",
+"start": 16.36,
+"end": 16.56
+},
+{
+"text": "yaşadığını",
+"type": "word",
+"start": 16.6,
+"end": 17.04
+},
+{
+"text": "söylemiş.",
+"type": "word",
+"start": 17.12,
+"end": 17.76
+},
+{
+"text": "Çoğunda",
+"type": "word",
+"start": 17.92,
+"end": 18.32
+},
+{
+"text": "da",
+"type": "word",
+"start": 18.4,
+"end": 18.48
+},
+{
+"text": "telefonu",
+"type": "word",
+"start": 18.56,
+"end": 18.96
+},
+{
+"text": "taşımaya",
+"type": "word",
+"start": 19.04,
+"end": 19.44
+},
+{
+"text": "başladıktan",
+"type": "word",
+"start": 19.48,
+"end": 20.08
+},
+{
+"text": "aylar",
+"type": "word",
+"start": 20.24,
+"end": 20.64
+},
+{
+"text": "sonra",
+"type": "word",
+"start": 20.72,
+"end": 20.96
+},
+{
+"text": "başlamış.",
+"type": "word",
+"start": 21.04,
+"end": 21.6
+},
+{
+"text": "Yani",
+"type": "word",
+"start": 21.92,
+"end": 22.24
+},
+{
+"text": "bu",
+"type": "word",
+"start": 22.32,
+"end": 22.4
+},
+{
+"text": "hayaleti…",
+"type": "word",
+"start": 22.48,
+"end": 23.32
+},
+{
+"text": "sen",
+"type": "word",
+"start": 23.52,
+"end": 23.68
+},
+{
+"text": "yetiştirdin.",
+"type": "word",
+"start": 23.76,
+"end": 24.6
+},
+{
+"text": "[serious]",
+"type": "word",
+"start": 24.8,
+"end": 24.86
+},
+{
+"text": "Bir",
+"type": "word",
+"start": 24.88,
+"end": 24.96
+},
+{
+"text": "açıklamaya",
+"type": "word",
+"start": 25.0,
+"end": 25.52
+},
+{
+"text": "göre",
+"type": "word",
+"start": 25.6,
+"end": 25.84
+},
+{
+"text": "beynin,",
+"type": "word",
+"start": 25.92,
+"end": 26.44
+},
+{
+"text": "cebindeki",
+"type": "word",
+"start": 26.56,
+"end": 27.04
+},
+{
+"text": "her",
+"type": "word",
+"start": 27.2,
+"end": 27.36
+},
+{
+"text": "kıpırtıyı",
+"type": "word",
+"start": 27.44,
+"end": 27.96
+},
+{
+"text": "dinlemeyi",
+"type": "word",
+"start": 28.0,
+"end": 28.48
+},
+{
+"text": "öğreniyor.",
+"type": "word",
+"start": 28.56,
+"end": 29.12
+},
+{
+"text": "Bir",
+"type": "word",
+"start": 29.28,
+"end": 29.36
+},
+{
+"text": "mesajı",
+"type": "word",
+"start": 29.48,
+"end": 29.76
+},
+{
+"text": "kaçırmaktansa,",
+"type": "word",
+"start": 29.84,
+"end": 30.84
+},
+{
+"text": "yanlış",
+"type": "word",
+"start": 30.96,
+"end": 31.28
+},
+{
+"text": "alarm",
+"type": "word",
+"start": 31.44,
+"end": 31.6
+},
+{
+"text": "vermeyi",
+"type": "word",
+"start": 31.68,
+"end": 32.0
+},
+{
+"text": "seçiyor.",
+"type": "word",
+"start": 32.08,
+"end": 32.56
+},
+{
+"text": "Sanki",
+"type": "word",
+"start": 32.72,
+"end": 33.04
+},
+{
+"text": "beklediğin",
+"type": "word",
+"start": 33.16,
+"end": 33.6
+},
+{
+"text": "şey",
+"type": "word",
+"start": 33.68,
+"end": 33.84
+},
+{
+"text": "ne",
+"type": "word",
+"start": 33.92,
+"end": 34.0
+},
+{
+"text": "kadar",
+"type": "word",
+"start": 34.08,
+"end": 34.32
+},
+{
+"text": "önemliyse,",
+"type": "word",
+"start": 34.4,
+"end": 35.08
+},
+{
+"text": "o",
+"type": "word",
+"start": 35.2,
+"end": 35.28
+},
+{
+"text": "kadar",
+"type": "word",
+"start": 35.36,
+"end": 35.6
+},
+{
+"text": "dikkatli",
+"type": "word",
+"start": 35.68,
+"end": 36.16
+},
+{
+"text": "dinliyor.",
+"type": "word",
+"start": 36.28,
+"end": 36.76
+},
+{
+"text": "[warmly]",
+"type": "word",
+"start": 36.96,
+"end": 37.024
+},
+{
+"text": "O",
+"type": "word",
+"start": 37.04,
+"end": 37.08
+},
+{
+"text": "gece",
+"type": "word",
+"start": 37.12,
+"end": 37.44
+},
+{
+"text": "telefon",
+"type": "word",
+"start": 37.6,
+"end": 38.0
+},
+{
+"text": "sonunda",
+"type": "word",
+"start": 38.16,
+"end": 38.56
+},
+{
+"text": "gerçekten",
+"type": "word",
+"start": 38.72,
+"end": 39.36
+},
+{
+"text": "titriyor.",
+"type": "word",
+"start": 39.44,
+"end": 40.16
+},
+{
+"text": "Beynin",
+"type": "word",
+"start": 40.2,
+"end": 40.48
+},
+{
+"text": "bozuk",
+"type": "word",
+"start": 40.56,
+"end": 40.8
+},
+{
+"text": "değil.",
+"type": "word",
+"start": 40.88,
+"end": 41.36
+},
+{
+"text": "Sadece",
+"type": "word",
+"start": 41.44,
+"end": 41.92
+},
+{
+"text": "seninle",
+"type": "word",
+"start": 42.08,
+"end": 42.48
+},
+{
+"text": "birlikte",
+"type": "word",
+"start": 42.56,
+"end": 42.88
+},
+{
+"text": "bekliyor.",
+"type": "word",
+"start": 43.0,
+"end": 43.76
+},
+{
+"text": "Sen",
+"type": "word",
+"start": 43.84,
+"end": 44.08
+},
+{
+"text": "en",
+"type": "word",
+"start": 44.16,
+"end": 44.24
+},
+{
+"text": "son",
+"type": "word",
+"start": 44.32,
+"end": 44.48
+},
+{
+"text": "kimden",
+"type": "word",
+"start": 44.56,
+"end": 44.88
+},
+{
+"text": "bir",
+"type": "word",
+"start": 44.96,
+"end": 45.04
+},
+{
+"text": "mesaj",
+"type": "word",
+"start": 45.12,
+"end": 45.36
+},
+{
+"text": "beklerken",
+"type": "word",
+"start": 45.44,
+"end": 45.92
+},
+{
+"text": "hissettin?",
+"type": "word",
+"start": 46.027,
+"end": 46.64
+},
+{
+"text": "Yorumlara",
+"type": "word",
+"start": 46.68,
+"end": 47.12
+},
+{
+"text": "yaz.",
+"type": "word",
+"start": 47.16,
+"end": 47.68
+},
+{
+"text": "Sende",
+"type": "word",
+"start": 47.72,
+"end": 48.0
+},
+{
+"text": "de",
+"type": "word",
+"start": 48.04,
+"end": 48.08
+},
+{
+"text": "oluyorsa",
+"type": "word",
+"start": 48.16,
+"end": 48.56
+},
+{
+"text": "bir",
+"type": "word",
+"start": 48.72,
+"end": 48.8
+},
+{
+"text": "beğeni",
+"type": "word",
+"start": 48.88,
+"end": 49.12
+},
+{
+"text": "bırak.",
+"type": "word",
+"start": 49.2,
+"end": 49.68
+},
+{
+"text": "Böyle",
+"type": "word",
+"start": 49.787,
+"end": 50.0
+},
+{
+"text": "küçük",
+"type": "word",
+"start": 50.04,
+"end": 50.24
+},
+{
+"text": "sırlar",
+"type": "word",
+"start": 50.32,
+"end": 50.56
+},
+{
+"text": "için",
+"type": "word",
+"start": 50.64,
+"end": 50.88
+},
+{
+"text": "takip",
+"type": "word",
+"start": 50.96,
+"end": 51.28
+},
+{
+"text": "et.",
+"type": "word",
+"start": 51.4,
+"end": 51.76
+}
+]
