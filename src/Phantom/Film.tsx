@@ -8,6 +8,7 @@ import {HookLines} from '../Semantic/Hooks';
 import {SANS} from '../Kit/Look';
 import {SmallLabel} from '../Wake/Shots';
 import {T, VO_END} from './timing';
+import {Body, headAt} from './Body';
 import {CameraRig, canvasTex, flashAt, Ghost, GHOST, ghostTexture, Phone, PHONE, Pulse, ringsAt, ringTexture, Room, rr, SurfaceRing, TABLE, Thigh, THIGH_TOP, useFontsReady, V3} from './World3D';
 
 export const END = Math.round((VO_END + 0.98) * 30) / 30;
@@ -16,13 +17,29 @@ const clampI = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const ramp = (t: number, a: number, b: number) => interpolate(t, [a, b], [0, 1], {...clampI, easing: ease});
 const win = (t: number, a: number, b: number, f = 0.3) => Math.min(ramp(t, a, a + f), 1 - ramp(t, b - f, b));
 const lerp3 = (a: V3, b: V3, k: number): V3 => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
+const sc3 = (a: V3, k: number): V3 => [a[0] * k, a[1] * k, a[2] * k];
 const add3 = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 
 // ---------- dünyadaki sabit noktalar ----------
-const PHONE_TABLE: V3 = [0.45, TABLE.y + PHONE.d / 2, -0.12];
-const PHONE_TABLE_ROT: V3 = [0, 0.5, 0];
-const PHONE_HAND: V3 = [0.4, 0.72, 0.05];
-const PHONE_HAND_ROT: V3 = [0.95, 0.15, 0];
+// telefon: yerel +y ekran, yerel −z ekranın üstü
+const qOf = (n: V3, up: V3) => {
+	const y = new THREE.Vector3(...n).normalize();
+	const top = new THREE.Vector3(...up);
+	top.sub(y.clone().multiplyScalar(top.dot(y))).normalize();
+	const z = top.clone().negate();
+	const x = new THREE.Vector3().crossVectors(y, z);
+	return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z));
+};
+const PHONE_TABLE: V3 = [0.13, TABLE.y + PHONE.d / 2, -0.21];
+const Q_TABLE = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, -1.25, 0));
+const LEAN_READ = 0.12;
+const EYE = headAt(LEAN_READ);
+const PHONE_HAND: V3 = [-0.09, 1.0, -0.47];
+const HAND_N: V3 = (() => {
+	const d = new THREE.Vector3(...EYE).sub(new THREE.Vector3(...PHONE_HAND)).normalize();
+	return [d.x, d.y, d.z];
+})();
+const Q_READ = qOf(HAND_N, [1, 0.3, 0]);
 // cep (dünya koordinatı, yaklaşık)
 const POCKET: V3 = (() => {
 	const o = new THREE.Object3D();
@@ -38,18 +55,17 @@ const SKY: V3 = [0, 10, 0]; // takımyıldız sahnesi (odadan uzakta, karanlıkt
 type Key = [number, V3, V3];
 const A_POS: V3 = [0.78, 0.66, 0.2];
 const A_LOOK: V3 = [0.18, 0.6, -0.38];
-const handNormal: V3 = [0, Math.cos(0.95), Math.sin(0.95)];
 const SHOTS: [number, Key[]][] = [
 	// kanca: taslak A, çok ağır itme
 	[0, [[0, A_POS, A_LOOK], [T.gece, [0.72, 0.645, 0.14], [0.16, 0.6, -0.4]]]],
 	// "Gece yarısı. Ondan bir cevap bekliyorsun.": elde mesaj ekranı
-	[T.gece - 0.06, [[T.gece, add3(PHONE_HAND, [0.012, handNormal[1] * 0.26, handNormal[2] * 0.26]), PHONE_HAND], [T.masa, add3(PHONE_HAND, [0.006, handNormal[1] * 0.215, handNormal[2] * 0.215]), PHONE_HAND]]],
+	[T.gece - 0.06, [[T.gece, add3(PHONE_HAND, sc3(HAND_N, 0.27)), PHONE_HAND], [T.masa, add3(PHONE_HAND, sc3(HAND_N, 0.23)), PHONE_HAND]]],
 	// "Bakmamak için telefonu masaya bıraktın.": alçak açı, telefon iner
-	[T.masa - 0.06, [[T.masa, [0.66, 0.6, 0.26], [0.44, 0.55, -0.08]], [T.bzz, [0.62, 0.56, 0.2], [0.44, 0.49, -0.12]]]],
+	[T.masa - 0.06, [[T.masa, [0.12, 1.06, 1.2], [0.02, 0.82, -0.4]], [T.bzz, [0.16, 0.92, 1.05], [0.02, 0.66, -0.36]]]],
 	// "Ve cebinde… bir titreşim.": cep yakın
 	[T.bzz - 0.06, [[T.bzz, add3(POCKET, [0.14, 0.34, 0.25]), POCKET], [T.bos, add3(POCKET, [0.09, 0.24, 0.17]), POCKET]]],
 	// "Cebin boş.": geniş; sehpada karanlık telefon
-	[T.bos - 0.06, [[T.bos, [1.25, 1.02, 0.92], [0.25, 0.5, -0.35]], [T.yalniz, [1.4, 1.1, 1.06], [0.25, 0.5, -0.35]]]],
+	[T.bos - 0.06, [[T.bos, [1.2, 1.05, 0.95], [0.0, 0.7, -0.5]], [T.yalniz, [1.35, 1.12, 1.1], [0.0, 0.7, -0.5]]]],
 	// "Yalnız değilsin… üçte ikisi": karanlıkta asılı hayaletler
 	[T.yalniz, [[T.yalniz, add3(SKY, [0.04, 0.02, 2.25]), add3(SKY, [0, 0, -0.6])], [T.ogrendin, add3(SKY, [-0.05, -0.02, 1.75]), add3(SKY, [0, 0, -0.6])]]],
 	// "…aylar sonra başlamış": üstten cep, hızlandırılmış zaman
@@ -59,17 +75,17 @@ const SHOTS: [number, Key[]][] = [
 	// "her kıpırtıyı dinlemeyi öğreniyor": uyluk boyunca yan bakış
 	[T.aciklama - 0.06, [[T.aciklama, [0.55, 0.8, -0.14], [0.0, 0.62, -0.5]], [T.kacirma, [0.46, 0.76, -0.18], [-0.02, 0.62, -0.5]]]],
 	// "Bir mesajı kaçırmaktansa": sehpadaki telefon, cevapsız arama hayali
-	[T.kacirma - 0.06, [[T.kacirma, add3(PHONE_TABLE, [0.1, 0.22, 0.17]), PHONE_TABLE], [30.96, add3(PHONE_TABLE, [0.07, 0.17, 0.13]), PHONE_TABLE]]],
+	[T.kacirma - 0.06, [[T.kacirma, add3(PHONE_TABLE, [-0.15, 0.26, 0.12]), PHONE_TABLE], [30.96, add3(PHONE_TABLE, [-0.11, 0.2, 0.09]), PHONE_TABLE]]],
 	// "yanlış alarm vermeyi seçiyor": cebe hızlı kesme, büyük halka
 	[30.9, [[30.9, add3(POCKET, [0.22, 0.2, 0.32]), POCKET], [T.bekle, add3(POCKET, [0.27, 0.24, 0.4]), POCKET]]],
 	// "Sanki beklediğin şey…": telefon ve bacak aynı karede, ağır itme
 	[T.bekle - 0.06, [[T.bekle, [0.78, 1.0, 0.5], [0.3, 0.44, -0.26]], [T.donus, [0.7, 0.92, 0.4], [0.31, 0.45, -0.26]]]],
 	// "O gece telefon sonunda gerçekten titriyor.": sehpada telefon
-	[T.donus - 0.06, [[T.donus, add3(PHONE_TABLE, [0.2, 0.1, 0.24]), PHONE_TABLE], [T.gulumse, add3(PHONE_TABLE, [0.14, 0.12, 0.18]), PHONE_TABLE]]],
+	[T.donus - 0.06, [[T.donus, add3(PHONE_TABLE, [-0.1, 0.34, 0.07]), PHONE_TABLE], [T.gulumse, add3(PHONE_TABLE, [-0.14, 0.4, 0.1]), add3(PHONE_TABLE, [-0.03, 0.06, -0.02])]]],
 	// "Beynin bozuk değil…": geniş, sıcak
-	[T.gulumse - 0.06, [[T.gulumse, [1.15, 0.98, 0.84], [0.22, 0.52, -0.35]], [T.yorum, [1.32, 1.06, 1.0], [0.22, 0.52, -0.35]]]],
+	[T.gulumse - 0.06, [[T.gulumse, [0.95, 1.05, 0.75], [-0.08, 0.82, -0.45]], [T.yorum, [1.1, 1.1, 0.9], [-0.05, 0.78, -0.45]]]],
 	// etkileşim + döngü: taslak A'ya geri; son kare = ilk kare
-	[T.yorum - 0.06, [[T.yorum, [0.9, 0.7, 0.32], [0.2, 0.6, -0.36]], [END - 0.6, A_POS, A_LOOK]]],
+	[T.yorum - 0.06, [[T.yorum, [1.1, 1.1, 0.9], [-0.05, 0.78, -0.45]], [46.4, [1.05, 0.95, 0.8], [0.0, 0.66, -0.42]], [END - 0.6, A_POS, A_LOOK]]],
 ];
 const camAt = (t: number): [V3, V3] => {
 	let shot = SHOTS[0][1];
@@ -134,31 +150,76 @@ const ghostState = (t: number): {strength: number; pulses: Pulse[]; color: strin
 };
 
 // ---------- telefonun hikâyesi ----------
-type PhoneState = {pos: V3; rot: V3; screen: 'chat' | 'notif' | 'missed' | null; glow: number};
+type PhoneState = {pos: V3; q: THREE.Quaternion; screen: 'chat' | 'notif' | 'missed' | null; glow: number; onTable: number};
+const move = (k: number, from: [V3, THREE.Quaternion], to: [V3, THREE.Quaternion]): [V3, THREE.Quaternion] => {
+	const pos = lerp3(from[0], to[0], k);
+	pos[1] += Math.sin(k * Math.PI) * 0.05;
+	return [pos, from[1].clone().slerp(to[1], k)];
+};
+const READ: [V3, THREE.Quaternion] = [PHONE_HAND, Q_READ];
+const DESK: [V3, THREE.Quaternion] = [PHONE_TABLE, Q_TABLE];
+const PUT = [6.75, 7.95] as const; // elden masaya
+const LIFT = [40.35, 41.25] as const; // masadan ele
+const DOWN = [44.1, 45.2] as const; // ve geri
 const phoneState = (t: number): PhoneState => {
-	if (t >= T.gece && t < T.masa + 0.2) return {pos: PHONE_HAND, rot: PHONE_HAND_ROT, screen: 'chat', glow: 1};
-	if (t >= T.masa && t < T.bzz) {
-		const k = ramp(t, T.masa + 0.25, 7.95);
-		const pos = lerp3(PHONE_HAND, PHONE_TABLE, k);
-		pos[1] += Math.sin(k * Math.PI) * 0.04;
-		return {pos, rot: lerp3(PHONE_HAND_ROT, PHONE_TABLE_ROT, k), screen: 'chat', glow: 1 - ramp(t, 8.35, 8.75)};
+	if (t >= T.gece && t < PUT[0]) return {pos: PHONE_HAND, q: Q_READ, screen: 'chat', glow: 1, onTable: 0};
+	if (t >= PUT[0] && t < T.bzz) {
+		const k = ramp(t, PUT[0], PUT[1]);
+		const [pos, q] = move(k, READ, DESK);
+		return {pos, q, screen: 'chat', glow: 1 - ramp(t, 8.35, 8.75), onTable: k};
 	}
 	if (t >= T.kacirma && t < 30.9) {
 		const flick = 0.55 + 0.45 * Math.sin(t * 11) * Math.sin(t * 3.7);
-		return {pos: PHONE_TABLE, rot: PHONE_TABLE_ROT, screen: 'missed', glow: win(t, 29.5, 30.8, 0.25) * 0.5 * flick};
+		return {pos: PHONE_TABLE, q: Q_TABLE, screen: 'missed', glow: win(t, 29.5, 30.8, 0.25) * 0.5 * flick, onTable: 1};
 	}
-	if (t >= T.donus && t < T.yorum) {
+	if (t >= T.donus && t < LIFT[0]) {
 		const buzz = win(t, 37.62, 38.35, 0.04) + win(t, 38.75, 39.5, 0.04);
 		const f = Math.floor(t * 30);
 		const j = buzz > 0 ? buzz : 0;
-		return {
-			pos: add3(PHONE_TABLE, [(random(`px${f}`) - 0.5) * 0.004 * j, 0, (random(`pz${f}`) - 0.5) * 0.004 * j]),
-			rot: add3(PHONE_TABLE_ROT, [0, (random(`pr${f}`) - 0.5) * 0.05 * j, 0]),
-			screen: 'notif',
-			glow: ramp(t, 37.5, 37.75),
-		};
+		const q = Q_TABLE.clone().multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, (random(`pr${f}`) - 0.5) * 0.05 * j, 0)));
+		return {pos: add3(PHONE_TABLE, [(random(`px${f}`) - 0.5) * 0.004 * j, 0, (random(`pz${f}`) - 0.5) * 0.004 * j]), q, screen: 'notif', glow: ramp(t, 37.5, 37.75), onTable: 1};
 	}
-	return {pos: PHONE_TABLE, rot: PHONE_TABLE_ROT, screen: null, glow: 0};
+	if (t >= LIFT[0] && t < DOWN[0]) {
+		const k = ramp(t, LIFT[0], LIFT[1]);
+		const [pos, q] = move(k, DESK, READ);
+		return {pos, q, screen: 'notif', glow: 1, onTable: 1 - k};
+	}
+	if (t >= DOWN[0] && t < 46) {
+		const k = ramp(t, DOWN[0], DOWN[1]);
+		const [pos, q] = move(k, READ, DESK);
+		return {pos, q, screen: 'notif', glow: 1 - ramp(t, 45.3, 45.9), onTable: k};
+	}
+	return {pos: PHONE_TABLE, q: Q_TABLE, screen: null, glow: 0, onTable: 1};
+};
+
+// ---------- kişinin hikâyesi (beden) ----------
+const keys = (t: number, k: [number, number][]) =>
+	interpolate(
+		t,
+		k.map((x) => x[0]),
+		k.map((x) => x[1]),
+		{...clampI, easing: ease},
+	);
+const LEAN: [number, number][] = [
+	[0, 0.2], [T.gece - 0.01, 0.2], [T.gece, LEAN_READ], [PUT[0], LEAN_READ], [7.6, -0.55], [8.0, -0.55], [9.0, 0.2],
+	[10.5, 0.2], [10.9, 0.06], [11.9, 0.06], [12.4, 0.2],
+	[39.5, 0.2], [40.3, -0.55], [40.4, -0.55], [LIFT[1], LEAN_READ], [DOWN[0], LEAN_READ], [44.9, -0.55], [45.3, -0.55], [46.3, 0.2], [END, 0.2],
+];
+const HOLD: [number, number][] = [[0, 0], [T.gece - 0.01, 0], [T.gece, 1], [PUT[1], 1], [8.7, 0], [39.6, 0], [LIFT[0], 1], [DOWN[1], 1], [46.1, 0], [END, 0]];
+const PAT: [number, number][] = [[0, 0], [10.5, 0], [10.95, 1], [11.95, 1], [12.45, 0], [END, 0]];
+const R_REST: V3 = [-0.29, 0.55, -0.365];
+const L_REST: V3 = [-0.06, 0.665, -0.745];
+const G_READ = new THREE.Vector3(0, -0.018, PHONE.h / 2 + 0.025);
+const G_DESK = new THREE.Vector3(0, 0.05, PHONE.h / 2 + 0.03);
+const poseAt = (t: number, ph: PhoneState) => {
+	const lean = keys(t, LEAN);
+	const hold = keys(t, HOLD);
+	const pat = keys(t, PAT);
+	const g = G_READ.clone().lerp(G_DESK, ph.onTable).applyQuaternion(ph.q).add(new THREE.Vector3(...ph.pos));
+	const pocket: V3 = [POCKET[0] - 0.1, POCKET[1] + 0.03, POCKET[2] + 0.01];
+	const rw = lerp3(lerp3(R_REST, pocket, pat), [g.x, g.y, g.z], hold);
+	const look = lerp3(ph.pos, POCKET, win(t, 10.45, 12.2, 0.4));
+	return {lean, rw, lw: L_REST, look};
 };
 
 // ---------- ekran dokuları ----------
@@ -363,17 +424,21 @@ const World: React.FC<{t: number; tex: Record<string, THREE.Texture> | null}> = 
 	const g = ghostState(t);
 	const ph = phoneState(t);
 	const warm = ph.screen === 'notif' ? ph.glow : 0;
+	const pose = poseAt(t, ph);
+	const nrm = new THREE.Vector3(0, 1, 0).applyQuaternion(ph.q);
+	const rot = new THREE.Euler().setFromQuaternion(ph.q);
 	return (
 		<>
 			<CameraRig pos={add3(p, sh)} look={l} fov={40} />
 			<Room />
 			<Thigh />
+			<Body {...pose} />
 			<Ghost strength={g.strength} rings={ringsAt(t, g.pulses)} color={g.color} />
 			<RealPhone t={t} />
 			<Micro t={t} />
-			<Phone position={ph.pos} rotation={ph.rot} tex={tex && ph.screen ? tex[ph.screen] : null} glow={ph.glow} glowColor={ph.screen === 'notif' ? '#ffd7a8' : '#9fb4ff'} />
+			<Phone position={ph.pos} rotation={[rot.x, rot.y, rot.z]} tex={tex && ph.screen ? tex[ph.screen] : null} glow={ph.glow} glowColor={ph.screen === 'notif' ? '#ffd7a8' : '#9fb4ff'} />
 			{/* bildirim gelince ekranın sıcak ışığı odayı aydınlatır */}
-			<pointLight position={add3(PHONE_TABLE, [0, 0.18, 0.05])} color="#ffc890" intensity={warm * 0.9} distance={2.2} decay={2} />
+			<pointLight position={add3(ph.pos, [nrm.x * 0.16, nrm.y * 0.16, nrm.z * 0.16])} color="#ffc890" intensity={warm * 0.9} distance={2.2} decay={2} />
 			<Constellation t={t} />
 		</>
 	);

@@ -309,6 +309,11 @@ const woodTex = () =>
 		}
 	});
 
+const COUCH = {
+	seat: new RoundedBoxGeometry(0.8, 0.2, 1.4, 4, 0.05),
+	back: new RoundedBoxGeometry(0.24, 0.72, 1.4, 4, 0.08),
+	arm: new RoundedBoxGeometry(0.9, 0.42, 0.18, 4, 0.07),
+};
 export const TABLE = {y: 0.45, x0: -0.25, x1: 0.85, z0: -0.32, z1: 0.32};
 export const Room: React.FC = () => {
 	const wood = useMemo(woodTex, []);
@@ -336,22 +341,26 @@ export const Room: React.FC = () => {
 					<meshStandardMaterial color="#2a1c14" roughness={0.6} />
 				</mesh>
 			))}
-			{/* kanepe oturağı ve arkalığı */}
-			<mesh position={[0.1, 0.38, -0.75]} castShadow receiveShadow>
-				<boxGeometry args={[2.2, 0.2, 0.7]} />
+			{/* kanepe: kişi +x yönüne bakar; arkalık −x'te, kanepe z boyunca uzanır */}
+			<mesh position={[-0.2, 0.38, -1.05]} castShadow receiveShadow>
+				<primitive object={COUCH.seat} attach="geometry" />
 				<meshStandardMaterial color="#3b3a40" roughness={0.95} />
 			</mesh>
-			<mesh position={[0.1, 0.7, -1.12]} castShadow receiveShadow>
-				<boxGeometry args={[2.2, 0.7, 0.22]} />
+			<mesh position={[-0.64, 0.74, -1.05]} rotation={[0, 0, 0.12]} castShadow receiveShadow>
+				<primitive object={COUCH.back} attach="geometry" />
 				<meshStandardMaterial color="#35343a" roughness={0.95} />
 			</mesh>
-			{/* sıcak abajur (sol arka) + televizyonun soğuk ışığı (sağ ön) */}
-			<pointLight position={[-0.9, 1.25, -0.6]} color="#ffb070" intensity={3.2} distance={4} decay={2} castShadow shadow-mapSize={[1024, 1024]} shadow-bias={-0.0005} />
-			<mesh position={[-0.9, 1.25, -0.6]}>
+			<mesh position={[-0.24, 0.58, -1.82]} castShadow receiveShadow>
+				<primitive object={COUCH.arm} attach="geometry" />
+				<meshStandardMaterial color="#323137" roughness={0.95} />
+			</mesh>
+			{/* sıcak abajur (kanepenin uzak ucu) + televizyonun soğuk ışığı (sağ ön) */}
+			<pointLight position={[-0.5, 1.45, -1.7]} color="#ffb070" intensity={4.2} distance={4.5} decay={2} castShadow shadow-mapSize={[1024, 1024]} shadow-bias={-0.0005} />
+			<mesh position={[-0.5, 1.45, -1.7]}>
 				<sphereGeometry args={[0.05, 16, 12]} />
 				<meshBasicMaterial color="#ffd2a0" toneMapped={false} />
 			</mesh>
-			<directionalLight position={[1.5, 1.2, 2]} color="#6f86ff" intensity={0.7} />
+			<directionalLight position={[1.5, 1.2, 2]} color="#6f86ff" intensity={0.9} />
 			<hemisphereLight args={['#2c3858', '#0a0807', 0.45]} />
 		</group>
 	);
