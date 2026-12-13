@@ -81,7 +81,7 @@ const SHOTS: [number, Key[]][] = [
 	// "Sanki beklediğin şey…": telefon ve bacak aynı karede, ağır itme
 	[T.bekle - 0.06, [[T.bekle, [0.78, 1.0, 0.5], [0.3, 0.44, -0.26]], [T.donus, [0.7, 0.92, 0.4], [0.31, 0.45, -0.26]]]],
 	// "O gece telefon sonunda gerçekten titriyor.": sehpada telefon
-	[T.donus - 0.06, [[T.donus, add3(PHONE_TABLE, [-0.1, 0.34, 0.07]), PHONE_TABLE], [T.gulumse, add3(PHONE_TABLE, [-0.14, 0.4, 0.1]), add3(PHONE_TABLE, [-0.03, 0.06, -0.02])]]],
+	[T.donus - 0.06, [[T.donus, add3(PHONE_TABLE, [-0.1, 0.34, 0.07]), add3(PHONE_TABLE, [0, 0, 0.035])], [T.gulumse, add3(PHONE_TABLE, [-0.14, 0.4, 0.1]), add3(PHONE_TABLE, [-0.03, 0.06, 0.03])]]],
 	// "Beynin bozuk değil…": geniş, sıcak
 	[T.gulumse - 0.06, [[T.gulumse, [0.95, 1.05, 0.75], [-0.08, 0.82, -0.45]], [T.yorum, [1.1, 1.1, 0.9], [-0.05, 0.78, -0.45]]]],
 	// etkileşim + döngü: taslak A'ya geri; son kare = ilk kare
