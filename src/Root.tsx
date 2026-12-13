@@ -33,6 +33,7 @@ import { Sahne2, SAHNE2_FRAMES } from "./EvGenci/Sahne2";
 import { Sahne3, SAHNE3_FRAMES } from "./EvGenci/Sahne3";
 import { Sahne4, SAHNE4_FRAMES } from "./EvGenci/Sahne4";
 import { Sahne5, SAHNE5_FRAMES } from "./EvGenci/Sahne5";
+import { Sahne6, SAHNE6_FRAMES } from "./EvGenci/Sahne6";
 import { P1Cartoon, P2Editorial, P3Anime, P4Story, P5Pixel } from "./Styles2D/People";
 import { StilDuz, StilCizgi, StilKagit, StilRiso, StilSuluboya } from "./Styles2D/Styles";
 import { HayaletTitresimReel, DURATION as HAYALETTITRESIM_DUR } from "./Phantom/Reel";
@@ -105,6 +106,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="EvGenciSahne3" component={Sahne3} durationInFrames={SAHNE3_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="EvGenciSahne4" component={Sahne4} durationInFrames={SAHNE4_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="EvGenciSahne5" component={Sahne5} durationInFrames={SAHNE5_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="EvGenciSahne6" component={Sahne6} durationInFrames={SAHNE6_FRAMES} fps={30} width={1080} height={1920} />
       <Still id="EvGenciKadro" component={EvGenciLineup} width={1920} height={1080} />
       <Still id="EvGenciYuzler" component={EvGenciFaces} width={1920} height={1080} />
       {(["anne", "baba", "kerem-ev"] as const).map((id) => {

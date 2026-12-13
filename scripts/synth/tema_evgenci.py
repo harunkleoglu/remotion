@@ -216,7 +216,35 @@ def mesai():
 	save(x, 's4-mesai', -3)
 
 
+# ---------- Sahne 6: umut ve kesilme (96 bpm, 8 sn) ----------
+def umut():
+	"""Bildirimde tek umut notası (celesta), sonra 1. sahnedeki hayal temasının ilk cümlesi geri gelir.
+	Yüz düşünce (4,3 sn) aynı bant durmasıyla kesilir: 1. sahneye yankı."""
+	s = Song(96)
+	s.program(0, 8, 95, 70, 70)    # celesta: umut notası
+	s.program(1, 25, 90, 54, 40)   # çelik gitar arpej
+	s.program(2, 0, 85, 70, 50)    # piyano melodi
+	s.program(3, 48, 50, 64, 70)   # yaylılar
+	s.note(0, 0, 3, p('E6'), 80, at=0.3, human=0)
+	s.note(0, 0, 3, p('G5'), 60, at=0.3, human=0)
+	t0 = 1.25
+	for b, ch in enumerate(CHORDS[:3]):
+		for k in range(8):
+			s.note(1, 0, .5, p(ch[ARP[k]]), 54 if k % 2 else 64, at=t0 + (b * 4 + k * .5) * 60 / 96)
+		for nt in ch[1:4]:
+			s.note(3, 0, 4, p(nt), 34, at=t0 + b * 4 * 60 / 96)
+	for beat, dur, nt in MELODY[:9]:
+		s.note(2, 0, dur, p(nt), 68, at=t0 + beat * 60 / 96)
+	x = render(s, 's6-umut')
+	x = master(x, 0.5)
+	x = fit(x, 8.0, fade_out=0.02)
+	x *= gain_curve(x.shape[1], [(0, 1.0), (1.2, 0.55), (2.9, 0.7), (4.2, 0.8)])
+	x = tape_stop(x, 4.35, 0.5)
+	save(x, 's6-umut', -3)
+
+
 hayal()
 gercek()
 mesai()
+umut()
 print('ok', OUT)

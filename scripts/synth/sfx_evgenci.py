@@ -274,4 +274,36 @@ s5.put(switch_click(), 0.62, -16, fade_in=0.0005)
 s5.put(cloth_thump(), 9.27, -9, fade_in=0.0005)
 s5.put(door_close(), 9.78, -8, fade_in=0.0005, pan=0.35)
 s5.save('s5-sfx')
+
+# ---------- Sahne 6: bildirim, kaydırma, donma (8 sn) ----------
+def ding() -> np.ndarray:
+	"""Bildirim sesi: iki tonlu yumuşak çan."""
+	n = int(1.2 * SR)
+	t = np.arange(n) / SR
+	y = np.sin(2 * np.pi * 1318.5 * t) * np.exp(-t * 6)
+	m = t >= 0.11
+	y[m] += np.sin(2 * np.pi * 1760 * (t[m] - 0.11)) * np.exp(-(t[m] - 0.11) * 5)
+	y = np.vstack([y, y]).astype(np.float32)
+	y = Pedalboard([Reverb(room_size=0.3, wet_level=0.15, dry_level=1)])(y, SR)
+	return y / np.abs(y).max() * db(-1)
+
+
+def scroll_tick() -> np.ndarray:
+	"""Dokunmatik yüzey / tekerlek kaydırma tıkırtısı: çok kısa, yumuşak."""
+	n = int(0.03 * SR)
+	t = np.arange(n) / SR
+	y = rng.standard_normal(n) * np.exp(-t * 600)
+	y = np.vstack([y, y]).astype(np.float32)
+	y = Pedalboard([HighpassFilter(1500), LowpassFilter(6000)])(y, SR)
+	return y / np.abs(y).max() * db(-1)
+
+
+s6 = Stem(8.0)
+s6.bed(room_tone(6), 0.0, 5.2, -54)
+s6.bed(distant_tv(8), 0.0, 5.2, -46, xfade=1.0)
+s6.env([(0, 0), (4.95, 0), (5.0, -60)])                                   # donma: ortam bir anda çekilir
+s6.put(ding(), 0.17, -12, fade_in=0.0005)
+for k, t in enumerate(np.arange(2.95, 4.25, 0.11)):
+	s6.put(scroll_tick(), float(t + 0.02 * np.sin(k * 1.7)), -26 - (k % 3), fade_in=0.0005, fade_out=0.01)
+s6.save('s6-sfx')
 print('ok')
