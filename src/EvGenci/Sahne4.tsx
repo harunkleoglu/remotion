@@ -184,7 +184,7 @@ const ShotWide: React.FC = () => {
 		<AbsoluteFill style={{transform: `scale(${z})`, transformOrigin: '600px 1000px'}}>
 			<Layer blur={2}>
 				<Room f={f} />
-				<Desk y={1240} screen f={f} />
+				<Desk y={1430} screen f={f} />
 			</Layer>
 			<Actor c={KEREM_EV} pose={TYPE_BACK(f / 2.2)} expr={FOCUS} x={430} y={640} s={1.75} rim="rgba(156,199,255,0.55)" />
 			<Layer>
@@ -373,14 +373,14 @@ export const ShotChair: React.FC<{start: number; expr: Expression; gesture?: boo
 		<AbsoluteFill>
 			<Layer blur={6}>
 				<Room f={f} glow={0.8} eve={eve} />
-				<Desk y={1260} screen={false} f={f} eve={eve} />
-				<rect x={120} y={1010} width={330} height={230} rx={12} fill="#1c2128" />
-				<rect x={134} y={1024} width={302} height={200} rx={4} fill="#cfe2ff" />
+				<Desk y={1480} screen={false} f={f} eve={eve} />
+				<rect x={120} y={1230} width={330} height={230} rx={12} fill="#1c2128" />
+				<rect x={134} y={1244} width={302} height={200} rx={4} fill="#cfe2ff" />
 			</Layer>
 			<Layer>
 				{/* sandalye sırtı: Kerem'in arkasında */}
-				<rect x={250} y={980} width={260} height={620} rx={40} fill="#2c3036" />
-				<rect x={262} y={992} width={236} height={596} rx={34} fill="none" stroke="#4a5058" strokeWidth={6} />
+				<path d="M205 1400 Q240 1360 330 1370 Q380 1380 390 1440 L420 1980 L250 1980 Q215 1700 205 1400 Z" fill="#2c3036" />
+				<path d="M222 1420 Q250 1388 326 1394 Q366 1402 372 1450 L398 1960" fill="none" stroke="#454b53" strokeWidth={6} strokeLinecap="round" />
 			</Layer>
 			<Actor c={KEREM_EV} pose={CHAIR_TURN(g)} expr={expr} talk={talkAt(lines, 'kerem', f)} blink={(f % 89) < 4 ? 1 : 0} x={560} y={560} s={2.6} rim="rgba(156,199,255,0.45)" />
 			<Layer>

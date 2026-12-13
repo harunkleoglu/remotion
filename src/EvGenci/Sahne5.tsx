@@ -78,7 +78,7 @@ const ShotEvening: React.FC = () => {
 		<AbsoluteFill style={{transform: `scale(${z})`, transformOrigin: '600px 1000px'}}>
 			<Layer blur={2}>
 				<Room f={f} eve={eve} />
-				<Desk y={1240} screen f={f} eve={eve} />
+				<Desk y={1430} screen f={f} eve={eve} />
 			</Layer>
 			<Actor c={KEREM_EV} pose={TYPE_BACK(f / 2.2)} expr={FOCUS} x={430} y={640} s={1.75} rim={`rgba(${156 + 99 * eve},${199 + 8 * eve},${255 - 133 * eve},0.5)`} />
 			<Layer>
