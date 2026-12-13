@@ -1,0 +1,495 @@
+{
+"source": "ElevenLabs eleven_v4 · Tugay Özay Asan · tek çekim",
+"words": [
+{
+"w": "Üniversiteye",
+"start": 0.152,
+"end": 0.64
+},
+{
+"w": "başladığımda",
+"start": 0.72,
+"end": 1.44
+},
+{
+"w": "hayatımı",
+"start": 1.52,
+"end": 2.08
+},
+{
+"w": "çok",
+"start": 2.16,
+"end": 2.32
+},
+{
+"w": "güzel",
+"start": 2.4,
+"end": 2.64
+},
+{
+"w": "planlamıştım.",
+"start": 2.72,
+"end": 3.68
+},
+{
+"w": "Yirmi",
+"start": 3.92,
+"end": 4.12
+},
+{
+"w": "iki",
+"start": 4.16,
+"end": 4.24
+},
+{
+"w": "yaşında",
+"start": 4.32,
+"end": 4.64
+},
+{
+"w": "mezun",
+"start": 4.76,
+"end": 4.96
+},
+{
+"w": "olacaktım.",
+"start": 5.04,
+"end": 5.72
+},
+{
+"w": "Yirmi",
+"start": 5.92,
+"end": 6.12
+},
+{
+"w": "dört",
+"start": 6.16,
+"end": 6.32
+},
+{
+"w": "yaşında",
+"start": 6.4,
+"end": 6.72
+},
+{
+"w": "arabamı",
+"start": 6.8,
+"end": 7.12
+},
+{
+"w": "alacaktım.",
+"start": 7.2,
+"end": 8.12
+},
+{
+"w": "Yirmi",
+"start": 8.16,
+"end": 8.36
+},
+{
+"w": "altı",
+"start": 8.4,
+"end": 8.56
+},
+{
+"w": "yaşında",
+"start": 8.64,
+"end": 9.04
+},
+{
+"w": "kendi",
+"start": 9.08,
+"end": 9.36
+},
+{
+"w": "evime",
+"start": 9.44,
+"end": 9.68
+},
+{
+"w": "çıkmış,",
+"start": 9.76,
+"end": 10.28
+},
+{
+"w": "kariyerimde",
+"start": 10.4,
+"end": 10.88
+},
+{
+"w": "ilerlemiş",
+"start": 10.96,
+"end": 11.44
+},
+{
+"w": "olacaktım.",
+"start": 11.52,
+"end": 12.0
+},
+{
+"w": "Anne,",
+"start": 12.48,
+"end": 13.12
+},
+{
+"w": "dün",
+"start": 13.2,
+"end": 13.36
+},
+{
+"w": "gece",
+"start": 13.44,
+"end": 13.6
+},
+{
+"w": "üçe",
+"start": 13.68,
+"end": 13.92
+},
+{
+"w": "kadar",
+"start": 13.96,
+"end": 14.16
+},
+{
+"w": "iş",
+"start": 14.24,
+"end": 14.4
+},
+{
+"w": "ilanlarına",
+"start": 14.56,
+"end": 15.04
+},
+{
+"w": "baktım.",
+"start": 15.08,
+"end": 15.45
+},
+{
+"w": "Hayır.",
+"start": 16.253,
+"end": 16.43
+},
+{
+"w": "Evet…",
+"start": 17.04,
+"end": 17.69
+},
+{
+"w": "Planımda",
+"start": 18.0,
+"end": 18.48
+},
+{
+"w": "ufak",
+"start": 18.56,
+"end": 18.8
+},
+{
+"w": "bir",
+"start": 18.88,
+"end": 18.96
+},
+{
+"w": "sapma",
+"start": 19.04,
+"end": 19.36
+},
+{
+"w": "oldu.",
+"start": 19.44,
+"end": 19.67
+},
+{
+"w": "Yok",
+"start": 20.08,
+"end": 20.24
+},
+{
+"w": "baba,",
+"start": 20.32,
+"end": 20.827
+},
+{
+"w": "dün",
+"start": 20.853,
+"end": 20.96
+},
+{
+"w": "de",
+"start": 21.04,
+"end": 21.12
+},
+{
+"w": "on",
+"start": 21.16,
+"end": 21.2
+},
+{
+"w": "iki",
+"start": 21.28,
+"end": 21.44
+},
+{
+"w": "yere",
+"start": 21.48,
+"end": 21.68
+},
+{
+"w": "başvurdum.",
+"start": 21.76,
+"end": 22.21
+},
+{
+"w": "Baba,",
+"start": 22.627,
+"end": 23.16
+},
+{
+"w": "şirket",
+"start": 23.2,
+"end": 23.52
+},
+{
+"w": "Amerika'da.",
+"start": 23.6,
+"end": 24.16
+},
+{
+"w": "Günaydın",
+"start": 24.56,
+"end": 25.04
+},
+{
+"w": "demekle",
+"start": 25.12,
+"end": 25.44
+},
+{
+"w": "yetinseydik",
+"start": 25.52,
+"end": 26.08
+},
+{
+"w": "keşke.",
+"start": 26.16,
+"end": 26.55
+},
+{
+"w": "Dışarıdan",
+"start": 27.112,
+"end": 27.52
+},
+{
+"w": "bakınca",
+"start": 27.6,
+"end": 28.08
+},
+{
+"w": "hiçbir",
+"start": 28.16,
+"end": 28.4
+},
+{
+"w": "şey",
+"start": 28.48,
+"end": 28.64
+},
+{
+"w": "yapmıyormuşum",
+"start": 28.68,
+"end": 29.28
+},
+{
+"w": "gibi",
+"start": 29.32,
+"end": 29.52
+},
+{
+"w": "görünüyor.",
+"start": 29.56,
+"end": 29.95
+},
+{
+"w": "Aslında",
+"start": 30.4,
+"end": 30.8
+},
+{
+"w": "her",
+"start": 30.88,
+"end": 31.04
+},
+{
+"w": "gün",
+"start": 31.12,
+"end": 31.28
+},
+{
+"w": "iş",
+"start": 31.36,
+"end": 31.44
+},
+{
+"w": "arıyorum,",
+"start": 31.52,
+"end": 32.16
+},
+{
+"w": "eğitim",
+"start": 32.24,
+"end": 32.48
+},
+{
+"w": "alıyorum,",
+"start": 32.56,
+"end": 33.2
+},
+{
+"w": "yeni",
+"start": 33.24,
+"end": 33.44
+},
+{
+"w": "şeyler",
+"start": 33.493,
+"end": 33.76
+},
+{
+"w": "öğreniyorum.",
+"start": 33.84,
+"end": 34.26
+},
+{
+"w": "Anne,",
+"start": 34.64,
+"end": 35.227
+},
+{
+"w": "çalışıyorum",
+"start": 35.253,
+"end": 35.84
+},
+{
+"w": "şu",
+"start": 35.88,
+"end": 35.96
+},
+{
+"w": "an!",
+"start": 36.0,
+"end": 36.13
+},
+{
+"w": "Hayır",
+"start": 36.68,
+"end": 36.8
+},
+{
+"w": "ama...",
+"start": 36.88,
+"end": 37.21
+},
+{
+"w": "Peki",
+"start": 37.51,
+"end": 37.68
+},
+{
+"w": "ben",
+"start": 37.76,
+"end": 37.84
+},
+{
+"w": "nerede",
+"start": 37.92,
+"end": 38.08
+},
+{
+"w": "yatacağım?",
+"start": 38.16,
+"end": 38.53
+},
+{
+"w": "Yirmi",
+"start": 38.96,
+"end": 39.16
+},
+{
+"w": "altı",
+"start": 39.2,
+"end": 39.28
+},
+{
+"w": "yaşında",
+"start": 39.36,
+"end": 39.76
+},
+{
+"w": "kendi",
+"start": 39.8,
+"end": 40.0
+},
+{
+"w": "evime",
+"start": 40.08,
+"end": 40.32
+},
+{
+"w": "çıkmayı",
+"start": 40.4,
+"end": 40.64
+},
+{
+"w": "planlıyordum.",
+"start": 40.72,
+"end": 41.25
+},
+{
+"w": "Şu",
+"start": 41.68,
+"end": 41.76
+},
+{
+"w": "an",
+"start": 41.84,
+"end": 41.92
+},
+{
+"w": "kendi",
+"start": 42.0,
+"end": 42.16
+},
+{
+"w": "odamdan",
+"start": 42.24,
+"end": 42.64
+},
+{
+"w": "çıkarılıyorum.",
+"start": 42.72,
+"end": 43.26
+},
+{
+"w": "Aaa!",
+"start": 43.68,
+"end": 44.107
+},
+{
+"w": "Yeni",
+"start": 44.133,
+"end": 44.24
+},
+{
+"w": "mezun",
+"start": 44.32,
+"end": 44.64
+},
+{
+"w": "arıyorlar!",
+"start": 44.72,
+"end": 45.32
+}
+]
+}

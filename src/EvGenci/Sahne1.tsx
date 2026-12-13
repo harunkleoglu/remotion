@@ -1,9 +1,9 @@
 // Ev Gencinin Günlüğü · Bölüm 1 · Sahne 1 "Gelecek hayalleri" (0–15 sn).
 // Hayal dünyası: altın saat ışığı, ağır çekim, ışık parçacıkları. Sonda ışık ve müzik bir anda kesilir.
-// Çekimler (kare, 30 fps): 1.1 kep havada 0–75 · 1.2 Kerem gülüyor 75–150 · 1.3 araba anahtarı 150–240
-// · 1.4 modern ev 240–330 · 1.5 ofis + kahve 330–420 · 1.6 donma ve kesilme 420–450.
+// Çekimler seslendirmeye göre (kare, 30 fps): 1.1 kep havada 0–72 · 1.2 Kerem gülüyor 72–189 · 1.3 araba anahtarı 189–258
+// · 1.4 modern ev 258–326 · 1.5 ofis + kahve 326–405 · 1.6 donma ve kesilme 405–450.
 import React from 'react';
-import {AbsoluteFill, Sequence, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {Expression} from '../Cast/characters';
 import {Hand} from '../Cast/hands';
 import {KEREM_CUBBE_KEPSIZ, KEREM_SIK} from '../Cast/evgenci';
@@ -12,7 +12,11 @@ import {lerpPose, Pose, REST} from '../Cast/poses';
 import {Grade, SANS, SERIF} from '../Kit/Look';
 import {Actor, Bokeh, CarKey, CoffeeCup, Confetti, easeInOut, easeOut, H, LaptopBack, Layer, Mortarboard, range, Rays, smooth01, Sparkle, Steam, W} from './props';
 
-export const S1 = {kep: 0, gulus: 75, anahtar: 150, ev: 240, ofis: 330, kesim: 420, son: 450} as const;
+export const S1 = {kep: 0, gulus: 72, anahtar: 189, ev: 258, ofis: 326, kesim: 405, son: 450} as const;
+/** Kerem'in seslendirmesi (public/ev-genci-1/kerem.mp3) bu sahnede 0,5 sn'de başlar; dosyanın ilk 12,2 sn'si bu sahnenin */
+export const S1_VO_AT = 15;
+const VO_END = 12.2;
+const vo = (t: number) => Math.round(S1_VO_AT + t * 30);
 export const SAHNE1_FRAMES = S1.son;
 
 const LAUGH: Expression = {name: 'Kahkaha', eyeOpen: 0.68, look: [0, -1.6], brows: [-3.5, -3.5, 1.4, 0], mouth: 'smile'};
@@ -63,14 +67,14 @@ const WINDOW: Pose = {
 
 // ---------- planlayıcı listesi (üstte birikir) ----------
 const PLAN: {at: number; age: string; label: string}[] = [
-	{at: S1.gulus + 10, age: '22', label: 'Mezuniyet'},
-	{at: S1.anahtar + 10, age: '24', label: 'Araba'},
-	{at: S1.ev + 10, age: '26', label: 'Kendi evim'},
-	{at: S1.ofis + 10, age: '26', label: 'Kariyer'},
+	{at: vo(3.92), age: '22', label: 'Mezuniyet'},
+	{at: vo(5.92), age: '24', label: 'Araba'},
+	{at: vo(8.16), age: '26', label: 'Kendi evim'},
+	{at: vo(10.4), age: '26', label: 'Kariyer'},
 ];
 const PlanList: React.FC<{f: number; dim: number}> = ({f, dim}) => (
 	<AbsoluteFill style={{top: 190, left: 80, width: 600, height: 'auto', pointerEvents: 'none', opacity: 1 - dim}}>
-		<div style={{fontFamily: SANS, fontSize: 22, fontWeight: 600, letterSpacing: '0.42em', color: 'rgba(255,240,215,0.7)', marginBottom: 14, opacity: smooth01(range(f, S1.gulus, S1.gulus + 14))}}>
+		<div style={{fontFamily: SANS, fontSize: 22, fontWeight: 600, letterSpacing: '0.42em', color: 'rgba(255,240,215,0.7)', marginBottom: 14, opacity: smooth01(range(f, PLAN[0].at - 8, PLAN[0].at + 6))}}>
 			PLAN
 		</div>
 		{PLAN.map((p, i) => {
@@ -91,12 +95,13 @@ const PlanList: React.FC<{f: number; dim: number}> = ({f, dim}) => (
 );
 
 // ---------- altyazı (dış ses, italik) ----------
+// seslendirmenin kelime hizalamasından (public/ev-genci-1/kerem-words.json)
 const LINES: {from: number; to: number; text: string}[] = [
-	{from: 4, to: 74, text: 'Üniversiteye başladığımda hayatımı çok güzel planlamıştım.'},
-	{from: 78, to: 148, text: '22 yaşında mezun olacaktım.'},
-	{from: 156, to: 236, text: '24 yaşında arabamı alacaktım.'},
-	{from: 244, to: 326, text: '26 yaşında kendi evime çıkmış,'},
-	{from: 334, to: 416, text: 'kariyerimde ilerlemiş olacaktım.'},
+	{from: vo(0.1), to: vo(3.85), text: 'Üniversiteye başladığımda hayatımı çok güzel planlamıştım.'},
+	{from: vo(3.88), to: vo(5.85), text: '22 yaşında mezun olacaktım.'},
+	{from: vo(5.88), to: vo(8.12), text: '24 yaşında arabamı alacaktım.'},
+	{from: vo(8.14), to: vo(10.34), text: '26 yaşında kendi evime çıkmış,'},
+	{from: vo(10.36), to: vo(12.4), text: 'kariyerimde ilerlemiş olacaktım.'},
 ];
 const VoiceCaption: React.FC<{f: number}> = ({f}) => {
 	const l = LINES.find((x) => f >= x.from && f < x.to);
@@ -223,8 +228,8 @@ const ShotCap: React.FC = () => {
 // ---------- 1.2 Kerem gülüyor ----------
 const ShotLaugh: React.FC = () => {
 	const f = useCurrentFrame();
-	const t = f / 75;
-	const dolly = 1 + easeInOut(t) * 0.07;
+	const t = f / (S1.anahtar - S1.gulus);
+	const dolly = 1 + easeInOut(t) * 0.1;
 	const pose = lerpPose(ARMS_UP, ARMS_OPEN, smooth01(range(f, 0, 40)));
 	const fallCaps = [
 		{x: 160, d: 0, s: 0.5},
@@ -259,7 +264,7 @@ const ShotLaugh: React.FC = () => {
 // ---------- 1.3 Araba anahtarı ----------
 const ShotKey: React.FC = () => {
 	const f = useCurrentFrame();
-	const t = f / 90;
+	const t = f / (S1.ev - S1.anahtar);
 	const rot = -7 + easeInOut(t) * 11;
 	const sc = 1 + easeInOut(t) * 0.08;
 	const glint = range(f, 24, 52);
@@ -295,7 +300,7 @@ const ShotKey: React.FC = () => {
 // ---------- 1.4 Modern ev ----------
 const ShotHome: React.FC = () => {
 	const f = useCurrentFrame();
-	const t = f / 90;
+	const t = f / (S1.ofis - S1.ev);
 	const push = 1 + easeInOut(t) * 0.1;
 	return (
 		<AbsoluteFill style={{background: '#1a120e', transform: `scale(${push})`, transformOrigin: '600px 1000px'}}>
@@ -462,6 +467,9 @@ export const Sahne1: React.FC = () => {
 				<PlanList f={f} dim={0} />
 			</AbsoluteFill>
 			<VoiceCaption f={f} />
+			<Sequence from={S1_VO_AT} layout="none">
+				<Audio src={staticFile('ev-genci-1/kerem.mp3')} trimAfter={Math.round(VO_END * 30)} />
+			</Sequence>
 		</AbsoluteFill>
 	);
 };
