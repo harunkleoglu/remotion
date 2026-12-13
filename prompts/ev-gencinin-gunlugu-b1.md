@@ -115,11 +115,11 @@ Süreler senaryodaki aralıklara göre hesaplandı. Kesin zamanlar seslendirmeni
 |---|---|---|---|---|---|---|
 | 6.1 | 85–86 | (bildirim) | Ekran yakın: bildirim kartı "Yeni ilan: Yeni mezun aranıyor" | Hızlı zoom | Ekran ışığı yüze vurur | Bildirim "ding" |
 | 6.2 | 86–87,5 | Kerem: "Aaa! Yeni mezun arıyorlar!" | Kerem yakın, gözler parlar | Mini push-in | | Umutlu tek nota |
-| 6.3 | 87,5–89 | (kaydırma) | Ekran: ilan aşağı kayar, en altta "Aranan nitelikler: … en az 5 yıl deneyim" görünmeye başlar ama tamamı okunmaz | Kaydırma | | Kaydırma tıkırtısı |
+| 6.3 | 87,5–89 | (kaydırma) | Kerem yakın, ekran ışığı yüzünde: ilanı aşağı kaydırır, **ekran görünmez**; neyi okuduğunu izleyici bilmez | Kaydırma | | Kaydırma tıkırtısı |
 | 6.4 | 89–90 | — | Kerem yakın: yüz düşer | Donma → karartma | | Müzik yine cızırtıyla kesilir (S1'e yankı) |
 | 6.5 | 90–91 | — | "Devam edecek..." | Yazı belirir | Siyah | Sessizlik |
 
-> 6.3 notu: Senaryoda yüzün neden değiştiği yazmıyor. "5 yıl deneyim" iması bir öneri. Bölüm 2'de başka bir şey planlıyorsan ilanın sonunu bulanık bırakırız.
+> 6.3 notu: ✅ Yüzün düşme sebebi **gösterilmez**; merak Bölüm 2'ye taşınır.
 
 ### Etkileşim kapanışı (öneri, 91–97 sn)
 | # | Ses | Ekran |
@@ -158,7 +158,7 @@ Süreler senaryodaki aralıklara göre hesaplandı. Kesin zamanlar seslendirmeni
 ## 6. Açık kararlar
 
 1. ✅ **Kerem'in yaşı:** 26 (S5'teki "26 yaşında kendi evime çıkmayı planlıyordum" repliği birebir oturuyor). Referans sayfaları: `docs/karakterler/evgenci/`.
-2. **Süre:** Kanal kuralı 40–55 sn. Bölüm 90 sn. **Öneri:** Dizi için istisna; hikâye her saniyeyi taşıyor. Alternatif olarak iki parçaya bölmek (S1–S3 / S4–S6) mümkün ama Bölüm 1'in akışı bozulur.
+2. ✅ **Süre:** ~90 sn (dizi için kanal kuralına istisna, kullanıcı onayı).
 3. **Etkileşim kapanışı ve döngü:** "Devam edecek…" bir kapanış. Sonuna kapanış eklemek dizi hissini zayıflatabilir. **Öneri:** E.1–E.3'teki kısa kapanışı Kerem kameraya söylesin (karakterin içinden). Son kare kep sahnesine döner.
-4. **6.3'te yüzün düşme nedeni:** "5 yıl deneyim" mi, belirsiz mi?
+4. ✅ **6.3'te yüzün düşme nedeni:** gösterilmez, Bölüm 2 için merak unsuru.
 5. **Sesler:** ✅ Kerem: Kaya · Anne: Gizem · Baba: Alparslan.
