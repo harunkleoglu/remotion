@@ -196,7 +196,7 @@ s4.bed(room_tone(6), 0.0, 14.63, -54)
 s4.env([(0, 0), (7.6, 0), (8.0, -6), (14.63, -6)])
 s4.put(load('klavye'), 0.0, -18, 0.3, 3.3, fade_in=0.4, fade_out=0.3)    # geniş: sırtı dönük yazıyor
 s4.put(load('klavye'), 3.35, -13, 0.6, 4.4, fade_out=0.2)                  # ekran yakın: beceriler yazılıyor
-s4.put(mouse_click(), 4.87, -11)                                           # "Başvur"
+s4.put(mouse_click(), 4.87, -11, fade_in=0.0005)                                           # "Başvur"
 s4.put(pen_scratch(0.95), 5.2, -22, fade_in=0.05, fade_out=0.15, pan=-0.2)  # defter notu
 s4.put(load('klavye'), 6.2, -21, 1.0, 2.4, fade_in=0.15, fade_out=0.35)    # yüz: yazmaya devam, anne seslenince durur
 # kapı önü: koridor sessizliği, poşet hışırtısı, otomatik söner
@@ -204,6 +204,6 @@ hall = room_tone(3, warm=False)
 s4.put(hall, 14.63, -50, 0, 2.4, fade_in=0.02, fade_out=0.05)
 s4.put(bag_rustle(0.9), 14.66, -20, fade_in=0.01, fade_out=0.3)
 s4.put(bag_rustle(0.5), 15.7, -27, fade_in=0.05, fade_out=0.2, pan=0.15)
-s4.put(timer_click(), 16.5, -10)
+s4.put(timer_click(), 16.5, -12, fade_in=0.0005)
 s4.save('s4-sfx')
 print('ok')
