@@ -3,7 +3,7 @@
 import React from 'react';
 import {CharacterSpec} from './characters';
 import {circlePts, hullPath, V2} from './geom';
-import {rr, S} from './paint';
+import {nextId, rr, S} from './paint';
 
 export type HandShape = 'relaxed' | 'open' | 'point' | 'fist' | 'phone';
 /** Elde tutulan eşya. glass/teapot/bag dünyada dik durur (propTilt ile eğilir); bread/knife elle döner. */
@@ -114,12 +114,19 @@ export const PhoneBack: React.FC<{L: number}> = ({L}) => (
 const TeaGlass: React.FC<{L: number}> = ({L}) => {
 	const h = 0.7 * L, w = 0.3 * L, n = 0.17 * L;
 	const d = `M${-w} ${-h * 0.55} C${-w} ${-h * 0.2} ${-n} ${-h * 0.1} ${-n} 0 C${-n} ${h * 0.12} ${-w * 0.95} ${h * 0.25} ${-w * 0.9} ${h * 0.42} L${w * 0.9} ${h * 0.42} C${w * 0.95} ${h * 0.25} ${n} ${h * 0.12} ${n} 0 C${n} ${-h * 0.1} ${w} ${-h * 0.2} ${w} ${-h * 0.55} Z`;
+	const id = nextId('tg');
 	return (
 		<g>
-			<path d={d} fill="#a8371f" opacity={0.92} />
-			<path d={`M${-w} ${-h * 0.55} L${w} ${-h * 0.55}`} stroke="#d9cfc4" strokeWidth={1.6} />
-			<path d={`M${-w * 0.92} ${-h * 0.46} L${w * 0.92} ${-h * 0.46}`} stroke="#e0843a" strokeWidth={2} opacity={0.8} />
-			<path d={d} fill="none" stroke="#f3ede6" strokeWidth={1.6} opacity={0.85} />
+			<clipPath id={id}>
+				<path d={d} />
+			</clipPath>
+			<path d={d} fill="#f4efe8" opacity={0.35} />
+			<g clipPath={`url(#${id})`}>
+				<rect x={-w} y={-h * 0.4} width={2 * w} height={h} fill="#9e3a17" opacity={0.9} />
+				<rect x={-w} y={-h * 0.4} width={2 * w} height={h * 0.06} fill="#d8752e" opacity={0.85} />
+				<rect x={w * 0.2} y={-h * 0.4} width={w * 0.5} height={h} fill="#c85a24" opacity={0.35} />
+			</g>
+			<path d={d} fill="none" stroke="#ece6dc" strokeWidth={1.4} opacity={0.9} />
 			<path d={`M${-w * 0.6} ${-h * 0.45} C${-w * 0.6} ${-h * 0.2} ${-n * 0.6} ${-h * 0.08} ${-n * 0.6} 0`} fill="none" stroke="#fff" strokeWidth={2.2} opacity={0.5} />
 		</g>
 	);
@@ -173,9 +180,9 @@ export const Hand: React.FC<{c: CharacterSpec; shape: HandShape; at: V2; angle: 
 			{sp.thumbOver ? null : thumb}
 			<S d={palm} fill={col.skin} sh={col.skinSh} off={[-4, -4]} blur={3} />
 			{sp.phone ? <PhoneBack L={L} /> : null}
-			{prop === 'glass' || prop === 'teapot' || prop === 'bag' ? (
+			{prop === 'teapot' || prop === 'bag' ? (
 				<g transform={`translate(0 ${0.45 * L}) scale(${mirror} ${1 / fore}) rotate(${-angle + propTilt})`}>
-					{prop === 'glass' ? <TeaGlass L={L} /> : prop === 'teapot' ? <Teapot L={L} /> : <Bag L={L} />}
+					{prop === 'teapot' ? <Teapot L={L} /> : <Bag L={L} />}
 				</g>
 			) : null}
 			{prop === 'knife' ? <Knife L={L} /> : null}
@@ -185,6 +192,12 @@ export const Hand: React.FC<{c: CharacterSpec; shape: HandShape; at: V2; angle: 
 			{sp.lines?.map((d, i) => <path key={i} d={scalePath(d, L)} fill="none" stroke={col.skinSh} strokeWidth={1.1} opacity={0.8} />)}
 			{sp.thumbOver ? thumb : null}
 			{prop === 'bread' ? <Bread L={L} /> : null}
+			{prop === 'glass' ? (
+				// bardak elin önünde: el bardağı arkadan kavrar, parmak uçları bardağın yanından görünür
+				<g transform={`translate(0 ${0.42 * L}) scale(${mirror} ${1 / fore}) rotate(${-angle + propTilt})`}>
+					<TeaGlass L={L * 1.05} />
+				</g>
+			) : null}
 		</g>
 	);
 };

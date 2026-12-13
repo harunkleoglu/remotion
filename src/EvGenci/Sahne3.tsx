@@ -253,7 +253,8 @@ const TopTable: React.FC = () => {
 	);
 };
 
-const BABA_EXPR = (f: number): Expression => (f >= fr(L[4].at) - 4 ? BABA_SHOCK : f >= fr(L[2].at) ? BABA_LECTURE : BABA_ASK);
+const BABA_EXPR = (f: number): Expression =>
+	f >= fr(lineEnd(L[4])) ? BABA_SHOCK : f >= fr(L[4].at) - 4 ? {...BABA_SHOCK, mouth: 'neutral'} : f >= fr(L[2].at) ? BABA_LECTURE : BABA_ASK;
 
 /** Baba orta yakın (sağda), kameranın solundaki Kerem'e bakar */
 const BabaShot: React.FC<{start: number; pose: Pose; push?: number}> = ({start, pose, push = 0}) => {
@@ -312,14 +313,13 @@ const AnneShot: React.FC<{start: number}> = ({start}) => {
 				<TableFront y={1160} items="anne" />
 			</Layer>
 			{/* çay akışı */}
-			{pour > 0.5 ? (
-				<Layer blur={8 * rack}>
-					<g transform="translate(72 -6)">
-					<path d={`M900 1312 Q903 1330 905 ${1340 + 40 * pour}`} stroke="#a8371f" strokeWidth={6} fill="none" opacity={0.85} />
-					<path d={`M872 ${1398 - 90 * fill} L938 ${1398 - 90 * fill} L940 1402 L870 1402 Z`} fill="#a8371f" opacity={0.9} />
-					</g>
-				</Layer>
-			) : null}
+			<Layer blur={8 * rack}>
+				<g transform="translate(72 -6)">
+					{pour > 0.5 ? <path d={`M900 1312 Q903 1330 905 ${1340 + 40 * pour}`} stroke="#a8371f" strokeWidth={6} fill="none" opacity={0.85} /> : null}
+					{/* bardaktaki çay: dolduktan sonra da kalır */}
+					{fill > 0 ? <path d={`M872 ${1398 - 90 * fill} L938 ${1398 - 90 * fill} L940 1402 L870 1402 Z`} fill="#a8371f" opacity={0.9} /> : null}
+				</g>
+			</Layer>
 			<Actor c={ANNE} pose={pose} expr={ANNE_POUR} talk={talkAt(L, 'anne', f)} blink={(f % 97) < 4 ? 1 : 0} x={250} y={360} s={3.0} blur={8 * rack} rim="rgba(255,236,200,0.45)" />
 		</AbsoluteFill>
 	);
