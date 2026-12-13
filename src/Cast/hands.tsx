@@ -112,7 +112,7 @@ export const PhoneBack: React.FC<{L: number}> = ({L}) => (
 
 /** İnce belli çay bardağı (dolu). Yerel: (0,0) tutma noktası, +y aşağı. */
 const TeaGlass: React.FC<{L: number}> = ({L}) => {
-	const h = 0.7 * L, w = 0.3 * L, n = 0.17 * L;
+	const h = 0.72 * L, w = 0.22 * L, n = 0.115 * L;
 	const d = `M${-w} ${-h * 0.55} C${-w} ${-h * 0.2} ${-n} ${-h * 0.1} ${-n} 0 C${-n} ${h * 0.12} ${-w * 0.95} ${h * 0.25} ${-w * 0.9} ${h * 0.42} L${w * 0.9} ${h * 0.42} C${w * 0.95} ${h * 0.25} ${n} ${h * 0.12} ${n} 0 C${n} ${-h * 0.1} ${w} ${-h * 0.2} ${w} ${-h * 0.55} Z`;
 	const id = nextId('tg');
 	return (
