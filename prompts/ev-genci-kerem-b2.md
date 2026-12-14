@@ -27,7 +27,7 @@ Kesin zamanlar seslendirmenin kelime hizalamasından gelecek.
 ### Sahne 1: Yeni mezun aranıyor! (0–15 sn) · gece, Bölüm 1'in son karesinden
 | # | Süre | Ses / replik | Görüntü | Kamera / ışık | Ses |
 |---|---|---|---|---|---|
-| 1.1 | 0–1 | — | **Kanca:** Bölüm 1'in son karesi (Kerem'in umutlu yüzü), renk geri gelir | Donmuş kare çözülür | Bildirim "ding" yankısı |
+| 1.1 | 0–2,5 | — | **Kanca:** Bölüm 1'in donmuş son karesi, yüzü düşmüş Kerem yakın planda; renk yavaşça geri gelir, tek göz kırpma | Çok yavaş push-in | Sessizlik → oda tonu, bildirim "ding" yankısı |
 | 1.2 | 1–4,5 | K: "Yeni mezun, öğrenmeye açık, dinamik ekip arkadaşı arıyoruz… İşte bu benim!" | Ekran: ilan başlığı, Kerem okudukça satırlar vurgulanır → "İşte bu benim!"de Kerem'in yüzü (gülümseme) | Ekran ↔ yüz kesme | Umut notası |
 | 1.3 | 4,5–8,5 | K: "En az üç yıl sektör deneyimi, ileri düzey İngilizce, tercihen ikinci yabancı dil…" | Ekran kayar; maddeler tek tek belirir, her madde öncekinden büyük | Hafif zoom, her maddede mini sarsıntı | Kaydırma tıkırtısı, her maddede kalın "tık" |
 | 1.4 | 8,5–9,5 | — | Kerem yakın: gülümseme yavaşça söner | Push-in | Müzik çekilir |
@@ -106,9 +106,9 @@ Toplam ~1.030 karakter, 3 üretim (karakter başına tek çekim, replikler aras�
 - "Oturum süreniz dolmuştur." · "Başvurunuz başarıyla alındı."
 - E-posta: "Başvurunuz için teşekkür ederiz. Ancak değerlendirmelerimiz sonucunda…"
 
-## 4. Açık kararlar
+## 4. Kararlar ✅
 
-1. **Çay mı kahve mi:** S3'te "kahvesi biter", S5'te "Çayımdan bir yudum bile alamadım". **Öneri:** Masadaki kupa yerine baştan ince belli çay bardağı; S3'te çay biter, S5'te yeni doldurulmuş çaya uzanır. Replikler değişmez.
-2. **Zaman sıçraması:** Bölüm 1 gece bitti; S3'te güneş ilerliyor. **Öneri:** S1 gece (kaldığı yerden), logodan sonra S2 **ertesi sabah** başlar.
-3. **Kapanış:** Senaryo "Görüntü kararır" diyor. **Öneri:** Bölüm 1 gibi logo + "Devam edecek…" ile bitsin (dizi tutarlılığı).
-4. **S1 kanca:** İlk saniyede Bölüm 1'in donmuş son karesi çözülürse önceki bölümü izleyen hemen bağlar, izlemeyen de "ne oldu?" diye kalır. Öneri bu yönde.
+1. **Çay:** Masada baştan ince belli çay bardağı (kupa yok). S3'te çay biter, S5'te yeniden doldurulmuş çaya uzanır. Replikler aynen kalır.
+2. **Devamlılık:** S1 gece, Bölüm 1'in kaldığı an. Logodan sonra S2 ertesi sabah başlar; S3 gün boyunca ilerler, S4–S6 akşam.
+3. **Kapanış:** Logo + "Devam edecek…" (Bölüm 1 ile aynı).
+4. **Açılış:** Bölüm 1'in donmuş son karesi (yüzü düşmüş Kerem, renksiz) yakın planda **2,5 sn** izlenir: renk yavaşça geri gelir, çok yavaş push-in, tek göz kırpma. Sonra 1.2'ye (ilanı okuma) geçilir. Sonraki bütün zamanlar ~1,5 sn kayar; toplam ~92 sn.
