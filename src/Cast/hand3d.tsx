@@ -28,21 +28,35 @@ const BASE: {x: number; y: number; seg: [number, number, number]; r: number}[] =
 ];
 const fg = (a: number, b: number, c: number, spread: number): Finger => ({curl: [a, b, c], spread});
 
-export const SHAPES: Record<HandShape | 'pinch', ShapeDef> = {
+export const SHAPES: Record<HandShape, ShapeDef> = {
 	relaxed: {fingers: [fg(12, 20, 10, 3), fg(16, 26, 12, 0), fg(20, 30, 14, -3), fg(24, 34, 16, -7)], thumb: {opp: 0.3, curl: [8, 14]}},
 	open: {fingers: [fg(0, 4, 2, 8), fg(0, 3, 2, 2), fg(0, 4, 2, -5), fg(2, 5, 3, -13)], thumb: {opp: 0, curl: [0, 4], out: 0.3}},
 	point: {fingers: [fg(0, 3, 0, 2), fg(85, 100, 50, 0), fg(88, 100, 50, -3), fg(90, 100, 50, -6)], thumb: {opp: 0.85, curl: [25, 20]}},
 	fist: {fingers: [fg(85, 100, 55, 2), fg(88, 100, 55, 0), fg(90, 100, 55, -3), fg(92, 100, 55, -6)], thumb: {opp: 0.9, curl: [30, 20]}},
 	phone: {fingers: [fg(14, 85, 40, 2), fg(14, 88, 40, 0), fg(16, 88, 40, -2), fg(20, 85, 40, -4)], thumb: {opp: 0.35, curl: [10, 8]}},
-	// sıcak çay bardağı ağzından: başparmak ile işaret/orta parmak uçları kenarı sıkıştırır, yüzük ve serçe kıvrık
-	pinch: {fingers: [fg(28, 38, 18, 4), fg(34, 44, 20, 0), fg(62, 80, 40, -3), fg(70, 80, 40, -6)], thumb: {opp: 0.75, curl: [8, 6]}},
 };
 
-/** Elde eşya tutuşları: hangi el şekliyle. */
-type Hold = {shape: keyof typeof SHAPES};
+/**
+ * Elde eşya tutuşları. Silindir biçimli eşya el çerçevesinde X (başparmak yönü) ekseninde durur;
+ * wrap: bu eşyayı saran parmaklar (0 işaret … 3 serçe), sarmayanlar avuca kıvrılır.
+ * r: sarılan yerin yarıçapı (L biriminde), at: eşya merkezinin yerel konumu (x: yükseklik, y: avuçtan uzaklık).
+ */
+type Hold = {r: number; wrap: number[]; thumb: ShapeDef['thumb']; at: [number, number]};
 const HOLDS: Partial<Record<HeldProp, Hold>> = {
-	glass: {shape: 'pinch'},
+	// ince belli çay bardağı belinden: başparmak bir yanda, işaret + orta parmak beli sarar, yüzük ve serçe avuçta
+	glass: {r: GLASS.waist + 0.012, wrap: [0, 1], thumb: {opp: 0.62, curl: [18, 14]}, at: [0.09, 0.5]},
 };
+/** silindiri saran parmağın eklem açıları: her boğum kendi boyu kadar yay çizer */
+const wrapFinger = (i: number, r: number): Finger => {
+	const b = BASE[i];
+	const R = r + b.r;
+	const a = (len: number) => Math.min(100, (len / R) * (180 / Math.PI) * 0.92);
+	return fg(22 + a(b.seg[0]) * 0.5, a(b.seg[1]) + 10, a(b.seg[2]) + 6, [1, 0, -2, -4][i]);
+};
+const holdShape = (h: Hold): ShapeDef => ({
+	fingers: [0, 1, 2, 3].map((i) => (h.wrap.includes(i) ? wrapFinger(i, h.r) : fg(80, 100, 60, [2, 0, -3, -6][i]))) as ShapeDef['fingers'],
+	thumb: h.thumb,
+});
 
 /**
  * Parmak kenar çizgisi: kapsül zincirinin iki yanı (eklem halkaları çizilmez) ve istenirse yuvarlak uç.
@@ -58,21 +72,19 @@ const sideLines = (ps: V2[], rs: number[], tip: boolean): string => {
 		const l = Math.hypot(dx, dy) || 1;
 		return [-dy / l, dx / l];
 	};
-	const left = ps.map((p, i) => [p[0] + nrm(i)[0] * rs[i], p[1] + nrm(i)[1] * rs[i]]);
-	const right = ps.map((p, i) => [p[0] - nrm(i)[0] * rs[i], p[1] - nrm(i)[1] * rs[i]]);
 	// çok kısalmış (izleyiciye bakan) parçada yan çizgi anlamsız
 	const span = Math.hypot(ps[n - 1][0] - ps[0][0], ps[n - 1][1] - ps[0][1]);
 	if (span < rs[0] * 0.6) return '';
+	const left = ps.map((p, i) => [p[0] + nrm(i)[0] * rs[i], p[1] + nrm(i)[1] * rs[i]]);
+	const right = ps.map((p, i) => [p[0] - nrm(i)[0] * rs[i], p[1] - nrm(i)[1] * rs[i]]);
 	const pl = (pts: number[][]) => pts.map((q, i) => `${i ? 'L' : 'M'}${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join(' ');
 	let d = pl(left) + ' ' + pl(right);
 	if (tip) {
-		const e = ps[n - 1];
 		const r = rs[n - 1];
 		const a = left[n - 1];
 		const b = right[n - 1];
-		const u = nrm(n - 1);
 		// uç: soldan sağa, ileri doğru yarım daire
-		d += ` M${a[0].toFixed(1)} ${a[1].toFixed(1)} A${r.toFixed(1)} ${r.toFixed(1)} 0 0 ${u[0] * (e[1] - ps[n - 2][1]) - u[1] * (e[0] - ps[n - 2][0]) > 0 ? 1 : 0} ${b[0].toFixed(1)} ${b[1].toFixed(1)}`;
+		d += ` M${a[0].toFixed(1)} ${a[1].toFixed(1)} A${r.toFixed(1)} ${r.toFixed(1)} 0 0 0 ${b[0].toFixed(1)} ${b[1].toFixed(1)}`;
 	}
 	return d;
 };
@@ -127,7 +139,7 @@ export const Hand3D: React.FC<{c: CharacterSpec; fr: HandFrame; pr: Proj; shape:
 	const L = c.body.handL;
 	const col = c.colors;
 	const hold = prop ? HOLDS[prop] : undefined;
-	const def = SHAPES[hold?.shape ?? shape];
+	const def = hold ? holdShape(hold) : SHAPES[shape];
 	const W = (p: V3): V3 => add(fr.o, add(add(scl(fr.X, p[0] * L), scl(fr.Y, p[1] * L)), scl(fr.N, p[2] * L)));
 	const items: Item[] = [];
 	/** kapsüller dizisini tek parça (birleşik yol) olarak çizer */
@@ -220,17 +232,11 @@ export const Hand3D: React.FC<{c: CharacterSpec; fr: HandFrame; pr: Proj; shape:
 	part(th.slice(2), 'tb');
 
 	// ---------- eşya ----------
-	if (prop === 'glass') {
-		// bardak dik asılı: ağzının ortası başparmak ucu ile işaret/orta parmak uçlarının arasında
-		const tipT = th[3].p;
-		const tipF = mix(chains[0][3].p, chains[1][3].p, 0.5);
-		const rimW = mix(W(tipT), W(tipF), 0.5);
-		const t = (propTilt * Math.PI) / 180;
-		const downW: V3 = [-Math.sin(t), Math.cos(t), 0]; // dünyada aşağı (eğik)
-		const waist = add(rimW, scl(downW, -GLASS.top * L + 0.02 * L));
-		const c2 = pr.P(waist);
-		const k = (pr.Z(W(tipT)) + pr.Z(W(tipF))) / 2 - 0.5;
-		items.push({k, el: <g key="prop" transform={`translate(${c2[0]} ${c2[1]}) rotate(${propTilt})`}>{PROP_ART.glass(L)}</g>});
+	if (hold && prop) {
+		// eşya dik: ekseni X (el çerçevesi upright kurulduğu için dünyada yukarı, propTilt kadar eğik)
+		const cen = W([hold.at[0], hold.at[1], 0.05 + hold.r]);
+		const c2 = pr.P(cen);
+		items.push({k: pr.Z(cen), el: <g key="prop" transform={`translate(${c2[0]} ${c2[1]}) rotate(${propTilt})`}>{PROP_ART[prop](L)}</g>});
 	} else if (prop) {
 		// avuca bağlı eşyalar: demlik, poşet dik durur (sapından); ekmek, bıçak elle döner
 		const upright = prop === 'teapot' || prop === 'bag';
@@ -291,17 +297,17 @@ export const Hand3D: React.FC<{c: CharacterSpec; fr: HandFrame; pr: Proj; shape:
 /**
  * El çerçevesini kurar.
  * fingers: parmak yönü, palm: avuç normali isteği (parmaklara dik bileşeni alınır), s: -1 sağ el, +1 sol el.
- * hang: eşya dik asılı tutulacaksa (çay bardağı ağzından): avuç aşağı (tilt kadar eğik), parmaklar yatay.
+ * upright: eşya dik tutulacaksa (çay bardağı): başparmak yukarı (tilt kadar eğik), parmaklar ona dik sarılır.
  */
-export const handFrame = (o: V3, fingers: V3, palm: V3, s: number, hang?: {tilt: number}): HandFrame => {
+export const handFrame = (o: V3, fingers: V3, palm: V3, s: number, upright?: {tilt: number}): HandFrame => {
 	const Y0 = norm(fingers);
-	if (hang) {
-		const t = (hang.tilt * Math.PI) / 180;
-		const N: V3 = [-Math.sin(t), Math.cos(t), 0]; // avuç aşağı
-		let y = sub(Y0, scl(N, dot(Y0, N)));
-		if (Math.hypot(...y) < 0.2) y = sub([0, 0, 1], scl(N, dot([0, 0, 1], N)));
+	if (upright) {
+		const t = (upright.tilt * Math.PI) / 180;
+		const X: V3 = [Math.sin(t), -Math.cos(t), 0]; // başparmak yukarı
+		let y = sub(Y0, scl(X, dot(Y0, X)));
+		if (Math.hypot(...y) < 0.2) y = sub([0, 0, -1], scl(X, dot([0, 0, -1], X)));
 		const Y = norm(y);
-		const X = norm(scl(cross(N, Y), -s));
+		const N = norm(scl(cross(Y, X), -s));
 		return {o, X, Y, N};
 	}
 	let N = sub(palm, scl(Y0, dot(palm, Y0)));

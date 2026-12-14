@@ -86,11 +86,11 @@ const BABA_HOLD: Pose = {
 	prop: undefined,
 	lean: 4,
 	head: {pitch: 4, yaw: 0},
-	r: {h: [-0.2, 0.38, 0.62], pole: [1, 0.6, -0.2], hand: 'fist', prop: 'glass'},
+	r: {h: [-0.22, 0.5, 0.6], pole: [1, 0.6, -0.2], hand: 'fist', prop: 'glass'},
 	l: {at: 'knee', h: [0, -10, 6], pole: [0.5, 0.2, -1], hand: 'relaxed', dir: [0, 0.35, 1]},
 };
 const headTo = (p: Pose, yaw: number): Pose => ({...p, head: {...p.head, yaw}});
-const BABA_RAISE: Pose = {...BABA_HOLD, id: 'b-yudum', name: 'Bardak ağızda', r: {at: 'chin', h: [30, -42, 30], pole: [1, 0.8, -0.2], hand: 'fist', prop: 'glass', propTilt: 28}};
+const BABA_RAISE: Pose = {...BABA_HOLD, id: 'b-yudum', name: 'Bardak ağızda', r: {at: 'chin', h: [-4, 8, 30], pole: [1, 0.8, -0.2], hand: 'fist', prop: 'glass', propTilt: -30}};
 const BABA_OPEN: Pose = {...BABA_HOLD, id: 'b-acik', name: 'Avuç açık', l: {h: [0.45, 0.35, 0.55], pole: [1, 0.5, -0.3], hand: 'open', dir: [-0.3, -0.4, 1]}};
 const BABA_POINT: Pose = {...BABA_HOLD, id: 'b-isaret', name: 'İşaret parmağı', l: {h: [0.38, -0.05, 0.5], pole: [1, 0.8, -0.2], hand: 'point', dir: [-0.1, -1, 0.3]}};
 
