@@ -280,3 +280,24 @@ export const Hand: React.FC<{c: CharacterSpec; shape: HandShape; at: V2; angle: 
 		</g>
 	);
 };
+
+/** Eşya çizimleri (el çerçevesinden bağımsız). glass: belin ortası (0,0); phone: ortası (0,0), back: arkası mı görünüyor. */
+export const PROP_ART: Record<HeldProp | 'phone', (L: number, back?: boolean) => React.ReactNode> = {
+	glass: (L) => <TeaGlass L={L} />,
+	teapot: (L) => <Teapot L={L} />,
+	bag: (L) => <Bag L={L * 0.72} />,
+	bread: (L) => <Bread L={L} />,
+	knife: (L) => <Knife L={L} />,
+	phone: (L, back) =>
+		back ? (
+			<g transform={`translate(${-0.02 * L} ${-0.66 * L})`}>
+				<PhoneBack L={L} />
+			</g>
+		) : (
+			<g>
+				<path d={rr(-0.22 * L, -0.46 * L, 0.44 * L, 0.92 * L, 0.07 * L)} fill="#1d2029" />
+				<path d={rr(-0.2 * L, -0.43 * L, 0.4 * L, 0.86 * L, 0.05 * L)} fill="#9fc3f2" />
+				<path d={rr(-0.2 * L, -0.43 * L, 0.4 * L, 0.86 * L, 0.05 * L)} fill="#ffffff" opacity={0.25} />
+			</g>
+		),
+};

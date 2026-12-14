@@ -8,9 +8,10 @@ import {HandShape, HeldProp} from './hands';
  * Kol: h = el bileği hedefi.
  *  at 'shoulder' (varsayılan): omza göre, kol boyu biriminde (x dışa doğru +).
  *  at 'chin' / 'knee': çeneye / aynı taraftaki dize göre, mutlak birim (baş = 100).
- * pole: dirseğin bakacağı yön. dir: elin yönü (göğüs çerçevesinde, x dışa +). flip: eli aynala.
+ * pole: dirseğin bakacağı yön. dir: parmakların yönü (göğüs çerçevesinde, x dışa +).
+ * palm: avuç içinin baktığı yön (aynı çerçeve; verilmezse içe, gövdeye doğru). flip: avucu ters çevir.
  */
-export type ArmPose = {h: V3; at?: 'shoulder' | 'chin' | 'knee'; pole?: V3; hand?: HandShape; dir?: V3; flip?: boolean; prop?: HeldProp; propTilt?: number};
+export type ArmPose = {h: V3; at?: 'shoulder' | 'chin' | 'knee'; pole?: V3; hand?: HandShape; dir?: V3; palm?: V3; flip?: boolean; prop?: HeldProp; propTilt?: number};
 /** Bacak: ayak bileği yerde; fwd ileri, out yana, lift yerden yükseklik (bacak boyu biriminde). */
 export type LegPose = {fwd?: number; out?: number; lift?: number; pole?: V3; toe?: number};
 export type HeadPose = {yaw?: number; pitch?: number; roll?: number};

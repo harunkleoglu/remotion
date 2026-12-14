@@ -6,7 +6,9 @@ import {SANS} from '../Kit/Look';
 import {Character} from './Character';
 import {CAST, CharacterSpec, EXPRESSIONS} from './characters';
 import {EV_CAST} from './evgenci';
-import {Hand, HAND_SHAPES} from './hands';
+import {Hand, HAND_SHAPES, HandShape, HeldProp} from './hands';
+import {Hand3D, handFrame, Proj} from './hand3d';
+import {circlePts, hullPath, norm, scl, V3} from './geom';
 import {resetIds} from './paint';
 import {POSE_LIST, POSES, PoseId} from './poses';
 
@@ -436,6 +438,87 @@ export const EvGenciFaces: React.FC = () => {
 							</g>
 						);
 					});
+				})}
+			</svg>
+		</AbsoluteFill>
+	);
+};
+
+// ---------- El referansı v3 (3B el) ----------
+const HAND_VIEWS: {name: string; fingers: V3; palm: V3; up?: boolean}[] = [
+	{name: 'El sırtı', fingers: [0, -1, 0], palm: [0, 0, -1]},
+	{name: 'Avuç içi', fingers: [0, -1, 0], palm: [0, 0, 1]},
+	{name: 'Başparmak yanı', fingers: [0, -1, 0.05], palm: [-1, 0, 0]},
+	{name: 'Serçe yanı', fingers: [0, -1, 0.05], palm: [1, 0, 0]},
+	{name: '3/4 sırt', fingers: [0.25, -0.85, 0.45], palm: [0.5, 0, -0.75]},
+	{name: 'Sarkan (yandan)', fingers: [0.05, 1, 0.12], palm: [1, 0, 0.2]},
+];
+const HAND_ROWS: {name: string; shape: HandShape; prop?: HeldProp}[] = [
+	{name: 'Gevşek', shape: 'relaxed'},
+	{name: 'Açık', shape: 'open'},
+	{name: 'İşaret', shape: 'point'},
+	{name: 'Yumruk', shape: 'fist'},
+	{name: 'Telefon', shape: 'phone'},
+	{name: 'Çay bardağı', shape: 'fist', prop: 'glass'},
+];
+const ORTHO: Proj = {P: (p) => [p[0], p[1]], Z: (p) => p[2], dv: (d) => d};
+
+/** Bir el: önkolla birlikte, verilen yönlerde (ekran uzayı: y aşağı, z izleyiciye) */
+export const HandStudy: React.FC<{c: CharacterSpec; shape: HandShape; prop?: HeldProp; fingers: V3; palm: V3; s?: number; tilt?: number}> = ({c, shape, prop, fingers, palm, s = -1, tilt = 0}) => {
+	const L = c.body.handL;
+	const fr = handFrame([0, 0, 0], fingers, palm, s, prop === 'glass' ? {tilt} : undefined);
+	const back = scl(norm(fingers), -L * 0.5);
+	const rW = c.body.armW * 0.35;
+	return (
+		<g>
+			<path d={hullPath([...circlePts([back[0], back[1]], rW * 1.15, 18), ...circlePts([0, 0], rW, 18)])} fill={c.colors.skin} />
+			<path d={hullPath([...circlePts([back[0], back[1]], rW * 1.15, 18), ...circlePts([0, 0], rW, 18)])} fill={c.colors.skinSh} opacity={0.35} />
+			<Hand3D c={c} fr={fr} pr={ORTHO} shape={shape} prop={prop} propTilt={tilt} />
+		</g>
+	);
+};
+
+export const HandsSheet3: React.FC<{id: string; rows?: number[]}> = ({id, rows = [0, 1, 2, 3, 4, 5]}) => {
+	resetIds();
+	const c = [...EV_CAST, ...CAST].find((x) => x.id === id) ?? EV_CAST[0];
+	const sc = 2.3;
+	const L = c.body.handL;
+	const rowH = 1580 / rows.length;
+	return (
+		<AbsoluteFill style={{background: PAPER}}>
+			<svg width={1920} height={1800} viewBox="0 0 1920 1800">
+				<Grid />
+				<text x={60} y={36} fontFamily={SANS} fontSize={16} fill={INK} opacity={0.45}>
+					Nasıl Yani? · El referansı v3 · 3B el (eklem eklem), sağ el · ışık sol üstten
+				</text>
+				<text x={60} y={100} fontFamily={SANS} fontSize={52} fontWeight={800} fill={INK}>
+					Eller · {c.name}
+				</text>
+				{HAND_VIEWS.map((v, i) => (
+					<text key={v.name} x={400 + i * 255} y={170} textAnchor="middle" fontFamily={SANS} fontSize={22} fontWeight={700} fill={INK}>
+						{v.name}
+					</text>
+				))}
+				{rows.map((ri, j) => {
+					const r = HAND_ROWS[ri];
+					const cy = 200 + rowH * (j + 0.5);
+					return (
+						<g key={r.name}>
+							<line x1={60} y1={200 + rowH * (j + 1)} x2={1860} y2={200 + rowH * (j + 1)} stroke={INK} opacity={0.08} />
+							<text x={60} y={cy + 8} fontFamily={SANS} fontSize={26} fontWeight={700} fill={INK}>
+								{r.name}
+							</text>
+							{HAND_VIEWS.map((v, i) => {
+								const fg: V3 = r.prop ? [[0.9, 0, -0.45], [0.9, 0, 0.45], [0.3, 0, 1], [0.3, 0, -1], [0.7, 0.3, 0.6], [0.6, -0.3, -0.6]][i] as V3 : v.fingers;
+								const cen = scl(norm(fg), L * 0.45);
+								return (
+									<g key={v.name} transform={`translate(${400 + i * 255} ${cy + (i === 5 && !r.prop ? 45 : 0)}) scale(${sc}) translate(${-cen[0]} ${-cen[1]})`}>
+										<HandStudy c={c} shape={r.shape} prop={r.prop} fingers={fg} palm={v.palm} />
+									</g>
+								);
+							})}
+						</g>
+					);
 				})}
 			</svg>
 		</AbsoluteFill>

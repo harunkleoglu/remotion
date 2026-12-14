@@ -4,8 +4,8 @@
 import React from 'react';
 import {CharacterSpec, Expression, EXPRESSIONS} from './characters';
 import {Eye, Mouth} from './face';
-import {add, circlePts, cross, ellipsoidPts, hull, hullPath, ik, mix, mm, mv, norm, rotX, rotY, rotZ, smooth, smoothClosed, sub, sub2, V2, V3, warpPath} from './geom';
-import {Hand} from './hands';
+import {add, circlePts, cross, scl, ellipsoidPts, hull, hullPath, ik, mix, mm, mv, norm, rotX, rotY, rotZ, smooth, smoothClosed, sub, sub2, V2, V3, warpPath} from './geom';
+import {Hand3D, handFrame} from './hand3d';
 import {ArmPose, LegPose, Pose, POSES} from './poses';
 import {nextId, rr, S} from './paint';
 
@@ -375,10 +375,6 @@ export const Character: React.FC<CharacterProps> = ({c, pose = POSES.ayakta, exp
 		const armD =
 			hullPath([...circlePts(P(sh), rS, 22), ...circlePts(P(el), rE, 22)]) + ' ' + hullPath([...circlePts(P(el), rE, 22), ...circlePts(P(wr), rW, 22)]);
 		const hd = ap.dir ? mv(Rc, vs(ap.dir)) : norm(sub(wr, el));
-		const W2 = P(wr);
-		const d2 = sub2(P(add(wr, norm(hd).map((v) => v * 10) as V3)), W2);
-		const fl = Math.hypot(d2[0], d2[1]) / 10;
-		const ang = fl < 0.08 ? 0 : (Math.atan2(d2[1], d2[0]) * 180) / Math.PI - 90;
 		const cuff = mix(wr, el, 0.12);
 		const sleeveC = col.sleeve ?? col.top;
 		const sleeveSh = col.sleeveSh ?? col.topSh;
@@ -405,7 +401,14 @@ export const Character: React.FC<CharacterProps> = ({c, pose = POSES.ayakta, exp
 					</>
 				) : null}
 				{c.rib && !c.shortSleeve ? <path d={hullPath([...circlePts(P(wr), rW + 0.5), ...circlePts(P(cuff), rW + 1)])} fill={sleeveSh} opacity={0.65} /> : null}
-				<Hand c={c} shape={ap.hand ?? 'relaxed'} at={W2} angle={ang} mirror={s * (ap.flip ? -1 : 1)} fore={Math.max(0.5, Math.min(1, fl))} prop={ap.prop} propTilt={ap.propTilt} />
+				<Hand3D
+					c={c}
+					fr={handFrame(wr, hd, scl(mv(Rc, vs(ap.palm ?? [-1, 0, 0.15])), ap.flip ? -1 : 1), s, ap.prop === 'glass' ? {tilt: ap.propTilt ?? 0} : undefined)}
+					pr={{P, Z, dv: dirV}}
+					shape={ap.hand ?? 'relaxed'}
+					prop={ap.prop}
+					propTilt={ap.propTilt}
+				/>
 			</g>,
 		);
 	}
