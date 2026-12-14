@@ -11,7 +11,7 @@ import React from 'react';
 import {CharacterSpec} from './characters';
 import {add, circlePts, cross, dot, hullPath, mix, norm, scl, sub, sub2, V2, V3} from './geom';
 import {GLASS, HandShape, HeldProp, PROP_ART} from './hands';
-import {S} from './paint';
+import {nextId, S} from './paint';
 
 export type HandFrame = {o: V3; X: V3; Y: V3; N: V3};
 export type Proj = {P: (p: V3) => V2; Z: (p: V3) => number; dv: (d: V3) => V3};
@@ -44,7 +44,40 @@ const HOLDS: Partial<Record<HeldProp, Hold>> = {
 	glass: {shape: 'pinch'},
 };
 
-type Item = {k: number; el: React.ReactNode};
+/**
+ * Parmak kenar çizgisi: kapsül zincirinin iki yanı (eklem halkaları çizilmez) ve istenirse yuvarlak uç.
+ * Böylece parmaklar ayrı çubuklar değil, elin devamı gibi okunur.
+ */
+const sideLines = (ps: V2[], rs: number[], tip: boolean): string => {
+	const n = ps.length;
+	const nrm = (i: number): V2 => {
+		const a = ps[Math.max(0, i - 1)];
+		const b = ps[Math.min(n - 1, i + 1)];
+		const dx = b[0] - a[0];
+		const dy = b[1] - a[1];
+		const l = Math.hypot(dx, dy) || 1;
+		return [-dy / l, dx / l];
+	};
+	const left = ps.map((p, i) => [p[0] + nrm(i)[0] * rs[i], p[1] + nrm(i)[1] * rs[i]]);
+	const right = ps.map((p, i) => [p[0] - nrm(i)[0] * rs[i], p[1] - nrm(i)[1] * rs[i]]);
+	// çok kısalmış (izleyiciye bakan) parçada yan çizgi anlamsız
+	const span = Math.hypot(ps[n - 1][0] - ps[0][0], ps[n - 1][1] - ps[0][1]);
+	if (span < rs[0] * 0.6) return '';
+	const pl = (pts: number[][]) => pts.map((q, i) => `${i ? 'L' : 'M'}${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join(' ');
+	let d = pl(left) + ' ' + pl(right);
+	if (tip) {
+		const e = ps[n - 1];
+		const r = rs[n - 1];
+		const a = left[n - 1];
+		const b = right[n - 1];
+		const u = nrm(n - 1);
+		// uç: soldan sağa, ileri doğru yarım daire
+		d += ` M${a[0].toFixed(1)} ${a[1].toFixed(1)} A${r.toFixed(1)} ${r.toFixed(1)} 0 0 ${u[0] * (e[1] - ps[n - 2][1]) - u[1] * (e[0] - ps[n - 2][0]) > 0 ? 1 : 0} ${b[0].toFixed(1)} ${b[1].toFixed(1)}`;
+	}
+	return d;
+};
+
+type Item = {k: number; el?: React.ReactNode; skin?: string; line?: string};
 type Pt = {p: V3; r: number};
 
 /** Parmak zinciri: eklem noktaları ve kalınlıklar (yerel) */
@@ -98,7 +131,7 @@ export const Hand3D: React.FC<{c: CharacterSpec; fr: HandFrame; pr: Proj; shape:
 	const W = (p: V3): V3 => add(fr.o, add(add(scl(fr.X, p[0] * L), scl(fr.Y, p[1] * L)), scl(fr.N, p[2] * L)));
 	const items: Item[] = [];
 	/** kapsüller dizisini tek parça (birleşik yol) olarak çizer */
-	const part = (pts: Pt[], key: string, kBias = 0) => {
+	const part = (pts: Pt[], key: string, kBias = 0, tipCap = true) => {
 		const d = pts
 			.slice(0, -1)
 			.map((a, j) => {
@@ -107,7 +140,7 @@ export const Hand3D: React.FC<{c: CharacterSpec; fr: HandFrame; pr: Proj; shape:
 			})
 			.join(' ');
 		const k = pts.reduce((s, q) => s + pr.Z(W(q.p)), 0) / pts.length + kBias;
-		items.push({k, el: <S key={key} d={d} fill={col.skin} sh={col.skinSh} off={[-1.8, -1.8]} blur={1.5} />});
+		items.push({k, skin: d, line: sideLines(pts.map((q) => pr.P(W(q.p))), pts.map((q) => q.r * L), tipCap)});
 	};
 	const towardViewer = (dLocal: V3) => pr.dv(sub(W(dLocal), fr.o))[2] / L;
 	const backVis = towardViewer([0, 0, -1]); // el sırtı izleyiciye ne kadar dönük
@@ -128,7 +161,8 @@ export const Hand3D: React.FC<{c: CharacterSpec; fr: HandFrame; pr: Proj; shape:
 	const palm2D = palmPts.flatMap((p) => [...circlePts(pr.P(W([p[0], p[1], p[2] + pT])), 0.052 * L, 12), ...circlePts(pr.P(W([p[0], p[1], p[2] - pT])), 0.052 * L, 12)]);
 	const palmC = W([0.01, 0.26, 0]);
 	const palmK = pr.Z(palmC);
-	items.push({k: palmK, el: <S key="palm" d={hullPath(palm2D)} fill={col.skin} sh={col.skinSh} off={[-3, -3]} blur={2.5} />});
+	const palmD = hullPath(palm2D);
+	items.push({k: palmK, skin: palmD, line: palmD});
 	if (backVis > 0.35) {
 		// el sırtı: parmak kökü boğumları
 		items.push({
@@ -160,7 +194,7 @@ export const Hand3D: React.FC<{c: CharacterSpec; fr: HandFrame; pr: Proj; shape:
 	// ---------- parmaklar: kök boğumu ve uç (iki parça), tırnak ----------
 	const chains = def.fingers.map((f, i) => fingerChain(i, f));
 	chains.forEach((ch, i) => {
-		part(ch.slice(0, 2), `f${i}a`);
+		part(ch.slice(0, 2), `f${i}a`, -0.012 * L, false);
 		part(ch.slice(1), `f${i}b`);
 		const tip = ch[3];
 		const pre = ch[2];
@@ -182,7 +216,7 @@ export const Hand3D: React.FC<{c: CharacterSpec; fr: HandFrame; pr: Proj; shape:
 	});
 
 	// ---------- başparmak ----------
-	part([{p: thenar, r: 0.072}, th[2]], 'ta');
+	part([{p: thenar, r: 0.072}, th[2]], 'ta', 0, false);
 	part(th.slice(2), 'tb');
 
 	// ---------- eşya ----------
@@ -224,7 +258,34 @@ export const Hand3D: React.FC<{c: CharacterSpec; fr: HandFrame; pr: Proj; shape:
 	}
 
 	items.sort((a, b) => a.k - b.k);
-	return <g>{items.map((it) => it.el)}</g>;
+	// El tek parça: bütün deri parçalarının birleşimi tek ışıkla gölgelenir (shade).
+	// Her parça derinlik sırasıyla bu ortak dokuyu kendi sınırında gösterir; arkadaki parçaların kenarlarını örter,
+	// kendi kenarı ince bir çizgi olarak kalır (parmak araları, boğumlar).
+	const skinD = items.filter((it) => it.skin).map((it) => it.skin).join(' ');
+	const shadeId = nextId('hs');
+	const lw = L * 0.011;
+	return (
+		<g>
+			<defs>
+				<g id={shadeId}>
+					<S d={skinD} fill={col.skin} sh={col.skinSh} off={[-0.05 * L, -0.05 * L]} blur={0.045 * L} />
+				</g>
+			</defs>
+			{items.map((it, i) => {
+				if (!it.skin) return <React.Fragment key={i}>{it.el}</React.Fragment>;
+				const cid = nextId('hc');
+				return (
+					<g key={i}>
+						<clipPath id={cid}>
+							<path d={it.skin} />
+						</clipPath>
+						<use href={`#${shadeId}`} clipPath={`url(#${cid})`} />
+						{it.line ? <path d={it.line} fill="none" stroke={col.skinSh} strokeWidth={lw} strokeLinecap="round" opacity={0.5} /> : null}
+					</g>
+				);
+			})}
+		</g>
+	);
 };
 
 /**
