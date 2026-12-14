@@ -19,12 +19,12 @@ const VO_END = 11.85;
 const vo = (t: number) => Math.round(S1_VO_AT + t * 30);
 export const SAHNE1_FRAMES = S1.son;
 
-const LAUGH: Expression = {name: 'Kahkaha', eyeOpen: 0.68, look: [0, -1.6], brows: [-3.5, -3.5, 1.4, 0], mouth: 'smile'};
+export const LAUGH: Expression = {name: 'Kahkaha', eyeOpen: 0.68, look: [0, -1.6], brows: [-3.5, -3.5, 1.4, 0], mouth: 'smile'};
 const DREAM_SMILE: Expression = {name: 'Mutlu', eyeOpen: 0.8, look: [-1.5, 0.8], brows: [-1.5, -1.5, 0.6, 0], mouth: 'smile'};
-const GOLD = ['#ffd27a', '#fff1d2', '#f0a95a', '#ffffff'];
+export const GOLD = ['#ffd27a', '#fff1d2', '#f0a95a', '#ffffff'];
 
 // ---------- pozlar ----------
-const ARMS_UP: Pose = {
+export const ARMS_UP: Pose = {
 	id: 'kep-atma',
 	name: 'Kep atma',
 	view: 8,
@@ -34,7 +34,7 @@ const ARMS_UP: Pose = {
 	l: {h: [0.3, -0.92, 0.12], pole: [1, 0.4, -0.3], hand: 'open', dir: [0.1, -1, 0.1]},
 	expr: LAUGH,
 };
-const ARMS_OPEN: Pose = {
+export const ARMS_OPEN: Pose = {
 	...ARMS_UP,
 	id: 'sevinc',
 	head: {pitch: -12, roll: -5},
@@ -139,7 +139,7 @@ const SunsetSky: React.FC<{y?: number}> = ({y = 0}) => (
 );
 
 /** Kampüs silüeti: sütunlu bina, bayraklar, ağaçlar */
-const Campus: React.FC<{y: number; f: number}> = ({y, f}) => (
+export const Campus: React.FC<{y: number; f: number}> = ({y, f}) => (
 	<g transform={`translate(0 ${y})`} fill="#3a2436">
 		<rect x={170} y={-260} width={740} height={260} />
 		<path d={`M140 -260 L540 -400 L940 -260 Z`} />

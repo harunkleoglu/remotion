@@ -83,7 +83,7 @@ export const CHAIR_TURN = (gesture: number): Pose => ({
 	r: {h: [0.15, 0.62, 0.35], pole: [1, 0.3, -0.3], hand: 'relaxed'},
 	l: {h: [0.4 - 0.1 * gesture, 0.45 - 0.35 * gesture, 0.55], pole: [1, 0.6, -0.2], hand: 'open', dir: [0.2, -0.6, 1]},
 });
-const BAGS: Pose = {
+export const BAGS: Pose = {
 	id: 'poset',
 	name: 'İki elde poşet',
 	view: 0,
