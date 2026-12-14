@@ -94,7 +94,8 @@ export const BAGS: Pose = {
 };
 
 // ---------- set: Kerem'in odası, gündüz ----------
-export const Room: React.FC<{f: number; glow?: number; eve?: number}> = ({f, glow = 1, eve = 0}) => (
+/** win: pencereye çizilecek gökyüzü (güneş/ay); pencere alanına kırpılır · clock: duvar saati (saat, ondalıklı) */
+export const Room: React.FC<{f: number; glow?: number; eve?: number; win?: React.ReactNode; clock?: number}> = ({f, glow = 1, eve = 0, win, clock}) => (
 	<>
 		<defs>
 			<linearGradient id="s4-wall" x1="0" y1="0" x2="1" y2="0">
@@ -115,7 +116,16 @@ export const Room: React.FC<{f: number; glow?: number; eve?: number}> = ({f, glo
 				))}
 			</g>
 		) : null}
+		{win ? (
+			<g>
+				<clipPath id="s4-win">
+					<rect x={-40} y={240} width={260} height={760} />
+				</clipPath>
+				<g clipPath="url(#s4-win)">{win}</g>
+			</g>
+		) : null}
 		<rect x={-60} y={220} width={120} height={820} fill="#c9b8a0" />
+		{clock !== undefined ? <WallClock h={clock} /> : null}
 		{/* poster, raf, kitaplar */}
 		<rect x={620} y={250} width={250} height={340} fill="#2f3a4c" />
 		<rect x={648} y={285} width={194} height={140} fill="#d36b4c" opacity={0.8} />
@@ -138,8 +148,47 @@ export const Room: React.FC<{f: number; glow?: number; eve?: number}> = ({f, glo
 	</>
 );
 
-/** Masa: üst yüzey çizgisi y'de, üstünde dizüstü (arkası ya da ekranı), lamba, kupa, defter */
-export const Desk: React.FC<{y: number; screen: boolean; f: number; eve?: number}> = ({y, screen, f, eve = 0}) => (
+/** Duvar saati (rafın üstünde). h: saat (ondalıklı) */
+export const WallClock: React.FC<{h: number}> = ({h}) => (
+	<g transform="translate(430 370)">
+		<circle r={66} fill="#f4efe2" stroke="#2f3338" strokeWidth={9} />
+		{Array.from({length: 12}, (_, i) => (
+			<rect key={i} x={-2.5} y={-56} width={5} height={i % 3 ? 7 : 13} fill="#2f3338" transform={`rotate(${i * 30})`} />
+		))}
+		<rect x={-4} y={-34} width={8} height={38} rx={4} fill="#2f3338" transform={`rotate(${(h % 12) * 30})`} />
+		<rect x={-3} y={-50} width={6} height={54} rx={3} fill="#2f3338" transform={`rotate(${(h % 1) * 360})`} />
+		<circle r={6} fill="#c0503c" />
+	</g>
+);
+
+/** İnce belli çay bardağı, tabağıyla. Taban (x, y) masada. tea: doluluk 0…1 */
+export const TeaGlass: React.FC<{x: number; y: number; tea: number; s?: number; steam?: number}> = ({x, y, tea, s = 1, steam = 0}) => {
+	const top = -92;
+	const lvl = top + 10 + (1 - tea) * 78; // çay yüzeyi
+	const glass = 'M-22 -92 C-22 -70 -11 -60 -11 -46 C-11 -30 -20 -18 -20 -4 L-18 0 L18 0 L20 -4 C20 -18 11 -30 11 -46 C11 -60 22 -70 22 -92 Z';
+	return (
+		<g transform={`translate(${x} ${y}) scale(${s})`}>
+			<ellipse cx={0} cy={-2} rx={46} ry={9} fill="#d8d2c6" />
+			<ellipse cx={0} cy={-5} rx={40} ry={6} fill="#ece7dc" />
+			<clipPath id={`cay-${x}-${y}`}>
+				<path d={glass} transform="translate(0 -6)" />
+			</clipPath>
+			<g clipPath={`url(#cay-${x}-${y})`}>
+				<rect x={-30} y={-110} width={60} height={110} fill="#ffffff" opacity={0.25} />
+				{tea > 0 ? <rect x={-30} y={lvl - 6} width={60} height={120} fill="#b2431c" opacity={0.88} /> : null}
+				{tea > 0 ? <rect x={-30} y={lvl - 6} width={60} height={4} fill="#d9773f" /> : null}
+				<rect x={-14} y={-104} width={6} height={100} fill="#ffffff" opacity={0.45} />
+			</g>
+			<path d={glass} transform="translate(0 -6)" fill="none" stroke="#ffffff" strokeOpacity={0.75} strokeWidth={3} />
+			{steam > 0
+				? [0, 1].map((i) => <path key={i} d={`M${-6 + i * 12} -108 q-10 -18 0 -34 q10 -16 0 -32`} fill="none" stroke="#ffffff" strokeWidth={4} strokeLinecap="round" opacity={0.35 * steam} />)
+				: null}
+		</g>
+	);
+};
+
+/** Masa: üst yüzey çizgisi y'de, üstünde dizüstü (arkası ya da ekranı), lamba, kupa (ya da çay bardağı: tea 0…1), defter */
+export const Desk: React.FC<{y: number; screen: boolean; f: number; eve?: number; tea?: number}> = ({y, screen, f, eve = 0, tea}) => (
 	<>
 		<rect x={-40} y={y} width={W + 80} height={40} fill="#8a6a4e" />
 		<rect x={-40} y={y + 40} width={W + 80} height={H} fill="#6b5240" />
@@ -156,9 +205,15 @@ export const Desk: React.FC<{y: number; screen: boolean; f: number; eve?: number
 				<circle cx={300} cy={y - 200} r={260} fill="#ffcf7a" opacity={0.12} />
 			</g>
 		) : null}
-		{/* kupa */}
-		<rect x={880} y={y - 70} width={60} height={70} rx={8} fill="#e8d9c2" />
-		<path d={`M940 ${y - 55} q30 0 30 25 q0 25 -30 25`} fill="none" stroke="#e8d9c2" strokeWidth={9} />
+		{tea === undefined ? (
+			<g>
+				{/* kupa */}
+				<rect x={880} y={y - 70} width={60} height={70} rx={8} fill="#e8d9c2" />
+				<path d={`M940 ${y - 55} q30 0 30 25 q0 25 -30 25`} fill="none" stroke="#e8d9c2" strokeWidth={9} />
+			</g>
+		) : (
+			<TeaGlass x={940} y={y + 4} tea={tea} />
+		)}
 		{screen ? (
 			<g>
 				<rect x={560} y={y - 250} width={330} height={230} rx={12} fill="#1c2128" />

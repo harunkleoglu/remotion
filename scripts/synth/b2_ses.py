@@ -120,8 +120,70 @@ def s1():
 	st.save('b2-s1-sfx')
 
 
+# ---------- Sahne 2: alternatif ilanlar, sabah (16,67 sn) ----------
+S2_DUR = 500 / 30
+S2_CARDS = [2.15, 3.55, 4.55, 5.55]
+S2_FINE, S2_PICK = 2.95, 6.45
+S2_DREAM, S2_BACK = 275 / 30, 390 / 30
+
+
+def s2():
+	# müzik: ilanlarda hafif, "esnek saatler"de umut; hayalde hızlanan arpej; gerçeğe dönüşte bant durur
+	s = tm.Song(100)
+	s.program(0, 9, 70, 80, 60)     # glockenspiel
+	s.program(1, 45, 80, 50, 40)    # pizzicato
+	s.program(2, 8, 85, 70, 70)     # celesta
+	s.program(3, 48, 50, 64, 70)    # yaylılar
+	for i, t in enumerate(S2_CARDS):  # her kartta kısa pizz motifi
+		for j, nt in enumerate(tm.CHORDS[i % 4][:3]):
+			s.note(1, 0, .5, tm.p(nt), 58, at=t + j * 0.12)
+	s.note(2, 0, 2, tm.p('E6'), 66, at=S2_PICK, human=0)
+	s.note(2, 0, 2, tm.p('G5'), 52, at=S2_PICK + 0.05, human=0)
+	for nt in tm.CHORDS[0][1:4]:
+		s.note(3, 0, 6, tm.p(nt), 40, at=S2_PICK)
+	# hayal: aralıklar 0,26 sn'den 0,055 sn'ye daralır, akorlar her turda değişir
+	t, k = S2_DREAM, 0
+	while t < S2_BACK:
+		u = (t - S2_DREAM) / (S2_BACK - S2_DREAM)
+		chd = tm.CHORDS[int(u * 12) % len(tm.CHORDS)]
+		s.note(0, 0, .3, tm.p(chd[tm.ARP[k % 8]]) + 12, 60 + int(20 * u), at=t, human=0.003)
+		if k % 4 == 0:
+			s.note(1, 0, .4, tm.p(chd[0]) - 12, 70, at=t)
+		t += 0.26 - 0.205 * u ** 0.8
+		k += 1
+	for nt in tm.CHORDS[2][1:4]:
+		s.note(3, 0, 8, tm.p(nt), 52, at=S2_DREAM)
+	x = tm.render(s, 'b2-s2-muzik')
+	x = tm.master(x, 0.45)
+	x = tm.fit(x, S2_DUR, fade_in=0.02, fade_out=0.05)
+	x *= tm.gain_curve(x.shape[1], [(0, 0.0), (1.9, 0.0), (2.0, 0.6), (6.4, 0.6), (6.6, 0.85), (S2_DREAM - 0.3, 0.7), (S2_DREAM, 0.8), (S2_BACK - 0.3, 1.0)])
+	x = tm.tape_stop(x, S2_BACK - 0.08, 0.3)
+	tm.save(x, 'b2-s2-muzik', -3)
+
+	st = fx.Stem(S2_DUR)
+	st.bed(fx.load('oda-sabah'), 0.0, S2_DUR, -32)
+	st.bed(fx.room_tone(6), 0.0, S2_DUR, -54)
+	st.env([(0, 0), (S2_DREAM - 0.1, 0), (S2_DREAM, -14), (S2_BACK - 0.02, -14), (S2_BACK, -6), (S2_DUR, -6)])  # hayalde ortam geri çekilir; dönüşte kısık
+	st.put(fx.load('klavye'), 0.0, -17, 0.3, 2.2, fade_in=0.3, fade_out=0.3)
+	for t in S2_CARDS:
+		st.put(fx.mouse_click(), t - 0.05, -15, fade_in=0.0005)
+		st.put(fx.paper_slide(), t, -26, pan=0.3)
+	st.put(fx.scroll_tick(), S2_FINE, -18, fade_in=0.0005, fade_out=0.01)
+	# hayal: hızlanan saat tikleri
+	t, k = S2_DREAM + 0.05, 0
+	while t < S2_BACK - 0.05:
+		u = (t - S2_DREAM) / (S2_BACK - S2_DREAM)
+		st.put(fx.tick(bool(k % 2)), t, -22 + 6 * u, fade_in=0.0005)
+		t += 0.5 - 0.44 * u ** 0.7
+		k += 1
+	st.put(fx.load('klavye'), S2_DREAM, -22, 0.5, 3.6, fade_in=0.4, fade_out=0.2)
+	st.put(thunk(), S2_BACK, -14, fade_in=0.0005)  # gerçeğe dönüş vuruşu
+	st.save('b2-s2-sfx')
+
+
 fx.OUT = OUT
-SCENES = {'s1': s1}
+fx.ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+SCENES = {'s1': s1, 's2': s2}
 for name in sys.argv[2:] or SCENES:
 	SCENES[name]()
 	print('ok', name)

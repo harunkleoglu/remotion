@@ -8,7 +8,7 @@ import {SANS} from '../Kit/Look';
 import {Actor, H, Layer, W} from './props';
 import {Room, TYPE_FRONT} from './Sahne4';
 
-const HANDS_LOW: Pose['r'] = {h: [-0.05, 0.78, 0.3], pole: [1, 0.5, -0.2], hand: 'relaxed'};
+export const HANDS_LOW: Pose['r'] = {h: [-0.05, 0.78, 0.3], pole: [1, 0.5, -0.2], hand: 'relaxed'};
 
 /**
  * Kerem yakın (masada, ekran ışığı yüzünde).
