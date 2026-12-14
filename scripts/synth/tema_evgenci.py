@@ -19,8 +19,9 @@ from pedalboard.io import AudioFile
 
 SF2 = '/usr/share/sounds/sf2/FluidR3_GM.sf2'
 SR = 44100
-OUT = sys.argv[1] if len(sys.argv) > 1 else '.'
-os.makedirs(OUT, exist_ok=True)
+OUT = sys.argv[1] if len(sys.argv) > 1 and __name__ == '__main__' else '.'
+if __name__ == '__main__':
+	os.makedirs(OUT, exist_ok=True)
 rnd = random.Random(7)
 
 N = {n: i for i, n in enumerate(['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'])}
@@ -243,8 +244,9 @@ def umut():
 	save(x, 's6-umut', -3)
 
 
-hayal()
-gercek()
-mesai()
-umut()
-print('ok', OUT)
+if __name__ == '__main__':
+	hayal()
+	gercek()
+	mesai()
+	umut()
+	print('ok', OUT)

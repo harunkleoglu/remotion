@@ -13,9 +13,9 @@ import numpy as np
 from pedalboard import HighpassFilter, LowpassFilter, Pedalboard, Reverb
 from pedalboard.io import AudioFile
 
-ROOT, OUT = sys.argv[1], sys.argv[2]
+ROOT = sys.argv[1] if len(sys.argv) > 2 else os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+OUT = sys.argv[2] if len(sys.argv) > 2 else '.'
 SR = 44100
-os.makedirs(OUT, exist_ok=True)
 rng = np.random.default_rng(11)
 
 
@@ -213,69 +213,6 @@ def door_close() -> np.ndarray:
 	return y / np.abs(y).max() * db(-1)
 
 
-# ---------- Sahne 1: hayal (15 sn) ----------
-s1 = Stem(15.0)
-s1.put(load('mezuniyet-alkis'), 0.0, -15, 0, 3.8, fade_in=0.05, fade_out=1.4)
-s1.put(load('anahtar'), 6.32, -9, 0, 0.6)
-s1.put(load('klavye'), 10.9, -15, 0, 2.6, fade_in=0.2, fade_out=0.8)
-s1.save('s1-sfx')
-
-# ---------- Sahne 2: gerçek, oda (17,24 sn) ----------
-s2 = Stem(17.24)
-s2.bed(load('oda-sabah'), 0.0, 15.2, -28)
-s2.bed(room_tone(6), 0.0, 15.2, -52)
-s2.env([(0, 0), (11.6, 0), (12.1, -9), (14.6, -9), (15.2, -40)])  # kameraya bakış: ortam kısılır
-s2.put(load('yorgan'), 0.25, -11, 0.1, 1.05)
-s2.put(load('kapi-acilis'), 1.0, -7, 0, 0.85)
-for k, t in enumerate(np.arange(10.55, 11.8, 0.5)):  # sessiz an: tik-tak
-	s2.put(tick(bool(k % 2)), float(t), -24)
-s2.put(paper_slide(), 15.13, -17, pan=0.1)
-s2.save('s2-sfx')
-
-# ---------- Sahne 3: kahvaltı, mutfak (21,08 sn) ----------
-s3 = Stem(21.08)
-s3.bed(fridge(5), 0.0, 21.08, -46)
-s3.bed(load('oda-sabah'), 0.0, 21.08, -36)
-s3.env([(0, 0), (16.7, 0), (17.0, -10), (18.2, -10), (19.0, -4), (21.08, -4)])  # ekmek bırakılınca ortam düşer
-s3.put(load('kasik-masa'), 0.0, -10, 0, 2.9, fade_out=0.6)
-s3.put(load('bicak-surme'), 3.4, -9, 0.45, 2.3)
-s3.put(load('bicak-surme'), 5.15, -11, 0.55, 1.4, fade_out=0.3)
-s3.put(load('cay-dokme'), 14.85, -7, 0, 1.75, fade_out=0.35, pan=0.25)
-s3.put(load('ekmek-tabak'), 17.66, -3, 0, 0.5)
-s3.save('s3-sfx')
-# ---------- Sahne 4: kariyer mesaisi, oda (17,03 sn) ----------
-s4 = Stem(17.03)
-s4.bed(load('oda-sabah'), 0.0, 14.63, -38)
-s4.bed(room_tone(6), 0.0, 14.63, -54)
-s4.env([(0, 0), (7.6, 0), (8.0, -6), (14.63, -6)])
-s4.put(load('klavye'), 0.0, -18, 0.3, 3.3, fade_in=0.4, fade_out=0.3)    # geniş: sırtı dönük yazıyor
-s4.put(load('klavye'), 3.35, -13, 0.6, 4.4, fade_out=0.2)                  # ekran yakın: beceriler yazılıyor
-s4.put(mouse_click(), 4.87, -11, fade_in=0.0005)                                           # "Başvur"
-s4.put(pen_scratch(0.95), 5.2, -22, fade_in=0.05, fade_out=0.15, pan=-0.2)  # defter notu
-s4.put(load('klavye'), 6.2, -21, 1.0, 2.4, fade_in=0.15, fade_out=0.35)    # yüz: yazmaya devam, anne seslenince durur
-# kapı önü: koridor sessizliği, poşet hışırtısı, otomatik söner
-hall = room_tone(3, warm=False)
-s4.put(hall, 14.63, -50, 0, 2.4, fade_in=0.02, fade_out=0.05)
-s4.put(bag_rustle(0.9), 14.66, -20, fade_in=0.01, fade_out=0.3)
-s4.put(bag_rustle(0.5), 15.7, -27, fade_in=0.05, fade_out=0.2, pan=0.15)
-s4.put(timer_click(), 16.5, -12, fade_in=0.0005)
-s4.save('s4-sfx')
-
-# ---------- Sahne 5: akşam, oda (15,87 sn) ----------
-s5 = Stem(15.87)
-s5.bed(distant_tv(8), 0.0, 15.87, -40, xfade=1.0)                          # uzakta TV
-s5.bed(lamp_hum(4), 0.65, 15.87, -54)                                      # lamba yanınca vızıltı
-s5.bed(room_tone(6), 0.0, 15.87, -54)
-s5.env([(0, 0), (9.4, 0), (9.9, -10), (15.87, -10)])                       # kameraya dönüş: ortam kısılır (2.8 imzası)
-for k, t in enumerate([0.1, 0.42, 0.68, 0.88, 1.03, 1.15, 1.25, 1.33]):   # zaman geçişi: hızlanan saat
-	s5.put(tick(bool(k % 2)), t, -24 + k * 0.6, fade_in=0.0005)
-s5.put(load('klavye'), 0.0, -24, 2.0, 3.8, fade_in=0.3, fade_out=0.4)
-s5.put(switch_click(), 0.62, -16, fade_in=0.0005)
-s5.put(cloth_thump(), 9.27, -9, fade_in=0.0005)
-s5.put(door_close(), 9.78, -8, fade_in=0.0005, pan=0.35)
-s5.save('s5-sfx')
-
-# ---------- Sahne 6: bildirim, kaydırma, donma (8 sn) ----------
 def ding() -> np.ndarray:
 	"""Bildirim sesi: iki tonlu yumuşak çan."""
 	n = int(1.2 * SR)
@@ -298,12 +235,83 @@ def scroll_tick() -> np.ndarray:
 	return y / np.abs(y).max() * db(-1)
 
 
-s6 = Stem(8.0)
-s6.bed(room_tone(6), 0.0, 5.2, -54)
-s6.bed(distant_tv(8), 0.0, 5.2, -46, xfade=1.0)
-s6.env([(0, 0), (4.95, 0), (5.0, -60)])                                   # donma: ortam bir anda çekilir
-s6.put(ding(), 0.17, -12, fade_in=0.0005)
-for k, t in enumerate(np.arange(2.95, 4.25, 0.11)):
-	s6.put(scroll_tick(), float(t + 0.02 * np.sin(k * 1.7)), -26 - (k % 3), fade_in=0.0005, fade_out=0.01)
-s6.save('s6-sfx')
-print('ok')
+def main():
+	os.makedirs(OUT, exist_ok=True)
+	# ---------- Sahne 1: hayal (15 sn) ----------
+	s1 = Stem(15.0)
+	s1.put(load('mezuniyet-alkis'), 0.0, -15, 0, 3.8, fade_in=0.05, fade_out=1.4)
+	s1.put(load('anahtar'), 6.32, -9, 0, 0.6)
+	s1.put(load('klavye'), 10.9, -15, 0, 2.6, fade_in=0.2, fade_out=0.8)
+	s1.save('s1-sfx')
+
+	# ---------- Sahne 2: gerçek, oda (17,24 sn) ----------
+	s2 = Stem(17.24)
+	s2.bed(load('oda-sabah'), 0.0, 15.2, -28)
+	s2.bed(room_tone(6), 0.0, 15.2, -52)
+	s2.env([(0, 0), (11.6, 0), (12.1, -9), (14.6, -9), (15.2, -40)])  # kameraya bakış: ortam kısılır
+	s2.put(load('yorgan'), 0.25, -11, 0.1, 1.05)
+	s2.put(load('kapi-acilis'), 1.0, -7, 0, 0.85)
+	for k, t in enumerate(np.arange(10.55, 11.8, 0.5)):  # sessiz an: tik-tak
+		s2.put(tick(bool(k % 2)), float(t), -24)
+	s2.put(paper_slide(), 15.13, -17, pan=0.1)
+	s2.save('s2-sfx')
+
+	# ---------- Sahne 3: kahvaltı, mutfak (21,08 sn) ----------
+	s3 = Stem(21.08)
+	s3.bed(fridge(5), 0.0, 21.08, -46)
+	s3.bed(load('oda-sabah'), 0.0, 21.08, -36)
+	s3.env([(0, 0), (16.7, 0), (17.0, -10), (18.2, -10), (19.0, -4), (21.08, -4)])  # ekmek bırakılınca ortam düşer
+	s3.put(load('kasik-masa'), 0.0, -10, 0, 2.9, fade_out=0.6)
+	s3.put(load('bicak-surme'), 3.4, -9, 0.45, 2.3)
+	s3.put(load('bicak-surme'), 5.15, -11, 0.55, 1.4, fade_out=0.3)
+	s3.put(load('cay-dokme'), 14.85, -7, 0, 1.75, fade_out=0.35, pan=0.25)
+	s3.put(load('ekmek-tabak'), 17.66, -3, 0, 0.5)
+	s3.save('s3-sfx')
+	# ---------- Sahne 4: kariyer mesaisi, oda (17,03 sn) ----------
+	s4 = Stem(17.03)
+	s4.bed(load('oda-sabah'), 0.0, 14.63, -38)
+	s4.bed(room_tone(6), 0.0, 14.63, -54)
+	s4.env([(0, 0), (7.6, 0), (8.0, -6), (14.63, -6)])
+	s4.put(load('klavye'), 0.0, -18, 0.3, 3.3, fade_in=0.4, fade_out=0.3)    # geniş: sırtı dönük yazıyor
+	s4.put(load('klavye'), 3.35, -13, 0.6, 4.4, fade_out=0.2)                  # ekran yakın: beceriler yazılıyor
+	s4.put(mouse_click(), 4.87, -11, fade_in=0.0005)                                           # "Başvur"
+	s4.put(pen_scratch(0.95), 5.2, -22, fade_in=0.05, fade_out=0.15, pan=-0.2)  # defter notu
+	s4.put(load('klavye'), 6.2, -21, 1.0, 2.4, fade_in=0.15, fade_out=0.35)    # yüz: yazmaya devam, anne seslenince durur
+	# kapı önü: koridor sessizliği, poşet hışırtısı, otomatik söner
+	hall = room_tone(3, warm=False)
+	s4.put(hall, 14.63, -50, 0, 2.4, fade_in=0.02, fade_out=0.05)
+	s4.put(bag_rustle(0.9), 14.66, -20, fade_in=0.01, fade_out=0.3)
+	s4.put(bag_rustle(0.5), 15.7, -27, fade_in=0.05, fade_out=0.2, pan=0.15)
+	s4.put(timer_click(), 16.5, -12, fade_in=0.0005)
+	s4.save('s4-sfx')
+
+	# ---------- Sahne 5: akşam, oda (15,87 sn) ----------
+	s5 = Stem(15.87)
+	s5.bed(distant_tv(8), 0.0, 15.87, -40, xfade=1.0)                          # uzakta TV
+	s5.bed(lamp_hum(4), 0.65, 15.87, -54)                                      # lamba yanınca vızıltı
+	s5.bed(room_tone(6), 0.0, 15.87, -54)
+	s5.env([(0, 0), (9.4, 0), (9.9, -10), (15.87, -10)])                       # kameraya dönüş: ortam kısılır (2.8 imzası)
+	for k, t in enumerate([0.1, 0.42, 0.68, 0.88, 1.03, 1.15, 1.25, 1.33]):   # zaman geçişi: hızlanan saat
+		s5.put(tick(bool(k % 2)), t, -24 + k * 0.6, fade_in=0.0005)
+	s5.put(load('klavye'), 0.0, -24, 2.0, 3.8, fade_in=0.3, fade_out=0.4)
+	s5.put(switch_click(), 0.62, -16, fade_in=0.0005)
+	s5.put(cloth_thump(), 9.27, -9, fade_in=0.0005)
+	s5.put(door_close(), 9.78, -8, fade_in=0.0005, pan=0.35)
+	s5.save('s5-sfx')
+
+	# ---------- Sahne 6: bildirim, kaydırma, donma (8 sn) ----------
+
+
+	s6 = Stem(8.0)
+	s6.bed(room_tone(6), 0.0, 5.2, -54)
+	s6.bed(distant_tv(8), 0.0, 5.2, -46, xfade=1.0)
+	s6.env([(0, 0), (4.95, 0), (5.0, -60)])                                   # donma: ortam bir anda çekilir
+	s6.put(ding(), 0.17, -12, fade_in=0.0005)
+	for k, t in enumerate(np.arange(2.95, 4.25, 0.11)):
+		s6.put(scroll_tick(), float(t + 0.02 * np.sin(k * 1.7)), -26 - (k % 3), fade_in=0.0005, fade_out=0.01)
+	s6.save('s6-sfx')
+	print('ok')
+
+
+if __name__ == '__main__':
+	main()

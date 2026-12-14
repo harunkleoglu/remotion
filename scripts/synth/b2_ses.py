@@ -1,0 +1,125 @@
+"""Ev Genci Kerem · Bölüm 2: sahne başına müzik ve efekt katmanları (stereo wav).
+
+Bölüm 1'in araçlarını kullanır (tema_evgenci: FluidSynth teması; sfx_evgenci: örnekler ve kodla üretilen sesler).
+Kullanım: python3 -I scripts/synth/b2_ses.py <çıktı klasörü> [sahne...]   (ör. s1)
+Çıktı: b2-<sahne>-muzik.wav, b2-<sahne>-sfx.wav
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import numpy as np  # noqa: E402
+from pedalboard import HighpassFilter, LowpassFilter, Pedalboard, Reverb  # noqa: E402
+
+import sfx_evgenci as fx  # noqa: E402
+import tema_evgenci as tm  # noqa: E402
+
+OUT = sys.argv[1]
+os.makedirs(OUT, exist_ok=True)
+tm.OUT = OUT
+SR = fx.SR
+rng = np.random.default_rng(23)
+
+
+def rewind_squeal(seconds: float = 0.5) -> np.ndarray:
+	"""Bant geri sarma: hızla inip çıkan cıvıltılar + hışırtı."""
+	n = int(seconds * SR)
+	t = np.arange(n) / SR
+	f0 = 900 + 700 * np.sin(2 * np.pi * 9 * t) + 1800 * t / seconds
+	ph = 2 * np.pi * np.cumsum(f0) / SR
+	y = 0.5 * np.sin(ph) + 0.25 * np.sin(2.01 * ph)
+	w = rng.standard_normal(n)
+	y = y + 0.35 * w * (0.6 + 0.4 * np.sin(2 * np.pi * 23 * t))
+	y *= np.sin(np.pi * np.clip(t / seconds, 0, 1)) ** 0.5
+	y = np.vstack([y, y]).astype(np.float32)
+	y = Pedalboard([HighpassFilter(300), LowpassFilter(6000)])(y, SR)
+	return y / np.abs(y).max() * fx.db(-1)
+
+
+def thunk() -> np.ndarray:
+	"""Madde belirince kalın 'tık': alçak gövde + kısa vuruş."""
+	n = int(0.25 * SR)
+	t = np.arange(n) / SR
+	y = np.sin(2 * np.pi * 140 * t) * np.exp(-t * 28) + rng.standard_normal(n) * np.exp(-t * 300) * 0.4
+	y = np.vstack([y, y]).astype(np.float32)
+	return y / np.abs(y).max() * fx.db(-1)
+
+
+def sag(x: np.ndarray, at: float, dur: float) -> np.ndarray:
+	"""Müzik 'söner': at'tan sonra hız 1 → 0,75'e iner, ses kısılır (bant durması değil, yorgun düşüş)."""
+	i0, n = int(at * SR), int(dur * SR)
+	y = x.copy()
+	speed = np.linspace(1, 0.75, n)
+	pos = i0 + np.cumsum(speed)
+	for c in range(x.shape[0]):
+		seg = np.interp(pos, np.arange(x.shape[1]), x[c]) * np.linspace(1, 0, n) ** 1.5
+		y[c, i0:i0 + n] = seg
+		y[c, i0 + n:] = 0
+	return y
+
+
+def sting(s: tm.Song, t0: float, ch=(5, 6, 7)):
+	"""Dizi imzası: celesta + piyano E5 G5 A5 C6, ardından Do akoru (Bölüm 1 kartıyla aynı)."""
+	s.program(ch[0], 8, 95, 76, 70)
+	s.program(ch[1], 0, 85, 52, 55)
+	s.program(ch[2], 24, 90, 60, 45)
+	for i, (dt, nt, d) in enumerate([(0, 'E5', .2), (.2, 'G5', .2), (.4, 'A5', .25), (.65, 'C6', 1.4)]):
+		s.note(ch[0], 0, d * s.bpm / 60, tm.p(nt), 70 if i < 3 else 78, at=t0 + dt)
+		s.note(ch[1], 0, d * s.bpm / 60, tm.p(nt) - 12, 56, at=t0 + dt)
+	for k, nt in enumerate(['C3', 'G3', 'C4', 'E4', 'G4']):
+		s.note(ch[2], 0, 1.6 * s.bpm / 60, tm.p(nt), 60, at=t0 + 0.65 + k * 0.03, human=0)
+
+
+# ---------- Sahne 1: Yeni mezun aranıyor! (23,83 sn) ----------
+S1_DUR = 715 / 30
+S1_REQ = [8.35, 10.35, 11.87]  # nitelik maddelerinin belirdiği anlar
+S1_TITLE = 21.64
+
+
+def s1():
+	# müzik: ilanla umut teması (celesta + arpej + piyano), yüz sönünce yorgun düşüş; logo kartında imza
+	s = tm.Song(96)
+	s.program(0, 8, 90, 70, 70)
+	s.program(1, 25, 85, 54, 40)
+	s.program(2, 0, 80, 70, 50)
+	s.program(3, 48, 48, 64, 70)
+	s.note(0, 0, 3, tm.p('E6'), 76, at=3.05, human=0)
+	s.note(0, 0, 3, tm.p('G5'), 58, at=3.05, human=0)
+	t0 = 3.2
+	for b, chd in enumerate(tm.CHORDS[:4]):
+		for k in range(8):
+			s.note(1, 0, .5, tm.p(chd[tm.ARP[k]]), 52 if k % 2 else 62, at=t0 + (b * 4 + k * .5) * 60 / 96)
+		for nt in chd[1:4]:
+			s.note(3, 0, 4, tm.p(nt), 32, at=t0 + b * 4 * 60 / 96)
+	for beat, dur, nt in tm.MELODY[:10]:
+		s.note(2, 0, dur, tm.p(nt), 62, at=t0 + beat * 60 / 96)
+	sting(s, S1_TITLE)
+	x = tm.render(s, 'b2-s1-muzik')
+	x = tm.master(x, 0.5)
+	x = tm.fit(x, S1_DUR, fade_out=0.4)
+	# ilan okunurken hafif, nitelikler sıralanırken alçalır; logo kartında imza tam seste
+	x *= tm.gain_curve(x.shape[1], [(0, 0.0), (2.9, 0.0), (3.0, 0.9), (8.2, 0.75), (12.5, 0.6), (13.6, 0.6), (21.5, 0.0), (21.6, 1.0)])
+	head = sag(x[:, : int(21.5 * SR)], 13.7, 1.1)
+	x[:, : head.shape[1]] = head
+	tm.save(x, 'b2-s1-muzik', -3)
+
+	st = fx.Stem(S1_DUR)
+	st.bed(fx.room_tone(6), 0.0, S1_TITLE, -54)
+	st.bed(fx.lamp_hum(4), 0.0, S1_TITLE, -56)
+	st.env([(0, -30), (1.0, -30), (2.4, 0), (14.6, 0), (15.0, -10), (21.5, -10), (21.6, -60)])  # donmuş kare sessiz başlar; kameraya dönüşte kısılır
+	ding = Pedalboard([Reverb(room_size=0.9, wet_level=0.6, dry_level=0.25, damping=0.3)])(fx.ding(), SR)
+	st.put(ding, 0.25, -22, fade_in=0.0005, fade_out=0.6)  # Bölüm 1'in bildiriminin yankısı
+	st.put(rewind_squeal(0.5), 2.5, -14, fade_in=0.01, fade_out=0.08)
+	for k, t in enumerate(np.arange(8.2, 8.7, 0.09)):
+		st.put(fx.scroll_tick(), float(t), -24, fade_in=0.0005, fade_out=0.01)
+	for i, t in enumerate(S1_REQ):
+		st.put(thunk(), t + 0.05, -12 + i * 2, fade_in=0.0005)
+	st.put(fx.paper_slide(), S1_TITLE, -17, pan=0.1)
+	st.save('b2-s1-sfx')
+
+
+fx.OUT = OUT
+SCENES = {'s1': s1}
+for name in sys.argv[2:] or SCENES:
+	SCENES[name]()
+	print('ok', name)
