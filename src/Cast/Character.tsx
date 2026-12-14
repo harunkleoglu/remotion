@@ -181,7 +181,9 @@ export const Character: React.FC<CharacterProps> = ({c, pose = POSES.ayakta, exp
 		const sole = hullPath([...circlePts(P(add(heel, [0, 2.5, 0])), rh + 1.6), ...circlePts(P(add(toe, [0, 2.5, 0])), rt + 1.6)]);
 		const legD =
 			hullPath([...circlePts(P(g.hipJ), rThigh, 22), ...circlePts(P(g.knee), rKnee, 22)]) + ' ' + hullPath([...circlePts(P(g.knee), rKnee, 22), ...circlePts(P(g.ankle), rAnk, 22)]);
-		const k = Z(g.knee) - 40;
+		// Uyluk öne az çıkıyorsa (ayakta, yürürken) tişört eteği uyluğun üstünde kalır; oturunca (uyluk öne uzanır) bacak öne geçer.
+		const thighFwd = (g.knee[2] - g.hipJ[2]) / TL;
+		const k = thighFwd < 0.6 ? Math.min(Z(g.knee) - 40, torsoK - 1) : Z(g.knee) - 40;
 		maxLegK = Math.max(maxLegK, k);
 		const lsId = nextId('cls');
 		push(

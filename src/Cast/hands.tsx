@@ -110,27 +110,74 @@ export const PhoneBack: React.FC<{L: number}> = ({L}) => (
 	</g>
 );
 
-/** İnce belli çay bardağı (dolu). Yerel: (0,0) tutma noktası, +y aşağı. */
+/**
+ * İnce belli çay bardağı (dolu), gerçek oranlarda: yükseklik ~10 cm, ağız ~6,5 cm, bel ~4 cm.
+ * El boyu (L) ~19 cm alınır. Yerel: (0,0) belin ortası, +y aşağı. Ağız y = -0.3L, dip y = +0.23L.
+ */
+export const GLASS = {top: -0.3, bottom: 0.23, rim: 0.17, waist: 0.105, base: 0.15};
 const TeaGlass: React.FC<{L: number}> = ({L}) => {
-	const h = 0.72 * L, w = 0.22 * L, n = 0.115 * L;
-	const d = `M${-w} ${-h * 0.55} C${-w} ${-h * 0.2} ${-n} ${-h * 0.1} ${-n} 0 C${-n} ${h * 0.12} ${-w * 0.95} ${h * 0.25} ${-w * 0.9} ${h * 0.42} L${w * 0.9} ${h * 0.42} C${w * 0.95} ${h * 0.25} ${n} ${h * 0.12} ${n} 0 C${n} ${-h * 0.1} ${w} ${-h * 0.2} ${w} ${-h * 0.55} Z`;
+	const t = GLASS.top * L, bt = GLASS.bottom * L, w = GLASS.rim * L, n = GLASS.waist * L, bw = GLASS.base * L;
+	const d = `M${-w} ${t} C${-w} ${t * 0.35} ${-n} ${t * 0.18} ${-n} 0 C${-n} ${bt * 0.3} ${-bw} ${bt * 0.55} ${-bw} ${bt * 0.92} L${-bw * 0.95} ${bt} L${bw * 0.95} ${bt} L${bw} ${bt * 0.92} C${bw} ${bt * 0.55} ${n} ${bt * 0.3} ${n} 0 C${n} ${t * 0.18} ${w} ${t * 0.35} ${w} ${t} Z`;
 	const id = nextId('tg');
+	const lvl = t * 0.82; // çay yüzeyi: ağzın biraz altında
 	return (
 		<g>
 			<clipPath id={id}>
 				<path d={d} />
 			</clipPath>
-			<path d={d} fill="#f4efe8" opacity={0.35} />
+			<path d={d} fill="#f4efe8" opacity={0.3} />
 			<g clipPath={`url(#${id})`}>
-				<rect x={-w} y={-h * 0.4} width={2 * w} height={h} fill="#9e3a17" opacity={0.9} />
-				<rect x={-w} y={-h * 0.4} width={2 * w} height={h * 0.06} fill="#d8752e" opacity={0.85} />
-				<rect x={w * 0.2} y={-h * 0.4} width={w * 0.5} height={h} fill="#c85a24" opacity={0.35} />
+				<rect x={-w} y={lvl} width={2 * w} height={bt - lvl} fill="#9e3a17" opacity={0.92} />
+				<rect x={-w} y={lvl} width={2 * w} height={L * 0.025} fill="#d8752e" opacity={0.85} />
+				<rect x={w * 0.15} y={lvl} width={w * 0.45} height={bt - lvl} fill="#c85a24" opacity={0.35} />
+				<rect x={-w} y={bt - L * 0.03} width={2 * w} height={L * 0.03} fill="#ffffff" opacity={0.35} />
 			</g>
-			<path d={d} fill="none" stroke="#ece6dc" strokeWidth={1.4} opacity={0.9} />
-			<path d={`M${-w * 0.6} ${-h * 0.45} C${-w * 0.6} ${-h * 0.2} ${-n * 0.6} ${-h * 0.08} ${-n * 0.6} 0`} fill="none" stroke="#fff" strokeWidth={2.2} opacity={0.5} />
+			<path d={d} fill="none" stroke="#ece6dc" strokeWidth={1.2} opacity={0.9} />
+			<ellipse cx={0} cy={t} rx={w} ry={L * 0.022} fill="none" stroke="#f6f1e9" strokeWidth={1.2} opacity={0.9} />
+			<path d={`M${-w * 0.62} ${t * 0.9} C${-w * 0.62} ${t * 0.35} ${-n * 0.6} ${t * 0.15} ${-n * 0.6} 0`} fill="none" stroke="#fff" strokeWidth={1.8} opacity={0.5} />
 		</g>
 	);
 };
+
+/**
+ * Kavrama: silindir biçimli bir nesneyi saran dört parmak (önden görünen yüzleri) ve parmak boğumları.
+ * Nesnenin dik (dünya) çerçevesinde çizilir: (0,0) avucun nesneye değdiği nokta, sd: bileğin olduğu taraf (+1 sağ, -1 sol).
+ * r: nesnenin kavranan yerdeki yarıçapı. Yeni bir eşya eklerken yalnızca PROPS'a {grip: {r, y}} yazmak yeter.
+ */
+export const GripWrap: React.FC<{c: CharacterSpec; L: number; r: number; sd: number; y?: number}> = ({c, L, r, sd, y = 0}) => {
+	const col = c.colors;
+	const fingers = [
+		{dy: -0.04, rad: 0.044, reach: 0.95},
+		{dy: 0.03, rad: 0.047, reach: 1.0},
+		{dy: 0.098, rad: 0.044, reach: 0.9},
+		{dy: 0.16, rad: 0.037, reach: 0.7},
+	];
+	const x0 = sd * 0.02 * L; // boğum (avuç kenarı)
+	return (
+		<g transform={`translate(0 ${y})`}>
+			{/* elin sırtı: nesnenin bilek tarafındaki kenarını örter */}
+			<S d={hullPath([...circlePts([sd * 0.06 * L, -0.06 * L], 0.085 * L, 14), ...circlePts([sd * 0.07 * L, 0.12 * L], 0.075 * L, 14)])} fill={col.skin} sh={col.skinSh} off={[-2, -2]} blur={2} />
+			{fingers.map((f, i) => {
+				const yy = f.dy * L;
+				const x1 = x0 - sd * (2 * r * f.reach); // parmak ucu karşı kenarda
+				const bow = 0.03 * L; // silindire sarıldığı için hafif aşağı kavis
+				const pts: V2[] = Array.from({length: 7}, (_, j) => {
+					const u = j / 6;
+					return [x0 + (x1 - x0) * u, yy + bow * Math.sin(Math.PI * u)];
+				});
+				const d = hullPath(pts.flatMap((p, j) => circlePts(p, f.rad * L * (1 - 0.18 * (j / 6)), 12)));
+				return (
+					<g key={i}>
+						<S d={d} fill={col.skin} sh={col.skinSh} off={[-1.5, -2]} blur={1.5} />
+						{/* boğum çizgisi ve tırnak ucu */}
+						<path d={`M${pts[2][0]} ${pts[2][1] - f.rad * L * 0.7} q${-sd * 0.01 * L} ${f.rad * L * 0.7} 0 ${f.rad * L * 1.4}`} fill="none" stroke={col.skinSh} strokeWidth={1} opacity={0.7} />
+					</g>
+				);
+			})}
+		</g>
+	);
+};
+
 /** Çaydanlığın demliği (porselen), sapından tutulur; ağız sağda (+x). */
 const Teapot: React.FC<{L: number}> = ({L}) => (
 	<g>
@@ -169,12 +216,38 @@ const Bag: React.FC<{L: number}> = ({L}) => (
 	</g>
 );
 
+/** Tutulan eşyanın elde nasıl durduğu: grip varsa parmaklar nesneyi sarar (GripWrap). */
+const GRIP: Partial<Record<HeldProp, {r: number; y: number; draw: (L: number) => React.ReactNode}>> = {
+	glass: {r: GLASS.waist + 0.01, y: 0.03, draw: (L) => <TeaGlass L={L} />},
+};
+
 export const Hand: React.FC<{c: CharacterSpec; shape: HandShape; at: V2; angle: number; mirror: number; fore?: number; prop?: HeldProp; propTilt?: number}> = ({c, shape, at, angle, mirror, fore = 1, prop, propTilt = 0}) => {
 	const L = c.body.handL;
 	const col = c.colors;
-	const sp = SPECS[shape];
+	const grip = prop ? GRIP[prop] : undefined;
+	const sp = SPECS[grip ? 'fist' : shape];
 	const palm = hullPath(sp.palm.flatMap((n) => circlePts([n[0] * L, n[1] * L], n[2] * L, 14)));
 	const thumb = <S d={chainPath(sp.thumb, L)} fill={col.skin} sh={col.skinSh} off={[-2, -3]} blur={2} />;
+	if (grip) {
+		// bileğin dünyadaki yönü (nesnenin dik çerçevesinde): parmaklar nesnenin öbür yanına sarılır
+		const a = (angle * Math.PI) / 180;
+		const tt = (-propTilt * Math.PI) / 180;
+		const vx = Math.sin(a);
+		const vy = -Math.cos(a) * fore;
+		const px = vx * Math.cos(tt) - vy * Math.sin(tt);
+		const sd = Math.abs(px) > 0.15 ? Math.sign(px) : mirror;
+		const r = grip.r * L;
+		return (
+			<g transform={`translate(${at[0]} ${at[1]}) rotate(${angle}) scale(${mirror} ${fore}) translate(0 ${-0.05 * L})`}>
+				{thumb}
+				<S d={palm} fill={col.skin} sh={col.skinSh} off={[-4, -4]} blur={3} />
+				<g transform={`translate(0 ${0.36 * L}) scale(${mirror} ${1 / fore}) rotate(${-angle + propTilt})`}>
+					<g transform={`translate(${-sd * r * 0.95} ${-grip.y * L})`}>{grip.draw(L)}</g>
+					<GripWrap c={c} L={L} r={r} sd={sd} />
+				</g>
+			</g>
+		);
+	}
 	return (
 		<g transform={`translate(${at[0]} ${at[1]}) rotate(${angle}) scale(${mirror} ${fore}) translate(0 ${-0.05 * L})`}>
 			{sp.thumbOver ? null : thumb}
@@ -192,12 +265,6 @@ export const Hand: React.FC<{c: CharacterSpec; shape: HandShape; at: V2; angle: 
 			{sp.lines?.map((d, i) => <path key={i} d={scalePath(d, L)} fill="none" stroke={col.skinSh} strokeWidth={1.1} opacity={0.8} />)}
 			{sp.thumbOver ? thumb : null}
 			{prop === 'bread' ? <Bread L={L} /> : null}
-			{prop === 'glass' ? (
-				// bardak elin önünde: el bardağı arkadan kavrar, parmak uçları bardağın yanından görünür
-				<g transform={`translate(0 ${0.42 * L}) scale(${mirror} ${1 / fore}) rotate(${-angle + propTilt})`}>
-					<TeaGlass L={L * 1.05} />
-				</g>
-			) : null}
 		</g>
 	);
 };
