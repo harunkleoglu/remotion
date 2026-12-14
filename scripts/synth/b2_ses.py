@@ -272,9 +272,57 @@ def s3():
 	st.save('b2-s3-sfx')
 
 
+# ---------- Sahne 4: salon, Baba (22,37 sn) ----------
+S4_DUR = 671 / 30
+S4_SIP = 383 / 30 + 1.0
+S4_LEAVE = 563 / 30 + 0.5
+S4_DOOR = 563 / 30 + 3.2
+
+
+def step() -> np.ndarray:
+	"""Halıda/parkede terlikli ayak sesi: boğuk kısa vuruş."""
+	n = int(0.12 * SR)
+	t = np.arange(n) / SR
+	y = rng.standard_normal(n) * np.exp(-t * 55) + 0.6 * np.sin(2 * np.pi * 90 * t) * np.exp(-t * 40)
+	y = np.vstack([y, y]).astype(np.float32)
+	y = Pedalboard([LowpassFilter(900)])(y, SR)
+	return y / np.abs(y).max() * fx.db(-1)
+
+
+def slurp(seconds: float = 0.55) -> np.ndarray:
+	"""Çay höpürtüsü: dar bantlı, perdesi yükselen hışırtı."""
+	n = int(seconds * SR)
+	t = np.arange(n) / SR
+	w = rng.standard_normal(n)
+	y = np.zeros(n)
+	for f0 in (900, 1400, 2300):
+		ph = 2 * np.pi * np.cumsum(f0 * (0.8 + 0.5 * t / seconds)) / SR
+		y += np.sin(ph) * 0.15
+	y = (y + 0.5) * w
+	y *= np.sin(np.pi * t / seconds) ** 0.7 * (0.7 + 0.3 * np.sin(2 * np.pi * 9 * t))
+	y = np.vstack([y, y]).astype(np.float32)
+	y = Pedalboard([HighpassFilter(500), LowpassFilter(5000)])(y, SR)
+	return y / np.abs(y).max() * fx.db(-1)
+
+
+def s4():
+	st = fx.Stem(S4_DUR)
+	st.bed(fx.distant_tv(8), 0.0, S4_DUR, -34, xfade=1.0)  # TV aynı odada
+	st.bed(fx.room_tone(6), 0.0, S4_DUR, -52)
+	st.bed(fx.lamp_hum(4), 0.0, S4_DUR, -58)
+	st.env([(0, 0), (S4_SIP - 1.2, 0), (S4_SIP - 0.8, -4), (S4_DUR, -4)])
+	for k, t in enumerate(np.arange(0.0, 0.8, 0.27)):  # Kerem kapıya gelir
+		st.put(step(), float(t), -22 + k, pan=-0.5)
+	st.put(slurp(), S4_SIP - 0.05, -14, fade_in=0.02, fade_out=0.1, pan=0.2)
+	for k, t in enumerate(np.arange(S4_LEAVE + 0.5, S4_LEAVE + 2.5, 0.42)):  # odasına yürür, uzaklaşır
+		st.put(step(), float(t), -20 - 3 * k, pan=-0.5)
+	st.put(fx.door_close(), S4_DOOR, -16, fade_in=0.0005, pan=-0.6)
+	st.save('b2-s4-sfx')
+
+
 fx.OUT = OUT
 fx.ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SCENES = {'s1': s1, 's2': s2, 's3': s3}
+SCENES = {'s1': s1, 's2': s2, 's3': s3, 's4': s4}
 for name in sys.argv[2:] or SCENES:
 	SCENES[name]()
 	print('ok', name)
