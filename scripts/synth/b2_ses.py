@@ -307,7 +307,6 @@ def slurp(seconds: float = 0.55) -> np.ndarray:
 
 def s4():
 	st = fx.Stem(S4_DUR)
-	st.bed(fx.distant_tv(8), 0.0, S4_DUR, -34, xfade=1.0)  # TV aynı odada
 	st.bed(fx.room_tone(6), 0.0, S4_DUR, -52)
 	st.bed(fx.lamp_hum(4), 0.0, S4_DUR, -58)
 	st.env([(0, 0), (S4_SIP - 1.2, 0), (S4_SIP - 0.8, -4), (S4_DUR, -4)])
@@ -363,7 +362,6 @@ def s5():
 	st = fx.Stem(S5_DUR)
 	st.bed(fx.room_tone(6), 0.0, S5_DUR, -52)
 	st.bed(fx.lamp_hum(4), 0.0, S5_DUR, -56)
-	st.bed(fx.distant_tv(8), 0.0, S5_DUR, -44, xfade=1.0)  # salonda TV
 	st.env([(0, 0), (S5_MAIL - 0.05, 0), (S5_MAIL, -3), (S5_CAM - 0.05, -3), (S5_CAM + 0.4, -12), (S5_DUR, -12)])  # ortam kısılır
 	st.put(fx.mouse_click(), S5_DING - 0.35, -16, fade_in=0.0005)
 	st.put(fx.ding(), S5_DING, -13, fade_in=0.0005)

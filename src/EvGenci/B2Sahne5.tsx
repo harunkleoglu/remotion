@@ -18,12 +18,12 @@ import {DROPPED, HOPEFUL, READING} from './Sahne6';
 
 const k = (from: number, to: number, at: number, text: string): Line => ({who: 'kerem', ep: 2, from, to, at, text});
 export const B2S5_LINES: Line[] = [
-	k(43.23, 44.16, 2.2, 'Sonunda!'),
-	k(44.27, 45.72, 6.3, 'Bu kadar hızlı mı döndüler?'),
-	k(45.85, 47.72, 8.1, 'Başvurunuz için teşekkür ederiz.'),
-	k(47.78, 50.0, 10.05, 'Ancak değerlendirmelerimiz sonucunda…'),
-	k(50.17, 51.68, 13.75, 'İnsan bir düşünür ya…'),
-	k(51.68, 53.4, 15.4, 'Çayımdan bir yudum bile alamadım.'),
+	k(43.2, 44.06, 2.2, 'Sonunda!'),
+	k(44.25, 45.62, 6.3, 'Bu kadar hızlı mı döndüler?'),
+	k(45.82, 47.56, 8.1, 'Başvurunuz için teşekkür ederiz.'),
+	k(47.76, 49.92, 10.05, 'Ancak değerlendirmelerimiz sonucunda…'),
+	k(50.14, 51.43, 13.75, 'İnsan bir düşünür ya…'),
+	k(51.62, 53.28, 15.4, 'Çayımdan bir yudum bile alamadım.'),
 ];
 const L = B2S5_LINES;
 const fr = (s: number) => Math.round(s * 30);
