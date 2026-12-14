@@ -111,15 +111,27 @@ export const PhoneBack: React.FC<{L: number}> = ({L}) => (
 );
 
 /**
- * İnce belli çay bardağı (dolu), gerçek oranlarda: yükseklik ~10 cm, ağız ~6,5 cm, bel ~4 cm.
- * El boyu (L) ~19 cm alınır. Yerel: (0,0) belin ortası, +y aşağı. Ağız y = -0.3L, dip y = +0.23L.
+ * İnce belli çay bardağı (dolu). Oranlar referans fotoğraftan (yükseklik H = 1):
+ * ağız 0,60 · bel 0,46 (ağızdan 0,42 aşağıda) · alt şişkinlik 0,56 (0,75'te) · dip 0,52 · çay ağızdan 0,18 aşağıda · kalın dip 0,05.
+ * Boy ~10 cm, el boyu (L) ~19 cm → H = 0,53 L. Yerel: (0,0) belin ortası, +y aşağı.
  */
-export const GLASS = {top: -0.3, bottom: 0.23, rim: 0.17, waist: 0.105, base: 0.15};
+const GH = 0.53;
+export const GLASS = {top: -0.42 * GH, bottom: 0.58 * GH, rim: 0.3 * GH, waist: 0.23 * GH, belly: 0.28 * GH, base: 0.26 * GH, tea: 0.18 * GH, foot: 0.05 * GH};
+/** bardak dış hattı (birim: L) */
+export const glassPath = (L: number) => {
+	const t = GLASS.top * L, bt = GLASS.bottom * L, w = GLASS.rim * L, n = GLASS.waist * L, bl = GLASS.belly * L, bs = GLASS.base * L;
+	const yb = bt * 0.57; // alt şişkinliğin yeri (bardak boyunun %75'i)
+	const side = (k: number) =>
+		`${k * w} ${t} C${k * w} ${t * 0.55} ${k * n} ${t * 0.3} ${k * n} 0 C${k * n} ${yb * 0.45} ${k * bl} ${yb * 0.6} ${k * bl} ${yb} C${k * bl} ${bt * 0.85} ${k * bs} ${bt * 0.96} ${k * bs * 0.97} ${bt}`;
+	const left = side(-1);
+	return `M${left} L${bs * 0.97} ${bt} C${bs} ${bt * 0.96} ${bl} ${bt * 0.85} ${bl} ${yb} C${bl} ${yb * 0.6} ${n} ${yb * 0.45} ${n} 0 C${n} ${t * 0.3} ${w} ${t * 0.55} ${w} ${t} Z`;
+};
 const TeaGlass: React.FC<{L: number}> = ({L}) => {
-	const t = GLASS.top * L, bt = GLASS.bottom * L, w = GLASS.rim * L, n = GLASS.waist * L, bw = GLASS.base * L;
-	const d = `M${-w} ${t} C${-w} ${t * 0.35} ${-n} ${t * 0.18} ${-n} 0 C${-n} ${bt * 0.3} ${-bw} ${bt * 0.55} ${-bw} ${bt * 0.92} L${-bw * 0.95} ${bt} L${bw * 0.95} ${bt} L${bw} ${bt * 0.92} C${bw} ${bt * 0.55} ${n} ${bt * 0.3} ${n} 0 C${n} ${t * 0.18} ${w} ${t * 0.35} ${w} ${t} Z`;
+	const t = GLASS.top * L, bt = GLASS.bottom * L, w = GLASS.rim * L;
+	const d = glassPath(L);
 	const id = nextId('tg');
-	const lvl = t * 0.82; // çay yüzeyi: ağzın biraz altında
+	const lvl = t + GLASS.tea * L;
+	const foot = GLASS.foot * L;
 	return (
 		<g>
 			<clipPath id={id}>
@@ -127,14 +139,14 @@ const TeaGlass: React.FC<{L: number}> = ({L}) => {
 			</clipPath>
 			<path d={d} fill="#f4efe8" opacity={0.3} />
 			<g clipPath={`url(#${id})`}>
-				<rect x={-w} y={lvl} width={2 * w} height={bt - lvl} fill="#9e3a17" opacity={0.92} />
-				<rect x={-w} y={lvl} width={2 * w} height={L * 0.025} fill="#d8752e" opacity={0.85} />
-				<rect x={w * 0.15} y={lvl} width={w * 0.45} height={bt - lvl} fill="#c85a24" opacity={0.35} />
-				<rect x={-w} y={bt - L * 0.03} width={2 * w} height={L * 0.03} fill="#ffffff" opacity={0.35} />
+				<rect x={-w} y={lvl} width={2 * w} height={bt - foot - lvl} fill="#9a3612" opacity={0.92} />
+				<rect x={-w} y={lvl} width={2 * w} height={L * 0.02} fill="#d8752e" opacity={0.85} />
+				<rect x={w * 0.15} y={lvl} width={w * 0.45} height={bt - foot - lvl} fill="#c85a24" opacity={0.35} />
+				<rect x={-w} y={bt - foot} width={2 * w} height={foot} fill="#f3eee6" opacity={0.55} />
 			</g>
 			<path d={d} fill="none" stroke="#ece6dc" strokeWidth={1.2} opacity={0.9} />
-			<ellipse cx={0} cy={t} rx={w} ry={L * 0.022} fill="none" stroke="#f6f1e9" strokeWidth={1.2} opacity={0.9} />
-			<path d={`M${-w * 0.62} ${t * 0.9} C${-w * 0.62} ${t * 0.35} ${-n * 0.6} ${t * 0.15} ${-n * 0.6} 0`} fill="none" stroke="#fff" strokeWidth={1.8} opacity={0.5} />
+			<ellipse cx={0} cy={t} rx={w} ry={L * 0.02} fill="none" stroke="#f6f1e9" strokeWidth={1.2} opacity={0.9} />
+			<path d={`M${-w * 0.7} ${t * 0.92} C${-w * 0.7} ${t * 0.5} ${-GLASS.waist * L * 0.65} ${t * 0.25} ${-GLASS.waist * L * 0.65} 0`} fill="none" stroke="#fff" strokeWidth={1.8} opacity={0.5} />
 		</g>
 	);
 };

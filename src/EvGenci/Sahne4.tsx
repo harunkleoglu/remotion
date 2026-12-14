@@ -3,6 +3,7 @@
 // 4.1 geniş, sırtı dönük · 4.2 ekran: özgeçmiş · 4.3 omuz üstü: online ders · 4.4 kararlı yüz · 4.5 kafa kapıya döner
 // 4.6/4.8 sandalyede yarı dönük · 4.7/4.9 kapıda Anne · 4.10 sert kesme: kapı önünde poşetlerle, otomatik söner
 import React from 'react';
+import {GLASS, glassPath} from '../Cast/hands';
 import {AbsoluteFill, Sequence, useCurrentFrame} from 'remotion';
 import {Expression} from '../Cast/characters';
 import {KEREM_DIS, KEREM_EV} from '../Cast/evgenci';
@@ -163,25 +164,38 @@ export const WallClock: React.FC<{h: number}> = ({h}) => (
 
 /** İnce belli çay bardağı, tabağıyla. Taban (x, y) masada. tea: doluluk 0…1 */
 export const TeaGlass: React.FC<{x: number; y: number; tea: number; s?: number; steam?: number}> = ({x, y, tea, s = 1, steam = 0}) => {
-	const top = -92;
-	const lvl = top + 10 + (1 - tea) * 78; // çay yüzeyi
-	const glass = 'M-22 -92 C-22 -70 -11 -60 -11 -46 C-11 -30 -20 -18 -20 -4 L-18 0 L18 0 L20 -4 C20 -18 11 -30 11 -46 C11 -60 22 -70 22 -92 Z';
+	// bardak hattı ellerdeki bardakla aynı (hands.tsx: glassPath); boy 92 birim, dibi tabakta (y = -6)
+	const L = 92 / 0.53;
+	const by = -6 - GLASS.bottom * L; // belin yeri
+	const top = by + GLASS.top * L;
+	const bot = -6 - GLASS.foot * L;
+	const full = top + GLASS.tea * L;
+	const lvl = full + (1 - tea) * (bot - full); // çay yüzeyi
+	const w = GLASS.rim * L;
+	const id = `cay-${x}-${y}`;
+	const d = glassPath(L);
 	return (
 		<g transform={`translate(${x} ${y}) scale(${s})`}>
-			<ellipse cx={0} cy={-2} rx={46} ry={9} fill="#d8d2c6" />
-			<ellipse cx={0} cy={-5} rx={40} ry={6} fill="#ece7dc" />
-			<clipPath id={`cay-${x}-${y}`}>
-				<path d={glass} transform="translate(0 -6)" />
-			</clipPath>
-			<g clipPath={`url(#cay-${x}-${y})`}>
-				<rect x={-30} y={-110} width={60} height={110} fill="#ffffff" opacity={0.25} />
-				{tea > 0 ? <rect x={-30} y={lvl - 6} width={60} height={120} fill="#b2431c" opacity={0.88} /> : null}
-				{tea > 0 ? <rect x={-30} y={lvl - 6} width={60} height={4} fill="#d9773f" /> : null}
-				<rect x={-14} y={-104} width={6} height={100} fill="#ffffff" opacity={0.45} />
+			<ellipse cx={0} cy={-2} rx={50} ry={9} fill="#d8d2c6" />
+			<ellipse cx={0} cy={-5} rx={43} ry={6} fill="#ece7dc" />
+			<g transform={`translate(0 ${by})`}>
+				<clipPath id={id}>
+					<path d={d} />
+				</clipPath>
 			</g>
-			<path d={glass} transform="translate(0 -6)" fill="none" stroke="#ffffff" strokeOpacity={0.75} strokeWidth={3} />
+			<g clipPath={`url(#${id})`} transform={`translate(0 ${by})`}>
+				<g transform={`translate(0 ${-by})`}>
+					<rect x={-w} y={top - 10} width={2 * w} height={110} fill="#ffffff" opacity={0.25} />
+					{tea > 0.02 ? <rect x={-w} y={lvl} width={2 * w} height={bot - lvl} fill="#a8401a" opacity={0.9} /> : null}
+					{tea > 0.02 ? <rect x={-w} y={lvl} width={2 * w} height={4} fill="#d9773f" /> : null}
+					<rect x={-w} y={bot} width={2 * w} height={20} fill="#f3eee6" opacity={0.5} />
+					<rect x={-w * 0.62} y={top} width={6} height={70} fill="#ffffff" opacity={0.45} />
+				</g>
+			</g>
+			<path d={d} transform={`translate(0 ${by})`} fill="none" stroke="#ffffff" strokeOpacity={0.75} strokeWidth={3} />
+			<ellipse cx={0} cy={top} rx={w} ry={4} fill="none" stroke="#ffffff" strokeOpacity={0.75} strokeWidth={2} />
 			{steam > 0
-				? [0, 1].map((i) => <path key={i} d={`M${-6 + i * 12} -108 q-10 -18 0 -34 q10 -16 0 -32`} fill="none" stroke="#ffffff" strokeWidth={4} strokeLinecap="round" opacity={0.35 * steam} />)
+				? [0, 1].map((i) => <path key={i} d={`M${-6 + i * 12} ${top - 14} q-10 -18 0 -34 q10 -16 0 -32`} fill="none" stroke="#ffffff" strokeWidth={4} strokeLinecap="round" opacity={0.35 * steam} />)
 				: null}
 		</g>
 	);
