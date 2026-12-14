@@ -9,9 +9,10 @@ import {ANNE2_WORDS, BABA2_WORDS, KEREM2_WORDS} from './words2';
 export type Who = 'kerem' | 'anne' | 'baba';
 /** ep: hangi bölümün ses dosyası (varsayılan 1) */
 /** noSub: altyazısı yok (altyazı ayrı satırlarla bölünür) · mute: yalnız altyazı, ses çalmaz */
-export type Line = {who: Who; from: number; to: number; at: number; text: string; ds?: boolean; gain?: number; ep?: 1 | 2; noSub?: boolean; mute?: boolean};
+export type Line = {who: Who; from: number; to: number; at: number; text: string; ds?: boolean; gain?: number; ep?: 1 | 2; noSub?: boolean; mute?: boolean; src?: string; words?: Word[]};
+/* src: ayrı kaydedilmiş replik dosyası (public/ altında yol) · words: o dosyanın kelime zamanları */
 
-const file = (l: Line) => `ev-genci-${l.ep ?? 1}/${l.who}.mp3`;
+const file = (l: Line) => l.src ?? `ev-genci-${l.ep ?? 1}/${l.who}.mp3`;
 const WORDS: Record<1 | 2, Record<Who, Word[]>> = {
 	1: {kerem: KEREM_WORDS, anne: ANNE_WORDS, baba: BABA_WORDS},
 	2: {kerem: KEREM2_WORDS, anne: ANNE2_WORDS, baba: BABA2_WORDS},
@@ -37,7 +38,7 @@ export const talkAt = (lines: Line[], who: Who, f: number): number => {
 		if (l.who !== who || l.ds || l.mute) continue;
 		const local = t - l.at + l.from;
 		if (local < l.from - 0.02 || local > l.to + 0.04) continue;
-		const w = WORDS[l.ep ?? 1][who].find((x) => local >= x.start - 0.02 && local <= x.end + 0.02);
+		const w = (l.words ?? WORDS[l.ep ?? 1][who]).find((x) => local >= x.start - 0.02 && local <= x.end + 0.02);
 		if (!w) return 0;
 		const p = (local - w.start) / Math.max(0.08, w.end - w.start);
 		const syll = Math.max(1, Math.round(w.w.replace(/[^aeıioöuüAEIİOÖUÜ]/g, '').length));

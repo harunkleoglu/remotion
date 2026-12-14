@@ -120,11 +120,11 @@ def s1():
 	st.save('b2-s1-sfx')
 
 
-# ---------- Sahne 2: alternatif ilanlar, sabah (16,67 sn) ----------
-S2_DUR = 500 / 30
+# ---------- Sahne 2: alternatif ilanlar, sabah (19,17 sn) ----------
+S2_DUR = 575 / 30
 S2_CARDS = [2.15, 3.55, 4.55, 5.55]
-S2_FINE, S2_PICK = 2.95, 6.45
-S2_DREAM, S2_BACK = 275 / 30, 390 / 30
+S2_FINE, S2_PICK, S2_NOTE = 2.95, 6.3, 6.75
+S2_DREAM, S2_BACK = 317 / 30, 432 / 30
 
 
 def s2():
@@ -156,7 +156,7 @@ def s2():
 	x = tm.render(s, 'b2-s2-muzik')
 	x = tm.master(x, 0.45)
 	x = tm.fit(x, S2_DUR, fade_in=0.02, fade_out=0.05)
-	x *= tm.gain_curve(x.shape[1], [(0, 0.0), (1.9, 0.0), (2.0, 0.6), (6.4, 0.6), (6.6, 0.85), (S2_DREAM - 0.3, 0.7), (S2_DREAM, 0.8), (S2_BACK - 0.3, 1.0)])
+	x *= tm.gain_curve(x.shape[1], [(0, 0.0), (1.9, 0.0), (2.0, 0.6), (S2_PICK - 0.05, 0.6), (S2_PICK + 0.15, 0.85), (S2_NOTE, 0.85), (S2_NOTE + 0.3, 0.55), (8.4, 0.6), (8.8, 0.85), (S2_DREAM - 0.3, 0.7), (S2_DREAM, 0.8), (S2_BACK - 0.3, 1.0)])
 	x = tm.tape_stop(x, S2_BACK - 0.08, 0.3)
 	tm.save(x, 'b2-s2-muzik', -3)
 
@@ -169,6 +169,7 @@ def s2():
 		st.put(fx.mouse_click(), t - 0.05, -15, fade_in=0.0005)
 		st.put(fx.paper_slide(), t, -26, pan=0.3)
 	st.put(fx.scroll_tick(), S2_FINE, -18, fade_in=0.0005, fade_out=0.01)
+	st.put(thunk(), S2_NOTE, -16, fade_in=0.0005)  # "Mesai bitişi: iş bitince." belirir
 	# hayal: hızlanan saat tikleri
 	t, k = S2_DREAM + 0.05, 0
 	while t < S2_BACK - 0.05:

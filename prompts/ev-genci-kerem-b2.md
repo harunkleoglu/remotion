@@ -42,7 +42,7 @@ Kesin zamanlar seslendirmenin kelime hizalamasından gelecek.
 | 2.2 | 17–22 | — (ekranda yazı) | Ekran: 4 ilan kartı sırayla kayarak gelir: "Deneyim şartı yoktur. *Deneyimli adaylar tercih sebebidir.*" · "Rekabetçi maaş." · "Esnek çalışma saatleri." · "Yoğun çalışma temposuna uyum sağlayabilmek." | Her kart ~1,2 sn, ilkinde ikinci cümle küçük puntoyla gecikmeli belirir | Kart başına "tık" |
 | 2.3 | 22–23,5 | K: "Esnek çalışma saatleri güzelmiş." | Kerem yakın, umutlu | Mini push-in | — |
 | 2.4 | 23,5–27 | — | **Hayal:** Kerem masada, pencerenin dışında güneş ve ay hızla döner; sabah/öğle/akşam/gece ışığı çarkı. Her turda Kerem biraz daha çöker | Sabit kadraj, sıcak-doygun renk, hızlanan ritim | Hızlanan saat, müzik ritmi hızlanır |
-| 2.5 | 27–30 | K: "Saatler esniyor da çalışan kopuyor herhalde." | Gerçeğe dönüş: Kerem kameraya yan bakış | İmza vuruşu (kısa) | Müzik kesilir |
+| 2.5 | 27–30 | K: "Yani esnek derken… mesai hiç bitmiyor." (yeniden kaydedildi: `kerem-mesai.mp3`; "Esnek çalışma saatleri" kartında gecikmeli not: "*Mesai bitişi: iş bitince.") | Gerçeğe dönüş: Kerem kameraya yan bakış | İmza vuruşu (kısa) | Müzik kesilir |
 
 ### Sahne 3: Bitmeyen başvuru formu (30–50 sn)
 | # | Süre | Ses / replik | Görüntü | Kamera / ışık | Ses |
