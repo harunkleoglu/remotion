@@ -71,9 +71,10 @@ def sting(s: tm.Song, t0: float, ch=(5, 6, 7)):
 
 
 # ---------- Sahne 1: Yeni mezun aranıyor! (23,83 sn) ----------
-S1_DUR = 715 / 30
-S1_REQ = [8.35, 10.35, 11.87]  # nitelik maddelerinin belirdiği anlar
-S1_TITLE = 21.64
+S1_O = 1.3  # başta Bölüm 1'in bildirim çekimi
+S1_DUR = 754 / 30
+S1_REQ = [S1_O + t for t in (8.35, 10.35, 11.87)]  # nitelik maddelerinin belirdiği anlar
+S1_TITLE = S1_O + 21.64
 
 
 def s1():
@@ -83,9 +84,9 @@ def s1():
 	s.program(1, 25, 85, 54, 40)
 	s.program(2, 0, 80, 70, 50)
 	s.program(3, 48, 48, 64, 70)
-	s.note(0, 0, 3, tm.p('E6'), 76, at=3.05, human=0)
-	s.note(0, 0, 3, tm.p('G5'), 58, at=3.05, human=0)
-	t0 = 3.2
+	s.note(0, 0, 3, tm.p('E6'), 76, at=S1_O + 3.05, human=0)
+	s.note(0, 0, 3, tm.p('G5'), 58, at=S1_O + 3.05, human=0)
+	t0 = S1_O + 3.2
 	for b, chd in enumerate(tm.CHORDS[:4]):
 		for k in range(8):
 			s.note(1, 0, .5, tm.p(chd[tm.ARP[k]]), 52 if k % 2 else 62, at=t0 + (b * 4 + k * .5) * 60 / 96)
@@ -98,19 +99,20 @@ def s1():
 	x = tm.master(x, 0.5)
 	x = tm.fit(x, S1_DUR, fade_out=0.4)
 	# ilan okunurken hafif, nitelikler sıralanırken alçalır; logo kartında imza tam seste
-	x *= tm.gain_curve(x.shape[1], [(0, 0.0), (2.9, 0.0), (3.0, 0.9), (8.2, 0.75), (12.5, 0.6), (13.6, 0.6), (21.5, 0.0), (21.6, 1.0)])
-	head = sag(x[:, : int(21.5 * SR)], 13.7, 1.1)
+	x *= tm.gain_curve(x.shape[1], [(0, 0.0), (S1_O + 2.9, 0.0), (S1_O + 3.0, 0.9), (S1_O + 8.2, 0.75), (S1_O + 12.5, 0.6), (S1_O + 13.6, 0.6), (S1_TITLE - 0.1, 0.0), (S1_TITLE, 1.0)])
+	head = sag(x[:, : int((S1_TITLE - 0.1) * SR)], S1_O + 13.7, 1.1)
 	x[:, : head.shape[1]] = head
 	tm.save(x, 'b2-s1-muzik', -3)
 
 	st = fx.Stem(S1_DUR)
 	st.bed(fx.room_tone(6), 0.0, S1_TITLE, -54)
 	st.bed(fx.lamp_hum(4), 0.0, S1_TITLE, -56)
-	st.env([(0, -30), (1.0, -30), (2.4, 0), (14.6, 0), (15.0, -10), (21.5, -10), (21.6, -60)])  # donmuş kare sessiz başlar; kameraya dönüşte kısılır
-	ding = Pedalboard([Reverb(room_size=0.9, wet_level=0.6, dry_level=0.25, damping=0.3)])(fx.ding(), SR)
-	st.put(ding, 0.25, -22, fade_in=0.0005, fade_out=0.6)  # Bölüm 1'in bildiriminin yankısı
-	st.put(rewind_squeal(0.5), 2.5, -14, fade_in=0.01, fade_out=0.08)
-	for k, t in enumerate(np.arange(8.2, 8.7, 0.09)):
+	st.bed(fx.distant_tv(8), 0.0, S1_O, -46, xfade=1.0)
+	# bildirim: Bölüm 1'deki gibi; donmuş kare sessiz; geri sarmadan sonra oda geri gelir; kameraya dönüşte kısılır
+	st.env([(0, 0), (S1_O - 0.05, 0), (S1_O, -30), (S1_O + 1.0, -30), (S1_O + 2.4, 0), (S1_O + 14.4, 0), (S1_O + 14.8, -10), (S1_TITLE - 0.1, -10), (S1_TITLE, -60)])
+	st.put(fx.ding(), 0.17, -12, fade_in=0.0005)
+	st.put(rewind_squeal(0.5), S1_O + 2.5, -22, fade_in=0.01, fade_out=0.08)
+	for k, t in enumerate(np.arange(S1_O + 8.2, S1_O + 8.7, 0.09)):
 		st.put(fx.scroll_tick(), float(t), -24, fade_in=0.0005, fade_out=0.01)
 	for i, t in enumerate(S1_REQ):
 		st.put(thunk(), t + 0.05, -12 + i * 2, fade_in=0.0005)

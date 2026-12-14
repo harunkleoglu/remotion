@@ -1,5 +1,5 @@
 // Ev Genci Kerem · Bölüm 2 · Sahne 1 "Yeni mezun aranıyor!" (gece, Bölüm 1'in kaldığı an).
-// 1.1 donmuş yüz (Bölüm 1'in son karesi), renk geri gelir · 1.1b geri sarma · 1.2 ilan: "Yeni mezun…" · 1.2b "İşte bu benim!"
+// 1.0 Bölüm 1'deki bildirim ("Yeni ilan") · 1.1 donmuş yüz (Bölüm 1'in son karesi), renk geri gelir · 1.1b geri sarma · 1.2 ilan: "Yeni mezun…" · 1.2b "İşte bu benim!"
 // 1.3 ilan kayar: nitelikler · 1.4 gülümseme söner · 1.5–1.6 kameraya · 1.7 logo kartı (Bölüm 2)
 import React from 'react';
 import {AbsoluteFill, Sequence, useCurrentFrame} from 'remotion';
@@ -10,16 +10,18 @@ import {Face, Rewind, Screen} from './b2common';
 import {DialogAudio, Line, lineEnd, Subtitle, talkAt} from './dialog';
 import {easeInOut, easeOut, range, smooth01} from './props';
 import {DEADPAN, TitleCard} from './Sahne2';
-import {DROPPED, HOPEFUL, READING} from './Sahne6';
+import {DROPPED, HOPEFUL, READING, ShotNotif} from './Sahne6';
 import {KEREM2_WORDS} from './words2';
 
-const k = (from: number, to: number, at: number, text: string): Line => ({who: 'kerem', ep: 2, from, to, at, text});
+/** Bildirim girişi süresi (sn): sahnedeki tüm anlar bu kadar kayar */
+const O = 1.3;
+const k = (from: number, to: number, at: number, text: string): Line => ({who: 'kerem', ep: 2, from, to, at: at + O, text});
 export const B2S1_LINES: Line[] = [
-	k(0.08, 3.68, 3.1, 'Yeni mezun, öğrenmeye açık, dinamik ekip arkadaşı arıyoruz…'),
-	k(3.92, 4.96, 6.95, 'İşte bu benim!'),
+	k(0.08, 3.5, 3.1, 'Yeni mezun, öğrenmeye açık, dinamik ekip arkadaşı arıyoruz…'),
+	k(3.72, 4.96, 6.8, 'İşte bu benim!'),
 	{...k(5.28, 10.56, 8.35, ''), noSub: true},
-	k(11.1, 14.64, 15.0, 'Ben üniversitedeyken gizlice başka bir hayat mı yaşamam gerekiyordu?'),
-	k(15.02, 17.16, 19.1, 'Keşke anaokulunda staja başlasaydım.'),
+	k(10.76, 14.64, 14.66, 'Ben üniversitedeyken gizlice başka bir hayat mı yaşamam gerekiyordu?'),
+	k(14.84, 17.16, 18.92, 'Keşke anaokulunda staja başlasaydım.'),
 	// L2'nin altyazısı iki parça (ses tek parça çalar)
 	{...k(5.28, 7.24, 8.35, 'En az üç yıl sektör deneyimi,'), mute: true},
 	{...k(7.28, 10.56, 8.35 + 2.0, 'ileri düzey İngilizce, tercihen ikinci yabancı dil…'), mute: true},
@@ -31,9 +33,10 @@ const at = (i: number, t: number) => L[i].at + (t - L[i].from);
 const word = (w: string, after = 0) => KEREM2_WORDS.find((x) => x.w.startsWith(w) && x.start >= after)!;
 
 export const B2S1 = {
-	donuk: 0,
-	geri: fr(2.5),
-	ekran1: fr(3.0),
+	bildirim: 0,
+	donuk: fr(O),
+	geri: fr(O + 2.5),
+	ekran1: fr(O + 3.0),
 	yuz1: fr(L[1].at - 0.12),
 	ekran2: fr(L[2].at - 0.15),
 	yuz2: fr(lineEnd(L[2]) + 0.12),
@@ -138,7 +141,7 @@ export const B2Sahne1: React.FC = () => {
 	// 1.1 donmuş yüz → 1.1b geri sarma
 	const rw = range(f, B2S1.geri, B2S1.ekran1); // 0…1 geri sarma
 	const freezeExpr: Expression = rw <= 0 ? DROPPED : rw < 0.45 ? {...READING, mouth: 'neutral'} : SMILE;
-	const desat = rw > 0 ? 0 : 1 - smooth01(range(f, 12, 66));
+	const desat = rw > 0 ? 0 : 1 - smooth01(range(f, B2S1.donuk + 12, B2S1.donuk + 66));
 	const jitter = rw > 0 ? Math.sin(f * 7.1) * 14 * (1 - Math.abs(rw - 0.5) * 1.2) : 0;
 
 	// 1.4 gülümseme söner
@@ -150,11 +153,12 @@ export const B2Sahne1: React.FC = () => {
 	const camExpr: Expression = turn < 0.5 ? DROPPED : {...DEADPAN, look: [0, 0], eyeOpen: 0.62};
 	return (
 		<AbsoluteFill style={{background: '#000'}}>
+			{seq(B2S1.bildirim, B2S1.donuk, <ShotNotif />)}
 			{seq(
 				B2S1.donuk,
 				B2S1.ekran1,
 				<AbsoluteFill style={{transform: `translateX(${jitter}px)`}}>
-					<Face f={B2S1.donuk + Math.min(f, B2S1.geri)} expr={freezeExpr} push={1.1 + 0.05 * easeInOut(range(f, 0, B2S1.geri))} desat={desat} blink={f >= 52 && f < 56 ? 1 : 0} glow={0.24} />
+					<Face f={B2S1.donuk + Math.min(f, B2S1.geri) - B2S1.donuk} expr={freezeExpr} push={1.1 + 0.05 * easeInOut(range(f, B2S1.donuk, B2S1.geri))} desat={desat} blink={f >= B2S1.donuk + 52 && f < B2S1.donuk + 56 ? 1 : 0} glow={0.24} />
 					<Rewind f={f} k={rw > 0 ? 1 - Math.abs(rw - 0.5) * 1.6 : 0} />
 				</AbsoluteFill>,
 			)}
@@ -169,7 +173,6 @@ export const B2Sahne1: React.FC = () => {
 					f={f}
 					expr={camExpr}
 					talk={talk}
-					view={28 * (1 - turn)}
 					toCam={turn}
 					push={1.04 + 0.14 * easeInOut(range(f, B2S1.kamera, B2S1.baslik))}
 					blink={f > fr(lineEnd(L[3]) + 0.15) && f < fr(lineEnd(L[3]) + 0.15) + 4 ? 1 : 0}

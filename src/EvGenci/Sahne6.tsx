@@ -32,7 +32,7 @@ export const READING: Expression = {name: 'Okuyor', eyeOpen: 1.0, look: [0, 1.1]
 export const DROPPED: Expression = {name: 'Yüzü düştü', eyeOpen: 0.78, look: [0, 1.0], brows: [2.2, 2.2, -0.4, -3.2], mouth: 'neutral'};
 
 /** 6.1 Ekran yakın: masaüstünde bildirim kartı kayarak gelir. Hızlı zoom. */
-const ShotNotif: React.FC = () => {
+export const ShotNotif: React.FC = () => {
 	const f = useCurrentFrame();
 	const slide = easeOut(range(f, 5, 13));
 	const z = 1 + easeOut(range(f, 8, 30)) * 0.18;
