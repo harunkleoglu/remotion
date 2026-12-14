@@ -273,10 +273,10 @@ def s3():
 
 
 # ---------- Sahne 4: salon, Baba (22,37 sn) ----------
-S4_DUR = 671 / 30
-S4_SIP = 383 / 30 + 1.0
-S4_LEAVE = 563 / 30 + 0.5
-S4_DOOR = 563 / 30 + 3.2
+S4_DUR = 715 / 30
+S4_SIP = 391 / 30 + 1.0
+S4_LEAVE = 571 / 30 + 0.5
+S4_DOOR = 571 / 30 + 4.0
 
 
 def step() -> np.ndarray:
@@ -311,10 +311,10 @@ def s4():
 	st.bed(fx.room_tone(6), 0.0, S4_DUR, -52)
 	st.bed(fx.lamp_hum(4), 0.0, S4_DUR, -58)
 	st.env([(0, 0), (S4_SIP - 1.2, 0), (S4_SIP - 0.8, -4), (S4_DUR, -4)])
-	for k, t in enumerate(np.arange(0.0, 0.8, 0.27)):  # Kerem kapıya gelir
-		st.put(step(), float(t), -22 + k, pan=-0.5)
+	for k, t in enumerate([0.0, 0.34, 0.77, 1.38]):  # Kerem koridordan kapıya gelir (adımlar yola bağlı)
+		st.put(step(), t, -24 + 1.5 * k, pan=-0.5)
 	st.put(slurp(), S4_SIP - 0.05, -14, fade_in=0.02, fade_out=0.1, pan=0.2)
-	for k, t in enumerate(np.arange(S4_LEAVE + 0.5, S4_LEAVE + 2.5, 0.42)):  # odasına yürür, uzaklaşır
+	for k, t in enumerate(np.arange(S4_LEAVE + 0.55, S4_LEAVE + 3.4, 0.48)):  # odasına yürür, uzaklaşır
 		st.put(step(), float(t), -20 - 3 * k, pan=-0.5)
 	st.put(fx.door_close(), S4_DOOR, -16, fade_in=0.0005, pan=-0.6)
 	st.save('b2-s4-sfx')
