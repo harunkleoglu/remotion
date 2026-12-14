@@ -66,7 +66,7 @@ const TEA = 0.85; // sabah çayı (Sahne 3'te biter)
 const MORNING = 9.1; // duvar saati
 
 // ---------- gökyüzü: saat (0…24) → pencerede güneş/ay, odada ışık rengi ----------
-const night = (h: number) =>
+export const night = (h: number) =>
   clamp01((Math.cos((2 * Math.PI * h) / 24) + 0.35) / 1.0);
 const golden = (h: number) => {
   const d = (a: number) =>
@@ -79,7 +79,7 @@ const golden = (h: number) => {
     0.7 * Math.exp(-(d(6.4) ** 2) / 1.2),
   );
 };
-const Sky: React.FC<{ h: number }> = ({ h }) => {
+export const Sky: React.FC<{ h: number }> = ({ h }) => {
   const a = (Math.PI * (h - 6)) / 12; // 6'da doğar, 12'de tepede, 18'de batar
   const sun = [90 + 170 * Math.cos(Math.PI - a), 1010 - 640 * Math.sin(a)];
   const moon = [90 + 170 * Math.cos(-a), 1010 + 640 * Math.sin(a)];
@@ -107,7 +107,7 @@ const Sky: React.FC<{ h: number }> = ({ h }) => {
   );
 };
 /** Odanın ışık tonu (saat): sabah/akşam turuncusu, gece lacivert (Room eve ile) */
-const Tint: React.FC<{ h: number; k?: number }> = ({ h, k = 1 }) => (
+export const Tint: React.FC<{ h: number; k?: number }> = ({ h, k = 1 }) => (
   <>
     <AbsoluteFill
       style={{
@@ -127,13 +127,17 @@ const Tint: React.FC<{ h: number; k?: number }> = ({ h, k = 1 }) => (
 );
 
 // ---------- 2.1 / 2.4 geniş plan (arkadan) ----------
-const Wide: React.FC<{
+/** Geniş plan (arkadan). tea: bardaktaki çay · papers: masada biriken kâğıt sayısı · dx: Kerem'in yatay kayması (hızlandırma) */
+export const Wide: React.FC<{
   f: number;
   h: number;
   slump?: number;
   speed?: number;
   z?: number;
-}> = ({ f, h, slump = 0, speed = 1, z = 1 }) => {
+  tea?: number;
+  papers?: number;
+  dx?: number;
+}> = ({ f, h, slump = 0, speed = 1, z = 1, tea = TEA, papers = 0, dx = 0 }) => {
   const eve = night(h);
   const base = TYPE_BACK((f * speed) / 2.2);
   const pose = {
@@ -153,13 +157,24 @@ const Wide: React.FC<{
           clock={h}
           glow={0.6 + 0.6 * eve}
         />
-        <Desk y={1430} screen f={f * speed} eve={eve} tea={TEA} />
+        <Desk y={1430} screen f={f * speed} eve={eve} tea={tea} />
+        {Array.from({ length: Math.floor(papers) }, (_, i) => (
+          <rect
+            key={i}
+            x={20 + ((i * 37) % 23)}
+            y={1422 - i * 7}
+            width={150}
+            height={8}
+            fill={i % 2 ? "#f4f1ea" : "#e6e1d6"}
+            transform={`rotate(${((i * 53) % 9) - 4} ${95} ${1426 - i * 7})`}
+          />
+        ))}
       </Layer>
       <Actor
         c={KEREM_EV}
         pose={pose}
         expr={FOCUS}
-        x={430}
+        x={430 + dx}
         y={640 + 70 * slump}
         s={1.75}
         rim="rgba(156,199,255,0.55)"

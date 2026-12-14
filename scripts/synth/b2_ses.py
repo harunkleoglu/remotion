@@ -182,9 +182,99 @@ def s2():
 	st.save('b2-s2-sfx')
 
 
+# ---------- Sahne 3: bitmeyen form (24,67 sn) ----------
+S3_DUR = 740 / 30
+S3_UP, S3_FORM, S3_CAM, S3_FAST, S3_EXP_SHOT, S3_LOOK = 72 / 30, 150 / 30, 356 / 30, 458 / 30, 578 / 30, 650 / 30
+S3_DROP, S3_DONE, S3_CLICK, S3_EXPIRE = S3_UP + 0.85, S3_UP + 1.95, S3_EXP_SHOT + 1.0, S3_EXP_SHOT + 1.12
+S3_HEADS = [5.1 + d for d in (0.0, 28.04 - 26.75, 29.11 - 26.75, 30.12 - 26.75)]
+
+
+def upload_whirr(seconds: float) -> np.ndarray:
+	"""Yükleme: yumuşak, yükselen elektronik vızıltı."""
+	n = int(seconds * SR)
+	t = np.arange(n) / SR
+	f = 420 + 380 * (t / seconds) ** 1.5
+	y = 0.4 * np.sin(2 * np.pi * np.cumsum(f) / SR) * (0.6 + 0.4 * np.sin(2 * np.pi * 14 * t))
+	y *= np.minimum(1, t / 0.05) * np.minimum(1, (seconds - t) / 0.08)
+	y = np.vstack([y, y]).astype(np.float32)
+	return y / np.abs(y).max() * fx.db(-1)
+
+
+def bonk() -> np.ndarray:
+	"""Hata sesi: alçalan, boğuk iki vuruş."""
+	n = int(0.7 * SR)
+	t = np.arange(n) / SR
+	y = np.zeros(n)
+	for t0, f0 in [(0.0, 330), (0.16, 220)]:
+		m = t >= t0
+		tt = t[m] - t0
+		ph = 2 * np.pi * np.cumsum(f0 * (1 - 0.25 * np.minimum(1, tt / 0.3))) / SR
+		y[m] += (np.sin(ph) + 0.3 * np.sin(2 * ph) + 0.15 * np.sign(np.sin(ph))) * np.exp(-tt * 9)
+	y = np.vstack([y, y]).astype(np.float32)
+	y = Pedalboard([LowpassFilter(2500)])(y, SR)
+	return y / np.abs(y).max() * fx.db(-1)
+
+
+def s3():
+	# müzik yalnız hızlandırmada: telaşlı mesai döngüsü; "Oturum süreniz dolmuştur"da bant durur
+	s = tm.Song(132)
+	s.program(0, 45, 90, 54, 40)   # pizzicato arpej
+	s.program(1, 32, 95, 64, 20)   # bas
+	s.program(2, 11, 70, 80, 50)   # vibrafon
+	t0 = S3_FAST
+	beat = 60 / 132
+	b = 0
+	while t0 + b * beat < S3_EXPIRE + 0.3:
+		chd = tm.CHORDS[int(b // 4) % 4]
+		at = t0 + b * beat
+		for j in range(2):
+			s.note(0, 0, .5, tm.p(chd[tm.ARP[(int(b * 2) + j) % 8]]), 60 + int(16 * (b * beat) / 5), at=at + j * beat / 2)
+		if b % 2 == 0:
+			s.note(1, 0, 1, tm.p(chd[0]) - 12, 80, at=at)
+		s.note(9, 0, .25, 42, 50 + (12 if b % 2 else 0), at=at, human=0.004)
+		s.note(9, 0, .25, 42, 38, at=at + beat / 2, human=0.004)
+		if b % 4 == 0:
+			s.note(2, 0, 2, tm.p(chd[2]) + 12, 52, at=at)
+		b += 1
+	x = tm.render(s, 'b2-s3-muzik')
+	x = tm.master(x, 0.35)
+	x = tm.fit(x, S3_DUR, fade_in=0.02, fade_out=0.05)
+	x *= tm.gain_curve(x.shape[1], [(0, 0.0), (S3_FAST - 0.05, 0.0), (S3_FAST + 0.2, 0.85), (S3_EXP_SHOT, 0.75), (S3_CLICK, 0.6)])
+	x = tm.tape_stop(x, S3_EXPIRE - 0.02, 0.35)
+	tm.save(x, 'b2-s3-muzik', -3)
+
+	st = fx.Stem(S3_DUR)
+	st.bed(fx.load('oda-sabah'), 0.0, S3_FAST, -32)
+	st.bed(fx.room_tone(6), 0.0, S3_DUR, -54)
+	st.bed(fx.distant_tv(8), S3_EXP_SHOT, S3_DUR, -44, xfade=1.0)  # akşam
+	st.bed(fx.lamp_hum(4), S3_EXP_SHOT, S3_DUR, -56)
+	st.env([(0, 0), (S3_CAM - 0.05, 0), (S3_CAM, -10), (S3_FAST - 0.05, -10), (S3_FAST, -8), (S3_EXPIRE, -4), (S3_LOOK - 0.05, -4), (S3_LOOK, -12), (S3_DUR, -12)])
+	st.put(fx.mouse_click(), S3_DROP - 0.72, -15, fade_in=0.0005)  # dosyayı tut
+	st.put(fx.mouse_click(), S3_DROP, -13, fade_in=0.0005)         # bırak
+	st.put(upload_whirr(S3_DONE - S3_DROP - 0.2), S3_DROP + 0.15, -24)
+	st.put(fx.ding(), S3_DONE, -14, fade_in=0.0005)
+	for h in S3_HEADS:  # her başlıkta kaydırma tıkırtısı
+		for j in range(5):
+			st.put(fx.scroll_tick(), h - 0.12 + j * 0.07, -25 - (j % 2), fade_in=0.0005, fade_out=0.01)
+	# hızlandırma: hızlı klavye + koşan saat
+	st.put(fx.load('klavye'), S3_FAST, -15, 0.3, 4.3, fade_in=0.1, fade_out=0.2)
+	st.put(fx.load('klavye'), S3_FAST + 0.05, -19, 1.1, 5.1, fade_in=0.1, fade_out=0.2, pan=0.2)
+	t, k = S3_FAST, 0
+	while t < S3_EXP_SHOT - 0.05:
+		st.put(fx.tick(bool(k % 2)), t, -21, fade_in=0.0005)
+		t += 0.12
+		k += 1
+	st.put(fx.mouse_click(), S3_CLICK, -11, fade_in=0.0005)
+	st.put(bonk(), S3_EXPIRE, -9, fade_in=0.0005)
+	# sessiz bakış: tik-tak
+	for k, t in enumerate(np.arange(S3_LOOK + 0.3, S3_DUR - 0.2, 0.5)):
+		st.put(fx.tick(bool(k % 2)), float(t), -22, fade_in=0.0005)
+	st.save('b2-s3-sfx')
+
+
 fx.OUT = OUT
 fx.ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SCENES = {'s1': s1, 's2': s2}
+SCENES = {'s1': s1, 's2': s2, 's3': s3}
 for name in sys.argv[2:] or SCENES:
 	SCENES[name]()
 	print('ok', name)
