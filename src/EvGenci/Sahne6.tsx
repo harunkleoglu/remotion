@@ -27,9 +27,9 @@ export const S6 = {
 };
 export const SAHNE6_FRAMES = S6.son;
 
-const HOPEFUL: Expression = {name: 'Umutlu', eyeOpen: 1.18, look: [0, 0.5], brows: [-3, -3, 1, -0.5], mouth: 'neutral'};
-const READING: Expression = {name: 'Okuyor', eyeOpen: 1.0, look: [0, 1.1], brows: [-1.5, -1.5, 0.6, 0], mouth: 'smile'};
-const DROPPED: Expression = {name: 'Yüzü düştü', eyeOpen: 0.78, look: [0, 1.0], brows: [2.2, 2.2, -0.4, -3.2], mouth: 'neutral'};
+export const HOPEFUL: Expression = {name: 'Umutlu', eyeOpen: 1.18, look: [0, 0.5], brows: [-3, -3, 1, -0.5], mouth: 'neutral'};
+export const READING: Expression = {name: 'Okuyor', eyeOpen: 1.0, look: [0, 1.1], brows: [-1.5, -1.5, 0.6, 0], mouth: 'smile'};
+export const DROPPED: Expression = {name: 'Yüzü düştü', eyeOpen: 0.78, look: [0, 1.0], brows: [2.2, 2.2, -0.4, -3.2], mouth: 'neutral'};
 
 /** 6.1 Ekran yakın: masaüstünde bildirim kartı kayarak gelir. Hızlı zoom. */
 const ShotNotif: React.FC = () => {

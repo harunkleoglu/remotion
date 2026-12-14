@@ -4,21 +4,27 @@ import React from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile} from 'remotion';
 import {SANS} from '../Kit/Look';
 import {ANNE_WORDS, BABA_WORDS, KEREM_WORDS, Word} from './words';
+import {ANNE2_WORDS, BABA2_WORDS, KEREM2_WORDS} from './words2';
 
 export type Who = 'kerem' | 'anne' | 'baba';
-export type Line = {who: Who; from: number; to: number; at: number; text: string; ds?: boolean; gain?: number};
+/** ep: hangi bölümün ses dosyası (varsayılan 1) */
+/** noSub: altyazısı yok (altyazı ayrı satırlarla bölünür) · mute: yalnız altyazı, ses çalmaz */
+export type Line = {who: Who; from: number; to: number; at: number; text: string; ds?: boolean; gain?: number; ep?: 1 | 2; noSub?: boolean; mute?: boolean};
 
-const FILES: Record<Who, string> = {kerem: 'ev-genci-1/kerem.mp3', anne: 'ev-genci-1/anne.mp3', baba: 'ev-genci-1/baba.mp3'};
-const WORDS: Record<Who, Word[]> = {kerem: KEREM_WORDS, anne: ANNE_WORDS, baba: BABA_WORDS};
+const file = (l: Line) => `ev-genci-${l.ep ?? 1}/${l.who}.mp3`;
+const WORDS: Record<1 | 2, Record<Who, Word[]>> = {
+	1: {kerem: KEREM_WORDS, anne: ANNE_WORDS, baba: BABA_WORDS},
+	2: {kerem: KEREM2_WORDS, anne: ANNE2_WORDS, baba: BABA2_WORDS},
+};
 const COLOR: Record<Who, string> = {kerem: '#ffffff', anne: '#ffe2bf', baba: '#d6dde6'};
 
 export const lineEnd = (l: Line) => l.at + (l.to - l.from);
 
 export const DialogAudio: React.FC<{lines: Line[]; volume?: number}> = ({lines, volume = 1}) => (
 	<>
-		{lines.map((l, i) => (
+		{lines.filter((l) => !l.mute).map((l, i) => (
 			<Sequence key={i} from={Math.round(l.at * 30)} layout="none">
-				<Audio src={staticFile(FILES[l.who])} trimBefore={Math.max(0, Math.round(l.from * 30) - 1)} trimAfter={Math.round(l.to * 30) + 5} volume={volume * (l.gain ?? 1)} />
+				<Audio src={staticFile(file(l))} trimBefore={Math.max(0, Math.round(l.from * 30) - 1)} trimAfter={Math.round(l.to * 30) + 5} volume={volume * (l.gain ?? 1)} />
 			</Sequence>
 		))}
 	</>
@@ -28,10 +34,10 @@ export const DialogAudio: React.FC<{lines: Line[]; volume?: number}> = ({lines, 
 export const talkAt = (lines: Line[], who: Who, f: number): number => {
 	const t = f / 30;
 	for (const l of lines) {
-		if (l.who !== who || l.ds) continue;
+		if (l.who !== who || l.ds || l.mute) continue;
 		const local = t - l.at + l.from;
 		if (local < l.from - 0.02 || local > l.to + 0.04) continue;
-		const w = WORDS[who].find((x) => local >= x.start - 0.02 && local <= x.end + 0.02);
+		const w = WORDS[l.ep ?? 1][who].find((x) => local >= x.start - 0.02 && local <= x.end + 0.02);
 		if (!w) return 0;
 		const p = (local - w.start) / Math.max(0.08, w.end - w.start);
 		const syll = Math.max(1, Math.round(w.w.replace(/[^aeıioöuüAEIİOÖUÜ]/g, '').length));
@@ -43,7 +49,8 @@ export const talkAt = (lines: Line[], who: Who, f: number): number => {
 /** Altyazı: konuşanın rengiyle; dış ses italik */
 export const Subtitle: React.FC<{lines: Line[]; f: number; bottom?: number}> = ({lines, f, bottom = 420}) => {
 	const t = f / 30;
-	const l = lines.find((x, i) => t >= x.at - 0.05 && t < Math.min(lineEnd(x) + 0.45, lines[i + 1] ? lines[i + 1].at - 0.05 : 1e9));
+	const subs = lines.filter((x) => !x.noSub).sort((a, b) => a.at - b.at);
+	const l = subs.find((x, i) => t >= x.at - 0.05 && t < Math.min(lineEnd(x) + 0.45, subs[i + 1] ? subs[i + 1].at - 0.05 : 1e9));
 	if (!l) return null;
 	const a = Math.min(1, (t - l.at + 0.05) / 0.15);
 	return (

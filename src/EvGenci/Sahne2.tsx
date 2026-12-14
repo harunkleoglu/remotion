@@ -253,7 +253,7 @@ const KeremPillow: React.FC<{start: number; mode: 'konus' | 'sessiz' | 'kamera'}
 };
 
 /** Dizi adı: günlük sayfası aşağıdan kayar, yazı mürekkeple belirir */
-const TitleCard: React.FC = () => {
+export const TitleCard: React.FC<{ep?: number; title?: string}> = ({ep = 1, title = 'Ben Böyle Hayal Etmemiştim'}) => {
 	const f = useCurrentFrame();
 	const slide = easeOut(range(f, 0, 14));
 	const ink = range(f, 8, 30);
@@ -283,8 +283,8 @@ const TitleCard: React.FC = () => {
 						filter: 'drop-shadow(0 14px 18px rgba(60,40,20,0.28))',
 					}}
 				/>
-				<div style={{marginTop: 10, fontFamily: SANS, fontWeight: 600, fontSize: 30, letterSpacing: '0.32em', color: '#1f2a44', opacity: sub * 0.75}}>BÖLÜM 1</div>
-				<div style={{marginTop: 14, fontFamily: SERIF, fontStyle: 'italic', fontSize: 42, color: '#8a3b34', opacity: sub}}>Ben Böyle Hayal Etmemiştim</div>
+				<div style={{marginTop: 10, fontFamily: SANS, fontWeight: 600, fontSize: 30, letterSpacing: '0.32em', color: '#1f2a44', opacity: sub * 0.75}}>BÖLÜM {ep}</div>
+				<div style={{marginTop: 14, fontFamily: SERIF, fontStyle: 'italic', fontSize: 42, color: '#8a3b34', opacity: sub}}>{title}</div>
 			</AbsoluteFill>
 		</AbsoluteFill>
 	);
