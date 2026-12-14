@@ -320,9 +320,63 @@ def s4():
 	st.save('b2-s4-sfx')
 
 
+S5_DUR = 542 / 30
+S5_DING = 0.45
+S5_REACH = 3.35
+S5_BUZZ = [4.65, 5.3]
+S5_MAIL = 237 / 30
+S5_CAM = 401 / 30
+
+
+def buzz(seconds: float = 0.42) -> np.ndarray:
+	"""Masadaki telefonun titreşimi: tahtaya vuran alçak vızıltı."""
+	n = int(seconds * SR)
+	t = np.arange(n) / SR
+	y = np.sign(np.sin(2 * np.pi * 165 * t)) * 0.6 + np.sin(2 * np.pi * 330 * t) * 0.3
+	y *= (0.75 + 0.25 * np.sin(2 * np.pi * 30 * t)) * np.minimum(1, t / 0.02) * np.minimum(1, (seconds - t) / 0.04)
+	y = np.vstack([y, y]).astype(np.float32)
+	y = Pedalboard([HighpassFilter(90), LowpassFilter(1400)])(y, SR)
+	return y / np.abs(y).max() * fx.db(-1)
+
+
+def glass_clink() -> np.ndarray:
+	"""İnce belli bardağın tabağa değmesi."""
+	n = int(0.6 * SR)
+	t = np.arange(n) / SR
+	y = sum(np.sin(2 * np.pi * f * t) * np.exp(-t * d) * a for f, d, a in [(2650, 9, 1), (4120, 14, 0.5), (5890, 20, 0.3)])
+	y += rng.standard_normal(n) * np.exp(-t * 400) * 0.3
+	y = np.vstack([y, y]).astype(np.float32)
+	return y / np.abs(y).max() * fx.db(-1)
+
+
+def exhale(seconds: float = 0.9) -> np.ndarray:
+	"""Rahat nefes: yumuşak, alçak geçişli hışırtı."""
+	n = int(seconds * SR)
+	t = np.arange(n) / SR
+	y = rng.standard_normal(n) * np.sin(np.pi * t / seconds) ** 1.5
+	y = np.vstack([y, y]).astype(np.float32)
+	y = Pedalboard([HighpassFilter(250), LowpassFilter(1800)])(y, SR)
+	return y / np.abs(y).max() * fx.db(-1)
+
+
+def s5():
+	st = fx.Stem(S5_DUR)
+	st.bed(fx.room_tone(6), 0.0, S5_DUR, -52)
+	st.bed(fx.lamp_hum(4), 0.0, S5_DUR, -56)
+	st.bed(fx.distant_tv(8), 0.0, S5_DUR, -44, xfade=1.0)  # salonda TV
+	st.env([(0, 0), (S5_MAIL - 0.05, 0), (S5_MAIL, -3), (S5_CAM - 0.05, -3), (S5_CAM + 0.4, -12), (S5_DUR, -12)])  # ortam kısılır
+	st.put(fx.mouse_click(), S5_DING - 0.35, -16, fade_in=0.0005)
+	st.put(fx.ding(), S5_DING, -13, fade_in=0.0005)
+	st.put(exhale(), 2.05, -30)
+	st.put(glass_clink(), S5_REACH + 0.5, -26, fade_in=0.0005, pan=-0.3)
+	for b in S5_BUZZ:
+		st.put(buzz(), b, -16, fade_in=0.001)
+	st.save('b2-s5-sfx')
+
+
 fx.OUT = OUT
 fx.ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SCENES = {'s1': s1, 's2': s2, 's3': s3, 's4': s4}
+SCENES = {'s1': s1, 's2': s2, 's3': s3, 's4': s4, 's5': s5}
 for name in sys.argv[2:] or SCENES:
 	SCENES[name]()
 	print('ok', name)
