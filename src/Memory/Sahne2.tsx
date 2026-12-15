@@ -133,25 +133,64 @@ const ShotJaws: React.FC<{f: number; lf: number}> = ({f, lf}) => {
 
 // ---------- C: duvardan atlayış (siluet) ----------
 /** yandan atlayış: öndeki bacak dizden kırık yukarıda, arkadaki geriye uzanmış */
-const JUMP: Pose = {
+// Mert'in atlayışı üç anahtar pozla akar: sıçrama (arka bacak iter) → tepe (engel atlama: ön bacak uzanır, arka bacak toplanır)
+// → iniş (iki bacak aşağı uzanır, serbest kol dengeye kalkar). Arka kol (l) Can'ın elini tutar: hep geride kalır.
+const HOLD_M: Pose['l'] = {h: [0.1, 0.5, -0.75], pole: [0.4, 0.2, 1], hand: 'open'};
+const JUMP_UP: Pose = {
 	...POSES.ayakta,
-	id: 'atla',
-	name: 'Atlayış',
+	id: 'atla-sicrama',
+	name: 'Sıçrama',
 	view: 80,
-	lean: 14,
-	legR: {fwd: 0.62, lift: 0.55},
-	legL: {fwd: -0.55, lift: 0.25},
-	r: {h: [0.12, -0.25, 0.5], pole: [0.4, 0.5, -1], hand: 'fist'},
-	l: {h: [0.1, 0.5, -0.75], pole: [0.4, 0.2, 1], hand: 'open'},
+	lean: 22,
+	head: {pitch: -6},
+	legR: {fwd: 0.55, lift: 0.75},
+	legL: {fwd: -0.62, lift: 0.05},
+	r: {h: [0.12, -0.45, 0.35], pole: [0.4, 0.5, -1], hand: 'fist'},
+	l: HOLD_M,
 };
-const JUMP_CAN: Pose = {
-	...JUMP,
-	id: 'atla-can',
-	lean: 6,
-	legR: {fwd: 0.45, lift: 0.7},
-	legL: {fwd: -0.2, lift: 0.6},
-	r: {h: [0.1, 0.4, 0.8], pole: [0.4, 0.5, -1], hand: 'open'},
-	l: {h: [0.1, -0.75, -0.25], pole: [0.4, 0.5, -1], hand: 'open'},
+const JUMP_TOP: Pose = {
+	...JUMP_UP,
+	id: 'atla-tepe',
+	name: 'Tepe',
+	lean: 12,
+	head: {pitch: 8},
+	legR: {fwd: 0.72, lift: 0.25},
+	legL: {fwd: -0.25, lift: 0.85},
+	r: {h: [0.12, -0.2, 0.62], pole: [0.4, 0.5, -1], hand: 'fist'},
+};
+const JUMP_LAND: Pose = {
+	...JUMP_UP,
+	id: 'atla-inis',
+	name: 'İnişe hazır',
+	lean: -2,
+	head: {pitch: 4},
+	legR: {fwd: 0.38, lift: 0.12},
+	legL: {fwd: 0.12, lift: 0.3},
+	r: {h: [0.25, -0.3, 0.55], pole: [0.4, 0.5, -1], hand: 'open'},
+};
+const mertJump = (j: number, f: number): Pose => {
+	const p = j < 0.5 ? lerpPose(JUMP_UP, JUMP_TOP, smooth01(j / 0.5)) : lerpPose(JUMP_TOP, JUMP_LAND, smooth01((j - 0.5) / 0.5));
+	// tutan kol ağır çekimde hafifçe esner (eller ayrılmaz)
+	const w = Math.sin(f * 0.21);
+	return {...p, l: {...HOLD_M, h: [0.1, 0.5 + 0.04 * w, -0.75]}};
+};
+/** Can: elinden çekilen panik; bacaklar havada pedal çevirir, serbest kol çırpınır, köpeğe bakar */
+const canJump = (j: number, f: number): Pose => {
+	const a = f * 0.26;
+	const sa = Math.sin(a);
+	const sb = Math.sin(a + Math.PI);
+	const look = Math.sin(Math.min(1, j * 1.4) * Math.PI); // ortada aşağı, köpeğe bakar
+	return {
+		...JUMP_UP,
+		id: 'atla-can',
+		name: 'Panik atlayış',
+		lean: 6 - 8 * look,
+		head: {pitch: 18 * look, yaw: -20 * look},
+		legR: {fwd: 0.35 + 0.25 * sa, lift: 0.5 + 0.28 * sa},
+		legL: {fwd: 0.05 + 0.25 * sb, lift: 0.45 + 0.28 * sb},
+		r: {h: [0.1, 0.4 + 0.04 * Math.sin(f * 0.21), 0.8], pole: [0.4, 0.5, -1], hand: 'open'},
+		l: {h: [0.1, -0.7 + 0.22 * Math.sin(a * 1.3), -0.2 + 0.32 * Math.sin(a * 1.3 + 1)], pole: [0.4, 0.5, -1], hand: 'open'},
+	};
 };
 const GROUND = 1360;
 const SIL = 'brightness(0.2) saturate(0.6)';
@@ -167,6 +206,7 @@ const ShotLeap: React.FC<{f: number; lf: number}> = ({f, lf}) => {
 	// atlayış yayı (ağır çekim): j 0 sıçrama … 1 iniş
 	const j = clamp01((u - 0.08) / 0.86);
 	const arc = Math.sin(j * Math.PI);
+	const spin = 7 - 13 * smooth01(j); // gövde eğimi yay boyunca döner
 	const mert = {x: 660 + 40 * u, y: GROUND - 760 - 380 * arc};
 	// Can, Mert'in elinden tutulmuş: aynı yay, biraz geride ve alçakta (eller buluşur)
 	const can = {x: mert.x - 440, y: mert.y + 25};
@@ -217,8 +257,11 @@ const ShotLeap: React.FC<{f: number; lf: number}> = ({f, lf}) => {
 							<MastiffDog p={dogLeap(0.3 * dj)} f={f} />
 						</g>
 					</Layer>
-					<Actor c={CAN_LISE} pose={JUMP_CAN} expr={PANIC} talk={0.7} blink={0} x={can.x} y={can.y} s={1.28} />
-					<Actor c={MERT_LISE} pose={JUMP} expr={HERO} talk={0} blink={0} x={mert.x} y={mert.y} s={1.36} />
+					{/* ikisi birlikte, birleşen eller çevresinde döner: sıçramada öne eğik, inişte geriye */}
+					<AbsoluteFill style={{transform: `rotate(${spin}deg)`, transformOrigin: `${mert.x - 210}px ${mert.y + 330}px`}}>
+						<Actor c={CAN_LISE} pose={canJump(j, f)} expr={PANIC} talk={0.6 + 0.2 * Math.sin(f * 0.4)} blink={0} x={can.x} y={can.y} s={1.28} />
+						<Actor c={MERT_LISE} pose={mertJump(j, f)} expr={HERO} talk={0.35} blink={0} x={mert.x} y={mert.y} s={1.36} />
+					</AbsoluteFill>
 				</AbsoluteFill>
 				{/* ağır çekim toz */}
 				<Layer>
