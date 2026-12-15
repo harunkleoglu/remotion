@@ -4,7 +4,9 @@
 // Geçiş: güneş parlaması büyür, ekranı kaplar ve kafenin pencere ışığına dönüşür (ışıkla akan geçiş).
 // B (1,7 sn–): kafe, Can'ın omzunun üstünden Mert; heyecanla anlatıyor.
 import React from 'react';
-import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import {DialogAudio, Line, Subtitle, talkAt} from '../EvGenci/dialog';
+import {MERT_WORDS} from './words';
 import {Expression} from '../Cast/characters';
 import {CAN, CAN_LISE, MERT, MERT_LISE} from '../Cast/memory';
 import {resetIds} from '../Cast/paint';
@@ -15,7 +17,17 @@ import {dogGallop, dogLowest, gallopBody, MastiffDog} from './Dog';
 import {Cafe, CAFE_LIGHT} from './Cafe';
 
 const fr = (s: number) => Math.round(s * 30);
-export const HOOK = {cut: fr(1.7), son: fr(4.6)};
+// Ses: Mert'in repliği 0,5 sn'de başlar; "Lisede"den hemen önce (2,1 sn) kafeye kesilir.
+const VO = 0.5;
+const CUT = VO + 1.6;
+export const HOOK = {cut: fr(CUT), son: fr(5.5)};
+/** tek ses parçası (altyazısız) + iki sessiz altyazı satırı: ses kesintisiz, altyazı çekime göre bölünür */
+const L: Line[] = [
+	{who: 'mert', src: 'rekonstruktif-bellek/mert.mp3', words: MERT_WORDS, from: 0, to: 4.44, at: VO, text: '', noSub: true},
+	{who: 'mert', src: 'rekonstruktif-bellek/mert.mp3', words: MERT_WORDS, from: 0, to: 1.52, at: VO, text: 'Oğlum, hatırlıyor musun?', mute: true, ds: true},
+	{who: 'mert', src: 'rekonstruktif-bellek/mert.mp3', words: MERT_WORDS, from: 1.6, to: 4.44, at: CUT, text: 'Lisede okuldan kaçarken bizi köpek kovalamıştı!', mute: true},
+];
+const S_ = (p: string) => staticFile(`rekonstruktif-bellek/${p}`);
 export const HOOK_FRAMES = HOOK.son;
 
 // ---------- ifadeler ----------
@@ -73,9 +85,9 @@ const scroll = (t: number, k: number, period: number) => (((t * V * k) % period)
 
 const ShotAction: React.FC<{f: number}> = ({f}) => {
 	const t = f / 30;
-	const z = 1.03 + 0.05 * easeInOut(t / 1.7);
+	const z = 1.03 + 0.05 * easeInOut(t / CUT);
 	const shake = Math.sin(f * 1.7) * 2.5 + Math.sin(f * 0.9) * 1.5;
-	const flare = smooth01(range(t, 1.35, 1.7));
+	const flare = smooth01(range(t, CUT - 0.38, CUT));
 	// köpek: dörtnal (ağır çekim), çocuklara yaklaşıyor
 	const ph = 0.55 + t * 0.78;
 	const dp = dogGallop(ph);
@@ -83,7 +95,7 @@ const ShotAction: React.FC<{f: number}> = ({f}) => {
 	const dogFeet = 1470;
 	const dk = depth(dogFeet);
 	const dS = 1.15 * dk;
-	const dogX = 900 - 120 * easeInOut(t / 1.7);
+	const dogX = 900 - 150 * easeInOut(t / CUT);
 	const low = dogLowest(dp);
 	// çocuklar
 	const mertFeet = MERT_FEET;
@@ -237,7 +249,7 @@ const ShotCafe: React.FC<{f: number}> = ({f}) => {
 	const z = 1.06 - 0.05 * settle + 0.02 * easeInOut(range(t, 0.6, 3));
 	const gesture = smooth01(range(t, 0.25, 0.6));
 	const pose = lerpPose(MERT_SIT, MERT_TELL(f / 6), gesture);
-	const talk = t > 0.1 ? 0.25 + 0.3 * Math.abs(Math.sin(f * 0.9)) * (Math.sin(f * 0.23) > -0.6 ? 1 : 0.1) : 0;
+	const talk = talkAt(L, 'mert', f);
 	const bloom = 1 - smooth01(range(t, 0, 0.45));
 	return (
 		<AbsoluteFill style={{background: '#000'}}>
@@ -263,6 +275,17 @@ export const BellekGiris: React.FC = () => {
 	return (
 		<AbsoluteFill style={{background: '#000'}}>
 			{f < HOOK.cut ? <ShotAction f={f} /> : <ShotCafe f={f} />}
+			<Subtitle lines={L} f={f} bottom={300} />
+			{/* ses: diyalog önde; köpek havlaması + hırıltı, sinematik darbe, kafe ortamı */}
+			<DialogAudio lines={L} />
+			<Audio src={S_('darbe.mp3')} volume={0.55} endAt={fr(3.6)} />
+			<Audio src={S_('kopek.mp3')} trimBefore={fr(1.38)} trimAfter={fr(1.8)} volume={0.85} />
+			<Sequence from={fr(0.35)} durationInFrames={fr(CUT - 0.35)} layout="none">
+				<Audio src={S_('kopek.mp3')} trimBefore={fr(0.1)} playbackRate={0.85} volume={(k) => 0.32 * Math.min(1, k / 6) * Math.min(1, (fr(CUT - 0.35) - k) / 8)} />
+			</Sequence>
+			<Sequence from={HOOK.cut - 2} layout="none">
+				<Audio src={S_('kafe.mp3')} trimBefore={fr(2)} volume={(k) => 0.55 * Math.min(1, k / 10)} />
+			</Sequence>
 			{/* film greni */}
 			<AbsoluteFill style={{opacity: 0.09, mixBlendMode: 'overlay'}}>
 				<svg width={W} height={H}>

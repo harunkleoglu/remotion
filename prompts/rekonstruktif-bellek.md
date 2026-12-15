@@ -116,12 +116,13 @@ Kesin zamanlar seslendirmeden gelecek; parantezdeki süreler tahmindir.
 | Ses | Kim | Nasıl |
 |---|---|---|
 | Anlatıcı | Mustafa Silici, `eleven_v4` (kanalın sesi) | Tek çekim, önce `estimate_only` |
-| Mert | Yeni ses: otuzlu yaşlarda, enerjik, abartmaya meyilli erkek | Ses kütüphanesinden seçilir, 2–3 aday sunulur |
-| Can | Yeni ses: otuzlu yaşlarda, sakin, kuru mizahlı erkek | Aynı şekilde |
+| Mert | ✅ **Emir Berat – Dynamic Podcast Host** (`voice_id: cPlDLyczZI3DeWQCtdoq`), `eleven_v4` | Enerjik, abartmaya meyilli · `public/rekonstruktif-bellek/mert.mp3` (tüm replikler tek dosya) |
+| Can | ✅ **Cem – Relaxed and Personable** (`voice_id: XGmF8ef40uAmGiSNFK6y`), `eleven_v4` | Sakin, kuru mizah · `public/rekonstruktif-bellek/can.mp3` |
 
 - Mert ve Can'ın replikleri tek diyalog dosyası olarak üretilir (Ev Genci'deki gibi kişi başına bir dosya ve kelime zamanları).
 - Dış sesler (2.2, 2.3, 3.2) aynı seslerle, efektle hafif "anı" filtresi uygulanır.
-- Kaz, köpek ve tavuk sesleri sentezlenir. Diyalog dışında ElevenLabs kredisi harcanmaz.
+- Köpek, kafe ortamı ve sinematik darbe ElevenLabs ses efektiyle üretildi (`kopek.mp3`, `kafe.mp3`, `darbe.mp3`); sentez efektler kullanıcı tarafından beğenilmedi. Kaz ve tavuk da aynı yolla üretilecek.
+- Kelime zamanları: `src/Memory/words.ts`.
 
 ## Üretim listesi (yeni gerekenler)
 
