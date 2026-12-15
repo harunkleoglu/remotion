@@ -130,6 +130,63 @@ export const dogLeap = (g: number): DogPose => ({
 	hackles: 1,
 });
 
+// ---------- dörtnala koşu (döner dörtnal) ----------
+type GK = {fore: [number, number, number]; hind: [number, number, number]; pawF: number; pawH: number};
+/** anahtar pozlar: 0 uzanma (havada) · 0.25 ön ayak iner · 0.45 ön ayak iter · 0.62 toplanma (havada) · 0.8 arka ayak iter */
+const GALLOP: {t: number; k: GK}[] = [
+	{t: 0, k: {fore: [58, 74, 66], hind: [-46, -80, -88], pawF: 44, pawH: -58}},
+	{t: 0.25, k: {fore: [22, 8, 4], hind: [8, -52, -26], pawF: 0, pawH: -24}},
+	{t: 0.45, k: {fore: [-26, -44, -36], hind: [46, -12, 22], pawF: -34, pawH: 8}},
+	{t: 0.62, k: {fore: [-8, -74, -12], hind: [58, 4, 40], pawF: -40, pawH: 18}},
+	{t: 0.8, k: {fore: [44, 34, 44], hind: [4, -46, -30], pawF: 20, pawH: -20}},
+	{t: 1, k: {fore: [58, 74, 66], hind: [-46, -80, -88], pawF: 44, pawH: -58}},
+];
+const gk = (ph: number): GK => {
+	const t = ((ph % 1) + 1) % 1;
+	let i = 0;
+	while (GALLOP[i + 1].t < t) i++;
+	const a = GALLOP[i];
+	const b = GALLOP[i + 1];
+	const u = (t - a.t) / (b.t - a.t);
+	const s = (1 - Math.cos(u * Math.PI)) / 2;
+	const m = (x: number, y: number) => x + (y - x) * s;
+	const v = (x: [number, number, number], y: [number, number, number]): [number, number, number] => [m(x[0], y[0]), m(x[1], y[1]), m(x[2], y[2])];
+	return {fore: v(a.k.fore, b.k.fore), hind: v(a.k.hind, b.k.hind), pawF: m(a.k.pawF, b.k.pawF), pawH: m(a.k.pawH, b.k.pawH)};
+};
+/** Dörtnal pozu; yakın ve uzak bacaklar arasında küçük faz farkı (döner dörtnal) */
+export const dogGallop = (ph: number): DogPose => {
+	const n = gk(ph);
+	const fa = gk(ph - 0.07);
+	return {
+		S: [-120, -268],
+		H: [130, -266],
+		fore: n.fore,
+		foreFar: fa.fore,
+		hind: n.hind,
+		hindFar: fa.hind,
+		pawF: n.pawF,
+		pawH: n.pawH,
+		reach: 0.75,
+		head: 2 + 4 * Math.sin(ph * Math.PI * 2),
+		jaw: 22 + 6 * Math.sin(ph * Math.PI * 2 + 1),
+		snarl: 1,
+		tail: 0.75,
+		hackles: 1,
+	};
+};
+/** Gövde salınımı: havadaki iki anda (uzanma, toplanma) yükselir; + aşağı. Gövde eğimi (derece, + burun aşağı) */
+export const gallopBody = (ph: number) => {
+	const t = ((ph % 1) + 1) % 1;
+	const d0 = ((t + 0.5) % 1) - 0.5;
+	const air = Math.exp(-(d0 * d0) / 0.008) + 0.8 * Math.exp(-((t - 0.62) * (t - 0.62)) / 0.006);
+	return {lift: -40 * air, pitch: 5 * Math.sin((t - 0.1) * Math.PI * 2)};
+};
+/** Patilerin en alt noktası (yerel y): gövdeyi yere oturtmak için */
+export const dogLowest = (p: DogPose): number => {
+	const end = (o: P, a: [number, number, number], ls: [number, number, number]) => chain(o, [{l: ls[0], a: a[0]}, {l: ls[1], a: a[1]}, {l: ls[2], a: a[2]}])[3][1];
+	return Math.max(end(p.S, p.fore, [104, 116, 40]), end(add(p.S, [26, 4]), p.foreFar, [104, 116, 40]), end(p.H, p.hind, [108, 112, 78]), end(add(p.H, [22, 4]), p.hindFar, [108, 112, 78])) + 12;
+};
+
 // ---------- renkler ----------
 const C = {
 	coat: '#4a413c',

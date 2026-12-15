@@ -1,6 +1,6 @@
 // Rekonstrüktif Bellek · Giriş kancası (ses gelmeden önce yer tutucu zamanlarla).
-// A (0–1,7 sn): Mert'in "aksiyon filmi" ön gösterimi — gün batımı, alçak açı; lise Mert ve Can ağır çekimde kameraya koşar,
-//    arkada devasa köpek okul duvarının üstünden atlar. Sinema şeridi, turuncu-mavi renk, toz, güneş parlaması.
+// A (0–1,7 sn): Mert'in "aksiyon filmi" ön gösterimi — gün batımı, alçak açı, yandan takip: lise Mert ve Can ağır çekimde sola koşar,
+//    arkalarında iri köpek yerde dörtnala gelip mesafeyi kapatır; Can omzunun üstünden bakar. Paralaks: zemin hızlı, duvar orta, çatılar yavaş.
 // Geçiş: güneş parlaması büyür, ekranı kaplar ve kafenin pencere ışığına dönüşür (ışıkla akan geçiş).
 // B (1,7 sn–): kafe, Can'ın omzunun üstünden Mert; heyecanla anlatıyor.
 import React from 'react';
@@ -11,7 +11,7 @@ import {resetIds} from '../Cast/paint';
 import {lerpPose, Pose, POSES, walkCycle} from '../Cast/poses';
 import {SANS} from '../Kit/Look';
 import {Actor, easeInOut, easeOut, H, Layer, range, smooth01, W} from '../EvGenci/props';
-import {dogLeap, MastiffDog} from './Dog';
+import {dogGallop, dogLowest, gallopBody, MastiffDog} from './Dog';
 import {Cafe, CAFE_LIGHT} from './Cafe';
 
 const fr = (s: number) => Math.round(s * 30);
@@ -41,7 +41,14 @@ const run = (phase: number, lean = 12): Pose => {
 
 // ---------- A: aksiyon ön gösterimi ----------
 const BAR = 250; // sinema şeridi yüksekliği
-const SUN = {x: 800, y: 930};
+const SUN = {x: 640, y: 980};
+// koşu kadrajı: sola koşan profil; boylar (birim → px) aşağıda ayarlı
+const RUN_VIEW = -80;
+const CAN_YAW = 100; // omuz üstünden köpeğe bakar
+const MERT_FEET = 1560;
+const CAN_FEET = 1500;
+const UNIT_H = 500; // karakter boyu (birim)
+const MERT_S = 1.3;
 
 const Dust: React.FC<{f: number; n: number; seed: number}> = ({f, n, seed}) => (
 	<g>
@@ -57,22 +64,43 @@ const Dust: React.FC<{f: number; n: number; seed: number}> = ({f, n, seed}) => (
 	</g>
 );
 
+const HOR = 1050; // ufuk (alçak kamera)
+/** zemindeki y'ye göre derinlik ölçeği (kameraya yakın → büyük) */
+const depth = (gy: number) => (gy - HOR) / (MERT_FEET - HOR);
+/** kamera çocuklarla birlikte sola kayar: dünya sağa akar; yakın katman hızlı, uzak yavaş (ağır çekim) */
+const V = 720; // çocukların derinliğinde px/sn
+const scroll = (t: number, k: number, period: number) => (((t * V * k) % period) + period) % period;
+
 const ShotAction: React.FC<{f: number}> = ({f}) => {
 	const t = f / 30;
-	const z = 1.02 + 0.06 * easeInOut(t / 1.7);
-	const shake = Math.sin(f * 1.7) * 3 + Math.sin(f * 0.9) * 2;
-	// ağır çekim: köpek havada çok yavaş ilerler
-	const dk = easeOut(t / 1.7);
+	const z = 1.03 + 0.05 * easeInOut(t / 1.7);
+	const shake = Math.sin(f * 1.7) * 2.5 + Math.sin(f * 0.9) * 1.5;
 	const flare = smooth01(range(t, 1.35, 1.7));
+	// köpek: dörtnal (ağır çekim), çocuklara yaklaşıyor
+	const ph = 0.55 + t * 0.78;
+	const dp = dogGallop(ph);
+	const db = gallopBody(ph);
+	const dogFeet = 1470;
+	const dk = depth(dogFeet);
+	const dS = 1.15 * dk;
+	const dogX = 900 - 120 * easeInOut(t / 1.7);
+	const low = dogLowest(dp);
+	// çocuklar
+	const mertFeet = MERT_FEET;
+	const canFeet = CAN_FEET;
+	const canS = MERT_S * depth(CAN_FEET);
+	const wallK = depth(1130);
+	const wallX = scroll(t, wallK, 300);
+	const roofX = scroll(t, 0.08, 1400);
 	return (
 		<AbsoluteFill style={{background: '#1a0f14'}}>
-			<AbsoluteFill style={{transform: `translate(${shake}px, ${shake * 0.6}px) scale(${z})`, transformOrigin: '540px 1000px'}}>
+			<AbsoluteFill style={{transform: `translate(${shake}px, ${shake * 0.6}px) scale(${z})`, transformOrigin: '540px 1200px'}}>
 				<Layer>
 					<defs>
 						<linearGradient id="ba-sky" x1="0" y1="0" x2="0" y2="1">
 							<stop offset="0" stopColor="#2b1b3d" />
-							<stop offset="0.45" stopColor="#8e3b4f" />
-							<stop offset="0.75" stopColor="#e8794a" />
+							<stop offset="0.5" stopColor="#8e3b4f" />
+							<stop offset="0.8" stopColor="#e8794a" />
 							<stop offset="1" stopColor="#ffc27a" />
 						</linearGradient>
 						<radialGradient id="ba-sun">
@@ -81,38 +109,73 @@ const ShotAction: React.FC<{f: number}> = ({f}) => {
 							<stop offset="1" stopColor="#ff8a4a" stopOpacity={0} />
 						</radialGradient>
 						<linearGradient id="ba-ground" x1="0" y1="0" x2="0" y2="1">
-							<stop offset="0" stopColor="#5a3a38" />
+							<stop offset="0" stopColor="#7a4a3c" />
+							<stop offset="0.35" stopColor="#4a2e2e" />
 							<stop offset="1" stopColor="#1c1216" />
 						</linearGradient>
+						<linearGradient id="ba-wall" x1="0" y1="0" x2="0" y2="1">
+							<stop offset="0" stopColor="#5a3436" />
+							<stop offset="1" stopColor="#3a2228" />
+						</linearGradient>
 					</defs>
-					<rect x={-100} y={-100} width={W + 200} height={1150} fill="url(#ba-sky)" />
-					<circle cx={SUN.x} cy={SUN.y} r={520} fill="url(#ba-sun)" />
-					{/* uzak çatılar */}
-					<path d="M-100 1010 L120 1010 L120 960 L260 960 L260 990 L420 990 L420 940 L470 925 L520 940 L520 1000 L1180 1000 L1180 1060 L-100 1060 Z" fill="#3a2230" opacity={0.85} />
+					<rect x={-100} y={-100} width={W + 200} height={HOR + 110} fill="url(#ba-sky)" />
+					<circle cx={SUN.x} cy={SUN.y} r={560} fill="url(#ba-sun)" />
+					{/* uzak çatılar ve ağaçlar (çok yavaş akar) */}
+					<g transform={`translate(${roofX - 1400} 0)`} fill="#3a2230" opacity={0.9}>
+						{[0, 1400].map((o) => (
+							<path key={o} d={`M${o - 60} 1060 L${o - 60} 970 L${o + 120} 970 L${o + 120} 930 L${o + 260} 930 L${o + 260} 980 Q${o + 330} 920 ${o + 400} 980 L${o + 520} 980 L${o + 520} 945 L${o + 560} 925 L${o + 600} 945 L${o + 600} 990 Q${o + 700} 930 ${o + 800} 985 L${o + 980} 985 L${o + 980} 950 L${o + 1130} 950 L${o + 1130} 995 Q${o + 1240} 940 ${o + 1340} 990 L${o + 1400} 990 L${o + 1400} 1060 Z`} />
+						))}
+					</g>
+					{/* okul duvarı: koşu yönüne paralel, gölgede; üst kenarda güneş ışığı */}
+					<rect x={-100} y={960} width={W + 200} height={180} fill="url(#ba-wall)" />
+					<rect x={-100} y={950} width={W + 200} height={14} fill="#6b4442" />
+					<rect x={-100} y={950} width={W + 200} height={3} fill="#ffb27a" opacity={0.8} />
+					{Array.from({length: 6}, (_, i) => (
+						<g key={i} transform={`translate(${-300 + i * 300 + wallX} 0)`}>
+							<rect x={0} y={946} width={26} height={194} fill="#4a2a2e" />
+							<rect x={0} y={942} width={26} height={8} fill="#7a4c48" />
+							<rect x={0} y={942} width={3} height={198} fill="#ffb27a" opacity={0.5} />
+						</g>
+					))}
+					{/* zemin: perspektif çizgileri, uzaktan yakına hızlanan akış */}
+					<rect x={-100} y={1140} width={W + 200} height={800} fill="url(#ba-ground)" />
+					<rect x={-100} y={1138} width={W + 200} height={4} fill="#ffb27a" opacity={0.35} />
+					{[1170, 1210, 1260, 1330, 1410, 1510, 1630].map((gy, j) => {
+						const k = depth(gy);
+						const per = 520 * k;
+						const off = scroll(t, k, per);
+						return Array.from({length: Math.ceil((W + 2 * per) / per)}, (_, i) => (
+							<rect key={`${j}-${i}`} x={-per + i * per + off} y={gy} width={60 * k + 10} height={2 + 3 * k} rx={2} fill="#1a0f12" opacity={0.35} />
+						));
+					})}
 				</Layer>
-				{/* köpek: duvarın üstünden atlar (arka planda, duvardan önce çizilir ki gövdesi duvarın arkasından çıksın) */}
+				{/* gölgeler: güneş karşıdan → gölgeler kameraya doğru uzar */}
 				<Layer>
-					<g transform={`translate(${670 - 50 * dk} ${1130 + 50 * dk}) scale(${1.25 + 0.1 * dk}) rotate(${-8 + 9 * dk})`}>
-						<MastiffDog p={dogLeap(0.1 + 0.4 * dk)} f={f * 0.4} light="back" rimDir={[6, 4]} />
+					<ellipse cx={dogX + 10 * dS} cy={dogFeet + 4} rx={260 * dS} ry={16 * dS} fill="#000" opacity={0.35} />
+					<path d={`M${dogX - 200 * dS} ${dogFeet} L${dogX + 220 * dS} ${dogFeet} L${dogX + 330 * dS} ${dogFeet + 220} L${dogX - 300 * dS} ${dogFeet + 220} Z`} fill="#000" opacity={0.16} />
+				</Layer>
+				{/* köpek: yerde, dörtnal; gövde salınımı ve eğimi */}
+				<Layer>
+					<g transform={`translate(${dogX} ${dogFeet + db.lift * dS}) scale(${dS}) rotate(${db.pitch} 0 ${-low}) translate(0 ${-low + 0})`}>
+						<MastiffDog p={dp} f={f * 0.4} light="back" rimDir={[-5, -5]} />
 					</g>
 				</Layer>
 				<Layer>
-					{/* okul duvarı: sıva, üstte kapak taşı, ışık arkadan → ön yüz gölgede */}
-					<rect x={-100} y={1040} width={W + 200} height={520} fill="#4a2f33" />
-					<rect x={-100} y={1018} width={W + 200} height={30} fill="#6b4442" />
-					<rect x={-100} y={1018} width={W + 200} height={5} fill="#ffb27a" opacity={0.7} />
-					{Array.from({length: 9}, (_, i) => (
-						<rect key={i} x={-60 + i * 150} y={1048} width={4} height={500} fill="#3a2428" opacity={0.6} />
-					))}
-					{/* zemin */}
-					<rect x={-100} y={1500} width={W + 200} height={600} fill="url(#ba-ground)" />
-					{/* uzun gölgeler kameraya doğru */}
-					<path d="M360 1560 L180 2000 L420 2000 L470 1560 Z" fill="#000" opacity={0.3} />
-					<path d="M690 1520 L640 2000 L860 2000 L760 1520 Z" fill="#000" opacity={0.25} />
+					<ellipse cx={420} cy={canFeet + 4} rx={110} ry={12} fill="#000" opacity={0.35} />
+					<ellipse cx={190} cy={mertFeet + 4} rx={130} ry={14} fill="#000" opacity={0.35} />
 				</Layer>
-				{/* lise Can (arkada, panik) ve lise Mert (önde, kahraman) — ağır çekim koşu */}
-				<Actor c={CAN_LISE} pose={run(0.62 + t * 0.16, 12)} expr={PANIC} view={-34} blink={0} x={760} y={1000 + Math.sin(t * 2.2) * 4} s={1.15} rim="rgba(255,170,110,0.75)" />
-				<Actor c={MERT_LISE} pose={run(0.12 + t * 0.16, 16)} expr={HERO} view={30} blink={0} x={360} y={840 + Math.sin(t * 2.2 + 1) * 5} s={1.45} rim="rgba(255,170,110,0.85)" />
+				{/* lise Can (ortada, dönüp köpeğe bakıyor) ve lise Mert (önde, kararlı) — ağır çekim koşu */}
+				<Actor c={CAN_LISE} pose={{...run(0.62 + t * 0.45, 14), head: {pitch: -4, yaw: CAN_YAW}}} expr={PANIC} view={RUN_VIEW} blink={0} x={420} y={canFeet - UNIT_H * canS + Math.sin(t * 5.6) * 6} s={canS} rim="rgba(255,170,110,0.75)" />
+				<Actor c={MERT_LISE} pose={run(0.12 + t * 0.45, 16)} expr={HERO} view={RUN_VIEW} blink={0} x={190} y={mertFeet - UNIT_H * MERT_S + Math.sin(t * 5.6 + 1) * 7} s={MERT_S} rim="rgba(255,170,110,0.85)" />
+				{/* ön plan: kameraya çok yakın, bulanık ot öbekleri hızla geçer */}
+				<Layer blur={9}>
+					{Array.from({length: 4}, (_, i) => {
+						const k = 1.6;
+						const per = 900;
+						const x = ((scroll(t, k, per) + i * 260) % (per + 300)) - 200;
+						return <path key={i} d={`M${x} 1680 q20 -120 40 -10 q14 -90 30 0 q22 -110 40 10 Z`} fill="#140a0c" opacity={0.85} />;
+					})}
+				</Layer>
 				<Layer>
 					<Dust f={f} n={46} seed={3} />
 				</Layer>

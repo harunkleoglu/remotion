@@ -3,7 +3,7 @@ import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {resetIds} from '../Cast/paint';
 import {SANS} from '../Kit/Look';
-import {DOG_STAND, dogLeap, MastiffDog} from './Dog';
+import {DOG_STAND, dogGallop, dogLeap, dogLowest, gallopBody, MastiffDog} from './Dog';
 
 const Panel: React.FC<{x: number; y?: number; w: number; h?: number; label: string; bg: string; children: React.ReactNode}> = ({x, y = 80, w, h = 940, label, bg, children}) => (
 	<g>
@@ -62,6 +62,35 @@ export const DogSheet: React.FC = () => {
 						<MastiffDog p={dogLeap(0.4)} f={30} light="back" />
 					</g>
 				</Panel>
+			</svg>
+		</AbsoluteFill>
+	);
+};
+
+/** Dörtnal döngüsü: 8 faz, patiler yere oturtulmuş */
+export const DogGallopSheet: React.FC = () => {
+	resetIds();
+	return (
+		<AbsoluteFill style={{background: '#c9c2b4'}}>
+			<svg width={1920} height={1080} viewBox="0 0 1920 1080">
+				{Array.from({length: 8}, (_, i) => {
+					const ph = i / 8;
+					const p = dogGallop(ph);
+					const b = gallopBody(ph);
+					const x = 260 + (i % 4) * 460;
+					const gy = i < 4 ? 500 : 1020;
+					return (
+						<g key={i}>
+							<rect x={x - 230} y={gy} width={460} height={4} fill="#6a6256" />
+							<text x={x - 210} y={gy - 400} fontFamily={SANS} fontSize={24} fill="#3a342c">
+								{ph.toFixed(3)}
+							</text>
+							<g transform={`translate(${x} ${gy + b.lift * 0.6}) scale(0.6) rotate(${b.pitch} 0 ${-dogLowest(p)}) translate(0 ${-dogLowest(p)})`}>
+								<MastiffDog p={p} f={i * 4} />
+							</g>
+						</g>
+					);
+				})}
 			</svg>
 		</AbsoluteFill>
 	);
