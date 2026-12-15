@@ -5,6 +5,13 @@
 **Format:** 9:16, 1080×1920, 30 fps · **Tarz:** sinematik hikâye + absürt komedi + psikoloji
 **Süre:** senaryo 60 sn hedefliyor; metin olduğu gibi okunursa ~62–66 sn (bkz. §6).
 
+## Onaylanan kararlar (15 Aralık)
+- Açılış: **B** (köpekli ağır çekim ön gösterim → kafe).
+- Anlatıcı metni: §6'daki kısaltılmış hâl (+ "Peki o video?" köprüsü).
+- Ayrı deney cümlesi **yok**: bilgi senaryo içinden verilir. "Sonradan duyulan bilgi" etkisini hikâyenin kendisi gösterir (Can'ın "Kazdı o!" demesiyle Mert'in anısındaki parçanın değişmesi).
+- Süre serbest; geçişler akıcı olsun. Hedef: Ev Genci Kerem düzeyinde sinematik anlatım (perspektifli setler, 3B eller, kamera hareketi, motive ışık).
+- Karakterler: `src/Cast/memory.ts` (MERT, CAN, MERT_LISE, CAN_LISE) · referanslar `docs/karakterler/bellek/`.
+
 ## Kapı 1: Ana fikir
 
 - **Tek cümle:** Bir anıdan ne kadar emin olursan ol, beynin onu her hatırlayışta parçalardan yeniden kurar; o yüzden iki arkadaş aynı günü bambaşka hatırlar.

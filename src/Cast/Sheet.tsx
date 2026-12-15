@@ -6,6 +6,7 @@ import {SANS} from '../Kit/Look';
 import {Character} from './Character';
 import {CAST, CharacterSpec, EXPRESSIONS} from './characters';
 import {EV_CAST} from './evgenci';
+import {MEMORY_CAST} from './memory';
 import {Hand, HAND_SHAPES, HandShape, HeldProp} from './hands';
 import {Hand3D, handFrame, Proj} from './hand3d';
 import {circlePts, hullPath, norm, scl, V3} from './geom';
@@ -14,7 +15,7 @@ import {POSE_LIST, POSES, PoseId} from './poses';
 
 const INK = '#2a2430';
 const PAPER = '#f5f0e7';
-const ALL = [...CAST, ...EV_CAST];
+const ALL = [...CAST, ...EV_CAST, ...MEMORY_CAST];
 export const byId = (id: string) => ALL.find((c) => c.id === id) ?? CAST[0];
 const MAXH = Math.max(...CAST.map((c) => c.body.H));
 
@@ -520,6 +521,90 @@ export const HandsSheet3: React.FC<{id: string; rows?: number[]}> = ({id, rows =
 						</g>
 					);
 				})}
+			</svg>
+		</AbsoluteFill>
+	);
+};
+
+// ---------- Rekonstrüktif Bellek: kadro ve yüzler ----------
+export const MemoryLineup: React.FC = () => {
+	resetIds();
+	const sc = 1.0;
+	const ground = 950;
+	const items: {id: string; label: string; expr: number; view: number}[] = [
+		{id: 'mert', label: 'Mert (32)', expr: 1, view: 14},
+		{id: 'can', label: 'Can (32)', expr: 0, view: -14},
+		{id: 'mert-lise', label: 'Mert · lise (16)', expr: 2, view: 12},
+		{id: 'can-lise', label: 'Can · lise (16)', expr: 0, view: -12},
+	];
+	return (
+		<AbsoluteFill style={{background: PAPER}}>
+			<svg width={1920} height={1080} viewBox="0 0 1920 1080">
+				<Grid />
+				<text x={960} y={80} textAnchor="middle" fontFamily={SANS} fontSize={50} fontWeight={800} fill={INK}>
+					Rekonstrüktif Bellek · Kadro
+				</text>
+				<text x={960} y={116} textAnchor="middle" fontFamily={SANS} fontSize={22} fontWeight={600} fill={INK} opacity={0.5}>
+					Liseden beri arkadaş: Mert ve Can · bugün ve anılarda
+				</text>
+				{[0, 200, 400, 600].map((u) => (
+					<line key={u} x1={60} y1={ground - u * sc} x2={1860} y2={ground - u * sc} stroke={INK} strokeWidth={1} strokeDasharray="6 8" opacity={0.16} />
+				))}
+				<line x1={60} y1={ground} x2={1860} y2={ground} stroke={INK} strokeWidth={1.5} opacity={0.3} />
+				<line x1={960} y1={160} x2={960} y2={ground + 90} stroke={INK} strokeWidth={1} opacity={0.15} />
+				{items.map((it, i) => {
+					const c = byId(it.id);
+					const x = 270 + i * 460;
+					return (
+						<g key={it.id}>
+							<g transform={`translate(${x} ${ground - c.body.H * sc}) scale(${sc})`}>
+								<Character c={c} expr={EXPRESSIONS[it.expr]} view={it.view} />
+							</g>
+							<text x={x} y={ground + 52} textAnchor="middle" fontFamily={SANS} fontSize={32} fontWeight={800} fill={INK}>
+								{it.label}
+							</text>
+							<text x={x} y={ground + 84} textAnchor="middle" fontFamily={SANS} fontSize={18} fontWeight={600} fill={INK} opacity={0.5}>
+								{c.outfit.split(',').slice(0, 2).join(',')}
+							</text>
+						</g>
+					);
+				})}
+			</svg>
+		</AbsoluteFill>
+	);
+};
+
+export const MemoryFaces: React.FC = () => {
+	resetIds();
+	const ids = ['mert', 'can', 'mert-lise', 'can-lise'];
+	return (
+		<AbsoluteFill style={{background: PAPER}}>
+			<svg width={1920} height={1080} viewBox="0 0 1920 1080">
+				<Grid />
+				{ids.map((id, r) =>
+					[0, 35, 90].map((v, k) => {
+						const c = byId(id);
+						const cx = 330 + k * 620;
+						const cy = 20 + r * 262;
+						const cid = `mf${r}${k}`;
+						return (
+							<g key={`${id}${v}`}>
+								<rect x={cx - 280} y={cy} width={560} height={246} rx={20} fill="#fffdf8" stroke="#e4dccd" />
+								<clipPath id={cid}>
+									<rect x={cx - 280} y={cy} width={560} height={246} rx={20} />
+								</clipPath>
+								<g clipPath={`url(#${cid})`}>
+									<g transform={`translate(${cx} ${cy + 38}) scale(1.75)`}>
+										<Character c={c} view={v} expr={EXPRESSIONS[k === 1 ? 1 : k === 2 ? 3 : 0]} shadow={false} />
+									</g>
+								</g>
+								<text x={cx - 262} y={cy + 34} fontFamily={SANS} fontSize={22} fontWeight={800} fill={INK}>
+									{k === 0 ? `${c.name} · ${c.age}` : ''}
+								</text>
+							</g>
+						);
+					}),
+				)}
 			</svg>
 		</AbsoluteFill>
 	);
