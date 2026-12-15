@@ -115,7 +115,7 @@ Kesin zamanlar seslendirmeden gelecek; parantezdeki süreler tahmindir.
 
 | Ses | Kim | Nasıl |
 |---|---|---|
-| Anlatıcı | Mustafa Silici, `eleven_v4` (kanalın sesi) | Tek çekim, önce `estimate_only` |
+| Anlatıcı | ✅ **Mustafa Silici – Voice Actor** (`voice_id: fg8pljYEn5ahwjyOQaro`), `eleven_v4` (kanalın sesi) | Sahne 4 + kapanış tek çekim · `public/rekonstruktif-bellek/anlatici.mp3` (33,3 sn) |
 | Mert | ✅ **Emir Berat – Dynamic Podcast Host** (`voice_id: cPlDLyczZI3DeWQCtdoq`), `eleven_v4` | Enerjik, abartmaya meyilli · `public/rekonstruktif-bellek/mert.mp3` (tüm replikler tek dosya) |
 | Can | ✅ **Cem – Relaxed and Personable** (`voice_id: XGmF8ef40uAmGiSNFK6y`), `eleven_v4` | Sakin, kuru mizah · `public/rekonstruktif-bellek/can.mp3` |
 

@@ -6,7 +6,7 @@ import {SANS} from '../Kit/Look';
 import {ANNE_WORDS, BABA_WORDS, KEREM_WORDS, Word} from './words';
 import {ANNE2_WORDS, BABA2_WORDS, KEREM2_WORDS} from './words2';
 
-export type Who = 'kerem' | 'anne' | 'baba' | 'mert' | 'can';
+export type Who = 'kerem' | 'anne' | 'baba' | 'mert' | 'can' | 'anlatici';
 /** ep: hangi bölümün ses dosyası (varsayılan 1) */
 /** noSub: altyazısı yok (altyazı ayrı satırlarla bölünür) · mute: yalnız altyazı, ses çalmaz */
 export type Line = {who: Who; from: number; to: number; at: number; text: string; ds?: boolean; gain?: number; ep?: 1 | 2; noSub?: boolean; mute?: boolean; src?: string; words?: Word[]};
@@ -17,7 +17,7 @@ const WORDS: Record<1 | 2, Partial<Record<Who, Word[]>>> = {
 	1: {kerem: KEREM_WORDS, anne: ANNE_WORDS, baba: BABA_WORDS},
 	2: {kerem: KEREM2_WORDS, anne: ANNE2_WORDS, baba: BABA2_WORDS},
 };
-const COLOR: Record<Who, string> = {kerem: '#ffffff', anne: '#ffe2bf', baba: '#d6dde6', mert: '#ffffff', can: '#d9ecf2'};
+const COLOR: Record<Who, string> = {kerem: '#ffffff', anne: '#ffe2bf', baba: '#d6dde6', mert: '#ffffff', can: '#d9ecf2', anlatici: '#fff4e0'};
 
 export const lineEnd = (l: Line) => l.at + (l.to - l.from);
 
