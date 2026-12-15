@@ -104,12 +104,16 @@ Kesin zamanlar seslendirmeden gelecek; parantezdeki süreler tahmindir.
 | 5.5 | M: "Ama saldırgan bir tavuktu." | Mert, ciddi | Yakın | — |
 | 5.6 | — | Can hiçbir şey söylemeden **kameraya bakar** (Ev Genci'deki kameraya dönüş imzası) | Arka plan bulanıklaşır, vinyet | Ortam kısılır |
 
+> ✅ **Uygulandı:** `src/Memory/Sahne5.tsx` (`BellekSahne5`, 12,8 sn). Galeri → 240p video (`VID_0347.3GP`, tarih damgası yok: uydurma tarih vermemek için) → sessiz iki çekim → Mert yakın → Can kameraya. Sesler: `kaydirma.mp3`, `tavuk-video.mp3`, `kafe.mp3`.
+
 ### Sahne 6: Kapanış (54–60+ sn)
 | # | Anlatıcı | Görüntü | Kamera / ışık | Ses |
 |---|---|---|---|---|
 | 6.1 | "Bir anıdan çok emin olman, onun tamamen doğru olduğu anlamına gelmez." | Kafe geniş planı, ikisi gülerek tartışmaya devam ediyor (sessiz); pencereden akşam ışığı | Yavaş geri çekilme | Sıcak müzik |
 | 6.2 | "Peki senin arkadaşlarınla farklı hatırladığın bir anın var mı?" | `Engage`: yorum simgesi | — | — |
 | 6.3 | "Yorumlara yaz. Daha fazlası için Nasıl Yani?'yi takip et." | Kanal logosu, takip simgesi | — | İlk kareye (köpek) döngü |
+
+> ✅ **Uygulandı:** `src/Memory/Sahne6.tsx` (`BellekSahne6`, ~14 sn). Anlatıcı dosyasının 21,6–33,36 sn'si; Mert önce sessizce savunuyor, sonra o da gülüyor; `Engage` + "Nasıl Yani?" başlığı; `kapanis-muzik.mp3` alçakta. Tam video: `src/Memory/RekonstruktifBellek.tsx` (`RekonstruktifBellek`) → `docs/bellek/rekonstruktif-bellek.mp4`.
 
 ## Seslendirme ve diyalog planı
 
