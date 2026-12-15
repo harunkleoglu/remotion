@@ -31,7 +31,7 @@ const S_ = (p: string) => staticFile(`rekonstruktif-bellek/${p}`);
 export const HOOK_FRAMES = HOOK.son;
 
 // ---------- ifadeler ----------
-const HERO: Expression = {name: 'Kararlı', eyeOpen: 0.85, look: [0, 0], brows: [3, 3, -1, -1.5], mouth: 'neutral'};
+const HERO: Expression = {name: 'Bağırıyor', eyeOpen: 1.05, look: [0, 0], brows: [-3, -3, 2, -1], mouth: 'o'};
 const PANIC: Expression = {name: 'Panik', eyeOpen: 1.35, look: [0, 0], brows: [-7, -7, 2.5, -1], mouth: 'o'};
 const TELL: Expression = {name: 'Anlatıyor', eyeOpen: 1.1, look: [-1.3, -0.2], brows: [-4, -4, 1.4, -0.5], mouth: 'smile'};
 
@@ -52,6 +52,8 @@ const run = (phase: number, lean = 12): Pose => {
 };
 
 // ---------- A: aksiyon ön gösterimi ----------
+/** kaçarken bağırma: ağız geniş açık, nefes ritminde titrer */
+const yell = (f: number, k: number) => 0.62 + 0.18 * Math.sin(f * 1.3 + k) + 0.08 * Math.sin(f * 3.1 + k * 2);
 const BAR = 250; // sinema şeridi yüksekliği
 const SUN = {x: 640, y: 980};
 // koşu kadrajı: sola koşan profil; boylar (birim → px) aşağıda ayarlı
@@ -177,8 +179,8 @@ const ShotAction: React.FC<{f: number}> = ({f}) => {
 					<ellipse cx={190} cy={mertFeet + 4} rx={130} ry={14} fill="#000" opacity={0.35} />
 				</Layer>
 				{/* lise Can (ortada, dönüp köpeğe bakıyor) ve lise Mert (önde, kararlı) — ağır çekim koşu */}
-				<Actor c={CAN_LISE} pose={{...run(0.62 + t * 0.45, 14), head: {pitch: -4, yaw: CAN_YAW}}} expr={PANIC} view={RUN_VIEW} blink={0} x={420} y={canFeet - UNIT_H * canS + Math.sin(t * 5.6) * 6} s={canS} rim="rgba(255,170,110,0.75)" />
-				<Actor c={MERT_LISE} pose={run(0.12 + t * 0.45, 16)} expr={HERO} view={RUN_VIEW} blink={0} x={190} y={mertFeet - UNIT_H * MERT_S + Math.sin(t * 5.6 + 1) * 7} s={MERT_S} rim="rgba(255,170,110,0.85)" />
+				<Actor c={CAN_LISE} pose={{...run(0.62 + t * 0.45, 14), head: {pitch: -4, yaw: CAN_YAW}}} expr={PANIC} talk={yell(f, 0)} view={RUN_VIEW} blink={0} x={420} y={canFeet - UNIT_H * canS + Math.sin(t * 5.6) * 6} s={canS} rim="rgba(255,170,110,0.75)" />
+				<Actor c={MERT_LISE} pose={{...run(0.12 + t * 0.45, 16), head: {pitch: -8, yaw: 45}}} expr={HERO} talk={yell(f, 2)} view={RUN_VIEW} blink={0} x={190} y={mertFeet - UNIT_H * MERT_S + Math.sin(t * 5.6 + 1) * 7} s={MERT_S} rim="rgba(255,170,110,0.85)" />
 				{/* ön plan: kameraya çok yakın, bulanık ot öbekleri hızla geçer */}
 				<Layer blur={9}>
 					{Array.from({length: 4}, (_, i) => {
@@ -280,6 +282,14 @@ export const BellekGiris: React.FC = () => {
 			<DialogAudio lines={L} />
 			<Audio src={S_('darbe.mp3')} volume={0.55} endAt={fr(3.6)} />
 			<Audio src={S_('kopek.mp3')} trimBefore={fr(1.38)} trimAfter={fr(1.8)} volume={0.85} />
+			{/* Mert ve Can kaçarken bağırır: açılışta yüksek, Mert'in sesi girince geride kalır */}
+			<Audio
+				src={S_('bagirma.mp3')}
+				trimBefore={fr(0.36)}
+				trimAfter={fr(0.36) + HOOK.cut + 2}
+				playbackRate={0.92}
+				volume={(k) => (k < fr(VO) - 3 ? 0.9 : Math.max(0.26, 0.9 - (k - fr(VO) + 3) * 0.08)) * Math.min(1, (HOOK.cut + 2 - k) / 8)}
+			/>
 			<Sequence from={fr(0.35)} durationInFrames={fr(CUT - 0.35)} layout="none">
 				<Audio src={S_('kopek.mp3')} trimBefore={fr(0.1)} playbackRate={0.85} volume={(k) => 0.32 * Math.min(1, k / 6) * Math.min(1, (fr(CUT - 0.35) - k) / 8)} />
 			</Sequence>
