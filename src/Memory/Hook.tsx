@@ -11,7 +11,7 @@ import {resetIds} from '../Cast/paint';
 import {lerpPose, Pose, POSES, walkCycle} from '../Cast/poses';
 import {SANS} from '../Kit/Look';
 import {Actor, easeInOut, easeOut, H, Layer, range, smooth01, W} from '../EvGenci/props';
-import {Dog} from './Animals';
+import {dogLeap, MastiffDog} from './Dog';
 import {Cafe, CAFE_LIGHT} from './Cafe';
 
 const fr = (s: number) => Math.round(s * 30);
@@ -92,8 +92,8 @@ const ShotAction: React.FC<{f: number}> = ({f}) => {
 				</Layer>
 				{/* köpek: duvarın üstünden atlar (arka planda, duvardan önce çizilir ki gövdesi duvarın arkasından çıksın) */}
 				<Layer>
-					<g transform={`translate(${660 - 50 * dk} ${700 + 60 * dk}) scale(${2.0 + 0.15 * dk}) rotate(${-10 + 9 * dk})`}>
-						<Dog f={f} slow={0.18} gait={0.15 + 0.5 * dk} />
+					<g transform={`translate(${670 - 50 * dk} ${1130 + 50 * dk}) scale(${1.25 + 0.1 * dk}) rotate(${-8 + 9 * dk})`}>
+						<MastiffDog p={dogLeap(0.1 + 0.4 * dk)} f={f * 0.4} light="back" rimDir={[6, 4]} />
 					</g>
 				</Layer>
 				<Layer>
