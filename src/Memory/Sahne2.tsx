@@ -398,13 +398,18 @@ const ShotHero: React.FC<{f: number; lf: number}> = ({f, lf}) => {
 	);
 };
 
+/** Sahne 2'nin görüntüsü (ses ve altyazı yok): Sahne 3'teki geri sarmada da kullanılır */
+export const Sahne2Visual: React.FC<{f: number}> = ({f}) => {
+	const t = f / 30;
+	return t < S2.b ? <ShotGiant f={f} /> : t < S2.c ? <ShotJaws f={f} lf={f - fr(S2.b)} /> : t < S2.d ? <ShotLeap f={f} lf={f - fr(S2.c)} /> : <ShotHero f={f} lf={f - fr(S2.d)} />;
+};
+
 export const BellekSahne2: React.FC = () => {
 	resetIds();
 	const f = useCurrentFrame();
-	const t = f / 30;
 	return (
 		<AbsoluteFill style={{background: '#000'}}>
-			{t < S2.b ? <ShotGiant f={f} /> : t < S2.c ? <ShotJaws f={f} lf={f - fr(S2.b)} /> : t < S2.d ? <ShotLeap f={f} lf={f - fr(S2.c)} /> : <ShotHero f={f} lf={f - fr(S2.d)} />}
+			<Sahne2Visual f={f} />
 			<Subtitle lines={L} f={f} bottom={300} />
 			<DialogAudio lines={L} />
 			{/* müzik: epik fragman */}

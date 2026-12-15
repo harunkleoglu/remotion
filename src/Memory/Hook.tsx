@@ -101,7 +101,9 @@ export const Puff: React.FC<{x: number; y: number; t: number; s: number}> = ({x,
 };
 
 /** Okul bahçesi arka planı: gökyüzü, güneş, çatılar, duvar, kaçış noktasına akan zemin izleri */
-export const ChaseBg: React.FC<{t: number}> = ({t}) => {
+/** noon: Can'ın versiyonu — düz öğle ışığı, soğuk ve sıradan renkler, güneş yok */
+export const ChaseBg: React.FC<{t: number; noon?: boolean}> = ({t, noon = false}) => {
+	const c = (sunset: string, day: string) => (noon ? day : sunset);
 	// zemin izleri: kamera geri çekildikçe kaçış noktasına doğru akar
 	const marks = Array.from({length: 22}, (_, i) => {
 		const r = (k: number) => Math.abs((Math.sin((i + 1) * 78.233 * k) * 43758.5453) % 1);
@@ -114,9 +116,9 @@ export const ChaseBg: React.FC<{t: number}> = ({t}) => {
 		<Layer>
 			<defs>
 				<linearGradient id="ba-sky" x1="0" y1="0" x2="0" y2="1">
-					<stop offset="0" stopColor="#c2624a" />
-					<stop offset="0.6" stopColor="#e3906a" />
-					<stop offset="1" stopColor="#f6c28e" />
+					<stop offset="0" stopColor={c('#c2624a', '#8fbbd9')} />
+					<stop offset="0.6" stopColor={c('#e3906a', '#b4d3e6')} />
+					<stop offset="1" stopColor={c('#f6c28e', '#d9e6ec')} />
 				</linearGradient>
 				<radialGradient id="ba-sun">
 					<stop offset="0" stopColor="#fff8e4" stopOpacity={1} />
@@ -124,36 +126,36 @@ export const ChaseBg: React.FC<{t: number}> = ({t}) => {
 					<stop offset="1" stopColor="#ffb07a" stopOpacity={0} />
 				</radialGradient>
 				<linearGradient id="ba-wall" x1="0" y1="0" x2="0" y2="1">
-					<stop offset="0" stopColor="#6e4244" />
-					<stop offset="1" stopColor="#4e2c30" />
+					<stop offset="0" stopColor={c('#6e4244', '#a89a8c')} />
+					<stop offset="1" stopColor={c('#4e2c30', '#8a7c70')} />
 				</linearGradient>
 				<linearGradient id="ba-ground" x1="0" y1="0" x2="0" y2="1">
-					<stop offset="0" stopColor="#9a644a" />
-					<stop offset="0.4" stopColor="#87563f" />
-					<stop offset="1" stopColor="#5e3a2c" />
+					<stop offset="0" stopColor={c('#9a644a', '#b7a68e')} />
+					<stop offset="0.4" stopColor={c('#87563f', '#a8977f')} />
+					<stop offset="1" stopColor={c('#5e3a2c', '#8e7d68')} />
 				</linearGradient>
 			</defs>
 			<rect x={-100} y={-100} width={W + 200} height={680} fill="url(#ba-sky)" />
-			<circle cx={SUN.x} cy={SUN.y} r={520} fill="url(#ba-sun)" />
+			<circle cx={SUN.x} cy={SUN.y} r={520} fill="url(#ba-sun)" opacity={noon ? 0 : 1} />
 			{/* duvarın arkasındaki çatılar */}
-			<rect x={240} y={284} width={230} height={50} fill="#5a3438" />
-			<path d="M900 334 L900 306 L955 282 L1010 306 L1010 334 Z" fill="#8a5a50" opacity={0.8} />
+			<rect x={240} y={284} width={230} height={50} fill={c('#5a3438', '#7e7266')} />
+			<path d="M900 334 L900 306 L955 282 L1010 306 L1010 334 Z" fill={c('#8a5a50', '#9a8e80')} opacity={0.8} />
 			{/* okul duvarı (kameraya dönük) ve direkleri */}
 			<rect x={-100} y={330} width={W + 200} height={232} fill="url(#ba-wall)" />
-			<rect x={-100} y={324} width={W + 200} height={10} fill="#7e5050" />
-			<rect x={-100} y={324} width={W + 200} height={3} fill="#ffc28a" opacity={0.7} />
+			<rect x={-100} y={324} width={W + 200} height={10} fill={c('#7e5050', '#b5a698')} />
+			<rect x={-100} y={324} width={W + 200} height={3} fill={c('#ffc28a', '#ffffff')} opacity={0.7} />
 			{[100, 340, 590, 840, 1070].map((x) => (
 				<g key={x}>
-					<rect x={x - 14} y={312} width={28} height={250} fill="#5e3638" />
-					<rect x={x - 16} y={308} width={32} height={8} fill="#8a5858" />
-					<rect x={x + 10} y={312} width={4} height={250} fill="#ffb27a" opacity={0.45} />
+					<rect x={x - 14} y={312} width={28} height={250} fill={c('#5e3638', '#8e8072')} />
+					<rect x={x - 16} y={308} width={32} height={8} fill={c('#8a5858', '#a89a8c')} />
+					<rect x={x + 10} y={312} width={4} height={250} fill={c('#ffb27a', '#ffffff')} opacity={0.45} />
 				</g>
 			))}
 			{/* zemin: kaçış noktasına akan izler */}
 			<rect x={-100} y={560} width={W + 200} height={1500} fill="url(#ba-ground)" />
-			<rect x={-100} y={558} width={W + 200} height={5} fill="#3a2024" opacity={0.5} />
+			<rect x={-100} y={558} width={W + 200} height={5} fill={c('#3a2024', '#5a5048')} opacity={0.5} />
 			{marks.map((m, i) => (
-				<ellipse key={i} cx={m.x} cy={m.y} rx={m.w} ry={m.h} fill="#4a2a20" opacity={m.o} />
+				<ellipse key={i} cx={m.x} cy={m.y} rx={m.w} ry={m.h} fill={c('#4a2a20', '#7a6a58')} opacity={m.o} />
 			))}
 		</Layer>
 	);
