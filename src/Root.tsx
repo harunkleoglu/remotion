@@ -35,6 +35,7 @@ import { Sahne4, SAHNE4_FRAMES } from "./EvGenci/Sahne4";
 import { Sahne5, SAHNE5_FRAMES } from "./EvGenci/Sahne5";
 import { Sahne6, SAHNE6_FRAMES } from "./EvGenci/Sahne6";
 import { Kapak1 } from "./EvGenci/Kapak1";
+import { Kapak2 } from "./EvGenci/Kapak2";
 import { B2Sahne1, B2SAHNE1_FRAMES } from "./EvGenci/B2Sahne1";
 import { B2Sahne2, B2SAHNE2_FRAMES } from "./EvGenci/B2Sahne2";
 import { B2Sahne3, B2SAHNE3_FRAMES } from "./EvGenci/B2Sahne3";
@@ -115,6 +116,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="EvGenciSahne5" component={Sahne5} durationInFrames={SAHNE5_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="EvGenciSahne6" component={Sahne6} durationInFrames={SAHNE6_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="EvGenciKapak1" component={Kapak1} durationInFrames={1} fps={30} width={1080} height={1920} />
+      <Composition id="EvGenciKapak2" component={Kapak2} durationInFrames={1} fps={30} width={1080} height={1920} />
       <Composition id="EvGenci2Sahne1" component={B2Sahne1} durationInFrames={B2SAHNE1_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="EvGenci2Sahne2" component={B2Sahne2} durationInFrames={B2SAHNE2_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="EvGenci2Sahne3" component={B2Sahne3} durationInFrames={B2SAHNE3_FRAMES} fps={30} width={1080} height={1920} />
