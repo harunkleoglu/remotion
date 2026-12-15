@@ -36,6 +36,7 @@ import { Sahne5, SAHNE5_FRAMES } from "./EvGenci/Sahne5";
 import { Sahne6, SAHNE6_FRAMES } from "./EvGenci/Sahne6";
 import { Kapak1 } from "./EvGenci/Kapak1";
 import { Kapak2 } from "./EvGenci/Kapak2";
+import { BellekGiris, HOOK_FRAMES } from "./Memory/Hook";
 import { B2Sahne1, B2SAHNE1_FRAMES } from "./EvGenci/B2Sahne1";
 import { B2Sahne2, B2SAHNE2_FRAMES } from "./EvGenci/B2Sahne2";
 import { B2Sahne3, B2SAHNE3_FRAMES } from "./EvGenci/B2Sahne3";
@@ -124,6 +125,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="EvGenci2Sahne5" component={B2Sahne5} durationInFrames={B2SAHNE5_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="EvGenci2Sahne6" component={B2Sahne6} durationInFrames={B2SAHNE6_FRAMES} fps={30} width={1080} height={1920} />
       <Still id="EvGenciKadro" component={EvGenciLineup} width={1920} height={1080} />
+      <Composition id="BellekGiris" component={BellekGiris} durationInFrames={HOOK_FRAMES} fps={30} width={1080} height={1920} />
       <Still id="BellekKadro" component={MemoryLineup} width={1920} height={1080} />
       <Still id="BellekYuzler" component={MemoryFaces} width={1920} height={1080} />
       {(["mert", "can"] as const).map((id) => {
