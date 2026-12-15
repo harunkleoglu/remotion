@@ -6,7 +6,8 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {DialogAudio, Line, Subtitle, talkAt} from '../EvGenci/dialog';
-import {MERT_WORDS} from './words';
+import {CAN_WORDS, MERT_WORDS} from './words';
+import {ShotCan, ShotEye, ShotKaz} from './Sahne1';
 import {Expression} from '../Cast/characters';
 import {CAN, CAN_LISE, MERT, MERT_LISE} from '../Cast/memory';
 import {resetIds} from '../Cast/paint';
@@ -20,12 +21,20 @@ const fr = (s: number) => Math.round(s * 30);
 // Ses: Mert'in repliği 0,5 sn'de başlar; "Lisede"den hemen önce (2,1 sn) kafeye kesilir.
 const VO = 0.5;
 const CUT = VO + 1.6;
-export const HOOK = {cut: fr(CUT), son: fr(5.5)};
+// Sahne 1 devamı: Can'ın cevabı, plak cızırtısı + "Kaz mı?!", göze yakınlaşma → beyaz flaş
+const T_CAN = 4.98; // Can'a kesme (replik 5,05'te)
+const T_KAZ = 6.85; // plak cızırtısı + Mert'e kesme
+const KAZ_AT = 7.45; // "Kaz mı?!" (dosyada 4,66)
+const T_EYE = 8.35;
+const EYE_DUR = 1.5;
+export const HOOK = {cut: fr(CUT), can: fr(T_CAN), kaz: fr(T_KAZ), eye: fr(T_EYE), son: fr(T_EYE + EYE_DUR + 0.15)};
 /** tek ses parçası (altyazısız) + iki sessiz altyazı satırı: ses kesintisiz, altyazı çekime göre bölünür */
 const L: Line[] = [
 	{who: 'mert', src: 'rekonstruktif-bellek/mert.mp3', words: MERT_WORDS, from: 0, to: 4.44, at: VO, text: '', noSub: true},
 	{who: 'mert', src: 'rekonstruktif-bellek/mert.mp3', words: MERT_WORDS, from: 0, to: 1.52, at: VO, text: 'Oğlum, hatırlıyor musun?', mute: true, ds: true},
 	{who: 'mert', src: 'rekonstruktif-bellek/mert.mp3', words: MERT_WORDS, from: 1.6, to: 4.44, at: CUT, text: 'Lisede okuldan kaçarken bizi köpek kovalamıştı!', mute: true},
+	{who: 'can', src: 'rekonstruktif-bellek/can.mp3', words: CAN_WORDS, from: 0.18, to: 1.95, at: 5.05, text: 'Ne köpeği? Kazdı o!'},
+	{who: 'mert', src: 'rekonstruktif-bellek/mert.mp3', words: MERT_WORDS, from: 4.66, to: 5.42, at: KAZ_AT, text: 'Kaz mı?!'},
 ];
 const S_ = (p: string) => staticFile(`rekonstruktif-bellek/${p}`);
 export const HOOK_FRAMES = HOOK.son;
@@ -276,8 +285,18 @@ export const BellekGiris: React.FC = () => {
 	const f = useCurrentFrame();
 	return (
 		<AbsoluteFill style={{background: '#000'}}>
-			{f < HOOK.cut ? <ShotAction f={f} /> : <ShotCafe f={f} />}
-			<Subtitle lines={L} f={f} bottom={300} />
+			{f < HOOK.cut ? (
+				<ShotAction f={f} />
+			) : f < HOOK.can ? (
+				<ShotCafe f={f} />
+			) : f < HOOK.kaz ? (
+				<ShotCan f={f} lf={f - HOOK.can} talk={talkAt(L, 'can', f)} blink={f % 71 < 3 ? 1 : 0} />
+			) : f < HOOK.eye ? (
+				<ShotKaz f={f} lf={f - HOOK.kaz} talk={talkAt(L, 'mert', f)} hit={KAZ_AT + 0.05 - T_KAZ} />
+			) : (
+				<ShotEye f={f} lf={f - HOOK.eye} dur={EYE_DUR} />
+			)}
+			{f < HOOK.eye ? <Subtitle lines={L} f={f} bottom={300} /> : null}
 			{/* ses: diyalog önde; köpek havlaması + hırıltı, sinematik darbe, kafe ortamı */}
 			<DialogAudio lines={L} />
 			<Audio src={S_('darbe.mp3')} volume={0.55} endAt={fr(3.6)} />
@@ -293,8 +312,14 @@ export const BellekGiris: React.FC = () => {
 			<Sequence from={fr(0.35)} durationInFrames={fr(CUT - 0.35)} layout="none">
 				<Audio src={S_('kopek.mp3')} trimBefore={fr(0.1)} playbackRate={0.85} volume={(k) => 0.32 * Math.min(1, k / 6) * Math.min(1, (fr(CUT - 0.35) - k) / 8)} />
 			</Sequence>
-			<Sequence from={HOOK.cut - 2} layout="none">
-				<Audio src={S_('kafe.mp3')} trimBefore={fr(2)} volume={(k) => 0.55 * Math.min(1, k / 10)} />
+			<Sequence from={HOOK.cut - 2} durationInFrames={HOOK.son - HOOK.cut + 2} layout="none">
+				<Audio src={S_('kafe.mp3')} trimBefore={fr(2)} volume={(k) => 0.55 * Math.min(1, k / 10) * (k > HOOK.eye - HOOK.cut + 2 ? Math.max(0.15, 1 - (k - (HOOK.eye - HOOK.cut + 2)) / 30) : 1)} />
+			</Sequence>
+			<Sequence from={HOOK.kaz} layout="none">
+				<Audio src={S_('plak.mp3')} trimBefore={fr(0.24)} trimAfter={fr(0.92)} volume={0.5} />
+			</Sequence>
+			<Sequence from={fr(T_EYE + EYE_DUR - 1.08)} layout="none">
+				<Audio src={S_('gecis.mp3')} playbackRate={0.6} volume={0.9} />
 			</Sequence>
 			{/* film greni */}
 			<AbsoluteFill style={{opacity: 0.09, mixBlendMode: 'overlay'}}>
