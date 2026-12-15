@@ -27,12 +27,14 @@ export const Face: React.FC<{
 	blink?: number;
 	glow?: number;
 	pose?: Pose;
+	/** odadaki monitör ışığı (laptop kapanınca 0) */
+	roomGlow?: number;
 	children?: React.ReactNode;
-}> = ({f, expr, talk = 0, eve = 1, view = 0, push = 1, toCam = 0, desat = 0, blink = 0, glow = 0.26, pose, children}) => (
+}> = ({f, expr, talk = 0, eve = 1, view = 0, push = 1, toCam = 0, desat = 0, blink = 0, glow = 0.26, pose, roomGlow = 0.4, children}) => (
 	<AbsoluteFill style={{background: '#000'}}>
 		<AbsoluteFill style={{transform: `scale(${push})`, transformOrigin: '540px 760px', filter: desat > 0 ? `saturate(${1 - 0.85 * desat}) contrast(${1 + 0.1 * desat})` : undefined}}>
 			<Layer blur={12 + toCam * 10}>
-				<Room f={f} glow={0.4} eve={eve} />
+				<Room f={f} glow={roomGlow} eve={eve} />
 				{eve > 0 ? <circle cx={140} cy={900} r={340} fill="#ffcf7a" opacity={0.14 * eve} /> : null}
 			</Layer>
 			<Actor

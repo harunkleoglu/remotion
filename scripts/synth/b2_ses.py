@@ -372,9 +372,46 @@ def s5():
 	st.save('b2-s5-sfx')
 
 
+S6_DUR = 380 / 30
+S6_TAK = 5.62
+S6_CAM = 175 / 30
+S6_KARA = 293 / 30
+S6_DEVAM = 311 / 30
+
+
+def lid_close() -> np.ndarray:
+	"""Laptop kapağı: kısa hava hışırtısı, ardından plastik/metal 'tak' (alçak gövde + kuru tık)."""
+	pre = 0.32
+	n = int((pre + 0.35) * SR)
+	t = np.arange(n) / SR
+	w = rng.standard_normal(n) * np.clip((t / pre), 0, 1) ** 2.5 * (t < pre) * 0.12
+	tt = np.clip(t - pre, 0, None)
+	hit = (t >= pre) * (np.sin(2 * np.pi * 120 * tt) * np.exp(-tt * 40) * 0.9 + np.sin(2 * np.pi * 1900 * tt) * np.exp(-tt * 160) * 0.35 + rng.standard_normal(n) * np.exp(-tt * 450) * 0.6)
+	y = w + hit
+	y = np.vstack([y, y]).astype(np.float32)
+	y = Pedalboard([HighpassFilter(60), LowpassFilter(7000)])(y, SR)
+	return y / np.abs(y).max() * fx.db(-1)
+
+
+def s6():
+	st = fx.Stem(S6_DUR)
+	st.bed(fx.room_tone(6), 0.0, S6_KARA + 0.6, -52)
+	st.bed(fx.lamp_hum(4), 0.0, S6_KARA + 0.6, -58)
+	st.env([(0, 0), (S6_TAK, 0), (S6_TAK + 0.05, -5), (S6_KARA, -5), (S6_KARA + 0.6, -60), (S6_DUR, -60)])
+	st.put(glass_clink(), 0.1, -32, fade_in=0.0005, pan=-0.3)  # bardak tabaktan kalkar
+	st.put(lid_close(), S6_TAK - 0.32, -12, fade_in=0.005)
+	st.save('b2-s6-sfx')
+	s = tm.Song(96)
+	sting(s, S6_DEVAM + 0.5)
+	x = tm.render(s, 'b2-s6-muzik')
+	x = tm.master(x, 0.5)
+	x = tm.fit(x, S6_DUR, fade_out=0.3)
+	tm.save(x, 'b2-s6-muzik', -3)
+
+
 fx.OUT = OUT
 fx.ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SCENES = {'s1': s1, 's2': s2, 's3': s3, 's4': s4, 's5': s5}
+SCENES = {'s1': s1, 's2': s2, 's3': s3, 's4': s4, 's5': s5, 's6': s6}
 for name in sys.argv[2:] or SCENES:
 	SCENES[name]()
 	print('ok', name)
