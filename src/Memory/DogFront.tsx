@@ -52,7 +52,8 @@ const ForeLeg: React.FC<{x: number; lift: number; side: 1 | -1}> = ({x, lift, si
 	);
 };
 
-export const DogFront: React.FC<{ph: number; f?: number; rim?: string}> = ({ph, f = 0, rim = '#ffab66'}) => {
+/** glow: 0…1 gözlerde kızıl parıltı (Mert'in abartılı versiyonu) */
+export const DogFront: React.FC<{ph: number; f?: number; rim?: string; glow?: number}> = ({ph, f = 0, rim = '#ffab66', glow = 0}) => {
 	const a = ph * Math.PI * 2;
 	const liftL = Math.max(0, Math.sin(a));
 	const liftR = Math.max(0, Math.sin(a + Math.PI * 0.85));
@@ -60,10 +61,16 @@ export const DogFront: React.FC<{ph: number; f?: number; rim?: string}> = ({ph, 
 	const roll = 3 * Math.sin(a);
 	const hb = 4 * Math.sin(a + 1.2);
 	const fid = nextId('dfrim');
+	const gid = nextId('dfglow');
 	const tail = 10 * Math.sin(a * 2);
 	return (
 		<g>
 			<defs>
+				<radialGradient id={gid}>
+					<stop offset="0" stopColor="#ffd08a" stopOpacity={1} />
+					<stop offset="0.35" stopColor="#ff5a20" stopOpacity={0.75} />
+					<stop offset="1" stopColor="#ff2a10" stopOpacity={0} />
+				</radialGradient>
 				<filter id={fid} x="-20%" y="-20%" width="140%" height="140%">
 					<feColorMatrix in="SourceGraphic" type="matrix" values="0.86 0 0 0 0.02  0 0.8 0 0 0.01  0 0 0.78 0 0  0 0 0 1 0" result="dark" />
 					<feOffset in="SourceAlpha" dx={-5} dy={6} result="sh" />
@@ -172,6 +179,14 @@ export const DogFront: React.FC<{ph: number; f?: number; rim?: string}> = ({ph, 
 							<path d={`M${k * 12} -398 C${k * 26} -408 ${k * 44} -410 ${k * 58} -396`} fill="none" stroke={C.coatSh} strokeWidth={7} strokeLinecap="round" />
 						</g>
 					))}
+					{glow > 0
+						? [-1, 1].map((k) => (
+								<g key={`g${k}`} opacity={glow}>
+									<circle cx={k * 35} cy={-390} r={24} fill={`url(#${gid})`} />
+									<circle cx={k * 35} cy={-390} r={4} fill="#fff0c0" />
+								</g>
+							))
+						: null}
 					{/* salya */}
 					<path d={`M-30 -262 q-2 ${10 + 6 * Math.sin(f * 0.3)} 2 ${18 + 8 * Math.sin(f * 0.3)}`} fill="none" stroke="#f2e8dc" strokeWidth={2} opacity={0.55} />
 				</g>

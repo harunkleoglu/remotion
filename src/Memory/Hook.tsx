@@ -40,13 +40,13 @@ const S_ = (p: string) => staticFile(`rekonstruktif-bellek/${p}`);
 export const HOOK_FRAMES = HOOK.son;
 
 // ---------- ifadeler ----------
-const HERO: Expression = {name: 'Bağırıyor', eyeOpen: 1.05, look: [0, 0], brows: [-3, -3, 2, -1], mouth: 'o'};
-const PANIC: Expression = {name: 'Panik', eyeOpen: 1.35, look: [0, 0], brows: [-7, -7, 2.5, -1], mouth: 'o'};
+export const HERO: Expression = {name: 'Bağırıyor', eyeOpen: 1.05, look: [0, 0], brows: [-3, -3, 2, -1], mouth: 'o'};
+export const PANIC: Expression = {name: 'Panik', eyeOpen: 1.35, look: [0, 0], brows: [-7, -7, 2.5, -1], mouth: 'o'};
 const TELL: Expression = {name: 'Anlatıyor', eyeOpen: 1.1, look: [-1.3, -0.2], brows: [-4, -4, 1.4, -0.5], mouth: 'smile'};
 
 // ---------- koşu ----------
 /** Önden görülen koşu: diz kameraya daha az uzanır, bacaklar biraz açık; kollar yana ve öne geniş salınır */
-const runFront = (phase: number): Pose => {
+export const runFront = (phase: number): Pose => {
 	const w0 = walkCycle(phase);
 	const leg = (l: Pose['legR']) => l && {...l, fwd: (l.fwd ?? 0) * 0.75, lift: (l.lift ?? 0) * 1.5, out: 0.12};
 	const sw = Math.sin(phase * Math.PI * 2);
@@ -63,17 +63,17 @@ const runFront = (phase: number): Pose => {
 
 // ---------- A: aksiyon ön gösterimi ----------
 /** kaçarken bağırma: ağız geniş açık, nefes ritminde titrer */
-const yell = (f: number, k: number) => 0.62 + 0.18 * Math.sin(f * 1.3 + k) + 0.08 * Math.sin(f * 3.1 + k * 2);
+export const yell = (f: number, k: number) => 0.62 + 0.18 * Math.sin(f * 1.3 + k) + 0.08 * Math.sin(f * 3.1 + k * 2);
 // Kadraj (referans görsel): kamera önde, geriye doğru çocuklarla birlikte çekiliyor. Lise Can (solda) ve Mert (sağda)
 // kameraya koşar, omuzlarının üstünden geriye bakar; aralarından iki köpek önden dörtnala gelir. Arkada okul duvarı,
 // sağ üstte güneş. Kenarlarda hız çizgileri, ayaklarda toz.
-const SUN = {x: 1010, y: 290};
+export const SUN = {x: 1010, y: 290};
 const VP = {x: 560, y: 560}; // kaçış noktası (duvarın dibi)
 const KID_S = 2.35;
 const CAN_YAW = 40; // omzunun üstünden geriye bakar
 const MERT_YAW = -60;
 
-const Dust: React.FC<{f: number; n: number; seed: number}> = ({f, n, seed}) => (
+export const Dust: React.FC<{f: number; n: number; seed: number}> = ({f, n, seed}) => (
 	<g>
 		{Array.from({length: n}, (_, i) => {
 			const r = (k: number) => (Math.sin((i + 1) * 12.9898 * k + seed) * 43758.5453) % 1;
@@ -88,7 +88,7 @@ const Dust: React.FC<{f: number; n: number; seed: number}> = ({f, n, seed}) => (
 );
 
 /** Toz bulutu: yerden kalkar, büyür, söner */
-const Puff: React.FC<{x: number; y: number; t: number; s: number}> = ({x, y, t, s}) => {
+export const Puff: React.FC<{x: number; y: number; t: number; s: number}> = ({x, y, t, s}) => {
 	if (t < 0 || t > 1) return null;
 	const k = easeOut(t);
 	return (
@@ -97,6 +97,65 @@ const Puff: React.FC<{x: number; y: number; t: number; s: number}> = ({x, y, t, 
 				<circle key={j} cx={x + j * 22 * s * (0.6 + k)} cy={y - 14 * s * k - Math.abs(j) * 4 * s} r={(16 + 18 * k) * s} fill="#c99a78" />
 			))}
 		</g>
+	);
+};
+
+/** Okul bahçesi arka planı: gökyüzü, güneş, çatılar, duvar, kaçış noktasına akan zemin izleri */
+export const ChaseBg: React.FC<{t: number}> = ({t}) => {
+	// zemin izleri: kamera geri çekildikçe kaçış noktasına doğru akar
+	const marks = Array.from({length: 22}, (_, i) => {
+		const r = (k: number) => Math.abs((Math.sin((i + 1) * 78.233 * k) * 43758.5453) % 1);
+		const u = ((r(1) - t * 0.32) % 1 + 1) % 1; // 0 uzak … 1 yakın
+		const yy = VP.y + 1500 * u * u;
+		const xx = VP.x + (r(2) - 0.5) * 2600 * u * u + (r(2) - 0.5) * 60;
+		return {x: xx, y: yy, w: 10 + 70 * u * u, h: 2 + 9 * u * u, o: 0.15 + 0.3 * u};
+	});
+	return (
+		<Layer>
+			<defs>
+				<linearGradient id="ba-sky" x1="0" y1="0" x2="0" y2="1">
+					<stop offset="0" stopColor="#c2624a" />
+					<stop offset="0.6" stopColor="#e3906a" />
+					<stop offset="1" stopColor="#f6c28e" />
+				</linearGradient>
+				<radialGradient id="ba-sun">
+					<stop offset="0" stopColor="#fff8e4" stopOpacity={1} />
+					<stop offset="0.2" stopColor="#ffe2ae" stopOpacity={0.9} />
+					<stop offset="1" stopColor="#ffb07a" stopOpacity={0} />
+				</radialGradient>
+				<linearGradient id="ba-wall" x1="0" y1="0" x2="0" y2="1">
+					<stop offset="0" stopColor="#6e4244" />
+					<stop offset="1" stopColor="#4e2c30" />
+				</linearGradient>
+				<linearGradient id="ba-ground" x1="0" y1="0" x2="0" y2="1">
+					<stop offset="0" stopColor="#9a644a" />
+					<stop offset="0.4" stopColor="#87563f" />
+					<stop offset="1" stopColor="#5e3a2c" />
+				</linearGradient>
+			</defs>
+			<rect x={-100} y={-100} width={W + 200} height={680} fill="url(#ba-sky)" />
+			<circle cx={SUN.x} cy={SUN.y} r={520} fill="url(#ba-sun)" />
+			{/* duvarın arkasındaki çatılar */}
+			<rect x={240} y={284} width={230} height={50} fill="#5a3438" />
+			<path d="M900 334 L900 306 L955 282 L1010 306 L1010 334 Z" fill="#8a5a50" opacity={0.8} />
+			{/* okul duvarı (kameraya dönük) ve direkleri */}
+			<rect x={-100} y={330} width={W + 200} height={232} fill="url(#ba-wall)" />
+			<rect x={-100} y={324} width={W + 200} height={10} fill="#7e5050" />
+			<rect x={-100} y={324} width={W + 200} height={3} fill="#ffc28a" opacity={0.7} />
+			{[100, 340, 590, 840, 1070].map((x) => (
+				<g key={x}>
+					<rect x={x - 14} y={312} width={28} height={250} fill="#5e3638" />
+					<rect x={x - 16} y={308} width={32} height={8} fill="#8a5858" />
+					<rect x={x + 10} y={312} width={4} height={250} fill="#ffb27a" opacity={0.45} />
+				</g>
+			))}
+			{/* zemin: kaçış noktasına akan izler */}
+			<rect x={-100} y={560} width={W + 200} height={1500} fill="url(#ba-ground)" />
+			<rect x={-100} y={558} width={W + 200} height={5} fill="#3a2024" opacity={0.5} />
+			{marks.map((m, i) => (
+				<ellipse key={i} cx={m.x} cy={m.y} rx={m.w} ry={m.h} fill="#4a2a20" opacity={m.o} />
+			))}
+		</Layer>
 	);
 };
 
@@ -111,14 +170,6 @@ const ShotAction: React.FC<{f: number}> = ({f}) => {
 	const ph2 = 0.55 + t * 0.85;
 	const d1 = {x: 405 + 6 * gain, y: 860 + 25 * gain, s: 0.9 + 0.1 * gain};
 	const d2 = {x: 665 - 6 * gain, y: 960 + 40 * gain, s: 1.08 + 0.14 * gain};
-	// zemin izleri: kamera geri çekildikçe kaçış noktasına doğru akar
-	const marks = Array.from({length: 22}, (_, i) => {
-		const r = (k: number) => Math.abs((Math.sin((i + 1) * 78.233 * k) * 43758.5453) % 1);
-		const u = ((r(1) - t * 0.32) % 1 + 1) % 1; // 0 uzak … 1 yakın
-		const yy = VP.y + 1500 * u * u;
-		const xx = VP.x + (r(2) - 0.5) * 2600 * u * u + (r(2) - 0.5) * 60;
-		return {x: xx, y: yy, w: 10 + 70 * u * u, h: 2 + 9 * u * u, o: 0.15 + 0.3 * u};
-	});
 	// hız çizgileri: kenarlardan kaçış noktasına doğru, her 2 karede yenilenir
 	const g = Math.floor(f / 2);
 	const lines = Array.from({length: 14}, (_, i) => {
@@ -135,51 +186,7 @@ const ShotAction: React.FC<{f: number}> = ({f}) => {
 	return (
 		<AbsoluteFill style={{background: '#1a0f14'}}>
 			<AbsoluteFill style={{transform: `translate(${shake}px, ${shake * 0.6}px) scale(${z})`, transformOrigin: `${VP.x}px 900px`}}>
-				<Layer>
-					<defs>
-						<linearGradient id="ba-sky" x1="0" y1="0" x2="0" y2="1">
-							<stop offset="0" stopColor="#c2624a" />
-							<stop offset="0.6" stopColor="#e3906a" />
-							<stop offset="1" stopColor="#f6c28e" />
-						</linearGradient>
-						<radialGradient id="ba-sun">
-							<stop offset="0" stopColor="#fff8e4" stopOpacity={1} />
-							<stop offset="0.2" stopColor="#ffe2ae" stopOpacity={0.9} />
-							<stop offset="1" stopColor="#ffb07a" stopOpacity={0} />
-						</radialGradient>
-						<linearGradient id="ba-wall" x1="0" y1="0" x2="0" y2="1">
-							<stop offset="0" stopColor="#6e4244" />
-							<stop offset="1" stopColor="#4e2c30" />
-						</linearGradient>
-						<linearGradient id="ba-ground" x1="0" y1="0" x2="0" y2="1">
-							<stop offset="0" stopColor="#9a644a" />
-							<stop offset="0.4" stopColor="#87563f" />
-							<stop offset="1" stopColor="#5e3a2c" />
-						</linearGradient>
-					</defs>
-					<rect x={-100} y={-100} width={W + 200} height={680} fill="url(#ba-sky)" />
-					<circle cx={SUN.x} cy={SUN.y} r={520} fill="url(#ba-sun)" />
-					{/* duvarın arkasındaki çatılar */}
-					<rect x={240} y={284} width={230} height={50} fill="#5a3438" />
-					<path d="M900 334 L900 306 L955 282 L1010 306 L1010 334 Z" fill="#8a5a50" opacity={0.8} />
-					{/* okul duvarı (kameraya dönük) ve direkleri */}
-					<rect x={-100} y={330} width={W + 200} height={232} fill="url(#ba-wall)" />
-					<rect x={-100} y={324} width={W + 200} height={10} fill="#7e5050" />
-					<rect x={-100} y={324} width={W + 200} height={3} fill="#ffc28a" opacity={0.7} />
-					{[100, 340, 590, 840, 1070].map((x) => (
-						<g key={x}>
-							<rect x={x - 14} y={312} width={28} height={250} fill="#5e3638" />
-							<rect x={x - 16} y={308} width={32} height={8} fill="#8a5858" />
-							<rect x={x + 10} y={312} width={4} height={250} fill="#ffb27a" opacity={0.45} />
-						</g>
-					))}
-					{/* zemin: kaçış noktasına akan izler */}
-					<rect x={-100} y={560} width={W + 200} height={1500} fill="url(#ba-ground)" />
-					<rect x={-100} y={558} width={W + 200} height={5} fill="#3a2024" opacity={0.5} />
-					{marks.map((m, i) => (
-						<ellipse key={i} cx={m.x} cy={m.y} rx={m.w} ry={m.h} fill="#4a2a20" opacity={m.o} />
-					))}
-				</Layer>
+				<ChaseBg t={t} />
 				{/* köpekler: arkadaki önce */}
 				<Layer>
 					{[0, 1, 2, 3].map((j) => (
