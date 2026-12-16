@@ -157,3 +157,29 @@ Kanal ilkeleri 40–55 sn diyor ve kanal verisi kısa videoların daha iyi tuttu
 > **6.x:** "Bir anıdan çok emin olman, doğru olduğu anlamına gelmez. Senin de arkadaşınla farklı hatırladığın bir an var mı? Yorumlara yaz; böyle şeyleri seviyorsan Nasıl Yani?'yi takip et."
 
 Bu hâliyle ~57–60 sn.
+
+## Yayın paketi
+
+Seri: **Zihnin Oyunları** · Kapak: `docs/bellek/kapak.jpg` · Video: `docs/bellek/rekonstruktif-bellek.mp4`
+
+**YouTube Shorts başlık:** Aynı anıyı neden farklı hatırlıyoruz?
+(Alternatif: Köpek mi kovaladı, kaz mı? 🪿)
+
+**YouTube açıklama:**
+> Mert'e göre iki dev köpekten kaçtılar. Can'a göre bir kazdan. Telefondaki video ise bambaşka bir şey gösteriyor.
+> Beyin anıları kamera gibi kaydetmez; her hatırlayışta yeniden kurar. Sonradan duyduklarımız bile anıya karışabilir.
+> Zihnin Oyunları · Nasıl Yani? Her gün yaşadığın ama hiç düşünmediğin anların arkasındaki "nasıl yani?"
+> #shorts #bellek #psikoloji
+
+**Instagram Reels açıklama:**
+> Arkadaşınla aynı anıyı bambaşka hatırladığın oldu mu? 😅
+> Mert'e göre dev köpekler, Can'a göre bir kaz… Video ise ikisini de yalanlıyor.
+> Beyin bir anıyı her hatırladığında onu yeniden kurar; duygular, beklentiler ve sonradan duyulanlar araya karışır. Psikolojide buna rekonstrüktif bellek deniyor.
+> Kim haklıydı sence? 👇
+> #nasılyani #zihninoyunları #bellek #hafıza #psikoloji #animasyon #komedi #arkadaşlık
+
+**TikTok açıklama:**
+> Aynı anı, iki farklı hikâye… ve bir video 🐔 Arkadaşınla farklı hatırladığın bir an var mı? #nasılyani #bellek #psikoloji #animasyon #fyp
+
+**Sabit yorum (üç platformda):**
+> Arkadaşınla farklı hatırladığın bir an var mı? Sonunda kim haklı çıktı? 👇
