@@ -1,7 +1,7 @@
 # Ekmek Buzdolabında Neden Daha Çabuk Bayatlar: Video Planı (kanal ilkeleri v2)
 
 İlkeler: `docs/kanal-ilkeleri.md` · **Seri:** Mutfağın Nedenleri
-**Kompozisyon:** EkmekBuzdolabi · **Kod:** `src/Bread/` · **Ses klasörü:** public/ekmek-buzdolabi/ · **Hedef süre:** ~45 sn
+**Kompozisyon:** EkmekBuzdolabi · **Kod:** `src/Bread/` · **Ses klasörü:** public/ekmek-buzdolabi/ · **Süre:** 54,6 sn (hedef ~45; ses doğal hızında bırakıldı)
 
 ## Kapı 1: Ana fikir (konu seçildi ✅)
 
@@ -20,7 +20,7 @@
 - **Benzetme / abartı:** Ekmekle çivi çakmak ve nişasta karakterleri temsilîdir.
 - **Söylenmeyecek:** kesin "x kat hızlı" sayısı; "kızartınca tamamen taze olur"; deney için kesin yıl; küflü ekmeğin ısıtılıp yenebileceği izlenimi.
 
-## Kapı 2: Kancalar (onay bekliyor)
+## Kapı 2: Kancalar (onaylandı: B → A → C ✅)
 
 | | Tür | Ekran yazısı | İlk kare |
 |---|---|---|---|
@@ -31,7 +31,7 @@
 **Öneri:** B ile açılır, A ikinci vuruş olur (3–7. sn), C videonun ortasındaki açılma anıdır. Üçü de kullanılır.
 **Başlık:** Ekmeği buzdolabına koyma! (Neden mi?)
 
-## Kapı 3: Senaryo ve çekimler (onay bekliyor)
+## Kapı 3: Senaryo ve çekimler (onaylandı ✅)
 
 | İşaret | Görüntü | Kamera | Ses |
 |---|---|---|---|
@@ -49,3 +49,30 @@
 ```seslendirme
 {civi} Bu ekmek dün *yumuşacıktı.* {dolap} Mert onu, bayatlamasın diye *buzdolabına* koydu. {kuf} Küfü geciktirdi, doğru. Ama ekmek daha *çabuk* sertleşti. Üstelik mesele sadece *kuruması* değil. {deney} Yüz yılı aşkın süre önce bir kimyager, altı günlük ekmeği yeniden ısıttı. Ekmek su kaybetmişti… ama içi *taptazeydi.* Nasıl yani? {parti} Çünkü sıcak ekmeğin içinde nişasta, partideki kalabalık gibi: dağınık, *gevşek.* {sira} Soğudukça herkes sıraya giriyor, omuz omuza *kilitleniyor.* {hizli} Ve bunu en çok hızlandıran yerlerden biri… *buzdolabı.* {buzluk} Buzlukta ise herkes olduğu yerde *donuyor.* Sıraya giremiyorlar. {kizart} Yani ekmeği dilimle, *buzluğa* at. Canın çekince kızart… parti yeniden başlasın. {yorum} Sizin evde ekmek nerede duruyor? Yorumlara yaz. {begen} İşine yaradıysa beğen, {takip} böyle küçük şeyler için takip et.
 ```
+
+## Yayın paketi
+
+Seri: **Mutfağın Nedenleri** · Kapak: `docs/ekmek/kapak.jpg` · Video: `docs/ekmek/ekmek-buzdolabi.mp4`
+
+**YouTube Shorts başlık:** Ekmeği buzdolabına koyma! (Neden mi?)
+(Alternatif: Dün yumuşacıktı, bugün çivi çakıyor 🍞🔨)
+
+**YouTube açıklama:**
+> Mert ekmeği bayatlamasın diye buzdolabına koydu. Ertesi gün onunla çivi çakıyordu.
+> Ekmek yalnızca kuruduğu için bayatlamaz: içindeki nişasta soğudukça sıraya dizilir ve ekmek sertleşir. Buzdolabı küfü geciktirir ama bu dizilmeyi hızlandırır. Çözüm: dilimle, buzluğa at, canın çekince kızart. (Küflenen ekmek ısıtılıp yenmez.)
+> Kaynaklar: Aguirre ve ark. 2011, Starch/Stärke 63(9) · "New and Stale Bread", PubMed Central PMC9230300
+> Mutfağın Nedenleri · Nasıl Yani? Her gün yaşadığın ama hiç düşünmediğin anların arkasındaki "nasıl yani?"
+> #shorts #ekmek #mutfak
+
+**Instagram Reels açıklama:**
+> Ekmeği buzdolabına koyanlar, bir dakikanızı alabilir miyim? 🍞
+> Sıcak ekmeğin içindeki nişasta partideki kalabalık gibi: dağınık ve gevşek. Soğudukça herkes sıraya giriyor, ekmek de sertleşiyor. Bunu en çok hızlandıran yerlerden biri buzdolabı.
+> Doğrusu: dilimle, buzluğa at, canın çekince kızart.
+> Sizin evde ekmek nerede duruyor? 👇
+> #nasılyani #mutfağınnedenleri #ekmek #mutfak #bilim #israfetme #animasyon
+
+**TikTok açıklama:**
+> Ekmeği buzdolabına koyuyorsan bunu izle 🍞🥶 Sizin evde ekmek nerede duruyor? #nasılyani #ekmek #mutfak #bilgi #animasyon
+
+**Sabit yorum (üç platformda):**
+> Dürüst olun: ekmek tezgâhta mı, buzdolabında mı, buzlukta mı? 👇
