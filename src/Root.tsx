@@ -44,6 +44,7 @@ import { BellekSahne5, BELLEK5_FRAMES } from "./Memory/Sahne5";
 import { BellekSahne6, BELLEK6_FRAMES } from "./Memory/Sahne6";
 import { RekonstruktifBellek, BELLEK_FULL_FRAMES } from "./Memory/RekonstruktifBellek";
 import { BellekKapak } from "./Memory/Kapak";
+import { EkmekKancaA, EkmekKancaB, EkmekKancaC } from "./Bread/Hooks";
 import { DogGallopSheet, DogSheet } from "./Memory/DogSheet";
 import { B2Sahne1, B2SAHNE1_FRAMES } from "./EvGenci/B2Sahne1";
 import { B2Sahne2, B2SAHNE2_FRAMES } from "./EvGenci/B2Sahne2";
@@ -139,6 +140,9 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="BellekSahne4" component={BellekSahne4} durationInFrames={BELLEK4_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="BellekSahne5" component={BellekSahne5} durationInFrames={BELLEK5_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="BellekSahne6" component={BellekSahne6} durationInFrames={BELLEK6_FRAMES} fps={30} width={1080} height={1920} />
+      <Still id="EkmekKancaA" component={EkmekKancaA} width={1080} height={1920} />
+      <Still id="EkmekKancaB" component={EkmekKancaB} width={1080} height={1920} />
+      <Still id="EkmekKancaC" component={EkmekKancaC} width={1080} height={1920} />
       <Still id="BellekKapak" component={BellekKapak} width={1080} height={1920} />
       <Composition id="RekonstruktifBellek" component={RekonstruktifBellek} durationInFrames={BELLEK_FULL_FRAMES} fps={30} width={1080} height={1920} />
       <Still id="BellekKopek" component={DogSheet} width={1920} height={1080} />
