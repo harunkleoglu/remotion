@@ -64,10 +64,10 @@ export const EkmekBuzdolabi: React.FC = () => (
 			]}
 		/>
 		<Bed src="muzik-gizem.mp3" from={0} to={T.parti} v={0.2} fout={0.25} />
-		<Bed src="muzik-parti.mp3" from={T.parti} to={T.sira + 0.35} v={0.24} fout={0.35} />
+		<Bed src="muzik-parti.mp3" from={T.parti} to={T.sira + 0.35} v={0.095} fout={0.35} />
 		<Bed src="muzik-gizem.mp3" from={T.sira + 0.1} to={T.buzluk} v={0.17} fin={0.4} fout={0.1} />
-		<Bed src="muzik-parti.mp3" from={T.buzluk} to={ICE} v={0.24} fout={0.03} />
+		<Bed src="muzik-parti.mp3" from={T.buzluk} to={ICE} v={0.1} fout={0.03} />
 		<Bed src="muzik-gizem.mp3" from={T.kizart} to={POP} v={0.2} fout={0.08} />
-		<Bed src="muzik-parti.mp3" from={POP + 0.1} to={END} v={0.22} fout={0.9} />
+		<Bed src="muzik-parti.mp3" from={POP + 0.1} to={END} v={0.09} fout={0.9} />
 	</AbsoluteFill>
 );

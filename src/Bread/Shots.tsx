@@ -125,8 +125,9 @@ const FrontFood: React.FC = () => (
 );
 
 // ---------------------------------------------------------------- 2 · dolap
-export const Dolap: React.FC = () => {
-	const f = useCurrentFrame();
+export const Dolap: React.FC<{still?: number}> = ({still}) => {
+	const now = useCurrentFrame();
+	const f = still ?? now;
 	resetIds();
 	const door = f < 60 ? easeOut(range(f, 2, 15)) : 1 - easeIn(range(f, 79, 91));
 	const put = easeInOut(range(f, 14, 36));
