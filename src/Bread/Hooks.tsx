@@ -9,7 +9,7 @@ import {Actor, Layer} from '../EvGenci/props';
 import {SANS} from '../Kit/Look';
 import {Loaf, rnd, Starch} from './parts';
 
-const Txt: React.FC<{top: number; a: string; b: string; accent?: string; size?: number}> = ({top, a, b, accent = '#ffd23f', size = 104}) => (
+export const Txt: React.FC<{top: number; a: string; b: string; accent?: string; size?: number}> = ({top, a, b, accent = '#ffd23f', size = 104}) => (
 	<AbsoluteFill style={{top, height: 'auto', alignItems: 'center'}}>
 		<div style={{fontFamily: SANS, fontWeight: 900, fontSize: size, lineHeight: 1, textAlign: 'center', color: '#fff', letterSpacing: '-0.02em', textShadow: '0 5px 0 rgba(0,0,0,0.45), 0 0 44px rgba(0,0,0,0.75)'}}>
 			{a}
@@ -19,7 +19,7 @@ const Txt: React.FC<{top: number; a: string; b: string; accent?: string; size?: 
 	</AbsoluteFill>
 );
 
-const Kitchen: React.FC<{blur?: number; night?: boolean}> = ({blur = 8, night}) => (
+export const Kitchen: React.FC<{blur?: number; night?: boolean}> = ({blur = 8, night}) => (
 	<Layer blur={blur}>
 		<rect width={1080} height={1920} fill={night ? '#2a211f' : '#d9b48a'} />
 		<rect y={0} width={1080} height={430} fill={night ? '#3b2c27' : '#8d5b3c'} />
@@ -36,12 +36,12 @@ const Kitchen: React.FC<{blur?: number; night?: boolean}> = ({blur = 8, night}) 
 	</Layer>
 );
 
-const HOLD: Pose = {
+export const HOLD: Pose = {
 	...POSES.ayakta, view: 0, lean: 6, head: {pitch: 8, yaw: 0},
 	r: {h: [-0.02, 0.42, 0.62], pole: [0.8, 0.5, -0.6], hand: 'open'},
 	l: {h: [-0.02, 0.42, 0.62], pole: [0.8, 0.5, -0.6], hand: 'open'},
 };
-const PLEASED: Expression = {name: 'Memnun', eyeOpen: 1, look: [0, 1], brows: [-2, -2, 0.6, 0], mouth: 'smile'};
+export const PLEASED: Expression = {name: 'Memnun', eyeOpen: 1, look: [0, 1], brows: [-2, -2, 0.6, 0], mouth: 'smile'};
 
 /** A · buzdolabının içinden: Mert ekmeği rafa koyuyor */
 export const EkmekKancaA: React.FC = () => {
@@ -82,14 +82,14 @@ export const EkmekKancaA: React.FC = () => {
 	);
 };
 
-const HAMMER: Pose = {
+export const HAMMER: Pose = {
 	...POSES.ayakta, view: 18, lean: 6, head: {pitch: 12, yaw: 14},
 	r: {h: [0.35, -0.62, 0.3], pole: [0.8, 0.3, -0.6], hand: 'fist'},
 	l: {h: [0.1, 0.62, 0.55], pole: [0.6, 0.6, -0.8], hand: 'fist'},
 };
-const ARMS: Pose = {...POSES.ayakta, view: -24, head: {pitch: 4, yaw: -10}};
-const FOCUS: Expression = {name: 'Odaklı', eyeOpen: 0.85, look: [1, 1], brows: [2, 2, -2, 0], mouth: 'side'};
-const FLAT: Expression = {name: 'Düz', eyeOpen: 0.7, look: [-1.4, 0.4], brows: [-3, 0, 0, 0], mouth: 'neutral'};
+export const ARMS: Pose = {...POSES.ayakta, view: -24, head: {pitch: 4, yaw: -10}};
+export const FOCUS: Expression = {name: 'Odaklı', eyeOpen: 0.85, look: [1, 1], brows: [2, 2, -2, 0], mouth: 'side'};
+export const FLAT: Expression = {name: 'Düz', eyeOpen: 0.7, look: [-1.4, 0.4], brows: [-3, 0, 0, 0], mouth: 'neutral'};
 
 /** B · Mert bayat ekmekle çivi çakıyor, Can izliyor */
 export const EkmekKancaB: React.FC = () => {
