@@ -69,6 +69,7 @@ import { B3Sahne4, B3SAHNE4_FRAMES } from "./EvGenci/B3Sahne4";
 import { B3Sahne5, B3SAHNE5_FRAMES } from "./EvGenci/B3Sahne5";
 import { B3Sahne6, B3SAHNE6_FRAMES } from "./EvGenci/B3Sahne6";
 import { B3Taslak } from "./EvGenci/B3Taslak";
+import { B4Taslak } from "./EvGenci/B4Taslak";
 import { P1Cartoon, P2Editorial, P3Anime, P4Story, P5Pixel } from "./Styles2D/People";
 import { StilDuz, StilCizgi, StilKagit, StilRiso, StilSuluboya } from "./Styles2D/Styles";
 import { HayaletTitresimReel, DURATION as HAYALETTITRESIM_DUR } from "./Phantom/Reel";
@@ -152,6 +153,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="EvGenci3Sahne5" component={B3Sahne5} durationInFrames={B3SAHNE5_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="EvGenci3Sahne6" component={B3Sahne6} durationInFrames={B3SAHNE6_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="EvGenci3Taslak" component={B3Taslak} durationInFrames={7} fps={30} width={1080} height={1920} />
+      <Composition id="EvGenci4Taslak" component={B4Taslak} durationInFrames={11} fps={30} width={1080} height={1920} />
       <Composition id="EvGenci2Sahne1" component={B2Sahne1} durationInFrames={B2SAHNE1_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="EvGenci2Sahne2" component={B2Sahne2} durationInFrames={B2SAHNE2_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="EvGenci2Sahne3" component={B2Sahne3} durationInFrames={B2SAHNE3_FRAMES} fps={30} width={1080} height={1920} />

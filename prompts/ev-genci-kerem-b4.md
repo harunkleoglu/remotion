@@ -1,6 +1,6 @@
 # Ev Genci Kerem · Bölüm 4 "Tanıdık Bir Abi": Senaryo
 
-**Durum:** Senaryo taslağı, onay bekliyor. Kredi harcanmadı.
+**Durum:** Senaryo onaylandı. Görsel taslak hazır (docs/evgenci/b4-taslak.jpg, b4-tayfun.jpg), onay bekliyor. Kredi harcanmadı.
 **Format:** 9:16, 1080×1920, 30 fps · **Ses klasörü:** public/ev-genci-4/ · **Kod:** src/EvGenci/B4* · **Tahmini süre:** ~2 dk (130 kelime; Bölüm 3'te 121 kelime 1:54 sürdü)
 **"Bu benim" anı:** Birinin "tanıdık bir abisi" vardır, umutlanırsın, gidersin, kapıda pişman olursun.
 **Eleştiri (kimse söylemez):** Ne yaptığı belli olmayan "yapay zekâ projeleri"; herkesin birbirini onayladığı, kimsenin iş çıkarmadığı bir düzen; ekranla dolan yalnızlık.
