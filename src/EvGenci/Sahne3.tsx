@@ -103,7 +103,7 @@ const ANNE_TEAPOT: Pose = {
 
 // ---------- set ----------
 /** Mutfak duvarı: fayans, dolaplar, pencere, tavan lambası. side: pencerenin yeri */
-const Kitchen: React.FC<{f: number; window?: 'left' | 'right'; tone?: number}> = ({f, window = 'left', tone = 0}) => {
+export const Kitchen: React.FC<{f: number; window?: 'left' | 'right'; tone?: number}> = ({f, window = 'left', tone = 0}) => {
 	const wx = window === 'left' ? 40 : 640;
 	return (
 		<>
