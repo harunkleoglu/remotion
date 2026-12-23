@@ -2,7 +2,7 @@
 
 Yeni bölüm yazmadan önce bu dosya okunur, bölüm bitince güncellenir.
 
-- **1–8. başlıklar kesin bilgidir:** üç bölümden ve karakter tanımlarından alındı (Anne, Baba ve Emre'nin yaşı ekranda geçmedi), sonraki bölümler bunlarla çelişmez.
+- **1–8. başlıklar kesin bilgidir:** dört bölümden ve karakter tanımlarından alındı (Anne, Baba ve Emre'nin yaşı ekranda geçmedi), sonraki bölümler bunlarla çelişmez.
 - **9. başlık öneridir:** onaylanmadan senaryoya kesin bilgi olarak girmez.
 - Kaynak gösterimi: `B2·S4` = Bölüm 2, Sahne 4.
 
@@ -41,7 +41,7 @@ Yeni bölüm yazmadan önce bu dosya okunur, bölüm bitince güncellenir.
 - Kuru ve ironiktir. Kızdığında bile bağırmaz, kameraya döner.
 - Her seferinde yeniden umutlanır ("İşte bu benim!", "Sonunda!"), sonra yüzü düşer.
 - Baskı altında o da oyuna uyar: sahte ilham gönderisini paylaşır (B3·S3). Haklı ama kusursuz değildir.
-- Merhametlidir. Emre'nin yalanını yakaladığında alay etmez, çaya çağırır (B3·S5). **Karakterin kalbi bu andır.**
+- Merhametlidir. Emre'nin yalanını yakaladığında alay etmez, çaya çağırır (B3·S5). **Karakterin kalbi bu andır.** Konu açıldığında da yalnızca "Güzel çıkmışsın." der (B4·S5).
 
 **Nasıl konuşur?** Kısa, düz, abartısız. Örnekler:
 - "Evet… Planımda ufak bir sapma oldu."
@@ -57,7 +57,9 @@ Yeni bölüm yazmadan önce bu dosya okunur, bölüm bitince güncellenir.
 |---|---|---|---|
 | **Anne** (52) | Sıcak, hızlı, pratik; evin düzeni ondan sorulur | Sever ama iş aramayı iş saymaz. Kerem ne zaman bir şeye başlasa görev verir, çoğu zaman kadraj dışından seslenir | "Tamam işte. Ekmek de al." |
 | **Baba** (57) | Tok sesli, kısa cümleli; elinde ince belli çay | Yardım etmek ister, önerileri eski dünyadan gelir | "Git, yüz yüze konuş. Kendini göster." |
-| **Emre** (26) | Üniversiteden arkadaşı; kıvırcık saç, yuvarlak gözlük. iş·ağ'da "yeni yolculuk" duyurdu, aslında üç aydır işsiz; plaza fotoğrafında boynunda ZİYARETÇİ kartı var | Kerem gerçeği biliyor, yüzüne vurmadı, çaya çağırdı | "Kanka naber?" |
+| **Emre** (26) | Üniversiteden arkadaşı; kıvırcık saç, yuvarlak gözlük. iş·ağ'da "yeni yolculuk" duyurdu, aslında üç aydır işsiz; plaza fotoğrafında boynunda ZİYARETÇİ kartı var | Kerem gerçeği biliyor, yüzüne vurmadı, çaya çağırdı. Emre de onun bildiğini anladı (B4·S5). Evdekilere her sabah "işe gidiyorum" deyip parkta oturuyor | "Hayatta bir şey tatlı olsun kanka." |
+| **Tayfun Abi** (~45) | Emre'nin "tanıdık bir abi"si. İş hanının eksi ikinci katında "Tayfun Global": tek kişi, üç yapay zekâ ajanı. Yaka kartı: CEO, CTO, ÇAYCI. Uykusuz ve yalnız; kötü biri değil | Onlara ne iş yaptığını söyleyemedi, maaş sorusunu ajanına sordu | "Onu da onlar buluyor." |
+| **Ajan 1, 2, 3** | Yazar, kontrol eder, motive eder. Yalnız ekran yazısıyla konuşurlar | Ajan 3, Kerem'i iş·ağ'da takip etti | "Muhteşemsiniz!" |
 | **Komşunun oğlu** | Yalnız adı geçti: işe başlamış | Anne'nin kıyas ölçüsü | (hiç görünmedi) |
 | **Berk A., Levent K., Guru Kaan, Tolga B.** | iş·ağ'daki paylaşımcılar | Kerem'i tanımazlar, gönderisine "Kesinlikle." yazdılar | "Ve bu bana… liderliği öğretti." |
 
@@ -87,6 +89,11 @@ Anne ile Baba'nın adı, mesleği ve şehir hiç söylenmedi. Gerekirse bilinçl
 - **Kerem hakkında öğrendiğimiz:** Takdir edilmeyi özlemiş ve iyi bir arkadaş.
 - **Bağ:** "Bende de yok kanka. Çaya gel."
 
+### Bölüm 4 · Tanıdık Bir Abi
+- **Olay:** Emre çaya gelir, üç şeker atar, parkta oturduğunu anlatır. "Tanıdık bir abi"nin şirketini cam ofis, sınırsız kahve ve yemek kartı diye hayal ederler. Gerçekte eksi ikide, eski bir terzi dükkânında Tayfun Abi ve birbirini öven üç ajan vardır. Yemek ve çorap bahanesiyle kaçarlar. Dönüşte Emre plaza fotoğrafını açacak olur, Kerem "Güzel çıkmışsın." der.
+- **Kerem hakkında öğrendiğimiz:** Bildiğini belli etmez, arkadaşını utandırmaz.
+- **Bağ:** "Ajan 3 sizi takip etmeye başladı." Sokak lambası yanar, koşarlar.
+
 ## 6. Zaman çizgisi
 
 | Gün | Ne olur |
@@ -94,6 +101,7 @@ Anne ile Baba'nın adı, mesleği ve şehir hiç söylenmedi. Gerekirse bilinçl
 | 1. gün | B1: sabah on birden geceye. Aynı gece B2·S1: ilanı okur |
 | 2. gün | B2'nin geri kalanı: sabahtan akşama form, Baba, ret, çamaşır görevi |
 | Sonraki bir gün | B3: gündüzden akşama balkon, sonra yağmur. Kesin gün söylenmedi |
+| B3'ün ertesi günü | B4: gündüz balkon, ardından iş hanı, akşamüstü 18.47'de sokak |
 
 **Bilinen tutarsızlık:** B1·S5'te misafirler Kerem'in odasında yatacaktı ama B2'de aynı gece ve ertesi sabah Kerem odasında. Misafirleri hiç görmedik. İstersek bir replikle kapatırız ("Misafirler gelmedi, çarşaf hâlâ bende."), istemezsek konuyu açmayız.
 
@@ -105,21 +113,25 @@ Anne ile Baba'nın adı, mesleği ve şehir hiç söylenmedi. Gerekirse bilinçl
 | "İş mi buldun?" | B1, B2 | Anne ya da Baba sorar, cevap hep kısa kalır |
 | Anne'nin böldüğü an | B1·S4, B2·S6, B3·S6 | Kerem tam bir şeye başlarken gelir |
 | "Yeni mezun" | B1, B2 | Kerem kendine hâlâ böyle der. Seyrek kullanılır, altındaki hüzün açıklanmaz |
-| İçilemeyen keyif çayı | B2·S5, S6 | Kerem ne zaman keyifle çayına uzansa bölünür. Çalışırken içtiği çay sayılmaz (B2·S3'te form doldururken bardağı bitirdi) |
+| İçilemeyen keyif çayı | B2·S5, S6, B4·S2 | Kerem ne zaman keyifle çayına uzansa bölünür. B4·S2'de Anne'nin sesiyle hayal patlar, bardak ağzına varmaz. Çalışırken içtiği çay sayılmaz (B2·S3'te form doldururken bardağı bitirdi) |
 | Baba'nın çayı | B1, B2, B3 | Onunki hep dolu ve hep içiliyor |
 | "…bana … öğretti" | B3 | Yalnız hatırlatma olarak, seyrek |
 | Berk'in düşüş pozu | B3·S1, S4 | Seyrek |
-| Çoraplar | B3 | On dört tek çorap |
+| Çoraplar | B3, B4 | On dört tek çorap. B4'te kuruyorlar ve kaçış bahanesi oluyorlar |
+| "Ocakta yemek var" | B3·S4, B4·S4 | Seyrek |
+| "Muhteşemsiniz!" | B4 | Ajan 3 yersiz anda söyler |
 
 ## 8. Açık ipler
 
-1. **Emre çaya gelecek.** Bölüm 4'ün bağı olarak kararlaştırıldı.
-2. Emre, Kerem'in ZİYARETÇİ kartını gördüğünü bilmiyor.
+1. **Ajan 3, Kerem'i iş·ağ'da takip ediyor.** Ne istediği belli değil.
+2. Emre evdekilere hâlâ her sabah işe gittiğini söylüyor.
 3. Kerem'in çorap gönderisi ilgi gördü (sayaç 9.414'e kadar çıktı). Sonucu gösterilmedi.
 4. Diploma hâlâ yerde.
 5. Komşunun oğlu hiç görünmedi.
 6. Kerem mezun olalı epey oldu ama kendine hâlâ "yeni mezun" diyor. İzleyici bunu henüz duymadı.
-7. Çoraplar ıslandı, yemek yandı. Anne'nin tepkisini görmedik.
+7. Yemek yandı, şeker bitti. Anne'nin tepkisini yalnız kadraj dışından duyuyoruz.
+
+**Kapananlar (B4):** Emre çaya geldi. ZİYARETÇİ kartı konuşulmadan kapandı.
 
 ## 9. Öneriler (onay bekliyor)
 
@@ -146,7 +158,7 @@ Anne ile Baba'nın adı, mesleği ve şehir hiç söylenmedi. Gerekirse bilinçl
 
 | Bölüm | Konu | Türü | Kerem hakkında ne öğreniriz |
 |---|---|---|---|
-| 4 | Emre çaya gelir, "tanıdık bir abi"nin yapay zekâ ofisine giderler (senaryo taslağı: `prompts/ev-genci-kerem-b4.md`) | Arkadaş, iş | Arkadaşını utandırmaz, bildiğini belli etmez |
+| 4 (yapıldı) | Emre çaya gelir, "tanıdık bir abi"nin yapay zekâ ofisine giderler (`prompts/ev-genci-kerem-b4.md`) | Arkadaş, iş | Arkadaşını utandırmaz, bildiğini belli etmez |
 | 5 | Evin teknik servisi (4) | Aile, teknoloji | Babasına kıyamaz |
 | 6 | Bir kahve (6) | Aşk, para | Dürüst olunca daha çok sevilir |
 | 7 | Çorap uzmanı (12) | İş | Yalanla kazanmak ona yakışmaz |

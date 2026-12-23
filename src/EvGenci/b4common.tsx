@@ -214,7 +214,7 @@ export const Sokak: React.FC<{f: number; d?: number; lamp?: number; blur?: numbe
 			);
 		}))}
 		<path d={`M540 900 L-420 ${H} H1500 Z`} fill="#5d5566" /><path d={`M540 900 L-60 ${H} H1140 Z`} fill="#4b4656" />
-		{Array.from({length: 6}, (_, i) => { const z = ((i + d) % 6) / 6; const y = 900 + 1020 * z ** 2.2; return <path key={i} d={`M540 ${y} V${y + 10 + 110 * z ** 2}`} stroke="#d8c9b4" strokeWidth={3 + 14 * z} opacity={0.5} />; })}
+		{Array.from({length: 6}, (_, i) => { const z = ((((i + d) % 6) + 6) % 6) / 6; const y = 900 + 1020 * z ** 2.2; return <path key={i} d={`M540 ${y} V${y + 10 + 110 * z ** 2}`} stroke="#d8c9b4" strokeWidth={3 + 14 * z} opacity={0.5} />; })}
 		<g><path d="M905 1420 V470 Q905 400 835 400 H800" stroke="#2b2a38" strokeWidth={20} fill="none" /><path d="M750 396 H830 L812 430 H768 Z" fill="#2b2a38" />{lamp > 0 ? <g opacity={lamp}><ellipse cx={790} cy={434} rx={26} ry={9} fill="#fff4cf" /><circle cx={790} cy={440} r={330} fill="url(#b4-lm)" /></g> : null}</g>
 		<path d="M150 700 Q540 780 930 640" stroke="#2b2a38" strokeWidth={4} fill="none" />
 	</Layer>

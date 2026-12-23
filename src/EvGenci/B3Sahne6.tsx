@@ -139,11 +139,10 @@ const Wet: React.FC<{f: number; k: number}> = ({f, k}) => (
 const STORM = 'linear-gradient(200deg, rgba(150,165,205,1), rgba(105,115,165,1))';
 
 // ---------- 6.5 kapanış (Bölüm 2 ile aynı) ----------
-const ShotDevam: React.FC = () => {
+export const ShotDevam: React.FC<{dur?: number}> = ({dur = fr(SON) - fr(DEVAM)}) => {
 	const f = useCurrentFrame();
 	const text = 'Devam edecek...';
 	const n = Math.floor(range(f, 0, 24) * text.length);
-	const dur = fr(SON) - fr(DEVAM);
 	const fade = 1 - smooth01(range(f, dur - 10, dur));
 	return (
 		<AbsoluteFill style={{background: '#000', alignItems: 'center', justifyContent: 'center', opacity: fade}}>

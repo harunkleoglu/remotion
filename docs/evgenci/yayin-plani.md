@@ -97,3 +97,25 @@ Saat önerisi genel gözleme dayanır (Türkiye'de hafta içi akşam 19–22 ara
 
 **Kısa parça 2 · `b3-sahne4.mp4` (27 sn):**
 > Annem yemeği yaktı. Ama aslında… o pişti. 🍲 Bölüm 3'ün tamamı profilde. #evgencikerem #anne #komedi
+
+## Bölüm 4 metinleri
+
+**YouTube başlık:** Patronu 3 Yapay Zekâ Olan Ofise Gittik | Ev Genci Kerem #4
+
+**YouTube açıklama:**
+> "Tanıdık bir abi"nin şirketinde cam ofis, sınırsız kahve ve yemek kartı bekliyorlardı. Cam vardı.
+> Bölüm 4: Tanıdık Bir Abi
+> #evgencikerem #yapayzeka #işhayatı #işarıyorum #animasyon #komedi #shorts
+
+**Instagram açıklama:**
+> Cam ofis dediler. Cam vardı. 🧱
+> Seni de "tanıdık bir abi"ye yönlendiren arkadaşını etiketle.
+> #evgencikerem #yapayzeka #işhayatı #işarıyorum #evgenci #animasyon #komedi
+
+**TikTok açıklama:**
+> Ekip: 3 yapay zekâ, 1 çaycı 🤖☕ #evgencikerem #yapayzeka #işhayatı #işarıyorum #komedi #animasyon
+
+**Sabit yorum (üç platformda):**
+> Tanıdık vasıtasıyla gittiğin en garip iş görüşmesi neydi? 👇
+
+**Kapak:** `docs/evgenci/b4-kapak.jpg` (9:16), `docs/evgenci/b4-kapak-4x5.jpg` (4:5)
