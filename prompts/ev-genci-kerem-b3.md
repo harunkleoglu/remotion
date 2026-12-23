@@ -1,6 +1,6 @@
 # Ev Genci Kerem · Bölüm 3 "İlham Verici Düşüş": Senaryo ve Sahne Planı
 
-**Durum:** Senaryo onaylandı. Görsel taslak hazır (`docs/evgenci/b3-taslak.jpg`). Sesler üretildi (`public/ev-genci-3/`, kelime zamanları `words3.ts`). Sahne 1: `docs/evgenci/b3-sahne1.mp4`, geri bildirim bekliyor. Harcanan kredi: ses 762, müzik 150, efekt 17.
+**Durum:** Senaryo onaylandı. Görsel taslak hazır (`docs/evgenci/b3-taslak.jpg`). Sesler üretildi (`public/ev-genci-3/`, kelime zamanları `words3.ts`).  Bölümün tamamı: `docs/evgenci/b3-bolum3.mp4` (1:54). Harcanan kredi: ses 762, müzik 150, efekt yaklaşık 50.
 **Format:** 9:16, 1080×1920, 30 fps · **Hedef süre:** ~80 sn · **Ses klasörü:** public/ev-genci-3/ · **Kod:** src/EvGenci/B3*
 **Ton:** Absürt komedi + günümüz eleştirisi. Garipliği yalnız Kerem fark eder, eleştiriyi kimse açıkça söylemez.
 **Eleştiri:** Her olayı başarı hikâyesine çeviren sahte ilham dili; bunun arkasında saklanan işsizlik ve yalnızlık.
