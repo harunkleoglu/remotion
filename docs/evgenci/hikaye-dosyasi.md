@@ -2,7 +2,7 @@
 
 Yeni bölüm yazmadan önce bu dosya okunur, bölüm bitince güncellenir.
 
-- **1–8. başlıklar kesin bilgidir:** izleyici bunları gördü ya da duydu, sonraki bölümler bunlarla çelişmez.
+- **1–8. başlıklar kesin bilgidir:** üç bölümden ve karakter tanımlarından alındı (Anne, Baba ve Emre'nin yaşı ekranda geçmedi), sonraki bölümler bunlarla çelişmez.
 - **9. başlık öneridir:** onaylanmadan senaryoya kesin bilgi olarak girmez.
 - Kaynak gösterimi: `B2·S4` = Bölüm 2, Sahne 4.
 
@@ -93,7 +93,7 @@ Anne ile Baba'nın adı, mesleği ve şehir hiç söylenmedi. Gerekirse bilinçl
 | Kameraya dönüş (imza vuruşu) | Her bölüm | Bölümde 2–3 kez, fazlası değil |
 | "İş mi buldun?" | B1, B2 | Anne ya da Baba sorar, cevap hep kısa kalır |
 | Anne'nin böldüğü an | B1·S4, B2·S6, B3·S6 | Kerem tam bir şeye başlarken gelir |
-| İçilemeyen çay | B2·S5, S6 | Kerem bardağı kaldırır, yudum alamaz. **İlk yudumu önemli bir ana saklıyoruz** |
+| İçilemeyen keyif çayı | B2·S5, S6 | Kerem ne zaman keyifle çayına uzansa bölünür. Çalışırken içtiği çay sayılmaz (B2·S3'te form doldururken bardağı bitirdi) |
 | Baba'nın çayı | B1, B2, B3 | Onunki hep dolu ve hep içiliyor |
 | "…bana … öğretti" | B3 | Yalnız hatırlatma olarak, seyrek |
 | Berk'in düşüş pozu | B3·S1, S4 | Seyrek |
@@ -120,7 +120,7 @@ Anne ile Baba'nın adı, mesleği ve şehir hiç söylenmedi. Gerekirse bilinçl
 | 5 | Çorap gönderisi yüzünden biri Kerem'i "çorap uzmanı" sanıp görüşmeye çağırır | Yalanla kazanmak ona yakışmaz, doğruyu söyler | 3 |
 | 6 | Komşunun oğlu ilk kez görünür; o da Kerem'e özenmektedir | Kıyasladığı hayat sandığı gibi değil | 5 |
 | 7 | Bölümü ve geçen dört yıl ortaya çıkar | Neden geciktiğini ve neyi sevdiğini | 6, 7 |
-| Sezon sonu | Diploma duvara asılır, Kerem ilk yudum çayını içer | Kendini iş üzerinden tanımlamayı bırakır | 4, çay |
+| Sezon sonu | Diploma duvara asılır, Kerem keyif çayını ilk kez bölünmeden içer | Kendini iş üzerinden tanımlamayı bırakır | 4, çay |
 
 **Karar isteyen sorular:**
 1. Kerem hangi bölümden mezun?
