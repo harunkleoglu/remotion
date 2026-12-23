@@ -146,7 +146,7 @@ Anne ile Baba'nın adı, mesleği ve şehir hiç söylenmedi. Gerekirse bilinçl
 
 | Bölüm | Konu | Türü | Kerem hakkında ne öğreniriz |
 |---|---|---|---|
-| 4 | Emre çaya gelir (1) | Arkadaş, aile | Kendini zora sokup arkadaşını korur |
+| 4 | Emre çaya gelir, "tanıdık bir abi"nin yapay zekâ ofisine giderler (senaryo taslağı: `prompts/ev-genci-kerem-b4.md`) | Arkadaş, iş | Arkadaşını utandırmaz, bildiğini belli etmez |
 | 5 | Evin teknik servisi (4) | Aile, teknoloji | Babasına kıyamaz |
 | 6 | Bir kahve (6) | Aşk, para | Dürüst olunca daha çok sevilir |
 | 7 | Çorap uzmanı (12) | İş | Yalanla kazanmak ona yakışmaz |
