@@ -22,6 +22,11 @@ export type CharacterProps = {
 	blink?: number;
 	/** Tek göz kırpma 0…1: r = karakterin sağ gözü (önden bakınca solda), l = sol gözü */
 	wink?: {r?: number; l?: number};
+	/** başın görünürlüğü: 0 = baş ve boyun yok (yaka kalır) */
+	headA?: number;
+	/** başın önüne / arkasına çizilenler (taç, peruk); baş yerel koordinatı, önden */
+	headFront?: React.ReactNode;
+	headBack?: React.ReactNode;
 	/** 0 … 1 ağız açıklığı (konuşma) */
 	talk?: number;
 	/** zemin gölgesi */
@@ -80,7 +85,7 @@ const interp = <T extends {y: number}>(rows: T[], y: number, get: (r: T) => numb
 	return get(rows[rows.length - 1]);
 };
 
-export const Character: React.FC<CharacterProps> = ({c, pose = POSES.ayakta, expr, view, cam = 6, blink = 0, wink, talk = 0, shadow = true}) => {
+export const Character: React.FC<CharacterProps> = ({c, pose = POSES.ayakta, expr, view, cam = 6, blink = 0, wink, headA = 1, headFront, headBack, talk = 0, shadow = true}) => {
 	const b = c.body;
 	const col = c.colors;
 	const e = expr ?? pose.expr ?? EXPRESSIONS[0];
@@ -717,7 +722,11 @@ export const Character: React.FC<CharacterProps> = ({c, pose = POSES.ayakta, exp
 			) : null}
 		</g>,
 	);
+	const ha = P(head([0, 50, 0]));
+	const headT = `translate(${ha[0]} ${ha[1]}) rotate(${hp.roll ?? 0}) translate(0 -50)`;
 	push(headK, headEl);
+	if (headFront) push(headK + 0.1, <g key="headFront" transform={headT}>{headFront}</g>);
+	if (headBack) push(-400, <g key="headBack" transform={headT}>{headBack}</g>);
 
 	// ---------- tabure ----------
 	const back: React.ReactNode[] = [];
@@ -755,7 +764,22 @@ export const Character: React.FC<CharacterProps> = ({c, pose = POSES.ayakta, exp
 		<g>
 			{shadow ? <ellipse cx={gx} cy={gy + 2} rx={grx} ry={12 + 6 * Math.abs(Math.sin((yaw * Math.PI) / 180))} fill="#000" opacity={0.09} /> : null}
 			{back}
-			{parts.map((p) => p.el)}
+			{headA >= 1
+				? parts.map((p) => p.el)
+				: parts.map((p, i) => {
+						const key = String((p.el as React.ReactElement | null)?.key ?? '');
+						return /^(head|hairFar|ear|cap|neck)/.test(key) ? (headA > 0.01 ? <g key={`f${i}`} opacity={headA}>{p.el}</g> : null) : p.el;
+					})}
+			{headA < 1 ? (
+				<g opacity={1 - headA}>
+					{/* boş yaka: içi karanlık, kenarı kıyafetin yakası */}
+					<g transform={`translate(${P(chest([0, b.sh - 1, 2]))[0]} ${P(chest([0, b.sh - 1, 2]))[1]}) rotate(${pose.bend ?? 0})`}>
+						<ellipse rx={b.neckW * 1.75} ry={9.5} fill={col.topSh} />
+						<ellipse rx={b.neckW * 1.6} ry={7.6} fill={c.inner ?? col.top} />
+						<ellipse cy={-0.6} rx={b.neckW * 1.32} ry={5} fill="#1a1013" />
+					</g>
+				</g>
+			) : null}
 		</g>
 	);
 };

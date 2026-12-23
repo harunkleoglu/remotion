@@ -1,0 +1,21 @@
+// OTOMATİK ÜRETİLDİ: scripts/kit/timing.py build prompts/kor-nokta.md public/kor-nokta/words.json
+// Elle düzenleme; senaryodaki {sahne} işaretlerini değiştirip yeniden üret. Ses: kor-nokta/words.json
+import type {Chunk} from '../Kit/types';
+
+/** Sahne başlangıçları (sn): senaryodaki {isim} işaretinden sonraki kelimenin başladığı an. */
+export const T = {
+ "kafa": 0.0,
+ "kral": 3.28,
+ "dene": 7.6,
+ "yaklas": 12.4,
+ "delik": 22.44,
+ "beyin": 31.8,
+ "yorum": 38.84,
+ "begen": 41.8,
+ "takip": 43.32
+} as const;
+
+/** Seslendirmenin bittiği an (sn). */
+export const VO_END = 45.4;
+
+export const CHUNKS: Chunk[] = [{"start": 0.0, "end": 1.36, "words": [{"w": "Tek", "hi": false}, {"w": "gözünle", "hi": false}, {"w": "birinin", "hi": false}]}, {"start": 1.44, "end": 3.04, "words": [{"w": "kafasını", "hi": false}, {"w": "yok", "hi": true}, {"w": "edebilirsin.", "hi": false}]}, {"start": 3.28, "end": 4.16, "words": [{"w": "Anlatılana", "hi": false}, {"w": "göre", "hi": false}]}, {"start": 4.32, "end": 5.52, "words": [{"w": "bir", "hi": false}, {"w": "İngiliz", "hi": false}, {"w": "kralı,", "hi": false}]}, {"start": 5.6, "end": 7.4, "words": [{"w": "saraydakilere", "hi": false}, {"w": "bunu", "hi": false}, {"w": "yapıyormuş.", "hi": true}]}, {"start": 7.6, "end": 8.48, "words": [{"w": "Sen", "hi": false}, {"w": "de", "hi": false}, {"w": "dene.", "hi": false}]}, {"start": 8.72, "end": 10.0, "words": [{"w": "Sol", "hi": true}, {"w": "gözünü", "hi": false}, {"w": "kapat.", "hi": false}]}, {"start": 10.24, "end": 12.24, "words": [{"w": "Sağ", "hi": false}, {"w": "gözünle", "hi": false}, {"w": "artıya", "hi": true}, {"w": "bak.", "hi": false}]}, {"start": 12.4, "end": 14.32, "words": [{"w": "Şimdi", "hi": false}, {"w": "telefonu", "hi": false}, {"w": "yavaşça", "hi": false}]}, {"start": 14.4, "end": 15.8, "words": [{"w": "yüzüne", "hi": false}, {"w": "yaklaştır…", "hi": false}]}, {"start": 18.36, "end": 19.56, "words": [{"w": "Can'ın", "hi": false}, {"w": "kafası…", "hi": false}]}, {"start": 19.8, "end": 20.88, "words": [{"w": "gitti,", "hi": true}, {"w": "değil", "hi": false}, {"w": "mi?", "hi": false}]}, {"start": 21.16, "end": 22.16, "words": [{"w": "Nasıl", "hi": false}, {"w": "yani?", "hi": false}]}, {"start": 22.44, "end": 23.72, "words": [{"w": "Gözünün", "hi": false}, {"w": "arkasında,", "hi": false}]}, {"start": 23.88, "end": 25.0, "words": [{"w": "sinirin", "hi": false}, {"w": "çıktığı", "hi": false}, {"w": "yer", "hi": false}]}, {"start": 25.08, "end": 26.08, "words": [{"w": "hiç", "hi": true}, {"w": "görmüyor.", "hi": false}]}, {"start": 26.28, "end": 26.92, "words": [{"w": "Yani", "hi": false}, {"w": "orada", "hi": false}]}, {"start": 27.0, "end": 28.04, "words": [{"w": "bir", "hi": false}, {"w": "boşluk", "hi": true}, {"w": "var.", "hi": false}]}, {"start": 28.28, "end": 29.6, "words": [{"w": "Ama", "hi": false}, {"w": "asıl", "hi": false}, {"w": "tuhafı…", "hi": false}]}, {"start": 29.8, "end": 30.6, "words": [{"w": "sen", "hi": false}, {"w": "bunu", "hi": false}, {"w": "hiç", "hi": false}]}, {"start": 30.68, "end": 31.6, "words": [{"w": "fark", "hi": false}, {"w": "etmedin.", "hi": true}]}, {"start": 31.8, "end": 33.44, "words": [{"w": "Çünkü", "hi": false}, {"w": "beynin", "hi": false}, {"w": "o", "hi": false}, {"w": "boşluğu,", "hi": false}]}, {"start": 33.56, "end": 35.2, "words": [{"w": "etrafına", "hi": false}, {"w": "bakıp", "hi": false}, {"w": "boyuyor.", "hi": true}]}, {"start": 35.4, "end": 36.52, "words": [{"w": "Duvarsa", "hi": false}, {"w": "duvar,", "hi": false}]}, {"start": 36.68, "end": 38.52, "words": [{"w": "gökyüzüyse", "hi": false}, {"w": "gökyüzü.", "hi": false}]}, {"start": 38.84, "end": 39.4, "words": [{"w": "Kafa", "hi": false}, {"w": "sende", "hi": false}]}, {"start": 39.44, "end": 40.4, "words": [{"w": "de", "hi": false}, {"w": "kayboldu", "hi": false}, {"w": "mu?", "hi": false}]}, {"start": 40.6, "end": 41.6, "words": [{"w": "Yorumlara", "hi": false}, {"w": "yaz.", "hi": false}]}, {"start": 41.8, "end": 43.24, "words": [{"w": "Şaşırdıysan", "hi": false}, {"w": "beğen,", "hi": false}]}, {"start": 43.32, "end": 44.2, "words": [{"w": "böyle", "hi": false}, {"w": "tuhaf", "hi": false}, {"w": "şeyler", "hi": false}]}, {"start": 44.28, "end": 45.4, "words": [{"w": "için", "hi": false}, {"w": "takip", "hi": false}, {"w": "et.", "hi": false}]}];

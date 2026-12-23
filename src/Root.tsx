@@ -44,6 +44,8 @@ import { BellekSahne5, BELLEK5_FRAMES } from "./Memory/Sahne5";
 import { BellekSahne6, BELLEK6_FRAMES } from "./Memory/Sahne6";
 import { RekonstruktifBellek, BELLEK_FULL_FRAMES } from "./Memory/RekonstruktifBellek";
 import { BellekKapak } from "./Memory/Kapak";
+import { KorKapak } from "./BlindSpot/Kapak";
+import { KOR_FRAMES, KorNokta } from "./BlindSpot/Reel";
 import { KorKancaA, KorKancaB, KorKancaC } from "./BlindSpot/Hooks";
 import { EkmekKancaA, EkmekKancaB, EkmekKancaC } from "./Bread/Hooks";
 import { EkmekKapak } from "./Bread/Kapak";
@@ -144,6 +146,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="BellekSahne5" component={BellekSahne5} durationInFrames={BELLEK5_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="BellekSahne6" component={BellekSahne6} durationInFrames={BELLEK6_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="EkmekBuzdolabi" component={EkmekBuzdolabi} durationInFrames={EKMEK_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="KorNokta" component={KorNokta} durationInFrames={KOR_FRAMES} fps={30} width={1080} height={1920} />
+      <Still id="KorKapak" component={KorKapak} width={1080} height={1920} />
       <Still id="KorKancaA" component={KorKancaA} width={1080} height={1920} />
       <Still id="KorKancaB" component={KorKancaB} width={1080} height={1920} />
       <Still id="KorKancaC" component={KorKancaC} width={1080} height={1920} />
