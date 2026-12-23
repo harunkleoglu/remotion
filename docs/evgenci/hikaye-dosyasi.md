@@ -1,0 +1,140 @@
+# Ev Genci Kerem: hikâye dosyası
+
+Yeni bölüm yazmadan önce bu dosya okunur, bölüm bitince güncellenir.
+
+- **1–8. başlıklar kesin bilgidir:** izleyici bunları gördü ya da duydu, sonraki bölümler bunlarla çelişmez.
+- **9. başlık öneridir:** onaylanmadan senaryoya kesin bilgi olarak girmez.
+- Kaynak gösterimi: `B2·S4` = Bölüm 2, Sahne 4.
+
+## 1. Dizi tek cümlede
+
+26 yaşında yeni mezun Kerem, ailesinin evinde iş ararken herkesin normal saydığı saçmalıkları fark eden tek kişidir.
+
+**Ton:** absürt komedi ve günümüz eleştirisi. Eleştiriyi kimse açıkça söylemez, espri açıklanmaz.
+**Asıl gerilim:** Kerem'in planladığı hayat ile yaşadığı hayat arasındaki fark.
+
+## 2. Kerem'i tanıyalım
+
+| Konu | Bildiklerimiz | Kaynak |
+|---|---|---|
+| Yaş, durum | 26, yeni mezun, işsiz, ailesiyle yaşıyor | B1 |
+| Eski planı | 22'de mezuniyet, 24'te araba, 26'da kendi evi ve ilerleyen bir kariyer | B1·S1 |
+| Çabası | Gece üçe kadar ilan bakar, bir günde on iki yere başvurur, çevrim içi ders alır ("Veri Analizine Giriş") | B1·S2–S4 |
+| Becerileri | CV'sinde Excel, SQL, veri görselleştirme yazar | B1·S4 |
+| Aradığı işler | Veri analisti, pazarlama asistanı, İK, satış destek, proje asistanı: seçici değil, ne bulursa | B1·S4 |
+| Üniversite | Sınavda Emre ondan kopya çekiyordu; demek ki dersi bilen taraf oydu | B3·S2 |
+| Takdir | "Hayatımda ilk kez takdir edildim. Çoraplar sayesinde." | B3·S3 |
+
+**Nasıl biri?**
+- Çalışkandır ama kimse görmez. Dışarıdan boş duruyor sanılır.
+- Kuru ve ironiktir. Kızdığında bile bağırmaz, kameraya döner.
+- Her seferinde yeniden umutlanır ("İşte bu benim!", "Sonunda!"), sonra yüzü düşer.
+- Baskı altında o da oyuna uyar: sahte ilham gönderisini paylaşır (B3·S3). Haklı ama kusursuz değildir.
+- Merhametlidir. Emre'nin yalanını yakaladığında alay etmez, çaya çağırır (B3·S5). **Karakterin kalbi bu andır.**
+
+**Nasıl konuşur?** Kısa, düz, abartısız. Örnekler:
+- "Evet… Planımda ufak bir sapma oldu."
+- "Keşke anaokulunda staja başlasaydım."
+- "İnsan bir düşünür ya… Çayımdan bir yudum bile alamadım."
+- "Bir tek benimki… hayat."
+
+**Yapmaz:** ailesini aşağılamaz, küfretmez, kendine acındırmaz, ders vermez.
+
+## 3. Çevresindekiler
+
+| Kişi | Kim | Kerem'le ilişkisi | Tipik cümlesi |
+|---|---|---|---|
+| **Anne** (52) | Sıcak, hızlı, pratik; evin düzeni ondan sorulur | Sever ama iş aramayı iş saymaz. Kerem ne zaman bir şeye başlasa görev verir, çoğu zaman kadraj dışından seslenir | "Tamam işte. Ekmek de al." |
+| **Baba** (57) | Tok sesli, kısa cümleli; elinde ince belli çay | Yardım etmek ister, önerileri eski dünyadan gelir | "Git, yüz yüze konuş. Kendini göster." |
+| **Emre** (26) | Üniversiteden arkadaşı; kıvırcık saç, yuvarlak gözlük. iş·ağ'da "yeni yolculuk" duyurdu, aslında üç aydır işsiz; plaza fotoğrafında boynunda ZİYARETÇİ kartı var | Kerem gerçeği biliyor, yüzüne vurmadı, çaya çağırdı | "Kanka naber?" |
+| **Komşunun oğlu** | Yalnız adı geçti: işe başlamış | Anne'nin kıyas ölçüsü | (hiç görünmedi) |
+| **Berk A., Levent K., Guru Kaan, Tolga B.** | iş·ağ'daki paylaşımcılar | Kerem'i tanımazlar, gönderisine "Kesinlikle." yazdılar | "Ve bu bana… liderliği öğretti." |
+
+Anne ile Baba'nın adı, mesleği ve şehir hiç söylenmedi. Gerekirse bilinçli bir kararla açılır.
+
+## 4. Dünya
+
+- **Ev:** apartmanda 7 numara. Gördüğümüz yerler: Kerem'in odası, mutfak, salon, koridor, balkon, kapı önü. Diploma çerçevesi Kerem'in odasında **yerde, duvara yaslı duruyor; asılmadı.**
+- **iş·ara (mavi):** iş ilanı ve başvuru uygulaması. **iş·ağ (mor):** onun sosyal ağı. İkisi de kurgusal; gerçek platform adı kullanılmaz.
+- **Dünyanın kuralı:** Garip olanı yalnız Kerem garip bulur, diğer herkes için her şey normaldir.
+- **Renk:** gerçek hayat soğuk, hayal ve sahte ilham sıcak.
+
+## 5. Bölümler
+
+### Bölüm 1 · Ben Böyle Hayal Etmemiştim
+- **Olay:** Kerem hayalindeki hayatı anlatır, saat on birde annesinin sesiyle uyanır. Kahvaltıda sorguya çekilir, ders çalışırken markete gönderilir. Akşam misafir geleceği için odasından da çıkarılır.
+- **Kerem hakkında öğrendiğimiz:** Bir planı vardı ve gerçekten çabalıyor.
+- **Bağ:** "Yeni mezun aranıyor" bildirimi gelir, okurken yüzü düşer.
+
+### Bölüm 2 · Tecrübesiz Ama Tecrübeli
+- **Olay:** İlan "yeni mezun" ararken üç yıl deneyim ister. CV'sini yükler, aynı bilgileri forma bir daha yazar, oturumu dolar. Baba'yla "tecrübe" kısır döngüsüne girer. Başvurusu sonunda alınır, ret cevabı daha çayını içemeden gelir.
+- **Kerem hakkında öğrendiğimiz:** Reddedilince öfkelenmez, espriye sığınır.
+- **Bağ:** Anne: "Madem boşsun, bir markete git, sonra çamaşırları as!" Kerem: "Sonunda deneyim kazanabileceğim bir sektör buldum."
+
+### Bölüm 3 · İlham Verici Düşüş
+- **Olay:** Çamaşır asarken iş·ağ'da sahte ilham gönderilerini izler. Kendisi de çorapları "on dört farklı paydaş" diye paylaşır ve ilgi görür. Dil eve bulaşır, Kerem sepete takılıp düşer. Akşam Emre işsiz olduğunu yazar. Yağmur bütün çorapları ıslatır.
+- **Kerem hakkında öğrendiğimiz:** Takdir edilmeyi özlemiş ve iyi bir arkadaş.
+- **Bağ:** "Bende de yok kanka. Çaya gel."
+
+## 6. Zaman çizgisi
+
+| Gün | Ne olur |
+|---|---|
+| 1. gün | B1: sabah on birden geceye. Aynı gece B2·S1: ilanı okur |
+| 2. gün | B2'nin geri kalanı: sabahtan akşama form, Baba, ret, çamaşır görevi |
+| Sonraki bir gün | B3: gündüzden akşama balkon, sonra yağmur. Kesin gün söylenmedi |
+
+**Bilinen tutarsızlık:** B1·S5'te misafirler Kerem'in odasında yatacaktı ama B2'de aynı gece ve ertesi sabah Kerem odasında. Misafirleri hiç görmedik. İstersek bir replikle kapatırız ("Misafirler gelmedi, çarşaf hâlâ bende."), istemezsek konuyu açmayız.
+
+## 7. Tekrarlayan şakalar
+
+| Şaka | Nerede | Kural |
+|---|---|---|
+| Kameraya dönüş (imza vuruşu) | Her bölüm | Bölümde 2–3 kez, fazlası değil |
+| "İş mi buldun?" | B1, B2 | Anne ya da Baba sorar, cevap hep kısa kalır |
+| Anne'nin böldüğü an | B1·S4, B2·S6, B3·S6 | Kerem tam bir şeye başlarken gelir |
+| İçilemeyen çay | B2·S5, S6 | Kerem bardağı kaldırır, yudum alamaz. **İlk yudumu önemli bir ana saklıyoruz** |
+| Baba'nın çayı | B1, B2, B3 | Onunki hep dolu ve hep içiliyor |
+| "…bana … öğretti" | B3 | Yalnız hatırlatma olarak, seyrek |
+| Berk'in düşüş pozu | B3·S1, S4 | Seyrek |
+| Çoraplar | B3 | On dört tek çorap |
+
+## 8. Açık ipler
+
+1. **Emre çaya gelecek.** Bölüm 4'ün bağı olarak kararlaştırıldı.
+2. Emre, Kerem'in ZİYARETÇİ kartını gördüğünü bilmiyor.
+3. Kerem'in çorap gönderisi ilgi gördü (sayaç 9.414'e kadar çıktı). Sonucu gösterilmedi.
+4. Diploma hâlâ yerde.
+5. Komşunun oğlu hiç görünmedi.
+6. Kerem 22'de mezun olmayı planlıyordu, 26'da "yeni mezun". Aradaki dört yıl hiç açıklanmadı.
+7. Kerem'in bölümü söylenmedi. Baba "Senin bu bölümde hiç mi tanıdığın yok?" dedi, bölümün adı geçmedi.
+8. Çoraplar ıslandı, yemek yandı. Anne'nin tepkisini görmedik.
+
+## 9. Öneriler (onay bekliyor)
+
+**Bölüm başına kural:** Her bölüm Kerem hakkında **tek bir yeni şey** öğretir. Bunu anlatarak değil, yaptığı bir şeyle gösterir.
+
+| Bölüm | Fikir | Kerem hakkında ne öğreniriz | Kullandığı ip |
+|---|---|---|---|
+| 4 | Emre çaya gelir. Anne ile Baba onu "işe girmiş çocuk" sanıp Kerem'e örnek gösterir; Kerem sırrı saklar | Kendini zora sokup arkadaşını korur | 1, 2 |
+| 5 | Çorap gönderisi yüzünden biri Kerem'i "çorap uzmanı" sanıp görüşmeye çağırır | Yalanla kazanmak ona yakışmaz, doğruyu söyler | 3 |
+| 6 | Komşunun oğlu ilk kez görünür; o da Kerem'e özenmektedir | Kıyasladığı hayat sandığı gibi değil | 5 |
+| 7 | Bölümü ve geçen dört yıl ortaya çıkar | Neden geciktiğini ve neyi sevdiğini | 6, 7 |
+| Sezon sonu | Diploma duvara asılır, Kerem ilk yudum çayını içer | Kendini iş üzerinden tanımlamayı bırakır | 4, çay |
+
+**Karar isteyen sorular:**
+1. Kerem hangi bölümden mezun?
+2. Neden 26'da mezun oldu?
+3. Sezon sonunda iş bulacak mı?
+
+## 10. Yeni bölüm yazarken
+
+- [ ] Önceki bölümün bağından açılıyor mu?
+- [ ] Kerem hakkında tek yeni şey ne?
+- [ ] En az bir açık ipi ilerletiyor mu?
+- [ ] Bölümü ilk kez izleyen biri, öncekileri görmeden anlıyor mu? (Kısa videoda izleyicilerin çoğu buradan başlar.)
+- [ ] Bir tekrarlayan şaka var mı ve yeni bir biçimde mi?
+- [ ] Gülünecek anların arasında bir içten an var mı?
+- [ ] 2–8. başlıklarla çelişen bir şey var mı?
+
+**Bölüm bitince:** 5. başlığa bölümü ekle, 6–8'i güncelle, onaylanan önerileri kesin bilgiye taşı.

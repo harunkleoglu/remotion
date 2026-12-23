@@ -11,6 +11,7 @@ Kullanıcıyla her zaman **Türkçe** konuş.
 - Depo: `harunkleoglu/remotion`. Önce mevcut yapıyı oku, sonra yaz.
 - **Okunacak ilk dosyalar:**
   - `docs/kanal-ilkeleri.md`: kalite kapıları (kanca, doğal metin, sinematik çekim, kapanış, doğruluk).
+  - `docs/evgenci/hikaye-dosyasi.md`: karakterler, bölümler, açık ipler. Senaryodan önce okunur.
   - `docs/evgenci/yayin-plani.md`: yayın ritmi (Pazar 20:00 bölüm; Salı ve Perşembe kısa parça) ve Bölüm 1 metin örnekleri.
   - `prompts/ev-gencinin-gunlugu-b1.md` ve `prompts/ev-genci-kerem-b2.md`: önceki bölümlerin sahne planları. **Bölüm 3 planını bu biçimde yaz:** sahne başına çekim tablosu (# · süre · replik · görüntü · kamera/ışık · ses), seslendirme tablosu, ekran metinleri (birebir), kararlar.
 - **Kod:**

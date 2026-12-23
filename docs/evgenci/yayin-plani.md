@@ -1,5 +1,7 @@
 # Ev Genci Kerem: yayın programı (ilk 4 hafta)
 
+Karakterler, bölümler ve açık ipler: [`hikaye-dosyasi.md`](hikaye-dosyasi.md). Yeni bölüm yazmadan önce okunur.
+
 **Kanallar:** YouTube Shorts + Instagram Reels. Aynı video, aynı gün, aynı saat; her platforma kendi dosyasıyla, filigransız.
 **Sabit ritim:** **Pazar 20:00 yeni bölüm**, **Salı ve Perşembe 20:00 kısa parça** (bölümden 15–30 sn kesit ya da tek espri).
 Saat önerisi genel gözleme dayanır (Türkiye'de hafta içi akşam 19–22 arası yoğun). İlk 3 haftanın verisine göre güncellenir.
