@@ -61,6 +61,7 @@ import { B2Sahne3, B2SAHNE3_FRAMES } from "./EvGenci/B2Sahne3";
 import { B2Sahne4, B2SAHNE4_FRAMES } from "./EvGenci/B2Sahne4";
 import { B2Sahne5, B2SAHNE5_FRAMES } from "./EvGenci/B2Sahne5";
 import { B2Sahne6, B2SAHNE6_FRAMES } from "./EvGenci/B2Sahne6";
+import { B3Sahne1, B3SAHNE1_FRAMES } from "./EvGenci/B3Sahne1";
 import { B3Taslak } from "./EvGenci/B3Taslak";
 import { P1Cartoon, P2Editorial, P3Anime, P4Story, P5Pixel } from "./Styles2D/People";
 import { StilDuz, StilCizgi, StilKagit, StilRiso, StilSuluboya } from "./Styles2D/Styles";
@@ -137,6 +138,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="EvGenciSahne6" component={Sahne6} durationInFrames={SAHNE6_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="EvGenciKapak1" component={Kapak1} durationInFrames={1} fps={30} width={1080} height={1920} />
       <Composition id="EvGenciKapak2" component={Kapak2} durationInFrames={1} fps={30} width={1080} height={1920} />
+      <Composition id="EvGenci3Sahne1" component={B3Sahne1} durationInFrames={B3SAHNE1_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="EvGenci3Taslak" component={B3Taslak} durationInFrames={7} fps={30} width={1080} height={1920} />
       <Composition id="EvGenci2Sahne1" component={B2Sahne1} durationInFrames={B2SAHNE1_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="EvGenci2Sahne2" component={B2Sahne2} durationInFrames={B2SAHNE2_FRAMES} fps={30} width={1080} height={1920} />

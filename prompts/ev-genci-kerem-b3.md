@@ -1,6 +1,6 @@
 # Ev Genci Kerem · Bölüm 3 "İlham Verici Düşüş": Senaryo ve Sahne Planı
 
-**Durum:** Senaryo onaylandı. Görsel taslak hazır (`docs/evgenci/b3-taslak.jpg`). Ses üretilmedi.
+**Durum:** Senaryo onaylandı. Görsel taslak hazır (`docs/evgenci/b3-taslak.jpg`). Sesler üretildi (`public/ev-genci-3/`, kelime zamanları `words3.ts`). Sahne 1: `docs/evgenci/b3-sahne1.mp4`, geri bildirim bekliyor. Harcanan kredi: ses 762, müzik 150, efekt 17.
 **Format:** 9:16, 1080×1920, 30 fps · **Hedef süre:** ~80 sn · **Ses klasörü:** public/ev-genci-3/ · **Kod:** src/EvGenci/B3*
 **Ton:** Absürt komedi + günümüz eleştirisi. Garipliği yalnız Kerem fark eder, eleştiriyi kimse açıkça söylemez.
 **Eleştiri:** Her olayı başarı hikâyesine çeviren sahte ilham dili; bunun arkasında saklanan işsizlik ve yalnızlık.
@@ -92,7 +92,7 @@ Kararma. Logo · "Devam edecek…"
 Kesin zamanlar ses hizalamasından gelir.
 | # | Süre | Görüntü | Kamera / ışık | Ses |
 |---|---|---|---|---|
-| 1.1 | 4,5 | Video: Berk yerde, kâğıtlar hâlâ süzülüyor | Yavaş push-in, sıcak | Düşme sesinin sonu, ilham piyanosu |
+| 1.1 | 4,5 | Video: Berk merdivenden yuvarlanır, yerde poz verir, göz kırpar; kâğıtlar süzülür | Yavaş push-in, sıcak | Düşme sesinin sonu, ilham piyanosu |
 | 1.2 | 2,5 | Kerem balkonda, omzunda damlayan çorap | Soğuk gündüz | Müzik kesilir, sokak |
 | 1.3 | 2 | Logo kartı | | Tema imzası |
 | 2.1 | 5 | Video: Levent arabada; "Benim için"den önce gözyaşını siler | Mini push-in | Piyano |

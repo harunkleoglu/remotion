@@ -4,10 +4,10 @@ import {AbsoluteFill, random} from 'remotion';
 import {Character, CharacterProps} from '../Cast/Character';
 import {Expression} from '../Cast/characters';
 import {KEREM_EV} from '../Cast/evgenci';
-import {Pose, REST} from '../Cast/poses';
+import {lerpPose, Pose, REST} from '../Cast/poses';
 import {SANS} from '../Kit/Look';
 import {EMRE, GIRISIMCI, GURU, YONETICI} from './b3cast';
-import {H, Layer, W} from './props';
+import {H, Layer, smooth01, W} from './props';
 
 export const AG = '#7a3f8f'; // iş·ağ rengi (mor): iş·ara'nın mavisinden ve gerçek uygulamalardan ayrı
 const INK = '#241b2b';
@@ -86,19 +86,36 @@ export const PUZZLED: Expression = {name: 'Ne diyor bu', eyeOpen: 0.95, look: [-
 
 // ---------- 1 · merdivenden düşen girişimci ----------
 const LIE: Pose = {id: 'g-yatar', name: 'Yan yatar', head: {roll: 9}, r: {at: 'chin', h: [47, 12, 2], pole: [1, 0.6, 0.1], hand: 'fist', dir: [-0.35, -1, 0]}, l: {h: [0.02, 0.72, 0.42], pole: [0.8, 0.4, -0.5], hand: 'relaxed', dir: [-0.6, 0.7, 0.3]}, legR: {out: 0.02}, legL: {out: 0.1, fwd: 0.1}};
-export const VideoDusus: React.FC<{f: number; talk?: number; blink?: number; push?: number}> = ({f, talk = 0, blink = 0, push = 1}) => (
-	<AbsoluteFill style={{transform: `scale(${push})`, transformOrigin: '380px 1080px'}}>
+/** yuvarlanırken savrulan kollar ve yüz */
+const FLAIL = (t: number): Pose => ({id: 'g-savrul', name: 'Savrulur', head: {roll: Math.sin(t * 26) * 14}, r: {h: [0.62, -0.25 + 0.4 * Math.sin(t * 21), 0.25], pole: [1, 0.4, -0.3], hand: 'open'}, l: {h: [0.7, 0.1 + 0.45 * Math.cos(t * 19), 0.25], pole: [1, 0.4, -0.3], hand: 'open'}, legR: {out: 0.22, lift: 0.1}, legL: {out: 0.16, fwd: 0.2, lift: 0.16}});
+const FALLING: Expression = {name: 'Düşüyor', eyeOpen: 1.4, look: [0, -0.6], brows: [-7, -7, 2.5, -1.5], mouth: 'o'};
+const SHOW: Pose = {...LIE, id: 'g-anlatir', name: 'Elini açar', l: {h: [0.34, 0.42, 0.55], pole: [0.8, 0.5, -0.4], hand: 'open', dir: [0.5, -0.5, 0.6], flip: true}};
+/** t: sahne saniyesi (yere çarpma: land) · show: serbest elin "anlatma" jesti 0…1 */
+export const VideoDusus: React.FC<{f: number; talk?: number; blink?: number; push?: number; t?: number; land?: number; show?: number; wink?: number}> = ({f, talk = 0, blink = 0, push = 1, t = 99, land = 0.6, show = 0, wink = 0}) => {
+	const S = 2.35;
+	const q = Math.min(1, (t + 0.02) / (land + 0.02)); // 0…1 yuvarlanma
+	const after = t - land;
+	const pose01 = smooth01((after - 0.12) / 0.3);
+	const rot = -90 + 332 * (1 - q) ** 1.1 + (after > 0 ? Math.exp(-after * 11) * Math.sin(after * 34) * 7 : 0);
+	// gövde ortası: basamaklarda seke seke iner
+	const hop = q < 1 ? Math.abs(Math.sin(q * Math.PI * 2)) * 110 * (1 - q * 0.5) : Math.abs(Math.sin(after * 15)) * 34 * Math.exp(-after * 9);
+	const cx = 925 + 170 * (1 - q);
+	const cy = 1130 - 720 * (1 - q) - hop;
+	const a = (rot * Math.PI) / 180;
+	const R = 330 * S;
+	const shake = after > 0 && after < 0.4 ? Math.sin(after * 90) * 20 * (1 - after / 0.4) ** 2 : 0;
+	return (
+	<AbsoluteFill style={{transform: `translateY(${shake}px) scale(${push})`, transformOrigin: '380px 1080px'}}>
 		<Layer>
 			<defs>
 				<linearGradient id="b3w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#e6dfd3" /><stop offset="1" stopColor="#b5ab9b" /></linearGradient>
 				<linearGradient id="b3fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#a59a8a" /><stop offset="1" stopColor="#6e6458" /></linearGradient>
 			</defs>
-			<rect width={W} height={H} fill="url(#b3w)" />
+			<rect y={-60} width={W} height={H} fill="url(#b3w)" />
 			<rect x={70} y={520} width={330} height={430} fill="#cfe2ee" stroke="#f7f4ee" strokeWidth={18} />
 			<path d="M235 520 V950 M70 735 H400" stroke="#f7f4ee" strokeWidth={10} />
 			<path d="M110 1000 L520 1000 L760 1240 L230 1240 Z" fill="#fff" opacity={0.16} />
-			{/* sağa yükselen basamaklar */}
-			{Array.from({length: 9}, (_, i) => {
+			{Array.from({length: 13}, (_, i) => {
 				const y = 1240 - i * 98;
 				const x = 470 + i * 82;
 				return (
@@ -111,17 +128,32 @@ export const VideoDusus: React.FC<{f: number; talk?: number; blink?: number; pus
 			})}
 			<path d="M430 1010 L1180 112" stroke="#6b4a32" strokeWidth={26} strokeLinecap="round" />
 			{Array.from({length: 7}, (_, i) => <path key={i} d={`M${480 + i * 90} ${950 - i * 108} v${190}`} stroke="#4c4843" strokeWidth={9} />)}
-			<rect y={1240} width={W} height={H - 1240} fill="url(#b3fl)" />
+			<rect y={1240} width={W} height={H - 1140} fill="url(#b3fl)" />
 			{[1330, 1460, 1650].map((y) => <path key={y} d={`M0 ${y} H${W}`} stroke="#5e554a" strokeWidth={4} opacity={0.5} />)}
-			<ellipse cx={600} cy={1372} rx={620} ry={46} fill="#000" opacity={0.3} />
-			{/* dağılmış kâğıtlar ve çanta */}
-			{[[130, 1500, -18], [420, 1540, 9], [760, 1480, 24]].map(([x, y, r]) => <g key={x} transform={`translate(${x} ${y}) rotate(${r}) skewX(-20)`}><rect width={150} height={84} fill="#f8f6f1" /><path d="M18 22 H128 M18 40 H110 M18 58 H122" stroke="#a9a59c" strokeWidth={5} /></g>)}
+			<ellipse cx={600 + 260 * (1 - q)} cy={1372} rx={620} ry={46} fill="#000" opacity={0.3 * q * q} />
 		</Layer>
-		<Person c={GIRISIMCI} pose={{...LIE, head: {roll: 9 + Math.sin(f / 24) * 1.5}}} expr={PROUD} talk={talk} blink={blink} view={0} shadow={false} x={150} y={1130 + Math.sin(f / 20) * 1.5} s={2.35} rot={-90}>
+		<Person c={GIRISIMCI} pose={after < 0.12 ? FLAIL(t) : lerpPose(FLAIL(land), lerpPose({...LIE, head: {roll: 9 + Math.sin(f / 24) * 1.5}}, SHOW, show), pose01)} expr={after < 0.2 ? FALLING : PROUD} talk={talk} blink={after > 0.16 && after < 0.28 ? 1 : blink} wink={wink > 0 ? {l: wink} : undefined} view={0} shadow={false} x={cx + R * Math.sin(a)} y={cy - R * Math.cos(a) + (after > 0.4 ? Math.sin(f / 20) * 1.5 : 0)} s={S} rot={rot}>
 			<Tie c="#c43d3d" sh="#8f2626" />
 		</Person>
+		<Layer>
+			{/* çarpma tozu */}
+			{after > 0 && after < 0.7 ? [-1, -0.6, 0.5, 0.9].map((d, i) => <circle key={i} cx={560 + d * (300 + after * 420)} cy={1370 - after * 90 - (i % 2) * 24} r={34 + after * 90} fill="#e9e0d0" opacity={0.6 * (1 - after / 0.7)} />) : null}
+			{/* kâğıtlar: havada savrulur, süzülerek yere konar */}
+			{([[130, 1500, -18, 1.6], [420, 1540, 9, 2.1], [760, 1480, 24, 1.35], [905, 1590, -9, 2.7]] as const).map(([x, y, r, end], i) => {
+				const p = Math.min(1, Math.max(0, t / end));
+				const sway = Math.sin(t * 4.2 + i * 1.9) * (1 - p);
+				const yy = 380 + i * 60 + (y - 380 - i * 60) * p ** 1.35 - (p < 0.2 ? Math.sin(p * 5 * Math.PI) * 60 : 0);
+				return (
+					<g key={i} transform={`translate(${x + sway * 150 + (1 - p) * 150} ${yy}) rotate(${r + sway * 55}) skewX(${-20 * p}) scale(1 ${1 + 0.35 * (1 - p) * Math.cos(t * 6 + i)})`}>
+						<rect width={150} height={84} fill="#f8f6f1" />
+						<path d="M18 22 H128 M18 40 H110 M18 58 H122" stroke="#a9a59c" strokeWidth={5} />
+					</g>
+				);
+			})}
+		</Layer>
 	</AbsoluteFill>
-);
+	);
+};
 
 // ---------- 2 · arabada ağlayan yönetici ----------
 const WIPE: Pose = {id: 'y-siler', name: 'Gözyaşı siler', head: {roll: -5, pitch: 5}, r: REST, l: {at: 'chin', h: [50, 14, 30], pole: [1, 0.7, 0], hand: 'point', dir: [-0.5, -1, 0.05]}};

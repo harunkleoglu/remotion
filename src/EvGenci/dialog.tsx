@@ -4,20 +4,22 @@ import React from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile} from 'remotion';
 import {SANS} from '../Kit/Look';
 import {ANNE_WORDS, BABA_WORDS, KEREM_WORDS, Word} from './words';
+import {ANNE3_WORDS, BABA3_WORDS, EMRE3_WORDS, GIRISIMCI3_WORDS, GURU3_WORDS, KEREM3_WORDS, YONETICI3_WORDS} from './words3';
 import {ANNE2_WORDS, BABA2_WORDS, KEREM2_WORDS} from './words2';
 
-export type Who = 'kerem' | 'anne' | 'baba' | 'mert' | 'can' | 'anlatici';
+export type Who = 'kerem' | 'anne' | 'baba' | 'mert' | 'can' | 'anlatici' | 'girisimci' | 'yonetici' | 'guru' | 'emre';
 /** ep: hangi bölümün ses dosyası (varsayılan 1) */
 /** noSub: altyazısı yok (altyazı ayrı satırlarla bölünür) · mute: yalnız altyazı, ses çalmaz */
-export type Line = {who: Who; from: number; to: number; at: number; text: string; ds?: boolean; gain?: number; ep?: 1 | 2; noSub?: boolean; mute?: boolean; src?: string; words?: Word[]};
+export type Line = {who: Who; from: number; to: number; at: number; text: string; ds?: boolean; gain?: number; ep?: 1 | 2 | 3; noSub?: boolean; mute?: boolean; src?: string; words?: Word[]};
 /* src: ayrı kaydedilmiş replik dosyası (public/ altında yol) · words: o dosyanın kelime zamanları */
 
 const file = (l: Line) => l.src ?? `ev-genci-${l.ep ?? 1}/${l.who}.mp3`;
-const WORDS: Record<1 | 2, Partial<Record<Who, Word[]>>> = {
+const WORDS: Record<1 | 2 | 3, Partial<Record<Who, Word[]>>> = {
 	1: {kerem: KEREM_WORDS, anne: ANNE_WORDS, baba: BABA_WORDS},
 	2: {kerem: KEREM2_WORDS, anne: ANNE2_WORDS, baba: BABA2_WORDS},
+	3: {kerem: KEREM3_WORDS, anne: ANNE3_WORDS, baba: BABA3_WORDS, girisimci: GIRISIMCI3_WORDS, yonetici: YONETICI3_WORDS, guru: GURU3_WORDS, emre: EMRE3_WORDS},
 };
-const COLOR: Record<Who, string> = {kerem: '#ffffff', anne: '#ffe2bf', baba: '#d6dde6', mert: '#ffffff', can: '#d9ecf2', anlatici: '#fff4e0'};
+const COLOR: Record<Who, string> = {kerem: '#ffffff', anne: '#ffe2bf', baba: '#d6dde6', mert: '#ffffff', can: '#d9ecf2', anlatici: '#fff4e0', girisimci: '#f3e2ff', yonetici: '#f3e2ff', guru: '#f3e2ff', emre: '#f3e2ff'};
 
 export const lineEnd = (l: Line) => l.at + (l.to - l.from);
 
