@@ -1,6 +1,6 @@
 # Ev Genci Kerem · Bölüm 3 "İlham Verici Düşüş": Senaryo ve Sahne Planı
 
-**Durum:** Senaryo taslağı, onay bekliyor. Ses üretilmedi.
+**Durum:** Senaryo onaylandı. Görsel taslak hazır (`docs/evgenci/b3-taslak.jpg`). Ses üretilmedi.
 **Format:** 9:16, 1080×1920, 30 fps · **Hedef süre:** ~80 sn · **Ses klasörü:** public/ev-genci-3/ · **Kod:** src/EvGenci/B3*
 **Ton:** Absürt komedi + günümüz eleştirisi. Garipliği yalnız Kerem fark eder, eleştiriyi kimse açıkça söylemez.
 **Eleştiri:** Her olayı başarı hikâyesine çeviren sahte ilham dili; bunun arkasında saklanan işsizlik ve yalnızlık.
@@ -58,7 +58,7 @@ Işık yumuşar, ortam kısılır. Kerem yalnız.
 - **KEREM** *(kameraya)*: Herkesin hayatı bir başarı hikâyesi. Bir tek benimki… hayat.
 Telefon titrer. Emre'den özel mesaj. Müzik yok.
 - *Ekranda (birebir):* "Kanka naber? Sizin orada iş var mı ya? Üç aydır işsizim."
-Kerem, Emre'nin plaza fotoğrafını yeniden açar, yakınlaştırır: camdaki yansımada Emre'nin boynunda ZİYARETÇİ kartı var.
+Kerem, Emre'nin plaza fotoğrafını yeniden açar, yakınlaştırır: akışta "YENİ YOLCULUK!" etiketinin örttüğü yerde, boynunda ZİYARETÇİ kartı var.
 Kerem gülmez. Yazar:
 - *Ekranda:* "Bende de yok kanka. Çaya gel."
 
@@ -75,7 +75,10 @@ Kararma. Logo · "Devam edecek…"
 | Kerem | Kaya (`Vv1QW9Yx3WB2mLKFmyZG`) |
 | Anne | Gizem (`9qwBNIvACdPAhDJU7Ig6`) |
 | Baba | Alparslan (`C6X7MvMd1a1C6vJsixHV`) |
-| Girişimci, Yönetici, Guru, Emre | Seçilecek (4 kısa rol) |
+| Girişimci (Berk A.) | Emir Berat (`cPlDLyczZI3DeWQCtdoq`): enerjik, kendinden emin |
+| Yönetici (Levent K.) | Cem (`XGmF8ef40uAmGiSNFK6y`): orta yaş, yumuşak |
+| Guru (Guru Kaan) | Hakan (`rsM9YxJcvXqZnv64OvWb`): çok tok; fısıltıda çöküşü komik kılar |
+| Emre | Tugay Ozay (`0yPH5QBdN7W2kpLjfaL4`): genç, sıcak |
 
 ## Yapım
 | Hazır | Yeni gereken |
@@ -85,6 +88,29 @@ Kararma. Logo · "Devam edecek…"
 **Tekrarlayan şakalar:** "…bana … öğretti" kalıbı (S1 → S4 → S6), aynı düşüş pozu (S1 → S4), on dört tek çorap (S3 → S6).
 **İmza vuruşu (kameraya dönüş):** 3 kez: S3, S5, S6.
 
-## Açık kararlar
-1. Emre finali: hüzünlü ve sıcak (yazıldığı gibi) mi, tamamen komik mi?
-2. Bölüm 4 bağı: Emre çaya geliyor.
+## Çekim listesi
+Kesin zamanlar ses hizalamasından gelir.
+| # | Süre | Görüntü | Kamera / ışık | Ses |
+|---|---|---|---|---|
+| 1.1 | 4,5 | Video: Berk yerde, kâğıtlar hâlâ süzülüyor | Yavaş push-in, sıcak | Düşme sesinin sonu, ilham piyanosu |
+| 1.2 | 2,5 | Kerem balkonda, omzunda damlayan çorap | Soğuk gündüz | Müzik kesilir, sokak |
+| 1.3 | 2 | Logo kartı | | Tema imzası |
+| 2.1 | 5 | Video: Levent arabada; "Benim için"den önce gözyaşını siler | Mini push-in | Piyano |
+| 2.2 | 7 | Video: Guru küvette titrer; fısıltıda kameraya eğilir | Titreme, sonra ani yakın | Epik müzik → sessizlik, buz tıkırtısı |
+| 2.3 | 4,5 | Yazılı gönderi → Kerem | Fotoğrafa zoom | Kaydırma |
+| 2.4 | 6,5 | Video: Emre → Kerem'in gülüşü söner | Emre'de push-in, Kerem sabit | Müzik düşer |
+| 3.1 | 6 | Kerem çorap asar, yazar; ekranda "Gönderiniz fazla gerçek" | Ekran ↔ yüz | Klavye, uyarı |
+| 3.2 | 5 | Metin yeniden yazılır; geri çekilince on dört çorap | Pull-back | Müzik kabarır |
+| 3.3 | 4,5 | Yorum yağmuru → kameraya | İmza vuruşu | Bildirimler, ortam kısılır |
+| 4.1 | 8 | Mutfakta duman, Anne ve tencere | Sıcak "ilham" ışığı | Cızırtı, piyano |
+| 4.2 | 5 | Baba, çay, uzak bakış | Yavaş push-in | Piyano |
+| 4.3 | 6,5 | Kerem sepete takılır, 1.1 pozunda yerde; Anne ile Baba eğilir | Yerden yukarı bakış | Düşme, sessizlik |
+| 5.1 | 5 | Balkon, akşam, kameraya | İmza vuruşu, turuncu-lacivert | Sessiz sokak |
+| 5.2 | 7 | Emre'nin mesajı → fotoğrafa zoom → cevap | Ekran | Yalnız titreşim ve klavye |
+| 6.1 | 6 | Damla ekrana düşer, sağanak, sırılsıklam çoraplar, kameraya | Lacivert, şimşek | Gök gürültüsü, yağmur |
+| 6.2 | 2,5 | Logo · Devam edecek… | Siyah | |
+
+## Kararlar
+1. Emre finali hüzünlü ve sıcak kalır.
+2. Bölüm 4 bağı: Emre çaya gelir.
+3. iş·ağ'ın rengi mor; iş·ara'nın mavisinden ve gerçek uygulamalardan ayrılır.
