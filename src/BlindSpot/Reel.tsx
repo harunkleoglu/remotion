@@ -43,15 +43,15 @@ export const KorNokta: React.FC = () => (
 				{at: T.yorum, node: <Son />},
 			]}
 		/>
-		{POFS.map((t, i) => <Bed key={i} src="pof.mp3" from={t - 0.07} to={t + 0.5} skip={0.47} v={0.5} fout={0.2} />)}
+		{POFS.map((t, i) => <Bed key={i} src="pof.mp3" from={t - 0.07} to={t + 0.5} skip={0.47} v={0.38} fout={0.2} />)}
 		<Bed src="cay.mp3" from={0.3} to={0.95} skip={0.84} v={0.7} fout={0.15} />
 		<Bed src="dalis.mp3" from={NASIL_AT + 0.75} to={NASIL_AT + 2.7} v={0.5} />
-		<Bed src="firca.mp3" from={BOYA1[0]} to={BOYA1[1]} skip={2.0} v={0.35} fout={0.15} />
-		<Bed src="firca.mp3" from={BOYA2[0]} to={BOYA2[1]} skip={3.0} v={0.35} fout={0.15} />
-		<Bed src="muzik-numara.mp3" from={0} to={T.kral} v={0.2} fout={0.15} />
-		<Bed src="muzik-saray.mp3" from={T.kral} to={T.dene} v={0.14} fout={0.25} />
-		<Bed src="muzik-numara.mp3" from={T.dene} to={NASIL_AT} skip={3.3} v={0.1} fin={0.5} fout={0.2} />
-		<Bed src="muzik-numara.mp3" from={T.delik + 0.3} to={T.yorum} skip={10} v={0.16} fin={0.5} fout={0.3} />
-		<Bed src="muzik-numara.mp3" from={T.yorum} to={END} skip={0} v={0.18} fout={0.8} />
+		<Bed src="firca.mp3" from={BOYA1[0]} to={BOYA1[1]} skip={2.0} v={0.24} fout={0.15} />
+		<Bed src="firca.mp3" from={BOYA2[0]} to={BOYA2[1]} skip={3.0} v={0.24} fout={0.15} />
+		<Bed src="muzik-numara.mp3" from={0} to={T.kral} v={0.12} fout={0.15} />
+		<Bed src="muzik-saray.mp3" from={T.kral} to={T.dene} v={0.09} fout={0.25} />
+		<Bed src="muzik-numara.mp3" from={T.dene} to={NASIL_AT} skip={3.3} v={0.065} fin={0.5} fout={0.2} />
+		<Bed src="muzik-numara.mp3" from={T.delik + 0.3} to={T.yorum} skip={10} v={0.085} fin={0.5} fout={0.3} />
+		<Bed src="muzik-numara.mp3" from={T.yorum} to={END} skip={0} v={0.1} fout={0.8} />
 	</AbsoluteFill>
 );
