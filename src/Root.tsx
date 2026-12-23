@@ -47,6 +47,7 @@ import { BellekKapak } from "./Memory/Kapak";
 import { KasapKancaA, KasapKancaB, KasapKancaC } from "./Butcher/Hooks";
 import { KASAP_FRAMES, OtobustekiKasap } from "./Butcher/Reel";
 import { KasapKapak } from "./Butcher/Kapak";
+import { KapakKasap, KapakKorNokta } from "./Kapaklar/Kapaklar";
 import { KorKapak } from "./BlindSpot/Kapak";
 import { KOR_FRAMES, KorNokta } from "./BlindSpot/Reel";
 import { KorKancaA, KorKancaB, KorKancaC } from "./BlindSpot/Hooks";
@@ -151,6 +152,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="EkmekBuzdolabi" component={EkmekBuzdolabi} durationInFrames={EKMEK_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="KorNokta" component={KorNokta} durationInFrames={KOR_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="OtobustekiKasap" component={OtobustekiKasap} durationInFrames={KASAP_FRAMES} fps={30} width={1080} height={1920} />
+      <Still id="KapakKorNokta" component={KapakKorNokta} width={1080} height={1920} />
+      <Still id="KapakKasap" component={KapakKasap} width={1080} height={1920} />
       <Still id="KasapKapak" component={KasapKapak} width={1080} height={1920} />
       <Still id="KasapKancaA" component={KasapKancaA} width={1080} height={1920} />
       <Still id="KasapKancaB" component={KasapKancaB} width={1080} height={1920} />
