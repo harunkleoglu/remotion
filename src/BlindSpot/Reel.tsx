@@ -11,11 +11,11 @@ export const KOR_FRAMES = reelFrames(VO_END);
 const END = KOR_FRAMES / 30;
 
 /** Ses parçası: sn cinsinden aç/kapa, kenarlarda yumuşatma */
-const Bed: React.FC<{src: string; from: number; to: number; v: number; fin?: number; fout?: number; skip?: number}> = ({src, from, to, v, fin = 0.03, fout = 0.4, skip = 0}) => {
+export const Bed: React.FC<{dir?: string; src: string; from: number; to: number; v: number; fin?: number; fout?: number; skip?: number}> = ({dir = DIR, src, from, to, v, fin = 0.03, fout = 0.4, skip = 0}) => {
 	const n = Math.round((to - from) * 30);
 	return (
 		<Sequence from={Math.round(from * 30)} durationInFrames={n} layout="none">
-			<Audio src={staticFile(`${DIR}/${src}`)} startFrom={Math.round(skip * 30)} volume={(f) => v * interpolate(f, [0, Math.max(1, fin * 30)], [0, 1], clamp) * interpolate(f, [n - Math.max(1, fout * 30), n], [1, 0], clamp)} />
+			<Audio src={staticFile(`${dir}/${src}`)} startFrom={Math.round(skip * 30)} volume={(f) => v * interpolate(f, [0, Math.max(1, fin * 30)], [0, 1], clamp) * interpolate(f, [n - Math.max(1, fout * 30), n], [1, 0], clamp)} />
 		</Sequence>
 	);
 };

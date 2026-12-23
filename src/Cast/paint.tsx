@@ -2,11 +2,13 @@
 import React from 'react';
 
 let uid = 0;
-/** Her SVG render'ının başında çağır (clip/filter kimlikleri). */
-export const resetIds = () => {
+let scope = '';
+/** Her SVG render'ının başında çağır (clip/filter kimlikleri). Aynı anda iki sahne görünüyorsa (geçiş, döngü) farklı ad ver. */
+export const resetIds = (name = '') => {
 	uid = 0;
+	scope = name;
 };
-export const nextId = (p: string) => `${p}${uid++}`;
+export const nextId = (p: string) => `${scope}${p}${uid++}`;
 
 /** Yumuşak gölgeli parça: taban gölge rengi, ışıklı renk sol-üste kaydırılıp bulanıklaştırılır. */
 export const S: React.FC<{d: string; fill: string; sh?: string; off?: [number, number]; blur?: number; opacity?: number}> = ({d, fill, sh, off = [-9, -7], blur = 6, opacity}) => {

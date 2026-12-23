@@ -30,9 +30,11 @@ const Crates: React.FC<{y: number; n: number; seed: number}> = ({y, n, seed}) =>
 	</g>
 );
 /** Arkadaki kasap tezgâhı; kasap sahnede görünür ama öne çıkmaz */
-export const Market: React.FC<{chop?: number; kasap?: boolean; blur?: number}> = ({chop = 0, kasap = true, blur = 5}) => {
-	const K = reach(KASAP, {x: 560, y: 560, s: 1.05}, {...POSES.ayakta, view: 8, lean: 4, head: {pitch: 10}}, {
-		r: {p: [500, 800 - chop * 60], z: 90, hand: 'fist', pole: [1, 0.3, -0.5]},
+/** chop: satır yukarıda 1, tahtada 0 · up: satırla selam 0…1 · sharp: kasabın netliği 0…1 */
+export const Market: React.FC<{chop?: number; kasap?: boolean; blur?: number; up?: number; sharp?: number; kE?: Expression; kBlink?: number; kYaw?: number}> = ({chop = 0, kasap = true, blur = 5, up = 0, sharp = 0, kE, kBlink, kYaw = 0}) => {
+	const kb = blur * 0.35 * (1 - sharp);
+	const K = reach(KASAP, {x: 560, y: 560, s: 1.05}, {...POSES.ayakta, view: 8, lean: 4, head: {pitch: kE ? 0 : 10, yaw: kYaw}}, {
+		r: {p: [500 - up * 50, 806 - chop * 76 - up * 130], z: 90, hand: 'fist', pole: [1, 0.3, -0.5]},
 		l: {p: [640, 850], z: 90, hand: 'relaxed', pole: [1, 0.4, -0.5]},
 	});
 	return (
@@ -45,13 +47,13 @@ export const Market: React.FC<{chop?: number; kasap?: boolean; blur?: number}> =
 				<rect x={270} y={470} width={560} height={12} fill="#8f979c" />
 				{[320, 400, 710, 780].map((x, i) => <g key={x}><path d={`M${x} 480 v26`} stroke="#777" strokeWidth={5} /><path d={`M${x} 500 C${x + 46} 540 ${x + 40} 640 ${x + 4} 660 C${x - 40} 640 ${x - 40} 540 ${x} 500 Z`} fill={i % 2 ? '#a83a33' : '#bf4c40'} /><path d={`M${x - 14} 540 q14 40 4 90`} stroke="#f3cfc0" strokeWidth={8} fill="none" /></g>)}
 			</Layer>
-			{kasap ? <Actor c={KASAP} pose={K.pose} expr={{...EXPRESSIONS[0], look: [0, 1.6]}} x={560} y={560} s={1.05} blur={blur * 0.35} /> : null}
-			<Layer blur={blur * 0.35}>
-				{kasap ? <><path d="M508 700 L616 700 L634 900 L490 900 Z" fill="#b5342c" /><g transform={`translate(${K.r[0]} ${K.r[1]}) rotate(${-20 - chop * 20})`}><rect x={-104} y={-32} width={86} height={58} rx={5} fill="#d5dade" /><rect x={-20} y={-10} width={44} height={16} rx={6} fill="#4a3226" /></g></> : null}
+			{kasap ? <Actor c={KASAP} pose={K.pose} expr={kE ?? {...EXPRESSIONS[0], look: [0, 1.6]}} blink={kBlink} x={560} y={560} s={1.05} blur={kb} /> : null}
+			<Layer blur={kb}>
+				{kasap ? <><path d="M508 700 L616 700 L634 900 L490 900 Z" fill="#b5342c" /><g transform={`translate(${K.r[0]} ${K.r[1]}) rotate(${-6 + chop * 34 + up * 50})`}><rect x={-104} y={-32} width={86} height={58} rx={5} fill="#d5dade" /><rect x={-20} y={-10} width={44} height={16} rx={6} fill="#4a3226" /></g></> : null}
 				<rect x={240} y={866} width={620} height={180} fill="#cfd8dc" /><rect x={240} y={858} width={620} height={18} fill="#f4f7f8" />
 				<path d="M560 858 q30 -46 90 -34 q50 6 44 34 Z" fill="#c4483d" />
 			</Layer>
-			<Layer blur={blur}><Crates y={980} n={6} seed={1} /><Crates y={1160} n={5} seed={3} /><rect y={1262} width={1080} height={700} fill="#b9a88c" /></Layer>
+			<Layer blur={blur}><rect x={-40} y={1010} width={1160} height={260} fill="#8a5c33" /><Crates y={980} n={6} seed={1} /><Crates y={1160} n={5} seed={3} /><rect y={1262} width={1080} height={700} fill="#b9a88c" /></Layer>
 		</>
 	);
 };

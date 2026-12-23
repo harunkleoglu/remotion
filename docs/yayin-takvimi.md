@@ -37,7 +37,7 @@
 | 6 | Cum 25 Ara | 21:00 | Sahte düğmeler | Tasarım | | 22 Ara |
 | — | **Hafta 2 sonu** | | **Saat kararı:** 19:00 mı, 21:00 mı? | | | |
 | 7 | Pzt 28 Ara | kazanan | Ayağınla imza | Beden | | 25 Ara |
-| 8 | Çar 30 Ara | kazanan | Marketteki öğretmen | Zihin | | 27 Ara |
+| 8 | Çar 30 Ara | kazanan | Marketteki öğretmen (Otobüsteki kasap) | Zihin | ✅ üretildi | 27 Ara |
 | 9 | Cum 1 Oca | kazanan | Kapalı gözdeki karanlık | Beden | | 29 Ara |
 | 10 | Pzt 4 Oca | kazanan | Uçak camındaki minik delik | Tasarım | | 1 Oca |
 | 11 | Çar 6 Oca | kazanan | Olmayan basamak | Zihin | | 3 Oca |

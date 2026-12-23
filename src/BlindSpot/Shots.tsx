@@ -15,19 +15,19 @@ import {impulse} from '../Kit/Scenes';
 import {SMIRK} from './Hooks';
 import {T} from './timing';
 
-const mix = (a: number, b: number, t: number) => a + (b - a) * t;
-const blinkAt = (f: number, ...at: number[]) => Math.max(0, ...at.map((a) => 1 - Math.abs(f - a - 2) / 2.5));
-const Cam: React.FC<{z?: number; cx?: number; cy?: number; dx?: number; dy?: number; children: React.ReactNode}> = ({z = 1, cx = 540, cy = 960, dx = 0, dy = 0, children}) => (
+export const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+export const blinkAt = (f: number, ...at: number[]) => Math.max(0, ...at.map((a) => 1 - Math.abs(f - a - 2) / 2.5));
+export const Cam: React.FC<{z?: number; cx?: number; cy?: number; dx?: number; dy?: number; children: React.ReactNode}> = ({z = 1, cx = 540, cy = 960, dx = 0, dy = 0, children}) => (
 	<AbsoluteFill style={{transformOrigin: `${cx}px ${cy}px`, transform: `translate(${dx}px, ${dy}px) scale(${z})`}}>{children}</AbsoluteFill>
 );
-const Pill: React.FC<{y: number; t: string; bg: string; ink?: string; a?: number; size?: number; x?: number}> = ({y, t, bg, ink = '#14202c', a = 1, size = 54, x = 540}) => (
+export const Pill: React.FC<{y: number; t: string; bg: string; ink?: string; a?: number; size?: number; x?: number}> = ({y, t, bg, ink = '#14202c', a = 1, size = 54, x = 540}) => (
 	<div style={{position: 'absolute', left: x, top: y, transform: `translateX(-50%) scale(${a}) rotate(-1.5deg)`, opacity: a > 0 ? 1 : 0, whiteSpace: 'nowrap', fontFamily: SANS, fontWeight: 900, fontSize: size, color: ink, background: bg, padding: '10px 30px', borderRadius: 16, boxShadow: '0 10px 34px rgba(0,0,0,0.4)'}}>{t}</div>
 );
-const pop = (f: number, at: number) => (f < at ? 0 : 1 + impulse(f, at) * 0.22 - (f < at + 1 ? 0.3 : 0));
+export const pop = (f: number, at: number) => (f < at ? 0 : 1 + impulse(f, at) * 0.22 - (f < at + 1 ? 0.3 : 0));
 const RIM = 'rgba(255,225,180,0.6)';
 
 /** Kaybolma / belirme dumanı */
-const Puff: React.FC<{f: number; at: number; x: number; y: number; s?: number}> = ({f, at, x, y, s = 1}) => {
+export const Puff: React.FC<{f: number; at: number; x: number; y: number; s?: number}> = ({f, at, x, y, s = 1}) => {
 	const t = (f - at + 1) / 13;
 	if (t <= 0 || t >= 1) return null;
 	const e = easeOut(t);
@@ -329,7 +329,7 @@ export const Tuhaf: React.FC = () => {
 };
 
 // ---------------------------------------------------------------- 7 · beyin boyuyor
-const Brain: React.FC<{x: number; y: number; look: [number, number]; brush: [number, number]; col: string; f: number; happy?: boolean}> = ({x, y, look, brush, col, f, happy}) => {
+export const Brain: React.FC<{x: number; y: number; look: [number, number]; brush: [number, number]; col: string; f: number; happy?: boolean}> = ({x, y, look, brush, col, f, happy}) => {
 	const bx = brush[0] - x;
 	const by = brush[1] - y;
 	const hx = bx + 92;
@@ -339,17 +339,19 @@ const Brain: React.FC<{x: number; y: number; look: [number, number]; brush: [num
 		<g transform={`translate(${x} ${y})`}>
 			<g stroke="#d9748a" strokeWidth={20} strokeLinecap="round" fill="none">
 				<path d={`M-44 96 q-6 34 ${-14 + Math.sin(f / 5) * 6} 62`} /><path d={`M44 96 q6 34 ${14 - Math.sin(f / 5) * 6} 62`} />
-				<path d={`M118 34 Q168 ${happy ? 0 : 70} ${happy ? 150 : 128} ${happy ? -48 : 104}`} />
+				<path d={!col ? `M-122 34 Q-172 ${happy ? -10 : 80} -150 ${happy ? -64 : 112}` : `M118 34 Q168 ${happy ? 0 : 70} ${happy ? 150 : 128} ${happy ? -48 : 104}`} />
 			</g>
 			<path d="M-140 26 C-158 -46 -106 -112 -44 -108 C-14 -138 52 -136 78 -100 C136 -96 160 -34 140 22 C146 78 92 114 44 100 C10 124 -44 120 -66 98 C-112 104 -146 72 -140 26 Z" fill="#f2a0b0" stroke="#c9647c" strokeWidth={8} />
 			<path d="M0 -118 Q-14 -84 2 -58 M-98 -72 Q-62 -86 -48 -54 Q-70 -34 -96 -40 M96 -70 Q60 -84 50 -52 Q72 -34 100 -42 M-124 42 Q-98 32 -92 58 M122 42 Q98 34 92 58" stroke="#c9647c" strokeWidth={9} fill="none" strokeLinecap="round" />
 			{[-40, 40].map((e) => <g key={e} transform={`translate(${e} 8) scale(1 ${b})`}><ellipse rx={29} ry={34} fill="#fff" /><circle cx={look[0] * 13} cy={look[1] * 13} r={14} fill="#2a1420" /></g>)}
 			<path d={happy ? 'M-24 58 Q0 84 24 58 Z' : 'M-15 62 Q0 72 15 62'} stroke="#7a2d42" strokeWidth={7} fill={happy ? '#7a2d42' : 'none'} strokeLinecap="round" strokeLinejoin="round" />
+			{col ? <>
 			<g transform="translate(-30 -112) rotate(-12)"><path d="M-92 6 C-96 -52 86 -62 98 -4 C70 24 -60 28 -92 6 Z" fill="#33528a" /><path d="M4 -42 l5 -20" stroke="#33528a" strokeWidth={11} strokeLinecap="round" /></g>
 			{/* fırça: ucu (bx, by) */}
 			<path d={`M${bx + 34} ${by - 24} L${hx + 70} ${hy - 48}`} stroke="#b27a3f" strokeWidth={17} strokeLinecap="round" />
 			<g transform={`translate(${bx} ${by}) rotate(-35)`}><rect x={18} y={-24} width={34} height={48} rx={5} fill="#cfd3d8" /><path d="M20 -26 Q-34 -22 -36 0 Q-34 22 20 26 Z" fill={col} /></g>
-			<path d={`M-116 34 Q${mix(-116, hx, 0.5) - 20} ${Math.max(60, hy + 60)} ${hx} ${hy}`} stroke="#d9748a" strokeWidth={20} strokeLinecap="round" fill="none" /><circle cx={hx} cy={hy} r={19} fill="#f2a0b0" stroke="#c9647c" strokeWidth={5} />
+			</> : null}
+			<path d={col ? `M-116 34 Q${mix(-116, hx, 0.5) - 20} ${Math.max(60, hy + 60)} ${hx} ${hy}` : `M118 34 Q${mix(118, hx, 0.5) + 50} 30 ${hx} ${hy}`} stroke="#d9748a" strokeWidth={20} strokeLinecap="round" fill="none" /><circle cx={hx} cy={hy} r={19} fill="#f2a0b0" stroke="#c9647c" strokeWidth={5} />
 		</g>
 	);
 };

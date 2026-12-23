@@ -10,6 +10,5 @@ export const HOCA: CharacterSpec = {
 export const KASAP: CharacterSpec = {
 	...KEREM, id: 'kasap', name: 'Kasap', mustache: '#1d1512', stubble: 0.3, rib: false, browW: 6, jaw: 0.55, sneakers: false,
 	body: {...KEREM.body, shW: 108, waistW: 84, hipW: 86, neckW: 19, headW: 78},
-	hair: BABA.hair,
 	colors: {...KEREM.colors, hair: '#2a1f19', hairSh: '#130d0a', hairHi: '#4f4037', top: '#f3f0ea', topSh: '#cfc9bd', bottom: '#3c4048', bottomSh: '#262930'},
 };
