@@ -318,13 +318,14 @@ export const Balcony: React.FC<{f: number; tod?: number; socks?: number; blur?: 
 );
 
 export const SCROLL: Pose = {id: 'k-kaydir', name: 'Balkonda telefona bakar', lean: 3, head: {pitch: 15, yaw: 7, roll: 2}, r: {h: [0.03, 0.9, 0.16], pole: [0.6, 0.2, -1], hand: 'relaxed'}, l: {h: [-0.16, 0.46, 0.5], pole: [0.5, 1, -0.3], hand: 'phone', dir: [-0.45, -0.8, 0.45], palm: [0.15, 0.35, -1]}};
-export const KeremBalkon: React.FC<{f: number; expr?: Expression; pose?: Pose; talk?: number; blink?: number; tod?: number; socks?: number; view?: number}> = ({f, expr = PUZZLED, pose = SCROLL, talk = 0, blink = 0, tod = 0, socks = 14, view = 8}) => (
+export const KeremBalkon: React.FC<{f: number; expr?: Expression; pose?: Pose; talk?: number; blink?: number; tod?: number; socks?: number; view?: number; shoulder?: boolean; children?: React.ReactNode}> = ({f, expr = PUZZLED, pose = SCROLL, talk = 0, blink = 0, tod = 0, socks = 13, view = 8, shoulder = true, children}) => (
 	<AbsoluteFill>
 		<Balcony f={f} tod={tod} socks={socks} blur={3} />
 		<Person c={KEREM_EV} pose={pose} expr={expr} talk={talk} blink={blink} view={view} shadow={false} x={540} y={680 + Math.sin(f / 24) * 3} s={3.1}>
-			{/* omuzda unutulmuş ıslak çorap */}
-			<Sock c="#d9534a" k={1} x={-47} y={126} s={0.62} rot={7} peg={false} />
-			<path d={`M-34 ${203 + (f % 36) * 1.6} q-2.6 4 0 6 q2.6 -2 0 -6 Z`} fill="#bfe3f5" opacity={1 - (f % 36) / 36} />
+			{/* omuzda unutulmuş ıslak çorap: on dördüncü (ipte 13 var) */}
+			{shoulder ? <Sock c={SOCKS[13]} k={13} x={-47} y={126} s={0.62} rot={7} peg={false} /> : null}
+			<path d={`M-34 ${203 + (f % 36) * 1.6} q-2.6 4 0 6 q2.6 -2 0 -6 Z`} fill="#bfe3f5" opacity={shoulder ? 1 - (f % 36) / 36 : 0} />
+			{children}
 		</Person>
 	</AbsoluteFill>
 );
