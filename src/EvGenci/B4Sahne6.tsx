@@ -29,6 +29,13 @@ const PHONE: Pose = {id: 'k-tel', name: 'Telefona bakar', head: {pitch: 13, yaw:
 const READ: Expression = {name: 'Okur', eyeOpen: 0.8, look: [-0.4, 1.4], brows: [-1, -1, 0.4, -1], mouth: 'neutral'};
 const UH: Expression = {...EXPRESSIONS[0], name: 'Eyvah', eyeOpen: 1.32, look: [0, 0], brows: [-6, -6, 1, -2]};
 
+/** önden koşu: yumruklar göğüs önünde sırayla iner çıkar, dirsekler aşağı-geri bakar */
+const kos = (ph: number): Pose => {
+	const sw = Math.sin(ph * Math.PI * 2);
+	const arm = (k: number): Pose['r'] => ({h: [0.02, 0.3 - 0.26 * k, 0.4 + 0.16 * k], pole: [0.45, 1, -0.5], hand: 'fist'});
+	return {...runFront(ph), view: 0, lean: 5, r: arm(sw), l: arm(-sw)};
+};
+
 const Bildirim: React.FC<{t: number}> = ({t}) => {
 	const u = t - at('tel');
 	const inn = easeOut(range(u, 0.12, 0.45));
@@ -71,7 +78,7 @@ export const B4Sahne6: React.FC = () => {
 	const run = smooth01(range(u, 2.15, 2.5));
 	const phase = 0.8 * Math.min(u, 1.2) + (u > 1.2 ? 0.8 * (u - 1.2) + 0.45 * Math.min(1, u - 1.2) ** 2 : 0) + (u > 2.2 ? 1.1 * (u - 2.2) : 0);
 	const near = easeIn(range(u, 2.4, 4.1));
-	const gait = (o: number): Pose => { const w = {...walkCycle(phase + o), view: 0}; return run > 0 ? lerpPose(w, {...runFront(phase + o), view: 0}, run) : w; };
+	const gait = (o: number): Pose => { const w = {...walkCycle(phase + o), view: 0}; return run > 0 ? lerpPose(w, kos(phase + o), run) : w; };
 	const dark = smooth01(range(t, at('devam') - 0.75, at('devam') - 0.15));
 	return (
 		<AbsoluteFill style={{background: '#000'}}>
@@ -87,8 +94,8 @@ export const B4Sahne6: React.FC = () => {
 			{shot('bakis', 'kamera') ? (
 				<AbsoluteFill style={{transform: `scale(${1 + 0.05 * range(t, 5.1, 8)})`, transformOrigin: '540px 800px'}}>
 					<Sokak f={f} d={0} lamp={lamp} blur={4} />
-					<Person c={KEREM_DIS} pose={{...PHONE, head: {pitch: 12 * (1 - s01(5.75)), yaw: 6 + 20 * s01(5.75) - 10 * s01(LAMP + 0.12, 0.2)}}} expr={t < 5.75 ? READ : {...UH, look: [2 - 1.4 * s01(LAMP + 0.1, 0.15), -0.8 * s01(LAMP + 0.1, 0.15)]}} blink={bl(5.7, 7.45)} view={2} shadow={false} x={315} y={640 + 3 * br} s={2.35} />
-					<Person c={EMRE} pose={{...POSES.ayakta, shrug: 0.35 * s01(LAMP + 0.08, 0.15), head: {pitch: 9 * (1 - s01(5.95)), yaw: -26 + 12 * s01(LAMP + 0.14, 0.2)}}} expr={t < 5.95 ? {...READ, look: [-2, 1.2]} : {...UH, look: [-2 + 1.5 * s01(LAMP + 0.1, 0.15), -0.8 * s01(LAMP + 0.1, 0.15)]}} blink={bl(5.9, 7.6)} view={-2} shadow={false} x={765} y={655 - 3 * br} s={2.3} />
+					<Person c={KEREM_DIS} pose={{...PHONE, head: {pitch: 12 * (1 - s01(5.75)), yaw: 6 + 20 * s01(5.75) - 10 * s01(LAMP + 0.12, 0.2)}}} expr={t < 5.75 ? READ : {...UH, look: [2 - 1.4 * s01(LAMP + 0.1, 0.15), -0.8 * s01(LAMP + 0.1, 0.15)]}} blink={bl(5.7, 7.45)} view={2} shadow={false} x={285} y={660 + 3 * br} s={2.15} />
+					<Person c={EMRE} pose={{...POSES.ayakta, shrug: 0.35 * s01(LAMP + 0.08, 0.15), head: {pitch: 9 * (1 - s01(5.95)), yaw: -26 + 12 * s01(LAMP + 0.14, 0.2)}}} expr={t < 5.95 ? {...READ, look: [-2, 1.2]} : {...UH, look: [-2 + 1.5 * s01(LAMP + 0.1, 0.15), -0.8 * s01(LAMP + 0.1, 0.15)]}} blink={bl(5.9, 7.6)} view={-2} shadow={false} x={795} y={672 - 3 * br} s={2.12} />
 					<AbsoluteFill style={{background: DUSK}} />
 					<AbsoluteFill style={{background: 'radial-gradient(60% 50% at 78% 22%, rgba(255,222,150,.45), transparent)', opacity: lamp}} />
 				</AbsoluteFill>
@@ -103,8 +110,8 @@ export const B4Sahne6: React.FC = () => {
 			{shot('kacis', 'devam') ? (
 				<AbsoluteFill>
 					<AbsoluteFill style={{transform: `scale(${1.12 - 0.12 * range(u, 0, 4)})`, transformOrigin: '540px 900px'}}><Sokak f={f} d={-phase * 1.7} lamp={1} /></AbsoluteFill>
-					<Person c={KEREM_DIS} pose={{...gait(0), head: {yaw: 3 * s01(at('kacis') + 0.4) - 24 * s01(at('kacis') + 2.6, 0.2) * (1 - s01(at('kacis') + 3.1, 0.2)), pitch: 0}}} expr={u < 1.3 ? {...NERVOUS, look: [0, 0]} : u < 2.2 ? {...NERVOUS, eyeOpen: 1.4, look: [1.8 * Math.sin(u * 5), 0]} : UH} blink={bl(at('kacis') + 0.5)} view={-6} x={350 - 170 * near} y={650 - 260 * near} s={1.6 + 2.1 * near} />
-					<Person c={EMRE} pose={{...gait(0.5), head: {yaw: 26 * s01(at('kacis') + 2.4, 0.2) * (1 - s01(at('kacis') + 2.95, 0.2)), pitch: 0}}} expr={u < 1.3 ? {...NERVOUS, look: [0, 0]} : u < 2.2 ? {...NERVOUS, eyeOpen: 1.4, look: [-1.8 * Math.sin(u * 5), 0]} : {...UH, mouth: 'smile'}} blink={bl(at('kacis') + 0.9)} view={6} x={735 + 190 * near} y={665 - 270 * near} s={1.6 + 2.2 * near} />
+					<Person c={KEREM_DIS} pose={{...gait(0), head: {yaw: 3 * s01(at('kacis') + 0.4) - 24 * s01(at('kacis') + 2.6, 0.2) * (1 - s01(at('kacis') + 3.1, 0.2)), pitch: 0}}} expr={u < 1.3 ? {...NERVOUS, look: [0, 0]} : u < 2.2 ? {...NERVOUS, eyeOpen: 1.4, look: [1.8 * Math.sin(u * 5), 0]} : UH} blink={bl(at('kacis') + 0.5)} view={-6} x={330 - 150 * near} y={650 - 260 * near} s={1.6 + 2.1 * near} />
+					<Person c={EMRE} pose={{...gait(0.5), head: {yaw: 26 * s01(at('kacis') + 2.4, 0.2) * (1 - s01(at('kacis') + 2.95, 0.2)), pitch: 0}}} expr={u < 1.3 ? {...NERVOUS, look: [0, 0]} : u < 2.2 ? {...NERVOUS, eyeOpen: 1.4, look: [-1.8 * Math.sin(u * 5), 0]} : {...UH, eyeOpen: 1.42}} blink={bl(at('kacis') + 0.9)} view={6} x={755 + 170 * near} y={665 - 270 * near} s={1.6 + 2.2 * near} />
 					<AbsoluteFill style={{background: DUSK}} />
 				</AbsoluteFill>
 			) : null}

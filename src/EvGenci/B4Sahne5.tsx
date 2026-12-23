@@ -78,8 +78,8 @@ export const B4Sahne5: React.FC = () => {
 			{shot('ikili', 'emre') ? (
 				<AbsoluteFill>
 					<AbsoluteFill style={{transform: `scale(${1.32 - 0.1 * range(t, 5.4, 12)})`, transformOrigin: '540px 900px'}}><Sokak f={f} d={-t * 1.5} lamp={0} blur={5} /></AbsoluteFill>
-					<Person c={KEREM_DIS} pose={{...walkCycle(t * HIZ), view: 0, shrug: 0.25 * laugh + 0.12 * shake, head: {yaw: 14 * s01(6.0) - 10 * s01(9.7), pitch: 2 - 7 * laugh, roll: -3 * laugh}}} expr={t < 9.6 ? {...BLANK, look: [1.5 * s01(6.0), 0], eyeOpen: 0.85, brows: [-3 * s01(8.4), 1, 0, 0]} : LAUGH} talk={kt} blink={bl(6.05, 8.2, 9.55)} view={-4} shadow={false} x={315} y={640 + 4 * shake} s={2.35} />
-					<Person c={EMRE} pose={{...walkCycle(t * HIZ + 0.5), view: 0, shrug: 0.25 * laugh - 0.12 * shake, head: {yaw: -12 * s01(5.6) * (1 - s01(10.6)), pitch: 3 + 7 * laugh, roll: 3 * laugh}}} expr={t < 8.5 ? {...SERIOUS, eyeOpen: 1, look: [-0.8, 0]} : t < 9.65 ? {...HOPE, eyeOpen: 1.15, look: [-1.6, 0], mouth: 'neutral'} : LAUGH} talk={et} blink={bl(7.2, 9.5)} view={5} shadow={false} x={765} y={655 - 4 * shake} s={2.3} />
+					<Person c={KEREM_DIS} pose={{...walkCycle(t * HIZ), view: 0, shrug: 0.25 * laugh + 0.12 * shake, head: {yaw: 14 * s01(6.0) - 10 * s01(9.7), pitch: 2 - 7 * laugh, roll: -3 * laugh}}} expr={t < 9.6 ? {...BLANK, look: [1.5 * s01(6.0), 0], eyeOpen: 0.85, brows: [-3 * s01(8.4), 1, 0, 0]} : LAUGH} talk={kt} blink={bl(6.05, 8.2, 9.55)} view={-4} shadow={false} x={285} y={660 + 4 * shake} s={2.15} />
+					<Person c={EMRE} pose={{...walkCycle(t * HIZ + 0.5), view: 0, shrug: 0.25 * laugh - 0.12 * shake, head: {yaw: -12 * s01(5.6) * (1 - s01(10.6)), pitch: 3 + 7 * laugh, roll: 3 * laugh}}} expr={t < 8.5 ? {...SERIOUS, eyeOpen: 1, look: [-0.8, 0]} : t < 9.65 ? {...HOPE, eyeOpen: 1.15, look: [-1.6, 0], mouth: 'neutral'} : LAUGH} talk={et} blink={bl(7.2, 9.5)} view={5} shadow={false} x={795} y={672 - 4 * shake} s={2.12} />
 					<AbsoluteFill style={{background: DUSK}} />
 				</AbsoluteFill>
 			) : null}
@@ -87,7 +87,7 @@ export const B4Sahne5: React.FC = () => {
 			{shot('kart', 'kerem') ? (
 				<AbsoluteFill>
 					<AbsoluteFill style={{filter: 'saturate(.55) sepia(.25) brightness(1.05)'}}><VideoEmre f={f} push={1.9 + 0.75 * easeInOut(range(t, at('kart'), at('kerem')))} origin="540px 1660px" /></AbsoluteFill>
-					<AbsoluteFill style={{background: 'radial-gradient(60% 45% at 50% 58%, transparent 45%, rgba(255,246,228,.9))'}} />
+					<AbsoluteFill style={{background: 'radial-gradient(60% 45% at 50% 58%, transparent 45%, rgba(255,246,228,.72))'}} />
 				</AbsoluteFill>
 			) : null}
 			{shot('kerem', 'anlar') ? <Yakin c={KEREM_DIS} t={t} head={{yaw: 2 + 16 * s01(17.95, 0.35), pitch: 6 - 4 * s01(17.9)}} expr={t < 17.9 ? {...BLANK, look: [0, 1.2]} : WARM} talk={kt} blink={bl(17.8, 19.65)} view={9} push={push('kerem', 'anlar', 0.05)} /> : null}
