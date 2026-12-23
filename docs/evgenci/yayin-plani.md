@@ -67,3 +67,31 @@ Saat önerisi genel gözleme dayanır (Türkiye'de hafta içi akşam 19–22 ara
 - Ortalama izlenme %50 altıysa: Bölüm 2'yi 60 sn'ye indir, açılışı daha hızlı yap.
 - Bir kısa parça bölümden çok izlenirse: o espri türünü bölümlerin ilk 3 saniyesine taşı.
 - 4. haftanın sonunda: saat ve gün verisine göre programı güncelle.
+
+## Bölüm 3 metinleri
+
+**YouTube başlık:** Merdivenden Düştüm, Liderliği Öğrendim | Ev Genci Kerem #3
+
+**YouTube açıklama:**
+> Herkes düştüğü merdivenden ders çıkarıyor. Kerem ise sadece çamaşır astı.
+> Bölüm 3: İlham Verici Düşüş
+> #evgencikerem #işhayatı #işarıyorum #yenimezun #animasyon #komedi #shorts
+
+**Instagram açıklama:**
+> Bugün on dört farklı paydaşı aynı ipte buluşturdum. 🧦
+> Sen bugün ne öğrendin?
+> #evgencikerem #işhayatı #işarıyorum #yenimezun #evgenci #kariyer #animasyon #komedi
+
+**TikTok açıklama:**
+> Merdivenden düştü, liderliği öğrendi 💡 #evgencikerem #işhayatı #yenimezun #işarıyorum #komedi #animasyon
+
+**Sabit yorum (üç platformda):**
+> Bugün başına gelen en sıradan şeyi "ilham verici" bir gönderiye çevir 👇 Örnek: "Bugün otobüsü kaçırdım. Ve bu bana sabrı öğretti."
+
+**Kapak:** `docs/evgenci/b3-kapak.jpg` (9:16), `docs/evgenci/b3-kapak-4x5.jpg` (4:5)
+
+**Kısa parça 1 · `b3-parca1-akis.mp4` (19 sn):**
+> "Çok zordu… Benim için." 🥲 Bölüm 3'ün tamamı profilde. #evgencikerem #işhayatı #komedi
+
+**Kısa parça 2 · `b3-sahne4.mp4` (27 sn):**
+> Annem yemeği yaktı. Ama aslında… o pişti. 🍲 Bölüm 3'ün tamamı profilde. #evgencikerem #anne #komedi
