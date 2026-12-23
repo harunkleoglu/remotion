@@ -8,7 +8,7 @@ Yeni bölüm yazmadan önce bu dosya okunur, bölüm bitince güncellenir.
 
 ## 1. Dizi tek cümlede
 
-26 yaşında yeni mezun Kerem, ailesinin evinde iş ararken herkesin normal saydığı saçmalıkları fark eden tek kişidir.
+Mezun olduğundan beri iş bulamayan 26 yaşındaki Kerem, ailesinin evinde iş ararken herkesin normal saydığı saçmalıkları fark eden tek kişidir.
 
 **Ton:** absürt komedi ve günümüz eleştirisi. Eleştiriyi kimse açıkça söylemez, espri açıklanmaz.
 **Asıl gerilim:** Kerem'in planladığı hayat ile yaşadığı hayat arasındaki fark.
@@ -17,7 +17,9 @@ Yeni bölüm yazmadan önce bu dosya okunur, bölüm bitince güncellenir.
 
 | Konu | Bildiklerimiz | Kaynak |
 |---|---|---|
-| Yaş, durum | 26, yeni mezun, işsiz, ailesiyle yaşıyor | B1 |
+| Yaş, durum | 26, işsiz, ailesiyle yaşıyor, sürekli iş arıyor | B1 |
+| Geçmişi | Mezun olduktan sonra iş bulamadı ve aile evinde yaşamaya devam etti. Yıllar geçti, 26 oldu, hâlâ arıyor | Karar (henüz bölümde söylenmedi) |
+| "Yeni mezun" | CV'sinde hâlâ böyle yazıyor, "yeni mezun" ilanına "İşte bu benim!" diyor. Aslında artık o kadar yeni değil | B1·S4, B2·S1 |
 | Eski planı | 22'de mezuniyet, 24'te araba, 26'da kendi evi ve ilerleyen bir kariyer | B1·S1 |
 | Çabası | Gece üçe kadar ilan bakar, bir günde on iki yere başvurur, çevrim içi ders alır ("Veri Analizine Giriş") | B1·S2–S4 |
 | Becerileri | CV'sinde Excel, SQL, veri görselleştirme yazar | B1·S4 |
@@ -93,6 +95,7 @@ Anne ile Baba'nın adı, mesleği ve şehir hiç söylenmedi. Gerekirse bilinçl
 | Kameraya dönüş (imza vuruşu) | Her bölüm | Bölümde 2–3 kez, fazlası değil |
 | "İş mi buldun?" | B1, B2 | Anne ya da Baba sorar, cevap hep kısa kalır |
 | Anne'nin böldüğü an | B1·S4, B2·S6, B3·S6 | Kerem tam bir şeye başlarken gelir |
+| "Yeni mezun" | B1, B2 | Kerem kendine hâlâ böyle der. Seyrek kullanılır, altındaki hüzün açıklanmaz |
 | İçilemeyen keyif çayı | B2·S5, S6 | Kerem ne zaman keyifle çayına uzansa bölünür. Çalışırken içtiği çay sayılmaz (B2·S3'te form doldururken bardağı bitirdi) |
 | Baba'nın çayı | B1, B2, B3 | Onunki hep dolu ve hep içiliyor |
 | "…bana … öğretti" | B3 | Yalnız hatırlatma olarak, seyrek |
@@ -106,7 +109,7 @@ Anne ile Baba'nın adı, mesleği ve şehir hiç söylenmedi. Gerekirse bilinçl
 3. Kerem'in çorap gönderisi ilgi gördü (sayaç 9.414'e kadar çıktı). Sonucu gösterilmedi.
 4. Diploma hâlâ yerde.
 5. Komşunun oğlu hiç görünmedi.
-6. Kerem 22'de mezun olmayı planlıyordu, 26'da "yeni mezun". Aradaki dört yıl hiç açıklanmadı.
+6. Kerem mezun olalı epey oldu ama kendine hâlâ "yeni mezun" diyor. İzleyici bunu henüz duymadı.
 7. Kerem'in bölümü söylenmedi. Baba "Senin bu bölümde hiç mi tanıdığın yok?" dedi, bölümün adı geçmedi.
 8. Çoraplar ıslandı, yemek yandı. Anne'nin tepkisini görmedik.
 
@@ -119,13 +122,12 @@ Anne ile Baba'nın adı, mesleği ve şehir hiç söylenmedi. Gerekirse bilinçl
 | 4 | Emre çaya gelir. Anne ile Baba onu "işe girmiş çocuk" sanıp Kerem'e örnek gösterir; Kerem sırrı saklar | Kendini zora sokup arkadaşını korur | 1, 2 |
 | 5 | Çorap gönderisi yüzünden biri Kerem'i "çorap uzmanı" sanıp görüşmeye çağırır | Yalanla kazanmak ona yakışmaz, doğruyu söyler | 3 |
 | 6 | Komşunun oğlu ilk kez görünür; o da Kerem'e özenmektedir | Kıyasladığı hayat sandığı gibi değil | 5 |
-| 7 | Bölümü ve geçen dört yıl ortaya çıkar | Neden geciktiğini ve neyi sevdiğini | 6, 7 |
+| 7 | Bir görüşmede "Yeni mezun musunuz?" diye sorarlar, Kerem ne zamandır aradığını ilk kez yüksek sesle söyler | Yıllardır vazgeçmediğini | 6, 7 |
 | Sezon sonu | Diploma duvara asılır, Kerem keyif çayını ilk kez bölünmeden içer | Kendini iş üzerinden tanımlamayı bırakır | 4, çay |
 
 **Karar isteyen sorular:**
 1. Kerem hangi bölümden mezun?
-2. Neden 26'da mezun oldu?
-3. Sezon sonunda iş bulacak mı?
+2. Sezon sonunda iş bulacak mı?
 
 ## 10. Yeni bölüm yazarken
 
