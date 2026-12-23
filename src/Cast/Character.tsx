@@ -20,6 +20,8 @@ export type CharacterProps = {
 	cam?: number;
 	/** 0 açık … 1 kapalı göz (kırpma) */
 	blink?: number;
+	/** Tek göz kırpma 0…1: r = karakterin sağ gözü (önden bakınca solda), l = sol gözü */
+	wink?: {r?: number; l?: number};
 	/** 0 … 1 ağız açıklığı (konuşma) */
 	talk?: number;
 	/** zemin gölgesi */
@@ -78,7 +80,7 @@ const interp = <T extends {y: number}>(rows: T[], y: number, get: (r: T) => numb
 	return get(rows[rows.length - 1]);
 };
 
-export const Character: React.FC<CharacterProps> = ({c, pose = POSES.ayakta, expr, view, cam = 6, blink = 0, talk = 0, shadow = true}) => {
+export const Character: React.FC<CharacterProps> = ({c, pose = POSES.ayakta, expr, view, cam = 6, blink = 0, wink, talk = 0, shadow = true}) => {
 	const b = c.body;
 	const col = c.colors;
 	const e = expr ?? pose.expr ?? EXPRESSIONS[0];
@@ -631,10 +633,10 @@ export const Character: React.FC<CharacterProps> = ({c, pose = POSES.ayakta, exp
 					<path d="M-5.5 71.5 Q-8 72 -8.5 70 M5.5 71.5 Q8 72 8.5 70" fill="none" stroke={col.skinSh} strokeWidth={1.4} strokeLinecap="round" />
 				</g>
 				<g transform={eyeR.m} opacity={eyeR.vis}>
-					<Eye x={-17} c={c} e={e} side={-1} blink={blink} />
+					<Eye x={-17} c={c} e={e} side={-1} blink={Math.max(blink, wink?.r ?? 0)} />
 				</g>
 				<g transform={eyeL.m} opacity={eyeL.vis}>
-					<Eye x={17} c={c} e={e} side={1} blink={blink} />
+					<Eye x={17} c={c} e={e} side={1} blink={Math.max(blink, wink?.l ?? 0)} />
 				</g>
 				<g transform={browR.m} opacity={browR.vis}>
 					<path d={`M-27 ${41 + bl[0]} Q-18 ${35 + bl[0] - bl[2]} -8 ${39 + bl[0] + bl[3]}`} fill="none" stroke={col.brow} strokeWidth={c.browW} strokeLinecap="round" />
