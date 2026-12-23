@@ -157,7 +157,7 @@ export const VideoDusus: React.FC<{f: number; talk?: number; blink?: number; pus
 
 // ---------- 2 · arabada ağlayan yönetici ----------
 const WIPE: Pose = {id: 'y-siler', name: 'Gözyaşı siler', head: {roll: -5, pitch: 5}, r: REST, l: {at: 'chin', h: [50, 14, 30], pole: [1, 0.7, 0], hand: 'point', dir: [-0.5, -1, 0.05]}};
-export const VideoAraba: React.FC<{f: number; talk?: number; blink?: number; tear?: number; push?: number}> = ({f, talk = 0, blink = 0, tear = 0.4, push = 1}) => (
+export const VideoAraba: React.FC<{f: number; talk?: number; blink?: number; tear?: number; expr?: Expression; push?: number}> = ({f, talk = 0, blink = 0, tear = 0.4, expr = SOB, push = 1}) => (
 	<AbsoluteFill style={{transform: `scale(${push})`, transformOrigin: '540px 800px'}}>
 		<Layer blur={5}>
 			<rect width={W} height={H} fill="#8fb0c4" />
@@ -173,7 +173,7 @@ export const VideoAraba: React.FC<{f: number; talk?: number; blink?: number; tea
 			<path d="M170 1080 C200 940 330 930 540 930 C750 930 880 940 910 1080 L980 1920 H100 Z" fill="#7a4d3b" />
 			<path d="M330 940 L290 1920 M750 940 L790 1920" stroke="#5a3427" strokeWidth={8} />
 		</Layer>
-		<Person c={YONETICI} pose={WIPE} expr={SOB} talk={talk} blink={blink} view={0} shadow={false} x={540} y={610 + Math.sin(f / 26) * 3} s={4.1}>
+		<Person c={YONETICI} pose={WIPE} expr={expr} talk={talk} blink={blink} view={0} shadow={false} x={540} y={610 + Math.sin(f / 26) * 3} s={4.1}>
 			<Tie c="#3f5f86" sh="#2a4260" />
 			<path d={`M-16 ${56 + tear * 28} q-4.5 7 0 10 q4.5 -3 0 -10 Z`} fill="#bfe8ff" stroke="#fff" strokeWidth={0.7} />
 			<path d={`M-16 55 V${57 + tear * 28}`} stroke="#dff4ff" strokeWidth={1.6} opacity={0.7} />
@@ -187,7 +187,7 @@ export const VideoAraba: React.FC<{f: number; talk?: number; blink?: number; tea
 
 // ---------- 3 · buz küvetindeki guru ----------
 const HUG: Pose = {id: 'g-sarilir', name: 'Kendine sarılır', shrug: 10, head: {pitch: 2}, r: {h: [-0.42, 0.34, 0.36], pole: [0.5, 1, 0.2], hand: 'open', dir: [-0.9, -0.4, 0.1]}, l: {h: [-0.38, 0.46, 0.44], pole: [0.5, 1, 0.2], hand: 'open', dir: [-0.9, -0.3, 0.1]}};
-export const VideoBuz: React.FC<{f: number; talk?: number; blink?: number; push?: number}> = ({f, talk = 0, blink = 0, push = 1}) => {
+export const VideoBuz: React.FC<{f: number; talk?: number; blink?: number; expr?: Expression; push?: number}> = ({f, talk = 0, blink = 0, expr = FROZEN, push = 1}) => {
 	const sh = Math.sin(f * 2.1) * 3.2;
 	return (
 		<AbsoluteFill style={{transform: `scale(${push})`, transformOrigin: '540px 800px'}}>
@@ -201,7 +201,7 @@ export const VideoBuz: React.FC<{f: number; talk?: number; blink?: number; push?
 				{Array.from({length: 9}, (_, i) => <path key={i} d={`M${i * 140 - 20} 1230 l60 -${170 + (i % 3) * 50} l60 ${170 + (i % 3) * 50} Z`} fill="#1c2747" />)}
 				<rect y={1220} width={W} height={700} fill="#cfd8e8" />
 			</Layer>
-			<Person c={GURU} pose={HUG} expr={FROZEN} talk={talk} blink={blink} view={0} shadow={false} x={540 + sh} y={640} s={3.5}>
+			<Person c={GURU} pose={HUG} expr={expr} talk={talk} blink={blink} view={0} shadow={false} x={540 + sh} y={640} s={3.5}>
 				<path d="M-37 29 C-20 23 20 23 37 29 L37 39 C20 33 -20 33 -37 39 Z" fill="#e2703a" />
 				{/* kırağı: bantta, kaşlarda; burunda tek buz damlası */}
 				<path d="M-37 29 C-20 23 20 23 37 29 L36 32 C20 26 -20 26 -36 32 Z" fill="#fff" opacity={0.85} />
@@ -235,7 +235,7 @@ export const VideoBuz: React.FC<{f: number; talk?: number; blink?: number; push?
 
 // ---------- 5 · plaza önünde Emre ----------
 const CROSS: Pose = {id: 'e-kavusuk', name: 'Kollar bağlı', head: {roll: 3, pitch: -3}, r: {h: [-0.42, 0.44, 0.42], pole: [0.8, 0.8, -0.1], hand: 'relaxed', dir: [-1, -0.12, 0.05]}, l: {h: [-0.36, 0.5, 0.5], pole: [0.8, 0.8, -0.1], hand: 'relaxed', dir: [-1, -0.15, 0]}};
-export const VideoEmre: React.FC<{f: number; talk?: number; blink?: number; push?: number; origin?: string}> = ({f, talk = 0, blink = 0, push = 1, origin = '540px 800px'}) => (
+export const VideoEmre: React.FC<{f: number; talk?: number; blink?: number; expr?: Expression; push?: number; origin?: string}> = ({f, talk = 0, blink = 0, expr = PROUD, push = 1, origin = '540px 800px'}) => (
 	<AbsoluteFill style={{transform: `scale(${push})`, transformOrigin: origin}}>
 		<Layer blur={4}>
 			<rect width={W} height={H} fill="#a8d0ea" />
@@ -245,7 +245,7 @@ export const VideoEmre: React.FC<{f: number; talk?: number; blink?: number; push
 			<rect x={390} y={1130} width={300} height={250} fill="#24394a" />
 			<path d="M540 1130 V1380" stroke="#a9c8d8" strokeWidth={8} />
 		</Layer>
-		<Person c={EMRE} pose={CROSS} expr={PROUD} talk={talk} blink={blink} view={0} shadow={false} x={540} y={560 + Math.sin(f / 25) * 3} s={3.7} under={null}>
+		<Person c={EMRE} pose={CROSS} expr={expr} talk={talk} blink={blink} view={0} shadow={false} x={540} y={560 + Math.sin(f / 25) * 3} s={3.7} under={null}>
 			{/* ipi boyunda, kartı kolunun altından yarım görünen ziyaretçi kartı */}
 			<path d="M-15 122 C-14 150 -8 190 -4 207 M15 122 C14 150 8 190 4 207" stroke="#e0503c" strokeWidth={4} fill="none" />
 			<Collar />
@@ -331,9 +331,9 @@ export const KeremBalkon: React.FC<{f: number; expr?: Expression; pose?: Pose; t
 );
 
 // ---------- 4 · yazılı gönderi ----------
-export const Yazili: React.FC<{f: number}> = () => (
+export const Yazili: React.FC<{f: number; push?: number}> = ({f, push = 1}) => (
 	<AbsoluteFill style={{background: '#efeaf2'}}>
-		<svg width={W} height={H} fontFamily={SANS}>
+		<svg width={W} height={H} fontFamily={SANS} style={{transform: `scale(${push})`, transformOrigin: '540px 1060px'}}>
 			<rect width={W} height={250} fill={AG} />
 			<text x={60} y={208} fontSize={52} fontWeight={800} fill="#fff">iş·ağ</text>
 			<rect x={40} y={290} width={1000} height={1210} rx={34} fill="#fff" />
@@ -359,14 +359,14 @@ export const Yazili: React.FC<{f: number}> = () => (
 				<circle cx={410} cy={1040} r={34} fill="#f08f78" opacity={0.5} /><circle cx={670} cy={1040} r={34} fill="#f08f78" opacity={0.5} />
 				<ellipse cx={540} cy={1070} rx={56} ry={36} fill="#7a2f2c" />
 				{/* ağızdaki oyuncak araba */}
-				<g transform="translate(560 1076) rotate(-7)">
+				<g transform={`translate(560 1076) rotate(${-7 + Math.sin(f * 0.75) * 3.5})`}>
 					<path d="M-40 -34 C-20 -76 70 -76 96 -34 H138 C158 -34 160 22 142 22 H-40 Z" fill="#e0402f" />
 					<path d="M8 -36 C16 -62 60 -62 76 -36 Z" fill="#bfe3f5" />
 					<circle cx={8} cy={24} r={23} fill="#25252a" /><circle cx={104} cy={24} r={23} fill="#25252a" />
 					<circle cx={8} cy={24} r={9} fill="#d5d5d5" /><circle cx={104} cy={24} r={9} fill="#d5d5d5" />
 				</g>
 				<path d="M492 1068 C510 1048 532 1046 548 1054 L548 1066 C530 1062 512 1066 498 1078 Z" fill="#fff" />
-				<path d="M520 1112 q6 26 -4 44" stroke="#cfeaf5" strokeWidth={9} strokeLinecap="round" fill="none" />
+				<path d={`M520 1112 q6 26 -4 ${40 + 9 * Math.sin(f / 7)}`} stroke="#cfeaf5" strokeWidth={9} strokeLinecap="round" fill="none" />
 			</g>
 			<Bulb x={112} y={1420} />
 			<text x={160} y={1433} fontSize={36} fontWeight={700} fill={INK}>48.210 ilham</text>
