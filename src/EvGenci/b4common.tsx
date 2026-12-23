@@ -10,6 +10,7 @@ import {Bokeh, Confetti, H, Layer, Rays, W} from './props';
 
 // ---------- Tayfun ----------
 const TUFTS = 'M-39 50 Q-50 46 -47 36 Q-42 38 -41 33 Q-56 28 -53 12 Q-45 20 -39 17 Q-49 4 -41 -8 Q-36 4 -28 3 Q-31 -12 -20 -19 Q-20 -6 -11 -4 Q-9 -20 7 -26 Q0 -12 9 -5 Q17 -10 29 -8 Q22 -1 28 5 Q38 -3 47 1 Q38 9 40 18 Q51 15 55 23 Q44 26 42 34 Q50 38 47 45 Q43 44 39 50 Z';
+const TUFTS_BACK = TUFTS.replace('39 50 Z', '39 50 Q41 72 27 86 Q0 95 -27 86 Q-41 72 -39 50 Z');
 /** dağınık saç, göz altı morlukları, boynunda kendi yazdığı kart */
 export const Tayfun: React.FC<Omit<CharacterProps, 'c'> & {x: number; y: number; s: number; rot?: number; blur?: number; card?: boolean}> = ({card = true, view = 0, ...p}) => {
 	const back = Math.abs(view) > 100;
@@ -17,7 +18,7 @@ export const Tayfun: React.FC<Omit<CharacterProps, 'c'> & {x: number; y: number;
 		<Person
 			{...p} c={TAYFUN} view={view}
 			headBack={back ? null : <path d={TUFTS} fill={TAYFUN.colors.hair} strokeLinejoin="round" stroke={TAYFUN.colors.hairSh} strokeWidth={1.5} />}
-			headFront={back ? <path d={TUFTS} fill={TAYFUN.colors.hair} strokeLinejoin="round" stroke={TAYFUN.colors.hairSh} strokeWidth={1.5} /> : (
+			headFront={back ? <path d={TUFTS_BACK} fill={TAYFUN.colors.hair} strokeLinejoin="round" stroke={TAYFUN.colors.hairSh} strokeWidth={1.5} /> : (
 				<g>
 					{[-1, 1].map((k) => (
 						<g key={k} transform={`translate(${k * 16.5} 0)`}>
@@ -116,7 +117,7 @@ export const IsHani: React.FC<{f: number; lit?: number; blur?: number; open?: nu
 		{/* asansör düğmesi, kat numarası ve "cam" */}
 		<text x={910} y={760} textAnchor="middle" fontFamily={SANS} fontSize={150} fontWeight={900} fill="#31443a">−2</text>
 		<rect x={866} y={820} width={88} height={130} rx={10} fill="#a9aca4" stroke="#6d7069" strokeWidth={4} /><circle cx={910} cy={885} r={22} fill="#ff9c4a" />
-		<g><rect x={862} y={232} width={150} height={104} fill="#d9d9cf" /><rect x={874} y={244} width={126} height={80} fill="#8d5b48" />{[264, 284, 304].map((y, r) => <path key={y} d={`M874 ${y} H1000 ${[0, 1, 2].map((i) => `M${896 + i * 42 + (r % 2) * 20} ${y - 20} V${y}`).join(' ')}`} stroke="#c0a08d" strokeWidth={3} />)}<path d="M937 244 V324" stroke="#d9d9cf" strokeWidth={8} /></g>
+		<g><rect x={862} y={232} width={150} height={104} fill="#d9d9cf" /><rect x={874} y={244} width={126} height={80} fill="#8d5b48" />{[264, 284, 304].map((y, r) => <path key={y} d={`M874 ${y} H1000 ${[0, 1, 2].filter((i) => i < 2 || r % 2 === 0).map((i) => `M${896 + i * 42 + (r % 2) * 20} ${y - 20} V${y}`).join(' ')}`} stroke="#c0a08d" strokeWidth={3} />)}<path d="M937 244 V324" stroke="#d9d9cf" strokeWidth={8} /></g>
 		<rect width={W} height={H} fill="url(#b4-flo)" opacity={0.55 + 0.45 * lit} />
 		<rect width={W} height={H} fill="#060a0c" opacity={0.5 * (1 - lit)} />
 		<circle cx={390 + Math.sin(f / 5) * 40} cy={210 + Math.cos(f / 4) * 24} r={5} fill="#1c1c18" />
@@ -174,7 +175,7 @@ export const TayfunOfis: React.FC<{f: number; blur?: number; bag?: boolean}> = (
 		<path d="M70 1030 V1500 M1010 1030 V1500" stroke="#2f241b" strokeWidth={34} />
 		{[60, 118, 175, 905, 962, 1022].map((x, i) => <Bardak key={x} x={x} y={984} s={0.95} k={(i % 3) * 0.4} />)}
 		{/* uyku tulumu ve yastık */}
-		{bag ? <g><path d="M-40 1640 Q-10 1520 170 1530 L330 1580 Q380 1660 300 1720 L-40 1760 Z" fill="#7a4a3a" /><path d="M20 1560 Q110 1590 150 1700 M160 1540 Q250 1590 270 1710" stroke="#5a3428" strokeWidth={8} fill="none" /><ellipse cx={60} cy={1560} rx={92} ry={44} fill="#b8bfc0" /></g> : null}
+		{bag ? <g><path d="M-40 1640 Q-10 1520 170 1530 L330 1580 Q380 1660 300 1720 L-40 1760 Z" fill="#46608a" /><path d="M-40 1690 Q160 1690 312 1640" stroke="#d9b34a" strokeWidth={7} strokeDasharray="13 7" fill="none" /><path d="M120 1532 Q200 1600 206 1732 M220 1548 Q290 1600 290 1722" stroke="#2f4464" strokeWidth={8} fill="none" /><rect x={-30} y={1492} width={190} height={92} rx={34} fill="#cfd5d6" stroke="#9aa3a6" strokeWidth={5} transform="rotate(5 60 1540)" /></g> : null}
 		<g><circle cx={540} cy={598} r={9} fill="#20262b" /><circle cx={540} cy={598} r={5} fill="#ff3b30" opacity={0.6 + 0.4 * Math.sin(f / 8)} /></g>
 	</Layer>
 );
