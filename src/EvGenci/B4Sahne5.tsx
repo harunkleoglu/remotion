@@ -97,7 +97,7 @@ export const B4Sahne5: React.FC = () => {
 			<DialogAudio lines={L} />
 			<Bed dir="ev-genci-4/sfx" src="sokak.mp3" from={0} to={11.7} v={0.5} fin={0.3} fout={0.8} />
 			<Bed dir="ev-genci-4/sfx" src="sokak.mp3" from={10.9} to={at('son') + 0} skip={0.2} v={0.5} fin={0.8} fout={0.05} />
-			{STEPS(0.1, lineEnd(L[5]) + 4).filter((x) => x < at('son') - 0.3 && !(x > at('kart') - 0.1 && x < at('kerem'))).map((x, i) => <Bed key={x} dir="ev-genci-4/sfx" src="adim.mp3" from={x} to={x + 0.4} v={(i % 2 ? 0.32 : 0.26) * (x < at('bakis') ? 1.25 : 1)} fin={0.001} fout={0.1} />)}
+			{STEPS(0.1, lineEnd(L[5]) + 4).filter((x) => x < at('son') - 0.3 && !(x > at('kart') - 0.1 && x < at('kerem'))).map((x, i) => <Bed key={x} dir="ev-genci-4/sfx" src="adim.mp3" from={x} to={x + 0.4} v={(i % 2 ? 0.95 : 0.78) * (x < at('bakis') ? 1.05 : 0.8)} fin={0.001} fout={0.1} />)}
 		</AbsoluteFill>
 	);
 };

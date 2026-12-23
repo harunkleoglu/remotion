@@ -120,12 +120,13 @@ export const B4Sahne6: React.FC = () => {
 			<Sequence from={B4S6.devam}><ShotDevam dur={B4S6.son - B4S6.devam} /></Sequence>
 			<Bed dir="ev-genci-4/sfx" src="sokak.mp3" from={0} to={11.5} skip={0.4} v={0.5} fin={0.05} fout={0.8} />
 			<Bed dir="ev-genci-4/sfx" src="sokak.mp3" from={10.7} to={at('devam') + 0.4} skip={0.2} v={0.5} fin={0.8} fout={1.2} />
-			<Bed dir="ev-genci-3/sfx" src="s5-titresim.mp3" from={BUZZ} to={BUZZ + 1.4} v={0.6} fout={0.2} />
+			<Bed dir="ev-genci-3/sfx" src="s5-titresim.mp3" from={BUZZ} to={BUZZ + 1.4} v={0.2} fout={0.2} />
 			<Bed dir="ev-genci-4/sfx" src="ping.mp3" from={at('tel') + 0.1} to={at('tel') + 1} v={0.4} fout={0.2} />
 			<Bed dir="ev-genci-4/sfx" src="ping.mp3" from={at('tel') + 1.72} to={at('tel') + 2.3} v={0.18} fout={0.2} />
 			<Bed dir="ev-genci-1/sfx" src="anahtar.mp3" from={LAMP - 0.05} to={LAMP + 0.7} v={0.35} fout={0.3} />
-			{STEPS(0.1, 1.2).map((x) => <Bed key={x} dir="ev-genci-4/sfx" src="adim.mp3" from={x} to={x + 0.4} v={0.36} fin={0.001} fout={0.1} />)}
-			{ADIM.map((x) => <Bed key={x} dir="ev-genci-4/sfx" src="adim.mp3" from={at('kacis') + x} to={at('kacis') + x + 0.35} v={(0.34 + 0.4 * range(x, 1.2, 2.6)) * (1 - 0.7 * range(x, 3.4, 4.6))} fin={0.001} fout={0.1} />)}
+			<Bed dir="ev-genci-3/sfx" src="kart-imza.mp3" from={at('devam')} to={at('devam') + 2.4} v={0.5} fout={0.4} />
+			{STEPS(0.1, 1.2).map((x) => <Bed key={x} dir="ev-genci-4/sfx" src="adim.mp3" from={x} to={x + 0.4} v={0.95} fin={0.001} fout={0.1} />)}
+			{ADIM.map((x) => <Bed key={x} dir="ev-genci-4/sfx" src="adim.mp3" from={at('kacis') + x} to={at('kacis') + x + 0.35} v={0.9 * (1 - 0.6 * range(x, 3.6, 4.6))} fin={0.001} fout={0.1} />)}
 		</AbsoluteFill>
 	);
 };
