@@ -1,6 +1,6 @@
 # Ev Genci Kerem · Bölüm 4 "Tanıdık Bir Abi": Senaryo
 
-**Durum:** Senaryo onaylandı. Görsel taslak hazır (docs/evgenci/b4-taslak.jpg, b4-tayfun.jpg), onaylandı. Kredi harcanmadı.
+**Durum:** Senaryo onaylandı. Görsel taslak hazır (docs/evgenci/b4-taslak.jpg, b4-tayfun.jpg), onaylandı. Sesler üretildi (909 kredi, tek deneme); Sahne 1 hazır, diğer sahneler canlandırılıyor.
 **Format:** 9:16, 1080×1920, 30 fps · **Ses klasörü:** public/ev-genci-4/ · **Kod:** src/EvGenci/B4* · **Tahmini süre:** ~2 dk (130 kelime; Bölüm 3'te 121 kelime 1:54 sürdü)
 **"Bu benim" anı:** Birinin "tanıdık bir abisi" vardır, umutlanırsın, gidersin, kapıda pişman olursun.
 **Eleştiri (kimse söylemez):** Ne yaptığı belli olmayan "yapay zekâ projeleri"; herkesin birbirini onayladığı, kimsenin iş çıkarmadığı bir düzen; ekranla dolan yalnızlık.
@@ -120,10 +120,10 @@ Kararma. Logo · "Devam edecek…"
 | Karakter | Ses |
 |---|---|
 | Kerem, Anne, Emre | Bölüm 3'teki seslerle aynı |
-| Tayfun Abi (~45) | Önerilen: Erdo `KYsh8S7c7ErpEjskLHAc` (seçim onay bekliyor). Diğer adaylar: Ercan `MVaxA9t1uLLG0dIOKt9q`, Lewo `U6YI4luh5lcq5p0sPHUs` |
+| Tayfun Abi (~45) | Erdo `KYsh8S7c7ErpEjskLHAc` (onaylandı). Elenen adaylar: Ercan `MVaxA9t1uLLG0dIOKt9q`, Lewo `U6YI4luh5lcq5p0sPHUs` |
 | Ajanlar | Ses yok, yalnız ekran yazısı ve bildirim tıkırtısı |
 
-**Kredi tahmini (etiketler dâhil, tek deneme):** Kerem 266 · Emre 403,5 · Tayfun 212 · Anne 27 · toplam ~909
+**Harcanan kredi (tek deneme):** Kerem 266 · Emre 403,5 · Tayfun 212 · Anne 27 · toplam ~909 · efektler (şeker, park) ~9
 
 ## Yapım
 | Hazır | Yeni gereken |
