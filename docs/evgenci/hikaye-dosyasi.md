@@ -8,10 +8,18 @@ Yeni bölüm yazmadan önce bu dosya okunur, bölüm bitince güncellenir.
 
 ## 1. Dizi tek cümlede
 
-Mezun olduğundan beri iş bulamayan 26 yaşındaki Kerem, ailesinin evinde iş ararken herkesin normal saydığı saçmalıkları fark eden tek kişidir.
+26 yaşındaki Kerem, ailesinin evinde kendi hayatını kurmaya çalışırken herkesin normal saydığı saçmalıkları fark eden tek kişidir.
 
 **Ton:** absürt komedi ve günümüz eleştirisi. Eleştiriyi kimse açıkça söylemez, espri açıklanmaz.
 **Asıl gerilim:** Kerem'in planladığı hayat ile yaşadığı hayat arasındaki fark.
+
+### Yön (kararlaştırıldı)
+
+1. **İzleyici kendini görmeli.** Her bölüm, çoğu insanın başına gelmiş küçük bir andan doğar. Ölçü: izleyici "bu benim" deyip birine gönderir mi?
+2. **Hem güldürür hem dokundurur.** Espri önce gelir. Günümüz eleştirisi olayın içindedir, söylenmez.
+3. **Kerem yalnız iş arayan biri değildir.** İşsizlik onun durumudur, konusu değil. Arkadaşları, ailesi, parası, bedeni, merakları ve utandığı anlar da vardır.
+4. **Denge:** Art arda iki bölüm iş aramak üzerine olmaz; üç bölümden en fazla biri olur. Diğerlerinde iş araması en çok bir replik ya da arka plan ayrıntısıdır.
+5. **Trajikomik kural:** Olay küçük başlar, Kerem iyi niyetle düzeltmeye çalışır, düzelttikçe büyür. Sonunda küçük bir sıcaklık kalır.
 
 ## 2. Kerem'i tanıyalım
 
@@ -24,6 +32,7 @@ Mezun olduğundan beri iş bulamayan 26 yaşındaki Kerem, ailesinin evinde iş 
 | Çabası | Gece üçe kadar ilan bakar, bir günde on iki yere başvurur, çevrim içi ders alır ("Veri Analizine Giriş") | B1·S2–S4 |
 | Becerileri | CV'sinde Excel, SQL, veri görselleştirme yazar | B1·S4 |
 | Aradığı işler | Veri analisti, pazarlama asistanı, İK, satış destek, proje asistanı: seçici değil, ne bulursa | B1·S4 |
+| Bölümü | **Bilerek hiç söylenmez.** Her izleyici kendini onun yerine koyabilsin. Sorulursa cevap bir şekilde bölünür | Karar |
 | Üniversite | Sınavda Emre ondan kopya çekiyordu; demek ki dersi bilen taraf oydu | B3·S2 |
 | Takdir | "Hayatımda ilk kez takdir edildim. Çoraplar sayesinde." | B3·S3 |
 
@@ -110,33 +119,55 @@ Anne ile Baba'nın adı, mesleği ve şehir hiç söylenmedi. Gerekirse bilinçl
 4. Diploma hâlâ yerde.
 5. Komşunun oğlu hiç görünmedi.
 6. Kerem mezun olalı epey oldu ama kendine hâlâ "yeni mezun" diyor. İzleyici bunu henüz duymadı.
-7. Kerem'in bölümü söylenmedi. Baba "Senin bu bölümde hiç mi tanıdığın yok?" dedi, bölümün adı geçmedi.
-8. Çoraplar ıslandı, yemek yandı. Anne'nin tepkisini görmedik.
+7. Çoraplar ıslandı, yemek yandı. Anne'nin tepkisini görmedik.
 
 ## 9. Öneriler (onay bekliyor)
 
 **Bölüm başına kural:** Her bölüm Kerem hakkında **tek bir yeni şey** öğretir. Bunu anlatarak değil, yaptığı bir şeyle gösterir.
 
-| Bölüm | Fikir | Kerem hakkında ne öğreniriz | Kullandığı ip |
+### Konu havuzu
+
+| # | Olay | İzleyicinin "bu benim" anı | Alttan alta eleştiri |
 |---|---|---|---|
-| 4 | Emre çaya gelir. Anne ile Baba onu "işe girmiş çocuk" sanıp Kerem'e örnek gösterir; Kerem sırrı saklar | Kendini zora sokup arkadaşını korur | 1, 2 |
-| 5 | Çorap gönderisi yüzünden biri Kerem'i "çorap uzmanı" sanıp görüşmeye çağırır | Yalanla kazanmak ona yakışmaz, doğruyu söyler | 3 |
-| 6 | Komşunun oğlu ilk kez görünür; o da Kerem'e özenmektedir | Kıyasladığı hayat sandığı gibi değil | 5 |
-| 7 | Bir görüşmede "Yeni mezun musunuz?" diye sorarlar, Kerem ne zamandır aradığını ilk kez yüksek sesle söyler | Yıllardır vazgeçmediğini | 6, 7 |
-| Sezon sonu | Diploma duvara asılır, Kerem keyif çayını ilk kez bölünmeden içer | Kendini iş üzerinden tanımlamayı bırakır | 4, çay |
+| 1 | **Emre çaya gelir.** Anne ile Baba onu "işe girmiş çocuk" diye örnek gösterir, Kerem sırrı saklar | Başkasının çocuğuyla kıyaslanmak | Herkesin iyiymiş gibi yapması |
+| 2 | **Düğün.** Akrabalar sırayla "Ne yapıyorsun şimdi?" diye sorar, Kerem her masada başka cevap verir, sonunda cevaplar birbirine karışır | O soruya cevap hazırlamak | Mesleğin kimlik sayılması |
+| 3 | **Yarım altın.** Arkadaşı evleniyor, Kerem takı parasını denkleştirmeye çalışır | Davetiyeye sevinip hesap makinesini açmak | Sevincin bile pahalı olması |
+| 4 | **Evin teknik servisi.** Baba'nın telefonunda "küçük bir şey" düzeltirken aile grubuna yanlış mesaj gider | Ailenin bilgi işlemcisi olmak | Aile grupları, yanlış bilgi, zincir mesaj |
+| 5 | **Yarın spora başlıyorum.** Ücretsiz deneme günü, iptal edilemeyen üyelik, ertesi gün merdivenden inememek | Pazartesi başlama sözü | Bedenin projeye dönüşmesi, abonelik tuzakları |
+| 6 | **Bir kahve.** Buluşmada menüyü görür, su ister. Karşısındaki de su ister | Fiyata bakıp "aç değilim" demek | Dışarı çıkmanın lükse dönüşmesi |
+| 7 | **Bedava ürün.** Kargo bedava olsun diye gereksiz şeyler ekler, iade etmek için bütün gününü verir | Sepete bir şey daha atmak | Tüketim oyunları |
+| 8 | **Beş dakika telefona bakayım.** Gece on birde bakar, sabah olur; o sırada odasında mevsimler geçer | Sonsuz kaydırma | Dikkatin satılması |
+| 9 | **Müşteri hizmetleri.** Bir faturayı düzeltmek için robotla konuşur, sonunda robotla dertleşir | "Sizi anlayamadım" | İnsansız hizmet |
+| 10 | **Yalnız kaldığı ev.** Anne ile Baba üç günlüğüne gider, Kerem sonunda "kendi evinde"dir. İkinci gün annesini arar: "Pirinç kaç su?" | Özgürlük hayali ve çamaşır makinesi | Hazır olmadığımız yetişkinlik |
+| 11 | **Komşunun oğlu.** İlk kez görünür, asansörde kalırlar; o da Kerem'e özenmektedir | Hiç tanımadığın birinden nefret etmek | Kıyas kültürü |
+| 12 | **Çorap uzmanı.** Gönderisi yüzünden biri onu "çorap uzmanı" sanıp görüşmeye çağırır | Kendini olduğundan büyük anlatmak | Sahte uzmanlık *(iş bölümü)* |
+
+### Önerilen sıra
+
+| Bölüm | Konu | Türü | Kerem hakkında ne öğreniriz |
+|---|---|---|---|
+| 4 | Emre çaya gelir (1) | Arkadaş, aile | Kendini zora sokup arkadaşını korur |
+| 5 | Evin teknik servisi (4) | Aile, teknoloji | Babasına kıyamaz |
+| 6 | Bir kahve (6) | Aşk, para | Dürüst olunca daha çok sevilir |
+| 7 | Çorap uzmanı (12) | İş | Yalanla kazanmak ona yakışmaz |
+| 8 | Yalnız kaldığı ev (10) | Büyümek | Evi sandığından çok sever |
+| Sezon sonu | Diploma duvara asılır, Kerem keyif çayını ilk kez bölünmeden içer | | Kendini iş üzerinden tanımlamayı bırakır |
 
 **Karar isteyen sorular:**
-1. Kerem hangi bölümden mezun?
+1. Mezuniyet yaşı 22 mi (dört yıldır iş arıyor)?
 2. Sezon sonunda iş bulacak mı?
 
 ## 10. Yeni bölüm yazarken
 
+- [ ] İzleyicinin "bu benim" diyeceği an ne? Tek cümleyle yaz.
+- [ ] Son bölüm iş aramak üzerineyse bu bölüm başka bir konuda mı?
+- [ ] Eleştiri ne ve kimse onu yüksek sesle söylemiyor mu?
 - [ ] Önceki bölümün bağından açılıyor mu?
 - [ ] Kerem hakkında tek yeni şey ne?
 - [ ] En az bir açık ipi ilerletiyor mu?
 - [ ] Bölümü ilk kez izleyen biri, öncekileri görmeden anlıyor mu? (Kısa videoda izleyicilerin çoğu buradan başlar.)
 - [ ] Bir tekrarlayan şaka var mı ve yeni bir biçimde mi?
 - [ ] Gülünecek anların arasında bir içten an var mı?
-- [ ] 2–8. başlıklarla çelişen bir şey var mı?
+- [ ] 1–8. başlıklarla çelişen bir şey var mı?
 
 **Bölüm bitince:** 5. başlığa bölümü ekle, 6–8'i güncelle, onaylanan önerileri kesin bilgiye taşı.
