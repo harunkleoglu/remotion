@@ -23,7 +23,7 @@ Kanca, videonun en çok emek verilen kısmıdır. Her video için **kanca atöly
    - 0. kare kapak kadar güçlü olmalı.
    - İlk yarım saniyede hareket başlamalı.
    - İlk kelimeyle birlikte bir ses vurgusu gelmeli.
-5. Başlık kancayı tekrar etmez, tamamlar.
+5. Başlık, ilk cümle ve 0. kare **aynı soruyu** sorar; kelimeleri birebir aynı olmak zorunda değil. Başlığa tıklayan ya da akışta duran kişi ilk 2 saniyede "doğru yerdeyim" der.
 
 Yayından sonra "izlemeye devam edenler" oranı not edilir. %45'in altında kalan kancaların neden tutmadığı bu dosyaya yazılır.
 
@@ -87,6 +87,25 @@ Kaşık / anlamsal doyum, Reels, ilk 1 saat: 0–5 sn'de %34 kayıp. 5–11 sn s
 - **İkinci vuruş (YouTube API, 6 video).** En büyük kayıp her videoda 5–13. saniyede, kancadan açıklamaya geçerken oluyor. 4–6. saniyede vaat cümlesi ("sandığından çok daha ilginç", "her şey … başlıyor") olmaz, somut bir tırmanış gelir. Cevap videonun ortasından önce verilmez. Ayrıntı: `docs/analiz-2026-12-12.md`.
 - **Kısa video döngüye girer.** En iyi video 44 sn ile en kısasıydı ve yeniden izlenme alıyordu (eğrinin başı %131). Özet cümlesi kullanılmaz.
 - **Çözümden sonra kuyruk kısa olmalı.** Duygusal çözülme ile etkileşim cümleleri arasında en fazla 5–6 sn olmalı. Yorum sorusu tek cümledir.
+
+## 5c. Tutma haritası (MrBeast taktiklerinin kısa videoya uyarlaması)
+
+Kaynak: kanal sahibinin bir video özetinden aktardığı taktikler (24 Aralık 2026). Süreler 40–45 sn'lik videoya göre küçültüldü; etkisi bizim kanalda henüz ölçülmedi. Yanıldığı yer çıkarsa bu tablo değişir.
+
+| Saniye | Görev | Uygulama |
+|---|---|---|
+| 0–2 | Beklentiyi karşıla | Başlık = ilk cümle = 0. kare = kapak: aynı nesne, aynı renk, aynı soru. |
+| 2–5 | Bağlam, bedel, merak | Üçü de verilir: ne oluyor, izleyici için ne fark eder, hangi soru açık. Biri eksikse kanca yeniden yazılır. |
+| 5–13 | Aksiyona geç | Uzun videodaki "20. saniye" sınırının karşılığı 5. saniyedir. Açıklama değil olay gelir: deney, sayı, ters köşe. En büyük kaybımız burada. |
+| 13–30 | İki enerji dalgası | Hızlı/komik an → kısa sakin an → daha büyük an. Sakin an en çok 2–3 sn. |
+| 30–38 | Büyük ödül | Asıl cevap ya da en güçlü görüntü. Videonun en iyi karesi burada; daha önce harcanmaz. |
+| 38–45 | Yüksek noktada bitir | Etkileşim çağrısı, süren bir şakanın ya da olayın **üstüne** söylenir. Son vuruş çağrıdan sonra gelir ve ilk kareye bağlanır. |
+
+- **Kadraj her 2–4 saniyede gerçekten değişir:** kesme, ölçek, açı ya da mekân. Aynı kadrajda küçük hareket sayılmaz. Ölçüm: `python3 -I scripts/kit/tempo.py <video.mp4>`. İzleyicinin bakışını sabitlemesi gereken deneyler istisnadır.
+- **Karşıtlık:** art arda iki sahne aynı mekân, aynı ölçek ve aynı ışıkta olmaz. Oda ↔ şema, gerçek boy ↔ mikro dünya, sıcak ↔ soğuk.
+- **Emek göster, uydurma.** Etki yaratacak emek araştırmanın kendisinden gelir (kaç kişi, kaç yıl, kaç deney) ve kaynakta yazmalıdır. Kendi yapmadığımız deney yapılmış gibi anlatılmaz.
+- **Sıkıcı anı kes, önce metinde.** Her cümle için: "Bunu silersem hikâye bozulur mu?" Bozulmuyorsa seslendirmeden önce silinir.
+- **Yayından önce 3 kişi:** konuyu bilmeyen üç kişi videoyu telefonda, açıklama yapılmadan izler. Yalnız üç şey sorulur: Nerede sıkıldın? Ne anlattı? Sonuna kadar izler miydin? İki kişi aynı yeri söylerse orası düzeltilir.
 
 ## 6. Doğruluk
 

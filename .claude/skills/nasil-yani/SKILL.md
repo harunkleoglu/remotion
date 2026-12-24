@@ -31,6 +31,7 @@ Kullanıcı "tamamla" derse 5 ve 6'yı durmadan bitir. Kredi harcayan 4. kapı i
 - **Süre 40–45 sn, en çok ~95 kelime.** Kısaltma seslendirmeden önce yapılır; sonradan hızlandırma ya da kesme yok.
 - **4–6. saniyede somut bir tırmanış gelir.** Vaat cümlesi ("sandığından ilginç") yok.
 - **Cevap ortadan önce verilmez.** Olgunun adı söylenirken aynı cümlede yeni bir merak açılır.
+- **Tutma haritası:** her senaryoda `docs/kanal-ilkeleri.md` §5c tablosu doldurulur (ilk 5 sn'de bağlam + bedel + merak, 5. sn'de aksiyon, 30–38. sn'de büyük ödül, sonda son vuruş).
 - **Kapanış:** yorum (cevabı iki kelimelik tek soru), beğeni, takip. Çözümden sonra en çok 5–6 sn. Son kare ilk kareye döner.
 - **Uygulamalı deneyde koşulu söyle:** mesafe, ekran, "olmadıysa şunu dene". Kör nokta videosunda söylenmediği için izleyicide çalışmadı.
 - **Uydurma bilgi yok.** Kesin / tahmin / söylenmeyecek listesi ve kaynak bağlantısı senaryo dosyasına yazılır. Okunamayan kaynak için "yalnız özet okundu" notu düşülür.
@@ -52,9 +53,11 @@ Kullanıcı "tamamla" derse 5 ve 6'yı durmadan bitir. Kredi harcayan 4. kapı i
 5. Ses karışımı: ses önde, müzik ve uğultu düşük. Hedef yaklaşık −16 LUFS, tepe −1,5…−2 dBFS.
 6. Render (arka planda): `flock out/remotion.lock npx remotion render <Komp> out/<slug>.mp4 --crf=20 --browser-executable=/opt/pw-browsers/chromium --log=error`
 7. `npm run -s qc -- <Komp> out/<slug>.mp4 --no-render`. ❌ varken teslim etme; ⚠️ varsa görsele bakıp nedenini söyle.
+   Ardından `python3 -I scripts/kit/tempo.py out/<slug>.mp4`: 4 sn'yi aşan aynı kadraj varsa düzelt ya da nedenini söyle (bakış deneyi istisna). Aynı ölçümü storyboard'da çekim listesinden de yap; renderı bekleme.
 8. Kapak: metin ve yüz 3:4 ve 4:5 kırpmanın içinde kalır. 0. kare de kapak kadar güçlü olmalı.
-9. Teslim: video, kapak, başlık, YouTube açıklaması, Instagram/TikTok metni, sabit yorum. Onaylı dosyalar `docs/<slug>/` altına.
-10. `docs/video-takip.csv`'ye satır ekle.
+9. Yayından önce kullanıcıya 3 kişilik sıkılma testini hatırlat (§5c).
+10. Teslim: video, kapak, başlık, YouTube açıklaması, Instagram/TikTok metni, sabit yorum. Onaylı dosyalar `docs/<slug>/` altına.
+11. `docs/video-takip.csv`'ye satır ekle.
 
 Sesi kulakla dinleyemezsin. Ölçüm sonuçlarını söyle, dinlemeyi kullanıcıdan iste.
 

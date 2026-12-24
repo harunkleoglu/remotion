@@ -23,7 +23,8 @@
 | 8 | Görsel sürpriz | | | | | | | | | |
 
 **Seçilen:** # · **İlk 3 saniye (kare kare):** 0. kare … / 0,5 sn hareket … / ilk kelimede ses vurgusu …
-**Başlık (kancayı tamamlar):** … #shorts
+**Başlık (kancayla aynı soru):** … #shorts
+**İlk 5 sn:** bağlam … / bedel ya da ödül … / açık soru …
 
 ## Bilgi sınırları (uydurma yok)
 - Kesin bilinen:
@@ -39,6 +40,19 @@
 | {yorum} | "… Yorumlara yaz…" | | | | |
 | {begen} | "… bir beğeni bırak…" | | | | |
 | {takip} | "… takip et." | | | | Döngüye geçiş |
+
+## Tutma haritası (ilkeler §5c)
+
+| Saniye | Görev | Bu videoda |
+|---|---|---|
+| 0–2 | Başlık = ilk cümle = 0. kare | |
+| 2–5 | Bağlam + bedel + merak | |
+| 5–13 | Aksiyon (açıklama değil olay) | |
+| 13–30 | Hızlı → sakin → daha büyük | |
+| 30–38 | Büyük ödül: en iyi kare | |
+| 38–45 | Çağrı, olayın üstünde; son vuruş; döngü | |
+
+Aynı mekân ve ölçekte art arda sahne var mı? · 4 sn'yi aşan kadraj var mı? · Silinse fark edilmeyecek cümle var mı?
 
 ## Seslendirme metni
 

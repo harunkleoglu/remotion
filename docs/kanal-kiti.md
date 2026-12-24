@@ -18,6 +18,7 @@ Claude bu akışı `.claude/skills/nasil-yani/` skill'inden okur (`/nasil-yani`)
 | 6 | Sahneleri yerleştir | `src/<Klasor>/Reel.tsx` (`T.<sahne>` zamanlarıyla), özel sahneler `Shots.tsx` |
 | 7 | Önizleme | `npm run -s kareler -- <Komp> out/onizleme.jpg 0 120 400 900` |
 | 8 | Render + kalite kontrolü | `npm run qc -- <Komp> out/<slug>.mp4` |
+| 8b | Görsel tempo (4 sn'yi aşan aynı kadraj) | `python3 -I scripts/kit/tempo.py out/<slug>.mp4` |
 | 9 | Kapak | `npx remotion still <Komp> out/<slug>-kapak.jpg --frame=0 --browser-executable=/opt/pw-browsers/chromium` |
 
 Not: ElevenLabs kelime hizalaması akış sonucunda ücretsiz gelir; ayrı transkripsiyon gerekmez. Seslendirme değişmeden yalnızca görüntü değişiyorsa 4. adım tekrarlanmaz.
