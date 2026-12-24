@@ -99,24 +99,25 @@ export const Hatirla: React.FC = () => {
 	const donuyor = f >= TAKVIM + 4 && f < DURDU;
 	const bos = pop(f, BOSLUK);
 	const dusun = f >= DURDU + 6;
-	const el = reach(MERT_KIS, {x: 540, y: 1010, s: 2.35}, {...POSES.ayakta, view: 0, head: {pitch: f < 14 ? 0 : -9, yaw: f < 14 ? 0 : f < TAKVIM ? 0 : dusun ? 14 + Math.sin(f / 13) * 5 : -12, roll: Math.sin(f / 11) * 3 + (dusun ? 5 : 0)}, shrug: f > 186 ? 7 : 0}, {
-		r: f < 16 ? {p: [300, mix(1500, 1190, easeOut(range(f, 0, 4)))], z: 170, hand: 'open', pole: [1, 0.6, -0.3], dir: [0, -1, 0.1]} : f > 180 ? {p: [250, 1480], z: 120, hand: 'open', pole: [1, 0.8, -0.3], dir: [-0.6, -0.3, 0.4], flip: true} : dusun ? {p: [525, 1290], z: 95, hand: 'fist', pole: [1, 0.9, -0.2]} : {p: [330, 1560], z: 70, hand: 'relaxed'},
-		l: f > 180 ? {p: [830, 1480], z: 120, hand: 'open', pole: [1, 0.8, -0.3], dir: [-0.6, -0.3, 0.4], flip: true} : {p: [750, 1560], z: 70, hand: 'relaxed'},
+	const el = reach(MERT_KIS, {x: 540, y: 1010, s: 2.35}, {...POSES.ayakta, view: 0, head: {pitch: f < 14 ? 0 : -9, yaw: f < 14 ? 0 : f < TAKVIM ? 0 : dusun ? 14 + Math.sin(f / 13) * 5 : -12, roll: Math.sin(f / 11) * 3 + (dusun ? 5 : 0)}, }, {
+		r: f < 16 ? {p: [300, mix(1500, 1190, easeOut(range(f, 0, 4)))], z: 170, hand: 'open', pole: [1, 0.6, -0.3], dir: [0, -1, 0.1]} : dusun ? {p: [525, 1290], z: 95, hand: 'fist', pole: [1, 0.9, -0.2]} : {p: [330, 1560], z: 70, hand: 'relaxed'},
+		l: {p: [750, 1560], z: 70, hand: 'relaxed'},
 	});
+	const silk = {...POSES.omuz, head: {roll: 7 + Math.sin(f / 7) * 2, yaw: 8}, shrug: 9 + Math.sin(f / 5) * 1.5};
 	const parti = Math.sin(f / 4);
 	return (
 		<AbsoluteFill style={{background: '#2b2436'}}>
 			<Cam z={1 + f * 0.00035} cy={900}>
 				<Salon f={f + 130} blur={10} />
-				<Actor c={MERT_KIS} pose={el.pose} expr={f < 16 ? E('Dur', 1.15, [0, 0], [-3, -3, 0, 0], 'neutral') : f < TAKVIM ? {...SMILE, look: [0, -2]} : f < DURDU ? E('Takip', 1.2, [-1.6, -2], [-5, -5, 1, 0], 'side') : f < 180 ? E('Arıyor', 1, [f % 50 < 25 ? 2.2 : -2, -2], [-5, 2, 1, 2], 'side') : E('Bilmiyor', 1.2, [0, 0], [-6, -6, 2, -3], 'side')} blink={blinkAt(f, 40, 132, 176)} x={540} y={1010} s={2.35} />
+				<Actor c={MERT_KIS} pose={f > 180 ? silk : el.pose} expr={f < 16 ? E('Dur', 1.15, [0, 0], [-3, -3, 0, 0], 'neutral') : f < TAKVIM ? {...SMILE, look: [0, -2]} : f < DURDU ? E('Takip', 1.2, [-1.6, -2], [-5, -5, 1, 0], 'side') : f < 180 ? E('Arıyor', 1, [f % 50 < 25 ? 2.2 : -2, -2], [-5, 2, 1, 2], 'side') : E('Bilmiyor', 1.2, [0, 0], [-6, -6, 2, -3], 'side')} blink={blinkAt(f, 40, 132, 176)} x={540} y={1010} s={2.35} />
 			</Cam>
 			<Shade a={0.75} /><Tel f={f + 130} />
 			{f >= FOTO && f < TAKVIM ? (
 				<Cerceve x={540 - git * 900} y={590 + (1 - easeOut(range(f, FOTO, FOTO + 7))) * -900} rot={-3 + Math.sin(f / 16) * 1.2 - git * 12} alt="Geçen yılbaşı">
 					<div style={{position: 'absolute', left: -244, top: -330, width: 1080, height: 1920, transform: 'scale(.86)', transformOrigin: '540px 560px'}}>
 						<Salon f={f * 2} blur={8} />
-						<Actor c={CAN} pose={{...POSES.ayakta, view: -10, head: {roll: -5 + parti * 5, yaw: -6}, r: {h: [0.25, -0.62 + parti * 0.08, 0.3], pole: [1, 0.3, -0.4], hand: 'fist'}}} expr={SMILE} blink={blinkAt(f, 60)} headFront={<Sapka c="#4a8fd0" />} x={705} y={470 + parti * 9} s={2.3} />
-						<Actor c={MERT_KIS} pose={{...POSES.ayakta, view: 10, head: {roll: 5 - parti * 5, yaw: 6}, l: {h: [0.25, -0.6 - parti * 0.08, 0.3], pole: [1, 0.3, -0.4], hand: 'fist'}}} expr={{...SMILE, eyeOpen: 0.9}} talk={0.4 + parti * 0.3} headFront={<Sapka c="#ffd34f" />} x={385} y={470 - parti * 9} s={2.3} />
+						<Actor c={CAN} pose={{...POSES.ayakta, view: -10, head: {roll: -5 + parti * 5, yaw: -6}, l: {h: [0.25, -0.62 + parti * 0.08, 0.3], pole: [1, 0.3, -0.4], hand: 'fist'}}} expr={SMILE} blink={blinkAt(f, 60)} headFront={<Sapka c="#4a8fd0" />} x={705} y={470 + parti * 9} s={2.3} />
+						<Actor c={MERT_KIS} pose={{...POSES.ayakta, view: 10, head: {roll: 5 - parti * 5, yaw: 6}, r: {h: [0.25, -0.6 - parti * 0.08, 0.3], pole: [1, 0.3, -0.4], hand: 'fist'}}} expr={{...SMILE, eyeOpen: 0.9}} talk={0.4 + parti * 0.3} headFront={<Sapka c="#ffd34f" />} x={385} y={470 - parti * 9} s={2.3} />
 						<Confetti n={60} seed="foto" f={f * 2} colors={KONFETI} fall={3} />
 					</div>
 				</Cerceve>
@@ -176,7 +177,7 @@ export const Gunler: React.FC = () => {
 		const x = same ? mix(x0, 130 + i * 15, k) : x0;
 		const rot = Math.sin(f / 13 + i * 1.7) * 2.2 + (same ? impulse(f, SIKIS + 11) * 6 : 0);
 		return (
-			<g key={i} transform={`translate(${x} ${y + Math.sin(((x - 0) / 1080) * Math.PI) * 26}) rotate(${rot}) scale(${a})`}>
+			<g key={i} transform={`translate(${x} ${y + Math.sin(((x - 0) / 1080) * Math.PI) * 26}) rotate(${rot}) scale(${a}) translate(0 ${same ? 0 : -Math.abs(impulse(f, 74 + i * 9)) * 26})`}>
 				<rect x={-72} y={8} width={144} height={206} rx={10} fill={same ? '#d3d0c9' : '#fff8ea'} stroke={same ? '#98948b' : '#e0c79a'} strokeWidth={3} /><Resim k={same ? 0 : i + 1} /><text y={194} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={36} fill={same ? '#6e6a63' : '#a8323a'}>{GUNLER[i]}</text>
 				<rect x={-9} y={-16} width={18} height={44} rx={4} fill="#c69763" stroke="#8a5c33" strokeWidth={2} />
 			</g>
@@ -185,6 +186,7 @@ export const Gunler: React.FC = () => {
 	const ip = (y: number) => <path d={`M-20 ${y} Q540 ${y + 54} 1100 ${y}`} stroke="#e9dccb" strokeWidth={5} fill="none" />;
 	return (
 		<AbsoluteFill style={{background: '#2b2436'}}>
+			<Cam z={1 + f * 0.0006} cy={760}>
 			<Salon f={f} blur={12} />
 			<Shade a={0.9} />
 			<Actor c={MERT_KIS} pose={{...POSES.ayakta, view: -6, head: {pitch: -10, yaw: f < 70 ? Math.sin(f / 14) * 16 : -14, roll: k * 6}}} expr={k > 0.6 ? E('Bu kadar mı', 1.3, [-1.4, -1.4], [-7, -7, 2, 0], 'o') : E('Bakıyor', 1, [f < 70 ? Math.sin(f / 14) * 2 : -1.4, -2], [-3, -3, 1, 0], 'neutral')} blink={blinkAt(f, 60, 118)} x={620} y={1130} s={2.2} />
@@ -195,6 +197,7 @@ export const Gunler: React.FC = () => {
 			<Pill y={330} t="HER GÜN FARKLI" bg="#ffd34f" size={46} a={pop(f, 30)} />
 			<Pill y={704} t="HEP AYNI" bg="#c9c6bf" size={46} a={pop(f, 60)} />
 			{k > 0.4 ? <Pill y={905} x={610} t="kısacık hatırlanıyor" bg="#a8323a" ink="#fff" size={44} a={pop(f, SIKIS + 12)} /> : null}
+			</Cam>
 		</AbsoluteFill>
 	);
 };
@@ -255,7 +258,7 @@ export const Tuhaf: React.FC = () => {
 export const ASILAN = [62, 71, 80, 89, 98];
 export const BOS_DAL = 131;
 const YIL: Sus[] = [{t: 0.24, u: 0.2, c: RENK[1], r: 6}, {t: 0.4, u: -0.45, c: RENK[0], r: 1}, {t: 0.55, u: 0.1, c: RENK[2], r: 4}, {t: 0.66, u: -0.62, c: RENK[3], r: 2}, {t: 0.84, u: -0.3, c: RENK[1], r: 3}];
-const KANCA: [number, number, string][] = [[0.52, 0.72, 'SAL'], [0.7, 0.42, 'ÇAR'], [0.74, 0.86, 'PER'], [0.9, 0.2, 'PZT'], [0.92, 0.68, 'SAL']];
+const KANCA: [number, number, string][] = [[0.36, 0.62, 'PZT'], [0.47, 0.2, 'SAL'], [0.53, 0.78, 'ÇAR'], [0.67, 0.42, 'PER'], [0.7, 0.88, 'CUM']];
 export const YilAgaci: React.FC = () => {
 	const f = useCurrentFrame();
 	resetIds();
@@ -266,7 +269,7 @@ export const YilAgaci: React.FC = () => {
 	const hedef = YIL[Math.min(4, Math.max(0, n - (n && f - ASILAN[n - 1] > 4 ? 0 : 1)))];
 	const [hx, hy] = susYeri(hedef.t, hedef.u);
 	const uzan = range(f, 52, 60) * (1 - range(f, 104, 116));
-	const M = reach(MERT_KIS, at, {...POSES.ayakta, view: 34, lean: uzan * 4, head: {yaw: 12 - (f < 40 ? 16 : 0), pitch: -3 + z * 10}}, {
+	const M = reach(MERT_KIS, at, {...POSES.ayakta, view: 28, lean: uzan * 4, head: {yaw: 4 - (f < 40 ? 14 : 0), pitch: -3 + z * 10}}, {
 		l: {p: [mix(430, Math.min(610, T.x + hx * T.s - 60), easeInOut(uzan)), mix(1300, T.y + hy * T.s + 40, easeInOut(uzan)) + Math.sin(f / 9) * 5], z: 120, hand: 'open', pole: [0.8, 1, -0.3], dir: [0.6, -0.6, 0.3]},
 	});
 	return (
@@ -275,10 +278,12 @@ export const YilAgaci: React.FC = () => {
 				<Salon f={f} blur={7} />
 				<Layer>
 					<Agac x={T.x} y={T.y} s={T.s} f={f} isik={f > 100 && z < 0.4} yildiz={f > 20} sway={Math.sin(f / 22) * 0.6 + ASILAN.reduce((q, a) => q + impulse(f, a) * 1.4, 0)} sus={YIL.slice(0, n).map((q, i) => ({...q, g: pop(f, ASILAN[i])}))} />
-					{f >= BOS_DAL - 6 ? KANCA.map(([t, u, d], i) => { const [a, b] = susYeri(t, u); const g = pop(f, BOS_DAL + 2 + i * 6); return <g key={i} transform={`translate(${T.x + a * T.s} ${T.y + b * T.s}) rotate(${Math.sin(f / 9 + i * 2) * 9}) scale(${g})`}><path d="M0 -20 V10 q0 16 14 10" stroke="#cfd3cf" strokeWidth={5} fill="none" strokeLinecap="round" /><rect x={-32} y={34} width={64} height={38} rx={5} fill="#8d948d" /><path d="M0 10 V34" stroke="#cfd3cf" strokeWidth={3} /><text y={62} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={25} fill="#e9ece8">{d}</text></g>; }) : null}
 				</Layer>
 				<Actor c={MERT_KIS} pose={M.pose} expr={f < BOS_DAL ? {...SMILE, look: [2, -1]} : E('Buruk', 0.95, [2.4, 1.6], [-3, -3, 1, -4], 'side')} blink={blinkAt(f, 24, 92, 150)} x={at.x} y={at.y} s={at.s} />
-				<AbsoluteFill style={{background: 'rgba(12,16,34,.42)', opacity: z * 0.8}} />
+				<AbsoluteFill style={{background: 'rgba(12,16,34,.42)', opacity: z * 0.7}} />
+				<Layer>
+					{f >= BOS_DAL - 6 ? KANCA.map(([t, u, d], i) => { const [a, b] = susYeri(t, u); const g = pop(f, BOS_DAL + 2 + i * 6); return <g key={i} transform={`translate(${T.x + a * T.s} ${T.y + b * T.s}) rotate(${Math.sin(f / 9 + i * 2) * 9}) scale(${g})`}><path d="M0 -20 V10 q0 16 14 10" stroke="#cfd3cf" strokeWidth={5} fill="none" strokeLinecap="round" /><rect x={-32} y={34} width={64} height={38} rx={5} fill="#e6e3da" /><path d="M0 10 V34" stroke="#cfd3cf" strokeWidth={3} /><text y={62} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={25} fill="#4b524c">{d}</text></g>; }) : null}
+				</Layer>
 			</Cam>
 			<Shade a={0.75} /><Tel f={f} />
 			{f < BOS_DAL ? <Pill y={250} t="BU YIL" bg="#ffd34f" size={84} a={pop(f, 8)} /> : null}
@@ -302,12 +307,12 @@ export const YeniAgac: React.FC = () => {
 	const mAt = {x: 175, y: 700, s: 2};
 	const kol = Math.sin(f / 3.4);
 	const sen = f >= YAGMUR ? 1 : 0;
-	const M = reach(MERT_KIS, mAt, {...POSES.ayakta, view: 34, lean: ver * (1 - birak) * 5, head: {yaw: 8, pitch: -4 - sen * 5, roll: sen * kol * 3}}, {
+	const M = reach(MERT_KIS, mAt, {...POSES.ayakta, view: 28, lean: ver * (1 - birak) * 5, head: {yaw: 0, pitch: -4 - sen * 5, roll: sen * kol * 3}}, {
 		l: {p: sen ? [370, 960 + kol * 26] : [mix(mix(330, el[0], ver), 340, birak), mix(mix(1320, el[1], ver), 1330, birak)], z: 120, hand: 'open', pole: [0.8, 1, -0.3], dir: [0.4, -0.8, 0.3]},
 	});
 	const cAt = {x: 920, y: 720, s: 2};
 	const kald = easeOut(range(f, YAGMUR - 18, YAGMUR - 2));
-	const C = reach(CAN, cAt, {...POSES.ayakta, view: -34, head: {yaw: -8, pitch: -4 - sen * 5, roll: -sen * kol * 3}}, {
+	const C = reach(CAN, cAt, {...POSES.ayakta, view: -28, head: {yaw: 0, pitch: -4 - sen * 5, roll: -sen * kol * 3}}, {
 		r: {p: [730 + kald * 20, mix(1200, 1010, kald) + sen * kol * 14], z: 130, hand: 'open', pole: [0.8, 1, -0.3], dir: [0.2, -0.6, 0.5], palm: [0, -1, 0]}, l: {p: [850 + kald * 30, mix(1210, 1010, kald) + sen * kol * 14], z: 130, hand: 'open', pole: [0.8, 1, -0.3], dir: [0.2, -0.6, 0.5], palm: [0, -1, 0]},
 	});
 	const kx = (C.r[0] + C.l[0]) / 2, ky = (C.r[1] + C.l[1]) / 2 - 20;
@@ -339,32 +344,37 @@ export const YeniAgac: React.FC = () => {
 };
 
 // ---------------------------------------------------------------- 8 · kapanış: ilk sahnenin kadrajı
-export const MUTLU = 266;
+export const MUTLU = 266, FIRLA = 200;
 export const Son: React.FC = () => {
 	const f = useCurrentFrame();
 	resetIds();
 	const goster = easeInOut(range(f, 8, 22)) * (1 - easeInOut(range(f, 96, 112)));
+	const bas = easeInOut(range(f, 146, 170)) * (1 - easeOut(range(f, FIRLA, FIRLA + 5))) * 0.4;
+	const tut = easeInOut(range(f, 134, 146)) * (1 - easeOut(range(f, FIRLA, FIRLA + 8)));
+	const zip = impulse(f, FIRLA + 4);
+	const yakin = easeInOut(range(f, 112, 160)) * (1 - easeInOut(range(f, MUTLU - 24, MUTLU + 6)));
 	const salla = f >= MUTLU ? Math.sin(f / 3) : 0;
 	const son = easeInOut(range(f, MUTLU + 22, MUTLU + 32));
 	const up = f >= MUTLU ? easeOut(range(f, MUTLU, MUTLU + 5)) * (1 - son) : 0;
-	const M = mertAt(f, [mix(mix(545, 520, goster), 520, up) + salla * 18 * (1 - son), mix(mix(1105, 1010, goster), 860, up) + Math.sin(f / 10) * 5 * (1 - son)], [mix(100, 86, up), mix(1120, 900, up)], {...POSES.ayakta, view: 24 - goster * 14 - up * 12, head: {yaw: 12 - 24 * (1 - son), pitch: 2, roll: -4 + Math.sin(f / 13) * 4 * (1 - son)}, shrug: 7 * son});
+	const ys = 690 + bas * 800;
+	const M = mertAt(f, [mix(mix(mix(545, 520, goster), 520, up) + salla * 18 * (1 - son), 706, tut), mix(mix(mix(1105, 1010, goster), 860, up) + Math.sin(f / 10) * 5 * (1 - son), ys - 20, tut)], [mix(100, 86, up), mix(1120, 900, up)], {...POSES.ayakta, view: 24 - goster * 14 - up * 12 + tut * 6, lean: bas * 14, head: {yaw: 12 - 24 * (1 - son) * (1 - tut), pitch: 2 + bas * 16, roll: -4 + Math.sin(f / 13) * 4 * (1 - son)}, shrug: 7 * son});
 	const cik = easeOut(range(f, 60, 72)) * (1 - easeIn(range(f, MUTLU + 20, MUTLU + 30)));
 	return (
 		<AbsoluteFill style={{background: '#2b2436'}}>
-			<Cam z={1} cx={620} cy={1000}>
+			<Cam z={1 + yakin * 0.09} cx={620} cy={1000}>
 				<Salon f={f} blur={5}><Fisek f={f} /></Salon>
 				<Actor c={CAN} pose={{...POSES.ayakta, view: -16, head: {yaw: -4, roll: 5 + Math.sin(f / 9) * 4}, l: {h: [0.3, -0.5 + Math.sin(f / 4) * 0.05, 0.3], pole: [1, 0.3, -0.4], hand: 'open', dir: [0.1 + Math.sin(f / 4) * 0.3, -1, 0.1]}}} expr={SMILE} blink={blinkAt(f, 110, 190)} x={960 + (1 - cik) * 480} y={690} s={2.05} headFront={<Sapka c="#4a8fd0" />} />
 				<Layer>
 					<defs><clipPath id="yy-agiz2"><rect x={-60} y={-60} width={1200} height={1515} /></clipPath></defs>
-					<KutuArka x={750} y={1450} s={1.08} /><g clipPath="url(#yy-agiz2)"><Agac x={752} y={690} s={1.16} rot={5} saksi={false} f={f} sus={KUTU_SUS} /></g>
+					<KutuArka x={750} y={1450} s={1.08} /><g clipPath="url(#yy-agiz2)"><Agac x={752} y={ys - zip * 34} s={1.16} rot={5 * (1 - bas) + zip * 6} sway={zip * 9} saksi={false} f={f} sus={KUTU_SUS} /></g>
 				</Layer>
-				<Actor c={MERT_KIS} pose={M.pose} expr={son > 0.5 ? YINE : {...SMILE, look: [0, 0]}} talk={f >= MUTLU && son < 0.2 ? 0.5 + salla * 0.3 : 0} blink={blinkAt(f, 34, 98, 150, 214)} x={M1.x} y={M1.y} s={M1.s} />
+				<Actor c={MERT_KIS} pose={M.pose} expr={son > 0.5 ? YINE : tut > 0.5 ? E('İtiyor', 0.8, [2, 2], [3, 3, -2, 0], 'side') : f >= FIRLA && f < FIRLA + 28 ? E('Şaş', 1.25, [2, 0], [-6, -6, 1, 0], 'o') : {...SMILE, look: [0, 0]}} talk={f >= MUTLU && son < 0.2 ? 0.5 + salla * 0.3 : 0} blink={blinkAt(f, 34, 98, 150, 214)} x={M1.x} y={M1.y} s={M1.s} />
 				{goster > 0.05 ? <Layer><g transform={`translate(${M.l[0] + 8} ${M.l[1] - 96}) rotate(${Math.sin(f / 7) * 7}) scale(${goster})`}><path d="M0 -36 V-4" stroke="#e8c877" strokeWidth={5} /><rect x={-12} y={-10} width={24} height={16} fill="#e8c877" /><circle cy={62} r={62} fill={RENK[1]} /><path d="M-58 72 A62 62 0 0 0 58 72 A80 80 0 0 1 -58 72 Z" opacity={0.2} /><text y={92} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={84} fill="#fff">?</text><ellipse cx={-28} cy={34} rx={12} ry={18} fill="#fff" opacity={0.6} transform="rotate(30 -28 34)" /></g></Layer> : null}
 				<Layer><KutuOn x={750} y={1450} s={1.08} /></Layer>
 				{f >= MUTLU - 2 ? <Confetti n={80} seed="mutlu" f={(f - MUTLU) * 4 + 20} colors={KONFETI} fall={3} size={1.2} /> : null}
 			</Cam>
 			<Shade a={1} /><Tel f={f} />
-			{f < 100 ? <AbsoluteFill style={{opacity: 1 - range(f, 94, 100)}}><Txt top={210} a="AĞACINA İLK" b="HANGİ GÜN?" size={116} /></AbsoluteFill> : null}
+			{f < 84 ? <AbsoluteFill style={{opacity: 1 - range(f, 77, 83)}}><Txt top={210} a="AĞACINA İLK" b="HANGİ GÜN?" size={116} /></AbsoluteFill> : null}
 			{f >= MUTLU ? <AbsoluteFill style={{opacity: 1 - range(f, MUTLU + 26, MUTLU + 34), transform: `scale(${pop(f, MUTLU)})`, transformOrigin: '540px 330px'}}><Txt top={210} a="MUTLU" b="YILLAR!" size={150} /></AbsoluteFill> : null}
 		</AbsoluteFill>
 	);
