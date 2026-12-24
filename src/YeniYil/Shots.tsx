@@ -103,7 +103,8 @@ export const Hatirla: React.FC = () => {
 		r: f < 16 ? {p: [300, mix(1500, 1190, easeOut(range(f, 0, 4)))], z: 170, hand: 'open', pole: [1, 0.6, -0.3], dir: [0, -1, 0.1]} : dusun ? {p: [525, 1290], z: 95, hand: 'fist', pole: [1, 0.9, -0.2]} : {p: [330, 1560], z: 70, hand: 'relaxed'},
 		l: {p: [750, 1560], z: 70, hand: 'relaxed'},
 	});
-	const silk = {...POSES.omuz, head: {roll: 7 + Math.sin(f / 7) * 2, yaw: 8}, shrug: 9 + Math.sin(f / 5) * 1.5};
+	const kol = {h: [0.16, 0.2, 0.5], pole: [0.6, 1, -0.4], hand: 'open', dir: [0.75, -0.5, 0.3], palm: [0, -0.6, 1]} as const;
+	const silk: Pose = {...POSES.omuz, r: {...kol, h: [...kol.h], pole: [...kol.pole], dir: [...kol.dir], palm: [...kol.palm]}, l: {...kol, h: [...kol.h], pole: [...kol.pole], dir: [...kol.dir], palm: [...kol.palm]}, head: {roll: 7 + Math.sin(f / 7) * 2, yaw: 8}, shrug: 9 + Math.sin(f / 5) * 1.5};
 	const parti = Math.sin(f / 4);
 	return (
 		<AbsoluteFill style={{background: '#2b2436'}}>
