@@ -49,6 +49,7 @@ import { BellekKapak } from "./Memory/Kapak";
 import { KasapKancaA, KasapKancaB, KasapKancaC } from "./Butcher/Hooks";
 import { KASAP_FRAMES, OtobustekiKasap } from "./Butcher/Reel";
 import { YilKancaA, YilKancaB, YilKancaC } from "./YeniYil/Hooks";
+import { YIL_FRAMES, YillarHizlaniyor } from "./YeniYil/Reel";
 import { KasapKapak } from "./Butcher/Kapak";
 import { KapakKasap, KapakKorNokta } from "./Kapaklar/Kapaklar";
 import { KorKapak } from "./BlindSpot/Kapak";
@@ -188,6 +189,7 @@ export const RemotionRoot: React.FC = () => {
       <Still id="KapakKorNokta" component={KapakKorNokta} width={1080} height={1920} />
       <Still id="KapakKasap" component={KapakKasap} width={1080} height={1920} />
       <Still id="KasapKapak" component={KasapKapak} width={1080} height={1920} />
+      <Composition id="YillarHizlaniyor" component={YillarHizlaniyor} durationInFrames={YIL_FRAMES} fps={30} width={1080} height={1920} />
       <Still id="YilKancaA" component={YilKancaA} width={1080} height={1920} />
       <Still id="YilKancaB" component={YilKancaB} width={1080} height={1920} />
       <Still id="YilKancaC" component={YilKancaC} width={1080} height={1920} />

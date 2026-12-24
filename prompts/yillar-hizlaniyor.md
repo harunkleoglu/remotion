@@ -20,19 +20,19 @@
 - **Söylenmeyecek:** "beyin yeni günleri kaydeder, eskileri siler", "zaman yaşlandıkça matematiksel olarak hızlanır", yüzde.
 - **Takvim:** 1 Ocak 2026 perşembe, 31 Aralık 2026 perşembe, 11 Mart 2026 çarşamba.
 
-## Kapı 2: Kancalar (onay bekliyor)
+## Kapı 2: Kancalar (onaylandı: A)
 
 Taslak: `docs/yillar-hizlaniyor/kanca-taslaklari.jpg`
 
 | | Tür | Ekran yazısı | İlk kare |
 |---|---|---|---|
-| **A (öneri)** | An | YİNE Mİ YILBAŞI? | Ağaç kutudan fırlıyor, Mert şaşkın |
+| **A ✅** | An | YİNE Mİ YILBAŞI? | Ağaç kutudan fırlıyor, Mert şaşkın |
 | B | Görsel sürpriz | ARADAKİ 363 GÜN NEREDE? | Mert'in bir elinde 1 Ocak, öbüründe 31 Aralık |
 | C | Ters köşe | BU AĞAÇ SENİN YILIN | Üstünde yalnız iki süs olan ağaç |
 
 **Başlık:** Bu Yıl Neden Bu Kadar Çabuk Geçti? 🎄
 
-## Kapı 3: Senaryo ve çekimler (onay bekliyor)
+## Kapı 3: Senaryo ve çekimler (onaylandı)
 
 | İşaret | Görüntü | Ses |
 |---|---|---|

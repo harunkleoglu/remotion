@@ -29,7 +29,7 @@ export const Isiklar: React.FC<{x0: number; y0: number; x1: number; y1: number; 
 };
 
 /** Gece salonu: karlı pencere, sıcak duvar, ahşap zemin */
-export const Salon: React.FC<{f?: number; blur?: number}> = ({f = 0, blur = 6}) => (
+export const Salon: React.FC<{f?: number; blur?: number; children?: React.ReactNode}> = ({f = 0, blur = 6, children}) => (
 	<Layer blur={blur}>
 		<defs>
 			<linearGradient id="yy-duvar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2b2436" /><stop offset="0.6" stopColor="#5b3d3f" /><stop offset="1" stopColor="#6d4a40" /></linearGradient>
@@ -41,6 +41,7 @@ export const Salon: React.FC<{f?: number; blur?: number}> = ({f = 0, blur = 6}) 
 		{[1560, 1660, 1790].map((y) => <path key={y} d={`M-40 ${y} H1120`} stroke="#452b1e" strokeWidth={5} />)}
 		<g>
 			<rect x={600} y={470} width={420} height={560} fill="#e9dccb" /><rect x={624} y={494} width={372} height={512} fill="url(#yy-gece)" />
+			{children}
 			<path d="M624 1006 V900 l60 -30 l50 24 l70 -52 l66 40 l60 -28 l66 40 V1006 Z" fill="#1b2b4c" />
 			{[[660, 930], [700, 950], [790, 900], [846, 920], [930, 915], [964, 945]].map(([x, y], i) => <rect key={i} x={x} y={y} width={14} height={18} fill="#ffd36b" opacity={0.9} />)}
 			{Array.from({length: 38}, (_, i) => <circle key={i} cx={630 + ((rnd(i, 3) * 360 + Math.sin(f / 30 + i) * 14 + 360) % 360)} cy={500 + ((rnd(i, 7) * 500 + f * (0.9 + rnd(i, 5))) % 500)} r={2.5 + rnd(i, 9) * 4} fill="#fff" opacity={0.85} />)}
@@ -50,7 +51,20 @@ export const Salon: React.FC<{f?: number; blur?: number}> = ({f = 0, blur = 6}) 
 	</Layer>
 );
 
-export type Sus = {t: number; u: number; c: string; k?: 'top' | 'zil' | 'yildiz'};
+/** g: büyüklük (beliriş), r: üstündeki küçük resim (Resim) */
+export type Sus = {t: number; u: number; c: string; g?: number; r?: number};
+/** Günün küçük resmi; 0 her günkü ekran, 1 deniz, 2 dağ, 3 pasta, 4 nota, 5 güneş, 6 kalp. ~100×100, merkez (0,85) */
+export const Resim: React.FC<{k: number}> = ({k}) => (
+	<g transform="translate(0 86)" strokeLinejoin="round" strokeLinecap="round">
+		{k === 0 ? <><rect x={-46} y={-38} width={92} height={62} rx={6} fill="#7f7b74" /><rect x={-38} y={-30} width={76} height={46} fill="#aeb4b4" /><path d="M-26 -16 H22 M-26 -4 H10" stroke="#8b9191" strokeWidth={5} /><path d="M-58 36 H58" stroke="#7f7b74" strokeWidth={11} /></> : null}
+		{k === 1 ? <><circle cx={22} cy={-22} r={17} fill="#ffc83d" /><path d="M-54 4 q14 -18 27 0 t27 0 t27 0 t27 0 V44 H-54 Z" fill="#3f9bd8" /><path d="M-54 24 q14 -14 27 0 t27 0 t27 0 t27 0" stroke="#fff" strokeWidth={5} fill="none" /></> : null}
+		{k === 2 ? <><path d="M-56 42 L-14 -40 L14 10 L28 -14 L56 42 Z" fill="#4f8a5d" /><path d="M-14 -40 L-29 -11 L-17 -17 L-9 -8 L0 -15 Z" fill="#fff" /></> : null}
+		{k === 3 ? <><rect x={-44} y={2} width={88} height={42} rx={6} fill="#e98aa0" /><path d="M-44 14 q11 14 22 0 t22 0 t22 0 t22 0 V2 H-44 Z" fill="#fff" />{[-22, 0, 22].map((x) => <g key={x}><path d={`M${x} 0 V-22`} stroke="#4a8fd0" strokeWidth={7} /><path d={`M${x} -44 q9 13 0 18 q-9 -5 0 -18 Z`} fill="#ffb02e" /></g>)}</> : null}
+		{k === 4 ? <g fill="#5a3f8f"><path d="M-22 26 V-34 L34 -44 V16" stroke="#5a3f8f" strokeWidth={9} fill="none" /><ellipse cx={-35} cy={28} rx={17} ry={13} /><ellipse cx={21} cy={18} rx={17} ry={13} /></g> : null}
+		{k === 5 ? <><circle r={24} fill="#ffb02e" />{Array.from({length: 8}, (_, i) => <path key={i} d="M0 -34 V-48" stroke="#ffb02e" strokeWidth={8} transform={`rotate(${i * 45})`} />)}</> : null}
+		{k === 6 ? <path d="M0 40 C-70 -6 -44 -52 0 -18 C44 -52 70 -6 0 40 Z" fill="#e0453f" /> : null}
+	</g>
+);
 /** Ağaç üstünde bir süsün yeri: t 0 tepe … 1 etek, u -1 sol … 1 sağ */
 export const susYeri = (t: number, u: number): [number, number] => [u * (26 + t * 205), 70 + t * 560];
 /** Çam ağacı: tepe (0,0), etek y≈660, saksı altı y≈790 */
@@ -72,7 +86,7 @@ export const Agac: React.FC<{x: number; y: number; s?: number; rot?: number; sus
 				{isik ? [[0.2, 0.75], [0.45, 0.85], [0.72, 0.9]].map(([t, u], i) => { const [a, b] = susYeri(t, -u); const [c, d] = susYeri(t + 0.12, u); return <Isiklar key={i} x0={a} y0={b} x1={c} y1={d} sag={18} n={4 + i * 2} f={f + i * 9} r={7} />; }) : null}
 				{sus.map((q, i) => {
 					const [a, b] = susYeri(q.t, q.u);
-					return <g key={i} transform={`translate(${a} ${b}) rotate(${Math.sin(f / 11 + i) * 4})`}><path d="M0 -14 V4" stroke="#e8c877" strokeWidth={3} /><rect x={-6} y={0} width={12} height={9} fill="#e8c877" /><circle cy={30} r={24} fill={q.c} /><path d="M-22 34 A24 24 0 0 0 22 34 A30 30 0 0 1 -22 34 Z" fill="#000" opacity={0.2} /><ellipse cx={-8} cy={20} rx={6} ry={9} fill="#fff" opacity={0.65} transform="rotate(30 -8 20)" /></g>;
+					return <g key={i} transform={`translate(${a} ${b}) rotate(${Math.sin(f / 11 + i) * 4}) scale(${q.g ?? 1})`}><path d="M0 -14 V4" stroke="#e8c877" strokeWidth={3} /><rect x={-6} y={0} width={12} height={9} fill="#e8c877" /><circle cy={30} r={24} fill={q.c} /><path d="M-22 34 A24 24 0 0 0 22 34 A30 30 0 0 1 -22 34 Z" fill="#000" opacity={0.2} />{q.r ? <><circle cy={31} r={17} fill="#fff8ea" /><g transform="translate(0 2.5) scale(0.33)"><Resim k={q.r} /></g></> : null}<ellipse cx={-11} cy={17} rx={5} ry={7} fill="#fff" opacity={0.65} transform="rotate(30 -11 17)" /></g>;
 				})}
 				{yildiz ? <><circle r={70} fill="#ffd36b" opacity={0.2} /><path d="M0 -46 L13 -14 L46 -12 L20 10 L29 43 L0 24 L-29 43 L-20 10 L-46 -12 L-13 -14 Z" fill="#ffd34f" stroke="#e0a22a" strokeWidth={4} strokeLinejoin="round" /></> : null}
 			</g>
@@ -90,6 +104,21 @@ export const KutuOn: React.FC<{x: number; y: number; s?: number; t?: string; ac?
 		<rect x={-250} y={0} width={500} height={330} fill="#c69763" /><rect x={-250} y={0} width={500} height={14} fill="#dcb481" /><rect x={-34} y={0} width={68} height={330} fill="#d9b98a" opacity={0.55} /><path d="M-250 330 H250 V300 H-250 Z" fill="#8f673c" opacity={0.5} />
 		<g transform="rotate(-3 0 170)"><rect x={-190} y={96} width={380} height={136} rx={8} fill="#fbf6ea" /><text x={0} y={192} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={80} fill="#a8323a">{t}</text></g>
 	</g>
+);
+
+/** Kapalı kutunun kapağı; içerideki ağaç zorladıkça zıplar */
+export const KutuKapak: React.FC<{x: number; y: number; s?: number; k: number; zipla?: number}> = ({x, y, s = 1, k, zipla = 0}) => (
+	<g transform={`translate(${x} ${y}) scale(${s})`}><path d={`M-250 4 L-214 ${-54 * k - zipla} H214 L250 4 Z`} fill="#dcb481" stroke="#b98a55" strokeWidth={4} strokeLinejoin="round" /><path d={`M-34 4 L-30 ${-54 * k - zipla} H30 L34 4 Z`} fill="#e9d3ad" /></g>
+);
+/** Pencerede uzak havai fişekler (salonun camı içinde) */
+export const Fisek: React.FC<{f: number}> = ({f}) => (
+	<g>{Array.from({length: 9}, (_, i) => {
+		const t = (f - 6 - i * 34) / 40;
+		if (t < 0 || t > 1) return null;
+		const x = 670 + rnd(i, 12) * 280, y = 560 + rnd(i, 14) * 190;
+		const r = (1 - (1 - Math.min(1, t * 1.4)) ** 3) * (90 + rnd(i, 15) * 40);
+		return <g key={i} opacity={1 - t ** 2}><circle cx={x} cy={y} r={r * 1.2} fill={BULB[i % 4]} opacity={0.14} />{Array.from({length: 16}, (_, k) => { const a = (k / 16) * Math.PI * 2; return <path key={k} d={`M${x + Math.cos(a) * r * 0.55} ${y + Math.sin(a) * r * 0.55 + t * 18} L${x + Math.cos(a) * r} ${y + Math.sin(a) * r + t * 26}`} stroke={BULB[(i + (k % 2)) % 4]} strokeWidth={7 * (1 - t) + 2} strokeLinecap="round" />; })}</g>;
+	})}</g>
 );
 
 /** Duvar takvimi yaprağı */
