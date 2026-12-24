@@ -1,6 +1,6 @@
 # Ev Genci Kerem · Bölüm 4 "Tanıdık Bir Abi": Senaryo
 
-**Durum:** Altı sahnenin kodu tamam; bölüm tamamlandı, 2:39 (docs/evgenci/b4-bolum4.mp4). Kapak: docs/evgenci/b4-kapak.jpg. Yayın metinleri: docs/evgenci/yayin-plani.md
+**Durum:** Altı sahnenin kodu tamam; bölüm tamamlandı, 2:40 (docs/evgenci/b4-bolum4.mp4). Kapak: docs/evgenci/b4-kapak.jpg. Yayın metinleri: docs/evgenci/yayin-plani.md
 **Son ses:** `scripts/synth/b4_ses.py` bütün bölümün sesini tek karışımda üretir (konuşma, efekt, ortam, müzik). Sahne dosyalarındaki ses yalnız önizlemedir.
 **Format:** 9:16, 1080×1920, 30 fps · **Ses klasörü:** public/ev-genci-4/ · **Kod:** src/EvGenci/B4* · **Tahmini süre:** ~2 dk (130 kelime; Bölüm 3'te 121 kelime 1:54 sürdü)
 **"Bu benim" anı:** Birinin "tanıdık bir abisi" vardır, umutlanırsın, gidersin, kapıda pişman olursun.
