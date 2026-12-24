@@ -2,6 +2,8 @@
 
 Her Shorts videosu aynı iskeletle üretilir: senaryo → tek çekim seslendirme → otomatik zamanlama → sahneler → tek komutla kalite kontrolü.
 
+Claude bu akışı `.claude/skills/nasil-yani/` skill'inden okur (`/nasil-yani`). Remotion'un resmi skill'leri `.agents/skills/` altındadır; güncelleme: `npx remotion skills update`.
+
 **Önce `docs/kanal-ilkeleri.md`:** kanca atölyesi, içten metin, sinematik çekim listesi, etkileşim kapanışı ve onay kapıları. Kit hız için değil, bu kaliteyi her videoda tekrarlanabilir kılmak için var.
 
 ## Akış
@@ -14,7 +16,7 @@ Her Shorts videosu aynı iskeletle üretilir: senaryo → tek çekim seslendirme
 | 4 | Seslendirme: Mustafa Silici, `eleven_v4`, önce `estimate_only`, sonra **tek çekim** | `public/<slug>/voiceover.mp3` + kelime hizalaması `public/<slug>/words.json` |
 | 5 | Sahne zamanları + altyazılar | `npm run zamanlama -- build prompts/<slug>.md public/<slug>/words.json src/<Klasor>/timing.ts` |
 | 6 | Sahneleri yerleştir | `src/<Klasor>/Reel.tsx` (`T.<sahne>` zamanlarıyla), özel sahneler `Shots.tsx` |
-| 7 | Önizleme | `npm run kareler -- <Komp> out/onizleme.jpg 0 120 400 900` |
+| 7 | Önizleme | `npm run -s kareler -- <Komp> out/onizleme.jpg 0 120 400 900` |
 | 8 | Render + kalite kontrolü | `npm run qc -- <Komp> out/<slug>.mp4` |
 | 9 | Kapak | `npx remotion still <Komp> out/<slug>-kapak.jpg --frame=0 --browser-executable=/opt/pw-browsers/chromium` |
 
