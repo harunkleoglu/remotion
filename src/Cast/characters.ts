@@ -23,6 +23,10 @@ export type CharacterSpec = {
 	hair: HairPiece[];
 	/** kıvırcık saç bukleleri (küreler) */
 	curls?: {r: number; pts: V3[]};
+	/** dik saç tutamları: başla birlikte 3B döner (b: kökü, t: ucu, w: kök yarı genişliği, k: kıvrım) */
+	spikes?: {b: V3; t: V3; w: number; k: number}[];
+	/** göz altı morluğu rengi */
+	bags?: string;
 	/** saç parlaklık çizgileri (önden koordinat, saç kabuğuna yansıtılır) */
 	hairLines?: string;
 	/** stubble: true ya da yoğunluk (varsayılan 0.17) */

@@ -12,7 +12,7 @@ import {lerpPose, Pose, POSES, walkCycle} from '../Cast/poses';
 import {Grade, SANS} from '../Kit/Look';
 import {Person} from './b3common';
 import {EMRE} from './b3cast';
-import {Ekran, IsHani, Isik, Koltuk, MANIC, NERVOUS, Tayfun, TayfunOfis} from './b4common';
+import {Ekran, Isik, KAPI, KapiDuvari, KapiFon, KapiIsigi, Kanat, Koltuk, Koridor, MANIC, NERVOUS, Tayfun, TayfunOfis} from './b4common';
 import {DialogAudio, Line, lineEnd, Subtitle, talkAt} from './dialog';
 import {easeIn, easeInOut, easeOut, H, Layer, range, smooth01, W} from './props';
 import {DEADPAN} from './Sahne2';
@@ -81,21 +81,52 @@ const Yakin: React.FC<{f: number; bg?: number; red?: number; children: React.Rea
 		{red > 0 ? <AbsoluteFill style={{background: 'radial-gradient(80% 60% at 100% 30%, rgba(255,50,40,.55), transparent)', opacity: red, mixBlendMode: 'screen'}} /> : null}
 	</AbsoluteFill>
 );
-/** Kerem ile Emre kapı ağzında */
-const Ikili: React.FC<{f: number; ek?: number; ke: Expression; ee: Expression; kh?: Pose['head']; eh?: Pose['head']; kt?: number; et?: number; kb?: number; eb?: number; shrug?: number; back?: number; red?: number; push?: number}> = ({f, ke, ee, kh, eh, kt = 0, et = 0, kb = 0, eb = 0, shrug = 0.3, back = 0, red = 0, push = 1}) => {
+const SOFT_ISIK = 'linear-gradient(90deg, rgba(70,214,196,.55), rgba(120,170,190,.35) 50%, rgba(197,139,255,.6))';
+/** Kerem ile Emre kapının önünde */
+const Ikili: React.FC<{f: number; ke: Expression; ee: Expression; kh?: Pose['head']; eh?: Pose['head']; kt?: number; et?: number; kb?: number; eb?: number; shrug?: number; red?: number; push?: number}> = ({f, ke, ee, kh, eh, kt = 0, et = 0, kb = 0, eb = 0, shrug = 0.3, red = 0, push = 1}) => {
 	const br = Math.sin(f / 17);
-	const wk = back > 0 && back < 1 ? walkCycle(-back * 2.4) : POSES.ayakta;
-	const wk2 = back > 0 && back < 1 ? walkCycle(-back * 2.4 + 0.5) : POSES.ayakta;
-	const s = 2.9 - 1.25 * back;
 	return (
 		<AbsoluteFill style={{transform: `scale(${push})`, transformOrigin: '540px 800px'}}>
-			<AbsoluteFill style={{filter: 'brightness(.5)'}}><IsHani f={f} blur={9} open={0.5} /></AbsoluteFill>
+			<AbsoluteFill style={{filter: 'brightness(.72)'}}><KapiFon /></AbsoluteFill>
 			<AbsoluteFill style={{filter: 'brightness(.93)'}}>
-				<Person c={EMRE} pose={{...wk2, view: 0, shrug, head: {roll: 5, ...eh}}} expr={ee} talk={et} blink={eb} view={8} shadow={false} x={735 + 5 * back} y={660 + 130 * back - br * 3} s={s} />
-				<Person c={KEREM_DIS} pose={{...wk, view: 0, shrug, head: {roll: -4, ...kh}}} expr={ke} talk={kt} blink={kb} view={-8} shadow={false} x={350 - 5 * back} y={630 + 130 * back + br * 3} s={s} />
+				<Person c={EMRE} pose={{...POSES.ayakta, view: 0, shrug, head: {roll: 5, ...eh}}} expr={ee} talk={et} blink={eb} view={8} shadow={false} x={735} y={660 - br * 3} s={2.9} />
+				<Person c={KEREM_DIS} pose={{...POSES.ayakta, view: 0, shrug, head: {roll: -4, ...kh}}} expr={ke} talk={kt} blink={kb} view={-8} shadow={false} x={350} y={630 + br * 3} s={2.9} />
 			</AbsoluteFill>
-			<AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(70,214,196,.55), rgba(120,170,190,.35) 50%, rgba(197,139,255,.6))', mixBlendMode: 'soft-light'}} />
+			<AbsoluteFill style={{background: SOFT_ISIK, mixBlendMode: 'soft-light'}} />
 			{red > 0 ? <Isik c="rgba(255,60,45,.8)" a={red} at="50% 45%" /> : null}
+		</AbsoluteFill>
+	);
+};
+/** geri geri çıkış: ikisi gerçek perspektifle küçülür, eşiği geçince duvarın arkasında kalır, kapı menteşesinden döner */
+const Kacis: React.FC<{f: number; t: number; ke: Expression; ee: Expression; look: number; kt: number; et: number; kb: number; eb: number}> = ({f, t, ke, ee, look, kt, et, kb, eb}) => {
+	const br = Math.sin(f / 17);
+	const S_ESIK = 1.086; // duvar düzleminde kişi ölçeği
+	const kisi = (t0: number, d: number) => {
+		const u = easeInOut(range(t, t0, t0 + d));
+		const z = 1 / 2.9 + (1 / 0.86 - 1 / 2.9) * u;
+		return {u, s: 1 / z};
+	};
+	const K = kisi(45.95, 2.45);
+	const E = kisi(46.2, 2.45);
+	const adim = (k: {u: number}, o: number): Pose => { const m = smooth01(range(k.u, 0, 0.06)) * (1 - smooth01(range(k.u, 0.95, 1))); return lerpPose({...POSES.ayakta, view: 0}, {...walkCycle(-k.u * 3 + o), view: 0}, m); };
+	const kerem = <Person key="k" c={KEREM_DIS} pose={{...adim(K, 0), shrug: 0.4, head: {roll: -4, yaw: 26 * look}}} expr={ke} talk={kt} blink={kb} view={-8} shadow={false} x={540 - 65.5 * K.s} y={KAPI.ufuk - 58.6 * K.s + br * 3 * (1 - K.u)} s={K.s} />;
+	const emre = <Person key="e" c={EMRE} pose={{...adim(E, 0.5), shrug: 0.4, head: {roll: 5, yaw: -26 * look}}} expr={ee} talk={et} blink={eb} view={8} shadow={false} x={540 + 67.2 * E.s} y={KAPI.ufuk - 50 * E.s - br * 3 * (1 - E.u)} s={E.s} />;
+	const list = [{s: K.s, el: kerem}, {s: E.s, el: emre}].sort((a, b) => a.s - b.s);
+	// kapı: hızla kapanır, çerçeveye çarpınca bir kez hafif geri sekip oturur
+	const c = range(t, 48.62, 49.05);
+	const aci = 100 * (1 - easeIn(c)) + (t > 49.05 ? 3.5 * Math.sin(range(t, 49.05, 49.22) * Math.PI) : 0);
+	const blur = 9 * (1 - smooth01(range(t, 46.4, 47.7))); // netlik kişilerle birlikte kapıya kayar
+	const fon = blur > 0.2 ? {filter: `blur(${blur}px)`} : undefined;
+	const {x0, x1, y0, y1} = KAPI;
+	return (
+		<AbsoluteFill>
+			<AbsoluteFill style={{filter: 'brightness(.8)'}}>
+				<AbsoluteFill style={{...fon, transform: 'scale(1.03)', transformOrigin: '540px 800px'}}><Koridor /></AbsoluteFill>
+				<AbsoluteFill style={{clipPath: `inset(${y0}px ${W - x1}px ${H - y1}px ${x0}px)`}}>{list.filter((p) => p.s < S_ESIK).map((p) => p.el)}</AbsoluteFill>
+				<AbsoluteFill style={{...fon, transform: 'scale(1.03)', transformOrigin: '540px 800px'}}><Layer><KapiDuvari /><KapiIsigi k={Math.max(0, Math.min(1, aci / 90))} /><Kanat aci={aci} /></Layer></AbsoluteFill>
+			</AbsoluteFill>
+			<AbsoluteFill style={{filter: 'brightness(.93)'}}>{list.filter((p) => p.s >= S_ESIK).map((p) => p.el)}</AbsoluteFill>
+			<AbsoluteFill style={{background: SOFT_ISIK, mixBlendMode: 'soft-light'}} />
 		</AbsoluteFill>
 	);
 };
@@ -124,8 +155,6 @@ export const B4Sahne4: React.FC = () => {
 	const g = () => { const a = lerpPose(LAP, G1, easeInOut(range(t, 7.2, 7.5))); const b = lerpPose(a, G2, easeInOut(range(t, 8.45, 8.8))); return lerpPose(b, G3, easeInOut(range(t, 9.95, 10.3))); };
 	const turn = easeInOut(range(t, 4.95, 6.0)); // koltuk döner
 	const look2 = s01(43.35) * (1 - s01(44.0)); // göz göze
-	const geri = easeInOut(range(t, 46.0, 48.7));
-	const door = easeIn(range(t, 48.55, 49.15));
 	const sag = easeInOut(range(t, 50.1, 50.8)); // omuzlar düşer
 	return (
 		<AbsoluteFill style={{background: '#070c10'}}>
@@ -142,7 +171,7 @@ export const B4Sahne4: React.FC = () => {
 			{shot('kim', 'don') ? <Ikili f={f} push={push('kim', 'don', 0.03)} ke={{...EXPRESSIONS[0], eyeOpen: 1.1, look: [1.2, 0], brows: [-6, -3, 1, 0]}} ee={{...EXPRESSIONS[0], eyeOpen: 1.2, look: [-0.8, 0], brows: [-4, -4, 0, -2]}} kh={{pitch: 4, yaw: 5}} kt={kt} eb={bl(3.75)} kb={bl(4.4)} /> : null}
 			{shot('don', 'tanit') ? (
 				<Yakin f={f} push={1 + 0.06 * easeInOut(range(t, 4.65, 7.1))}>
-					<Tayfun pose={{...LAP, head: {pitch: 4 - 6 * turn, yaw: 0, roll: -5 * s01(6.05)}}} expr={MANIC} talk={tt} blink={bl(6.75)} view={180 * (1 - turn)} card={turn > 0.62} shadow={false} x={540} y={650 + 3 * br} s={3.1} />
+					<Tayfun pose={{...LAP, head: {pitch: 4 - 6 * turn, yaw: 0, roll: -5 * s01(6.05)}}} expr={MANIC} talk={tt} blink={bl(6.75)} view={180 * (1 - turn)} shadow={false} x={540} y={650 + 3 * br} s={3.1} />
 				</Yakin>
 			) : null}
 			{shot('tanit', 'ekranlar') ? (
@@ -163,7 +192,7 @@ export const B4Sahne4: React.FC = () => {
 			) : null}
 			{shot('kamera', 'yakin') ? (
 				<AbsoluteFill>
-					<AbsoluteFill style={{filter: 'brightness(.5)', transform: 'scale(1.3)'}}><IsHani f={f} blur={10} open={0.5} /></AbsoluteFill>
+					<AbsoluteFill style={{filter: 'brightness(.72)', transform: 'scale(1.25)', transformOrigin: '540px 800px'}}><KapiFon blur={10} /></AbsoluteFill>
 					<Person c={KEREM_DIS} pose={{...POSES.ayakta, head: {yaw: 20 - 20 * smooth01(range(t, 21.25, 21.75)), pitch: 1, roll: -3 * s01(21.6)}}} expr={{...DEADPAN, look: [1.8 * (1 - s01(21.2, 0.4)), 0], eyeOpen: 0.78}} blink={bl(21.35, 22.25)} view={4} shadow={false} x={540} y={600 + 3 * br} s={3.7 * push('kamera', 'yakin', 0.05)} />
 					<AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(70,214,196,.55), rgba(120,170,190,.35) 50%, rgba(197,139,255,.6))', mixBlendMode: 'soft-light'}} />
 				</AbsoluteFill>
@@ -206,10 +235,7 @@ export const B4Sahne4: React.FC = () => {
 				<AbsoluteFill style={{background: 'radial-gradient(circle at 50% 45%, #1f4652, #070c10)'}}><AbsoluteFill style={{transform: `scale(${push('soru', 'kacis', 0.05)})`}}><Layer><Bubble i={0} lines={['Harika bir soru!']} x={120} y={640} w={840} f={f} k={range(t, PING[4], PING[4] + 0.35)} size={42} /></Layer></AbsoluteFill></AbsoluteFill>
 			) : null}
 			{shot('kacis', 'yalniz') ? (
-				<AbsoluteFill>
-					<Ikili f={f} back={geri} shrug={0.4} ke={{...NERVOUS, look: [2 * look2, 0]}} ee={{...NERVOUS, look: [-2 * look2, 0]}} kh={{yaw: 26 * look2}} eh={{yaw: -26 * look2}} kt={kt} et={et} kb={bl(44.05, 46.1)} eb={bl(43.95, 47.7)} />
-					{door > 0 ? <Layer><g transform={`translate(${W + 60} 0) scale(${door} 1)`}><rect x={-1200} y={-20} width={1200} height={H + 40} fill="#4c3b2c" /><rect x={-1200} y={-20} width={26} height={H + 40} fill="#2c2119" /><rect x={-1050} y={160} width={900} height={640} fill="#403124" stroke="#2c2119" strokeWidth={14} /><rect x={-1050} y={960} width={900} height={760} fill="#403124" stroke="#2c2119" strokeWidth={14} /><circle cx={-1110} cy={890} r={34} fill="#a08c55" /></g></Layer> : null}
-				</AbsoluteFill>
+				<Kacis f={f} t={t} look={look2} ke={{...NERVOUS, look: [2 * look2, 0]}} ee={{...NERVOUS, look: [-2 * look2, 0]}} kt={kt} et={et} kb={bl(44.05, 46.1)} eb={bl(43.95, 47.7)} />
 			) : null}
 			{f >= B4S4.yalniz ? (
 				<AbsoluteFill style={{transform: `scale(${1.42 - 0.3 * easeInOut(range(t, 49.4, 54.6))})`, transformOrigin: '540px 800px'}}>

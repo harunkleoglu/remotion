@@ -9,28 +9,15 @@ import {TAYFUN} from './b4cast';
 import {Bokeh, Confetti, H, Layer, Rays, W} from './props';
 
 // ---------- Tayfun ----------
-const TUFTS = 'M-39 50 Q-50 46 -47 36 Q-42 38 -41 33 Q-56 28 -53 12 Q-45 20 -39 17 Q-49 4 -41 -8 Q-36 4 -28 3 Q-31 -12 -20 -19 Q-20 -6 -11 -4 Q-9 -20 7 -26 Q0 -12 9 -5 Q17 -10 29 -8 Q22 -1 28 5 Q38 -3 47 1 Q38 9 40 18 Q51 15 55 23 Q44 26 42 34 Q50 38 47 45 Q43 44 39 50 Z';
-const TUFTS_BACK = TUFTS.replace('39 50 Z', '39 50 Q41 72 27 86 Q0 95 -27 86 Q-41 72 -39 50 Z');
-/** dağınık saç, göz altı morlukları, boynunda kendi yazdığı kart */
+/** 3B dağınık saç ve göz altı morlukları karakter tanımında; burada yalnız boynundaki el yazması kart */
 export const Tayfun: React.FC<Omit<CharacterProps, 'c'> & {x: number; y: number; s: number; rot?: number; blur?: number; card?: boolean}> = ({card = true, view = 0, ...p}) => {
-	const back = Math.abs(view) > 100;
+	// kart göğüsle birlikte döner: yandan daralır, arkadayken görünmez
+	const a = (view * Math.PI) / 180;
+	const on = Math.cos(a) > 0.12;
 	return (
-		<Person
-			{...p} c={TAYFUN} view={view}
-			headBack={back ? null : <path d={TUFTS} fill={TAYFUN.colors.hair} strokeLinejoin="round" stroke={TAYFUN.colors.hairSh} strokeWidth={1.5} />}
-			headFront={back ? <path d={TUFTS_BACK} fill={TAYFUN.colors.hair} strokeLinejoin="round" stroke={TAYFUN.colors.hairSh} strokeWidth={1.5} /> : (
-				<g>
-					{[-1, 1].map((k) => (
-						<g key={k} transform={`translate(${k * 16.5} 0)`}>
-							<path d="M-9 61 Q0 69 9 61 Q0 65 -9 61 Z" fill="#6d4660" opacity={0.75} />
-							<path d="M-7 67 Q0 72 8 66" stroke="#8a5f66" strokeWidth={1} fill="none" opacity={0.7} />
-						</g>
-					))}
-				</g>
-			)}
-		>
-			{card && !back ? (
-				<g>
+		<Person {...p} c={TAYFUN} view={view}>
+			{card && on ? (
+				<g transform={`translate(${Math.sin(a) * 30} 0) scale(${Math.cos(a)} 1)`}>
 					<path d="M-17 122 C-15 150 -7 180 -3 196 M17 122 C15 150 7 180 3 196" stroke="#5fc9b0" strokeWidth={3.4} fill="none" />
 					<g transform="translate(0 195) rotate(3)">
 						<rect x={-27} y={0} width={54} height={42} rx={4} fill="#fff" stroke="#c9c9c9" strokeWidth={0.8} />
@@ -182,6 +169,71 @@ export const TayfunOfis: React.FC<{f: number; blur?: number; bag?: boolean}> = (
 /** döner sandalyenin sırtı */
 export const Koltuk: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
 	<Layer><g transform={`translate(${x} ${y}) scale(${s})`}><path d="M0 300 V430 M0 430 L-150 480 M0 430 L150 480 M0 430 V492" stroke="#0c0f12" strokeWidth={24} strokeLinecap="round" /><rect x={-160} y={-20} width={320} height={300} rx={46} fill="#23282e" /><rect x={-130} y={8} width={260} height={240} rx={34} fill="#2d343b" /><path d="M40 60 l36 60 l-20 16 l30 46" stroke="#d6c37a" strokeWidth={15} fill="none" opacity={0.75} /><rect x={-175} y={270} width={350} height={46} rx={20} fill="#181c20" /></g></Layer>
+);
+
+// ---------- ofisin kapı duvarı (içeriden) ----------
+/** kapı boşluğu; duvar düzlemi bu ölçüde. Kaçış noktası (540, 800). */
+export const KAPI = {x0: 320, x1: 760, y0: 560, y1: 1560, ufuk: 800, D: 1300};
+/** koridor: kapı boşluğundan görünen yeşil duvar, floresan ve kat numarası */
+export const Koridor: React.FC = () => (
+	<Layer>
+		<defs>
+			<linearGradient id="b4-kd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#a3b08f" /><stop offset="1" stopColor="#66735f" /></linearGradient>
+			<radialGradient id="b4-kf" cx="0.5" cy="0.34" r="0.4"><stop offset="0" stopColor="#f2ffe2" stopOpacity={0.5} /><stop offset="1" stopColor="#16201a" stopOpacity={0.35} /></radialGradient>
+		</defs>
+		<rect x={300} y={540} width={480} height={860} fill="url(#b4-kd)" /><rect x={300} y={1010} width={480} height={370} fill="#647f70" /><rect x={300} y={1004} width={480} height={9} fill="#42574b" />
+		<rect x={300} y={1376} width={480} height={200} fill="#77725f" /><rect x={300} y={1370} width={480} height={12} fill="#4a473d" />
+		{[-2, -1, 0, 1, 2].map((i) => <path key={i} d={`M${540 + i * 110} 1382 L${540 + i * 150} 1576`} stroke="#565243" strokeWidth={3} />)}<path d="M300 1450 H780" stroke="#565243" strokeWidth={3} />
+		<rect x={410} y={602} width={260} height={15} rx={7} fill="#f6ffe9" style={{filter: 'drop-shadow(0 0 20px #e6ffd0)'}} />
+		<text x={680} y={960} textAnchor="middle" fontFamily={SANS} fontSize={96} fontWeight={900} fill="#3a4e43">−2</text>
+		<rect x={300} y={540} width={480} height={1040} fill="url(#b4-kf)" />
+	</Layer>
+);
+/** kapı kanadı: menteşe sağda, açı (derece) 0 kapalı … 100 ofisin içine açık; perspektifle çizilir */
+export const Kanat: React.FC<{aci: number}> = ({aci}) => {
+	const a = (aci * Math.PI) / 180;
+	const {x0, x1, y0, y1, ufuk, D} = KAPI;
+	const w = x1 - x0;
+	const q = (u: number, y: number): string => {
+		const k = D / (D - w * u * Math.sin(a));
+		const X = x1 - w * u * Math.cos(a);
+		return `${(540 + (X - 540) * k).toFixed(1)} ${(ufuk + (y - ufuk) * k).toFixed(1)}`;
+	};
+	const quad = (u0: number, u1: number, a0: number, a1: number) => `M${q(u0, a0)} L${q(u1, a0)} L${q(u1, a1)} L${q(u0, a1)} Z`;
+	const kn = q(0.9, 1090).split(' ').map(Number);
+	const kk = D / (D - w * 0.9 * Math.sin(a));
+	const dark = 0.12 + 0.38 * Math.sin(Math.min(a, Math.PI / 2));
+	return (
+		<g strokeLinejoin="round">
+			<path d={quad(0, 1, y0, y1)} fill="#6f5640" stroke="#33271d" strokeWidth={7} />
+			{[[y0 + 70, y0 + 420], [y0 + 500, y1 - 80]].map(([p0, p1], i) => <g key={i}><path d={quad(0.13, 0.87, p0, p1)} fill="#5e4833" stroke="#453424" strokeWidth={6} /><path d={quad(0.18, 0.82, p0 + 24, p1 - 24)} fill="#66503a" /></g>)}
+			<ellipse cx={kn[0]} cy={kn[1]} rx={17 * kk * Math.max(0.35, Math.abs(Math.cos(a)))} ry={17 * kk} fill="#c4ac70" stroke="#6d5c33" strokeWidth={3} />
+			<path d={quad(0, 1, y0, y1)} fill="#05090c" opacity={dark} />
+		</g>
+	);
+};
+/** ofis duvarı: ortası boş; koridor ve kapıdan çıkanlar arkasında kalır */
+export const KapiDuvari: React.FC = () => {
+	const {x0, x1, y0, y1} = KAPI;
+	return (
+		<g>
+			<defs><linearGradient id="b4-dv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#22343c" /><stop offset="0.6" stopColor="#2f4a52" /><stop offset="1" stopColor="#1c2b32" /></linearGradient><linearGradient id="b4-dz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#263239" /><stop offset="1" stopColor="#0d1318" /></linearGradient><linearGradient id="b4-is" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#dff0c8" stopOpacity={0.4} /><stop offset="1" stopColor="#dff0c8" stopOpacity={0} /></linearGradient></defs>
+			<path fillRule="evenodd" d={`M-60 -60 H${W + 60} V${y1} H-60 Z M${x0} ${y0} H${x1} V${y1} H${x0} Z`} fill="url(#b4-dv)" />
+			<rect x={-60} y={y1} width={W + 120} height={H - y1 + 60} fill="url(#b4-dz)" />
+			<path d={`M-60 ${y1 - 34} H${x0 - 30} M${x1 + 30} ${y1 - 34} H${W + 60}`} stroke="#16232a" strokeWidth={36} />
+			<path d={`M${x0 - 16} ${y1} V${y0 - 16} H${x1 + 16} V${y1}`} fill="none" stroke="#4a3a2b" strokeWidth={34} /><path d={`M${x0} ${y1} V${y0} H${x1} V${y1}`} fill="none" stroke="#2b2119" strokeWidth={6} />
+			{/* askıda ceket, priz, duvara bantlı kâğıtlar */}
+			<path d="M96 760 V730 M96 760 Q30 800 24 1010 Q96 1040 168 1010 Q162 800 96 760 Z" fill="#1a262c" stroke="#121b20" strokeWidth={6} /><circle cx={96} cy={724} r={11} fill="#8d7b52" />
+			{[[905, 640, -5], [975, 790, 6], [890, 850, 3]].map(([x, y, r], i) => <g key={i} transform={`translate(${x} ${y}) rotate(${r})`}><rect x={-46} y={-58} width={92} height={116} fill="#aeb9b4" /><path d="M-30 -30 H30 M-30 -8 H22 M-30 14 H28" stroke="#6b7a78" strokeWidth={6} /><rect x={-20} y={-68} width={40} height={16} fill="#c9b77a" opacity={0.8} /></g>)}
+			<path d={`M540 60 V190`} stroke="#0f181d" strokeWidth={8} /><path d="M490 190 H590 L616 236 H464 Z" fill="#0f181d" />
+		</g>
+	);
+};
+/** yere düşen koridor ışığı; kapı kapandıkça daralır (k: 1 açık … 0 kapalı) */
+export const KapiIsigi: React.FC<{k: number}> = ({k}) => k > 0.01 ? <path d={`M${KAPI.x0} ${KAPI.y1} H${KAPI.x0 + 440 * k} L${KAPI.x0 + 640 * k - 60} ${H} H${KAPI.x0 - 170} Z`} fill="url(#b4-is)" opacity={0.75 * k} /> : null;
+/** duran fon: açık kapılı ofis duvarı */
+export const KapiFon: React.FC<{blur?: number}> = ({blur = 9}) => (
+	<AbsoluteFill style={{filter: `blur(${blur}px)`, transform: 'scale(1.03)'}}><Koridor /><Layer><KapiDuvari /><KapiIsigi k={1} /><Kanat aci={100} /></Layer></AbsoluteFill>
 );
 
 // ---------- 5 · akşam sokağı ----------

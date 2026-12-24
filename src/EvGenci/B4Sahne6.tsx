@@ -19,13 +19,16 @@ import {easeIn, easeInOut, easeOut, Layer, range, smooth01} from './props';
 import {DEADPAN} from './Sahne2';
 
 const fr = (s: number) => Math.round(s * 30);
-export const B4S6 = {yuru: 0, tel: fr(2.5), bakis: fr(5.1), kamera: fr(8.0), kacis: fr(9.6), devam: fr(14.5), son: fr(17.0)};
+export const B4S6 = {yuru: 0, tel: fr(2.5), bakis: fr(5.1), kamera: fr(8.0), kacis: fr(9.6), devam: fr(15.5), son: fr(18.0)};
 export const B4SAHNE6_FRAMES = B4S6.son;
 const at = (k: keyof typeof B4S6) => B4S6[k] / 30;
 const BUZZ = 0.75;
 const LAMP = 6.85;
 const DUSK = 'linear-gradient(rgba(60,50,110,.12), rgba(50,30,80,.28))';
 const PHONE: Pose = {id: 'k-tel', name: 'Telefona bakar', head: {pitch: 13, yaw: 6}, r: {h: [-0.12, 0.42, 0.55], pole: [0.8, 0.8, -0.3], hand: 'phone', dir: [-0.4, -0.65, 0.6], palm: [0.15, 0.35, -1]}, l: REST};
+/** arka cep: el gövdenin arkasında kalır, telefon burada görünmeden girer ve çıkar */
+const CEP: Pose = {id: 'k-cep', name: 'Arka cepte', head: {}, r: {h: [-0.14, 0.86, -0.34], pole: [1, 0.1, -0.7], hand: 'phone', dir: [-0.2, 1, 0], palm: [0, 0, 1]}, l: REST};
+const BOS: Pose = {...CEP, r: {...CEP.r, hand: 'relaxed'}};
 const READ: Expression = {name: 'Okur', eyeOpen: 0.8, look: [-0.4, 1.4], brows: [-1, -1, 0.4, -1], mouth: 'neutral'};
 const UH: Expression = {...EXPRESSIONS[0], name: 'Eyvah', eyeOpen: 1.32, look: [0, 0], brows: [-6, -6, 1, -2]};
 
@@ -74,18 +77,20 @@ export const B4Sahne6: React.FC = () => {
 	const tw = Math.min(t, 1.25);
 	const lamp = s01(LAMP, 0.12) * (0.88 + 0.12 * Math.sin(t * 11) * Math.exp(-Math.max(0, t - LAMP) * 2));
 	// 6.5: yürüyüş → hızlı yürüyüş → koşu (adım evresi hızın integrali)
-	const u = t - at('kacis');
+	const cep = t - at('kacis'); // önce telefon cebe
+	const u = Math.max(0, cep - 1.0);
+	const gider = smooth01(range(u, 0, 0.22));
 	const run = smooth01(range(u, 2.15, 2.5));
 	const phase = 0.8 * Math.min(u, 1.2) + (u > 1.2 ? 0.8 * (u - 1.2) + 0.45 * Math.min(1, u - 1.2) ** 2 : 0) + (u > 2.2 ? 1.1 * (u - 2.2) : 0);
 	const near = easeIn(range(u, 2.4, 4.1));
-	const gait = (o: number): Pose => { const w = {...walkCycle(phase + o), view: 0}; return run > 0 ? lerpPose(w, kos(phase + o), run) : w; };
+	const gait = (o: number): Pose => { const w = lerpPose({...POSES.ayakta, view: 0}, {...walkCycle(phase + o), view: 0}, gider); return run > 0 ? lerpPose(w, kos(phase + o), run) : w; };
 	const dark = smooth01(range(t, at('devam') - 0.75, at('devam') - 0.15));
 	return (
 		<AbsoluteFill style={{background: '#000'}}>
 			{shot('yuru', 'tel') ? (
 				<AbsoluteFill>
 					<AbsoluteFill style={{transform: `scale(${1.06 - 0.03 * range(t, 0, 1.3)})`, transformOrigin: '540px 900px'}}><Sokak f={f} d={-tw * 1.5} lamp={0} /></AbsoluteFill>
-					<Person c={KEREM_DIS} pose={(() => { const p = lerpPose({...walkCycle(tw * HIZ), view: 0}, {...POSES.ayakta}, stop); return lerpPose(p, PHONE, easeInOut(range(t, 1.35, 1.95))); })()} expr={t < 1.1 ? {...EXPRESSIONS[1], look: [0, 0]} : READ} blink={bl(1.0)} view={-6} x={350} y={640} s={1.65} />
+					<Person c={KEREM_DIS} pose={(() => { const p = lerpPose({...walkCycle(tw * HIZ), view: 0}, {...POSES.ayakta}, stop); return t < 1.62 ? lerpPose(p, BOS, easeInOut(range(t, 1.25, 1.62))) : lerpPose(CEP, PHONE, easeInOut(range(t, 1.62, 2.1))); })()} expr={t < 1.1 ? {...EXPRESSIONS[1], look: [0, 0]} : READ} blink={bl(1.0)} view={-6} x={350} y={640} s={1.65} />
 					<Person c={EMRE} pose={{...lerpPose({...walkCycle(tw * HIZ + 0.5), view: 0}, {...POSES.ayakta}, stop), head: {yaw: -20 * s01(1.3), pitch: 6 * s01(1.9)}}} expr={{...EXPRESSIONS[1], look: [-1.8 * s01(1.25), 1.2 * s01(1.9)]}} blink={bl(1.3)} view={6} x={740} y={655} s={1.65} />
 					<AbsoluteFill style={{background: DUSK}} />
 				</AbsoluteFill>
@@ -110,8 +115,8 @@ export const B4Sahne6: React.FC = () => {
 			{shot('kacis', 'devam') ? (
 				<AbsoluteFill>
 					<AbsoluteFill style={{transform: `scale(${1.12 - 0.12 * range(u, 0, 4)})`, transformOrigin: '540px 900px'}}><Sokak f={f} d={-phase * 1.7} lamp={1} /></AbsoluteFill>
-					<Person c={KEREM_DIS} pose={{...gait(0), head: {yaw: 3 * s01(at('kacis') + 0.4) - 24 * s01(at('kacis') + 2.6, 0.2) * (1 - s01(at('kacis') + 3.1, 0.2)), pitch: 0}}} expr={u < 1.3 ? {...NERVOUS, look: [0, 0]} : u < 2.2 ? {...NERVOUS, eyeOpen: 1.4, look: [1.8 * Math.sin(u * 5), 0]} : UH} blink={bl(at('kacis') + 0.5)} view={-6} x={330 - 150 * near} y={650 - 260 * near} s={1.6 + 2.1 * near} />
-					<Person c={EMRE} pose={{...gait(0.5), head: {yaw: 26 * s01(at('kacis') + 2.4, 0.2) * (1 - s01(at('kacis') + 2.95, 0.2)), pitch: 0}}} expr={u < 1.3 ? {...NERVOUS, look: [0, 0]} : u < 2.2 ? {...NERVOUS, eyeOpen: 1.4, look: [-1.8 * Math.sin(u * 5), 0]} : {...UH, eyeOpen: 1.42}} blink={bl(at('kacis') + 0.9)} view={6} x={755 + 170 * near} y={665 - 270 * near} s={1.6 + 2.2 * near} />
+					<Person c={KEREM_DIS} pose={{...(cep < 0.5 ? lerpPose(PHONE, CEP, easeInOut(range(cep, 0.12, 0.5))) : cep < 1 ? lerpPose(BOS, {...POSES.ayakta, view: 0}, easeInOut(range(cep, 0.56, 0.95))) : gait(0)), head: {yaw: 3 * s01(at('kacis') + 0.4) - 24 * s01(at('kacis') + 3.6, 0.2) * (1 - s01(at('kacis') + 4.1, 0.2)), pitch: 0}}} expr={u < 1.3 ? {...NERVOUS, look: [0, 0]} : u < 2.2 ? {...NERVOUS, eyeOpen: 1.4, look: [1.8 * Math.sin(u * 5), 0]} : UH} blink={bl(at('kacis') + 0.5)} view={-6} x={330 - 150 * near} y={650 - 260 * near} s={1.6 + 2.1 * near} />
+					<Person c={EMRE} pose={{...gait(0.5), head: {yaw: -22 * (1 - s01(at('kacis') + 0.55)) + 26 * s01(at('kacis') + 3.4, 0.2) * (1 - s01(at('kacis') + 3.95, 0.2)), pitch: 4 * (1 - s01(at('kacis') + 0.55))}}} expr={u < 1.3 ? {...NERVOUS, look: [-1.8 * (1 - s01(at('kacis') + 0.5)), 0]} : u < 2.2 ? {...NERVOUS, eyeOpen: 1.4, look: [-1.8 * Math.sin(u * 5), 0]} : {...UH, eyeOpen: 1.42}} blink={bl(at('kacis') + 0.9)} view={6} x={755 + 170 * near} y={665 - 270 * near} s={1.6 + 2.2 * near} />
 					<AbsoluteFill style={{background: DUSK}} />
 				</AbsoluteFill>
 			) : null}
@@ -126,7 +131,7 @@ export const B4Sahne6: React.FC = () => {
 			<Bed dir="ev-genci-1/sfx" src="anahtar.mp3" from={LAMP - 0.05} to={LAMP + 0.7} v={0.35} fout={0.3} />
 			<Bed dir="ev-genci-3/sfx" src="kart-imza.mp3" from={at('devam')} to={at('devam') + 2.4} v={0.5} fout={0.4} />
 			{STEPS(0.1, 1.2).map((x) => <Bed key={x} dir="ev-genci-4/sfx" src="adim.mp3" from={x} to={x + 0.4} v={0.95} fin={0.001} fout={0.1} />)}
-			{ADIM.map((x) => <Bed key={x} dir="ev-genci-4/sfx" src="adim.mp3" from={at('kacis') + x} to={at('kacis') + x + 0.35} v={0.9 * (1 - 0.6 * range(x, 3.6, 4.6))} fin={0.001} fout={0.1} />)}
+			{ADIM.map((x) => <Bed key={x} dir="ev-genci-4/sfx" src="adim.mp3" from={at('kacis') + 1 + x} to={at('kacis') + 1.35 + x} v={0.9 * (1 - 0.6 * range(x, 3.6, 4.6))} fin={0.001} fout={0.1} />)}
 		</AbsoluteFill>
 	);
 };

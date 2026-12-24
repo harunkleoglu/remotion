@@ -126,12 +126,16 @@ const Park: React.FC<{f: number; t: number}> = ({f, t}) => {
 			</Layer>
 			<Layer>
 				<ellipse cx={540} cy={1862} rx={480} ry={44} fill="#000" opacity={0.2} />
-				{[1070, 1160, 1250].map((y) => <rect key={y} x={90} y={y} width={900} height={62} rx={10} fill="#96653d" stroke="#6e4728" strokeWidth={4} />)}
-				<path d="M160 1050 V1862 M920 1050 V1862" stroke="#3d4248" strokeWidth={26} /><rect x={70} y={1415} width={940} height={50} rx={10} fill="#a87347" stroke="#6e4728" strokeWidth={4} />
+				{[1200, 1282, 1364].map((y) => <rect key={y} x={90} y={y} width={900} height={62} rx={10} fill="#96653d" stroke="#6e4728" strokeWidth={4} />)}
+				<path d="M160 1180 V1830 M920 1180 V1830" stroke="#33383d" strokeWidth={24} />
+				{/* oturma yeri: diz hizasında, üstten az görünen tahtalar */}
+				{[0, 1, 2].map((i) => <path key={i} d={`M${112 - i * 16} ${1482 + i * 25} H${968 + i * 16} L${976 + i * 16} ${1503 + i * 25} H${104 - i * 16} Z`} fill={['#8d5e39', '#9c6a42', '#ab764a'][i]} stroke="#6e4728" strokeWidth={3} />)}
+				<rect x={70} y={1555} width={940} height={36} rx={8} fill="#93613b" stroke="#6e4728" strokeWidth={4} />
+				<path d="M128 1590 V1866 M952 1590 V1866" stroke="#43494f" strokeWidth={30} strokeLinecap="round" />
 			</Layer>
 			<Person c={EMRE} pose={{...SIT, head: {pitch: 2, yaw: 24 * turn}}} expr={{...EXPRESSIONS[0], eyeOpen: 0.86, look: [turn * 2, 0.4 * turn]}} blink={lt > 0.7 && lt < 0.83 ? 1 : 0} shadow={false} x={500} y={560} s={1.75} />
 			<Layer>
-				<Guvercin x={870} y={1390} s={1.25} flip look={Math.sin(f / 5) > 0.3 ? 0.9 : 0} />
+				<Guvercin x={870} y={1492} s={1.25} flip look={Math.sin(f / 5) > 0.3 ? 0.9 : 0} />
 				<Guvercin x={250} y={1800} s={1.05} look={Math.sin(f / 4 + 1) > 0 ? 1 : -0.4} />
 			</Layer>
 		</AbsoluteFill>

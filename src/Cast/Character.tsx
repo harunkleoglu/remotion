@@ -475,11 +475,23 @@ export const Character: React.FC<CharacterProps> = ({c, pose = POSES.ayakta, exp
 	}
 	const curls = (c.curls?.pts ?? []).map((q) => ({p: P(head(q)), z: Z(head(q))})).sort((a, b2) => a.z - b2.z);
 	const curl = (q: {p: V2}, i: number) => <S key={i} d={smoothClosed(circlePts(q.p, c.curls!.r, 16))} fill={col.hair} sh={col.hairSh} off={[-4, -5]} blur={3.5} />;
-	if (hairFar.length || curls.length) {
+	const spikes = (c.spikes ?? []).map((q) => ({...q, B: P(head(q.b)), T: P(head(q.t)), z: Z(head(q.b)), zt: Z(head(q.t))})).sort((a, b2) => a.zt - b2.zt);
+	const spike = (q: (typeof spikes)[number], i: number) => {
+		const dx = q.T[0] - q.B[0];
+		const dy = q.T[1] - q.B[1];
+		const l = Math.hypot(dx, dy) || 1;
+		const [nx, ny] = [(-dy / l) * q.w, (dx / l) * q.w];
+		const bend = q.k * Math.min(1, l / 14);
+		const [mx, my] = [q.B[0] + dx * 0.55, q.B[1] + dy * 0.55];
+		const d = `M${q.B[0] + nx} ${q.B[1] + ny} Q${mx + nx * (0.62 + bend)} ${my + ny * (0.62 + bend)} ${q.T[0]} ${q.T[1]} Q${mx - nx * (0.62 - bend)} ${my - ny * (0.62 - bend)} ${q.B[0] - nx} ${q.B[1] - ny}`;
+		return <path key={i} d={d} fill={col.hair} stroke={col.hairSh} strokeWidth={1.3} strokeLinejoin="round" />;
+	};
+	if (hairFar.length || curls.length || spikes.length) {
 		push(
 			Math.min(hcZ - 30, torsoK - 1),
 			<g key="hairFar">
 				{hairFar.length ? <S d={hairFar.join(' ')} fill={col.hair} sh={col.hairSh} off={[-6, -8]} /> : null}
+				{spikes.filter((q) => q.z < hcZ).map(spike)}
 				{curls.filter((q) => q.z < hcZ).map(curl)}
 			</g>,
 		);
@@ -632,6 +644,14 @@ export const Character: React.FC<CharacterProps> = ({c, pose = POSES.ayakta, exp
 							</g>
 						))
 					: null}
+				{c.bags
+					? [-1, 1].map((sd) => (
+							<g key={`bag${sd}`} opacity={faceAt(sd * 17, 63).vis}>
+								<path d={warpPath(`M${sd * 7.5} 60.5 Q${sd * 17} 69 ${sd * 26} 60.5 Q${sd * 17} 65 ${sd * 7.5} 60.5 Z`, fw)} fill={c.bags} opacity={0.72} />
+								<path d={warpPath(`M${sd * 9.5} 66 Q${sd * 17} 71.5 ${sd * 25} 65.5`, fw)} stroke={col.skinSh} strokeWidth={1} fill="none" opacity={0.75} />
+							</g>
+						))
+					: null}
 				<g transform={noseF.m} opacity={noseF.vis * (1 - noseOp * 0.6)}>
 					<path d="M-5 68 C-9 72 -4 76 0 75 C4 76 9 72 5 68" fill={col.skinSh} opacity={0.35} />
 					<path d="M-2.5 55 C-3.5 63 -6.5 67 -5.5 71 C-4 74 -1 73.5 0 72.5" fill="none" stroke={col.skinSh} strokeWidth={1.8} strokeLinecap="round" />
@@ -674,6 +694,7 @@ export const Character: React.FC<CharacterProps> = ({c, pose = POSES.ayakta, exp
 			{c.earrings && fwdZ <= 0.8 ? earringsEl : null}
 			{hairNear.length ? <S d={hairNear.join(' ')} fill={col.hair} sh={col.hairSh} off={[-6, -7]} blur={5} /> : null}
 			{curls.filter((q) => q.z >= hcZ).map(curl)}
+			{spikes.filter((q) => q.z >= hcZ).map(spike)}
 			{c.hairLines ? (
 				<path
 					d={warpPath(c.hairLines, (x, y) => P(head([x, y, capZ(x, y)])))}

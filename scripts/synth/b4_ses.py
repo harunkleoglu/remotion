@@ -23,7 +23,7 @@ tm.OUT = OUT
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 SR = 44100
 rng = np.random.default_rng(41)
-FRAMES = [744, 762, 423, 1647, 696, 510]
+FRAMES = [744, 762, 423, 1647, 696, 540]
 OFF = [sum(FRAMES[:i]) / 30 for i in range(7)]
 TOTAL = OFF[6]
 NS = int(round(TOTAL * SR))
@@ -137,7 +137,7 @@ bed(BALKON, S2, S2 + 9.8, -50, 0.4, 0.6)
 bed(BALKON, S2 + 20.6, S2 + 25.4, -50, 0.1, 0.15)
 bed(KENDI + 'han.mp3', S3, S3 + 14.1, -53, 0.3, 0.4, lo=160, hi=1800)
 bed(KENDI + 'pervane.mp3', S3 + 11.5, S5, -54, 1.6, 0.12, lo=180, hi=1500)
-bed(KENDI + 'sokak.mp3', S5, S6 + 14.9, -51, 0.5, 1.2, lo=140, hi=2200)
+bed(KENDI + 'sokak.mp3', S5, S6 + 15.9, -51, 0.5, 1.2, lo=140, hi=2200)
 
 
 # ---------- efektler ----------
@@ -159,7 +159,7 @@ for i, p in enumerate((12.3, 13.0, 13.7, 30.0, 42.0, 52.9)):
 	fx('ev-genci-4/sfx/ping.mp3', S4 + p - 0.03, -26, 0, 0.9, 0.002, 0.4, hi=5000)
 fx('ev-genci-1/sfx/klavye.mp3', S4, -33, 0, 0.8, 0.01, 0.2)
 fx('ev-genci-1/sfx/klavye.mp3', S4 + 39.55, -29, 0, 1.95, 0.02, 0.15)
-fx('ev-genci-1/sfx/kapi-acilis.mp3', S4 + 48.95, -25, 0, 1.45, 0.01, 0.3)
+fx('ev-genci-1/sfx/kapi-acilis.mp3', S4 + 48.4, -23, 0, 1.45, 0.01, 0.3)
 fx('ev-genci-3/sfx/s5-titresim.mp3', S6 + 0.75, -27, 0, 1.4, 0.02, 0.2, hi=1200)
 fx('ev-genci-4/sfx/ping.mp3', S6 + 2.6, -26, 0, 0.9, 0.002, 0.4, hi=5000)
 fx('ev-genci-4/sfx/ping.mp3', S6 + 4.22, -33, 0, 0.6, 0.002, 0.3, hi=5000)
@@ -207,7 +207,7 @@ def ph(u: float) -> float:
 
 
 RUN = [i / 300 for i in range(1, 1380) if int(ph(i / 300) * 2) > int(ph((i - 1) / 300) * 2)]
-walk(S6 + 9.6, RUN, lambda t: -30 + 4 * min(1, max(0, t - 1.2)) - 8 * max(0, t - 3.6))
+walk(S6 + 10.6, RUN, lambda t: -30 + 4 * min(1, max(0, t - 1.2)) - 8 * max(0, t - 3.6))
 
 
 # ---------- müzik ----------
@@ -385,8 +385,8 @@ def kos(s, n):
 
 
 song(84, 0.7, S6 + 5.2, S6 + 8.3, NOR - 1, kabar(['A2', 'E3', 'F3'], 2.6), 1.4, 0.5)
-song(84, 0.4, S6 + 9.6, S6 + 14.35, NOR + 2, kos, 0.01, 0.5)
-song(96, 0.4, S6 + 14.6, TOTAL, -30, imza, 0.005, 0.5)
+song(84, 0.4, S6 + 10.6, S6 + 15.35, NOR + 2, kos, 0.01, 0.5)
+song(96, 0.4, S6 + 15.6, TOTAL, -30, imza, 0.005, 0.5)
 
 # ---------- karışım ----------
 k = SR // 100
