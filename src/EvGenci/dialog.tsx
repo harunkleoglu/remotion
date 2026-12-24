@@ -25,11 +25,17 @@ const COLOR: Record<Who, string> = {kerem: '#ffffff', anne: '#ffe2bf', baba: '#d
 
 export const lineEnd = (l: Line) => l.at + (l.to - l.from);
 
+/** repliğin ses kuyruğu: 5 kare pay, ama kayıttaki bir sonraki sözcüğe taşmaz (yoksa sonraki repliğin ilk hecesi duyulur) */
+const tail = (l: Line) => {
+	const next = (l.words ?? WORDS[l.ep ?? 1][l.who] ?? []).find((w) => w.start > l.to - 0.02);
+	return Math.max(Math.round(l.to * 30), Math.min(Math.round(l.to * 30) + 5, next ? Math.floor(next.start * 30) - 2 : 1e9));
+};
+
 export const DialogAudio: React.FC<{lines: Line[]; volume?: number}> = ({lines, volume = 1}) => (
 	<>
 		{lines.filter((l) => !l.mute).map((l, i) => (
 			<Sequence key={i} from={Math.round(l.at * 30)} layout="none">
-				<Audio src={staticFile(file(l))} trimBefore={Math.max(0, Math.round(l.from * 30) - 1)} trimAfter={Math.round(l.to * 30) + 5} volume={volume * (l.gain ?? 1)} />
+				<Audio src={staticFile(file(l))} trimBefore={Math.max(0, Math.round(l.from * 30) - 1)} trimAfter={tail(l)} volume={volume * (l.gain ?? 1)} />
 			</Sequence>
 		))}
 	</>
