@@ -23,6 +23,17 @@ export const Shade: React.FC<{a?: number}> = ({a = 1}) => <AbsoluteFill style={{
 const Tel: React.FC<{f: number}> = ({f}) => <Layer><Isiklar x0={-20} y0={60} x1={560} y1={50} n={8} f={f} r={13} /><Isiklar x0={540} y0={50} x1={1100} y1={70} n={8} f={f + 20} r={13} /></Layer>;
 const KUTU_SUS: Sus[] = [{t: 0.3, u: -0.3, c: RENK[1]}, {t: 0.5, u: 0.5, c: RENK[0]}, {t: 0.62, u: -0.5, c: RENK[2]}, {t: 0.78, u: 0.1, c: RENK[1]}];
 
+/** Sahne içi kesmeler: [başlangıç, bitiş, ölçek, odak x, odak y, ekrandaki y, bitiş ölçeği]. Aralık dışında geniş plan. Sahnenin kenarı görünmez. */
+type Kesme = [number, number, number, number, number, number, number?];
+const Kadraj: React.FC<{f: number; plan: Kesme[]; children: React.ReactNode}> = ({f, plan, children}) => {
+	const k = plan.find(([a, b]) => f >= a && f < b);
+	const z = k ? mix(k[2], k[6] ?? k[2] + 0.06, (f - k[0]) / (k[1] - k[0])) : 1;
+	const sinir = (v: number, boy: number) => Math.min(0, Math.max(boy - boy * z, v));
+	const x = k ? sinir(540 - k[3] * z, 1080) : 0;
+	const y = k ? sinir(k[5] - k[4] * z, 1920) : 0;
+	return <AbsoluteFill style={{transformOrigin: '0 0', transform: `translate(${x}px, ${y}px) scale(${z})`}}>{children}</AbsoluteFill>;
+};
+
 // ---------------------------------------------------------------- 1 · ağaç kutuya sığmıyor
 const M1 = {x: 290, y: 600, s: 2.2};
 export const PAT = 70; // ağacın geri fırladığı kare ("Nasıl")
@@ -32,6 +43,8 @@ const batma = (f: number) => (f < PAT ? easeInOut(range(f, 11, 29)) : 1 - easeOu
 const mertAt = (f: number, l: [number, number], r: [number, number], o: Pose, hl: 'open' | 'relaxed' = 'open') => reach(MERT_KIS, M1, o, {
 	l: {p: l, z: 110, hand: hl, pole: [0.8, 1, -0.3], dir: [0.3, -0.9, 0.2]}, r: {p: r, z: 110, hand: 'open', pole: [1, 0.6, -0.3], dir: [0.2, -0.9, 0.2]},
 });
+// kapanan kutu yakından zorlanıyor → geniş planda patlıyor → kamera Mert ile ağacın tepesine hızla yaklaşıyor
+const KUTU_PLAN: Kesme[] = [[42, PAT - 1, 1.6, 750, 1450, 1350, 1.7], [PAT + 5, PAT + 11, 1, 480, 830, 860, 1.42], [PAT + 11, 200, 1.42, 480, 830, 860, 1.5]];
 export const Kutu: React.FC<{cover?: boolean}> = ({cover}) => {
 	const f = useCurrentFrame();
 	resetIds('ilk');
@@ -55,7 +68,7 @@ export const Kutu: React.FC<{cover?: boolean}> = ({cover}) => {
 	const expr = f < 8 ? YINE : f < 36 ? E('İtiyor', 0.8, [2, 2], [3, 3, -2, 0], 'side') : f < 56 ? {...SMILE, look: [0, 0] as [number, number]} : f < PAT ? E('Şüphe', 1.05, [3, 1], [-4, 2, 0, 0], 'side') : YINE;
 	return (
 		<AbsoluteFill style={{background: '#2b2436'}}>
-			<Cam z={1 + 0.0004 * f + impulse(f, PAT) * 0.025} cx={620} cy={1000}>
+			<Kadraj f={f} plan={KUTU_PLAN}><Cam z={1 + 0.0004 * f + impulse(f, PAT) * 0.025} cx={620} cy={1000}>
 				<Salon f={f} />
 				<Layer>
 					<defs><clipPath id="yy-agiz"><rect x={-60} y={-60} width={1200} height={1515} /></clipPath></defs>
@@ -67,7 +80,7 @@ export const Kutu: React.FC<{cover?: boolean}> = ({cover}) => {
 					<KutuOn x={750 + kx} y={1450} s={1.08} ac={1 - kapak} />{kapak > 0.5 ? <KutuKapak x={750 + kx} y={1450} s={1.08} k={range(kapak, 0.5, 1)} zipla={titre * Math.abs(Math.sin(f * 1.7)) * 14} /> : null}
 				</Layer>
 				{f >= PAT ? <Confetti n={46} seed="pat" f={(f - PAT) * 5 + 40} colors={KONFETI} fall={3} size={1.1} /> : null}
-			</Cam>
+			</Cam></Kadraj>
 			<Shade /><Tel f={f} />
 			{cover ? null : <Txt top={210} a="YİNE Mİ" b="YILBAŞI?" size={140} />}
 		</AbsoluteFill>
@@ -205,8 +218,10 @@ export const Gunler: React.FC = () => {
 
 // ---------------------------------------------------------------- 5 · bitmeyen gün, kalmayan gün
 export const GERI = 127, YOK = 184;
+// geniş → tekleyen saniye ibresi → kapanan göz → geniş: saat uzuyor
+const OFIS_PLAN: Kesme[] = [[34, 65, 1.95, 540, 540, 880, 2.1], [65, 94, 1.75, 520, 1010, 900, 1.95]];
 const Ofis: React.FC<{f: number}> = ({f}) => {
-	const esne = easeInOut(range(f, 55, 122)); // saat sakız gibi uzar
+	const esne = easeInOut(range(f, 94, 124)); // saat sakız gibi uzar
 	const tik = Math.floor(f / 30);
 	const geri = Math.exp(-((f % 30) / 5)) * Math.cos((f % 30) * 0.9);
 	const sn = tik * 6 - geri * 6 * (f % 60 < 30 ? 1 : 1.9);
@@ -216,7 +231,7 @@ const Ofis: React.FC<{f: number}> = ({f}) => {
 		r: {p: [455, 1130 + dus * 26], z: 118, hand: 'fist', pole: [1, 0.9, -0.1]}, l: {p: [770, 1365], z: 130, hand: Math.floor(f / 5) % 3 ? 'relaxed' : 'open', pole: [1, 0.6, -0.3], dir: [-0.7, 0.2, 0.6]},
 	});
 	return (
-		<AbsoluteFill style={{background: '#7d8688'}}>
+		<AbsoluteFill style={{background: '#7d8688'}}><Kadraj f={f} plan={OFIS_PLAN}>
 			<Layer>
 				<defs><linearGradient id="yy-ofis" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#6b7478" /><stop offset="1" stopColor="#9aa19f" /></linearGradient></defs>
 				<rect width={1080} height={1920} fill="url(#yy-ofis)" />{[0, 1, 2, 3].map((i) => <path key={i} d={`M${i * 300 + 90} 0 V1400`} stroke="#5f686b" strokeWidth={5} opacity={0.5} />)}
@@ -226,11 +241,11 @@ const Ofis: React.FC<{f: number}> = ({f}) => {
 					<path d="M0 22 V-96" stroke="#2e3436" strokeWidth={16} strokeLinecap="round" transform="rotate(68)" /><path d="M0 26 V-146" stroke="#2e3436" strokeWidth={11} strokeLinecap="round" transform="rotate(96)" /><path d="M0 40 V-164" stroke="#c23a3a" strokeWidth={6} strokeLinecap="round" transform={`rotate(${200 + sn})`} /><circle r={14} fill="#c23a3a" />
 				</g>
 			</Layer>
-			<Actor c={MERT_KIS} pose={M.pose} expr={E('Sıkıldı', 0.55 - dus * 0.14, [0, -1.4 + dus * 2], [2, 2, 0, -3], 'side')} blink={Math.max(blinkAt(f, 36, 78), range(f, 98, 110))} x={at.x} y={at.y} s={at.s} />
+			<Actor c={MERT_KIS} pose={M.pose} expr={E('Sıkıldı', 0.55 - dus * 0.14, [0, -1.4 + dus * 2], [2, 2, 0, -3], 'side')} blink={Math.max(blinkAt(f, 22), range(f, 74, 84) * (1 - range(f, 88, 90)), range(f, 106, 118))} x={at.x} y={at.y} s={at.s} />
 			<Layer><rect x={-20} y={1400} width={1120} height={60} fill="#a08a6d" /><rect x={-20} y={1456} width={1120} height={500} fill="#7c6950" />
 				{[0, 1, 2, 3, 4].map((i) => <rect key={i} x={70 + rnd(i, 3) * 14} y={1378 - i * 20} width={230} height={20} fill={i % 2 ? '#f0ece1' : '#dcd6c8'} stroke="#b9b2a2" strokeWidth={2} />)}
 			</Layer>
-		</AbsoluteFill>
+		</Kadraj></AbsoluteFill>
 	);
 };
 export const Tuhaf: React.FC = () => {
@@ -346,6 +361,8 @@ export const YeniAgac: React.FC = () => {
 
 // ---------------------------------------------------------------- 8 · kapanış: ilk sahnenin kadrajı
 export const MUTLU = 266, FIRLA = 200;
+// soru süsü → havai fişek ve Can → geniş → ağacı bastıran eller → patlama → gülen Can → geniş, ilk kareye döngü
+const SON_PLAN: Kesme[] = [[42, 84, 1.45, 440, 850, 900], [84, 115, 1.7, 850, 800, 860, 1.85], [166, 199, 1.7, 610, 1230, 960, 1.8], [213, 242, 1.75, 900, 830, 880, 1.85]];
 export const Son: React.FC = () => {
 	const f = useCurrentFrame();
 	resetIds();
@@ -362,8 +379,8 @@ export const Son: React.FC = () => {
 	const cik = easeOut(range(f, 60, 72)) * (1 - easeIn(range(f, MUTLU + 20, MUTLU + 30)));
 	return (
 		<AbsoluteFill style={{background: '#2b2436'}}>
-			<Cam z={1 + yakin * 0.09} cx={620} cy={1000}>
-				<Salon f={f} blur={5}><Fisek f={f} /></Salon>
+			<Kadraj f={f} plan={SON_PLAN}><Cam z={1 + yakin * 0.09} cx={620} cy={1000}>
+				<Salon f={f} blur={f >= 84 && f < 115 ? 1 : 5}><Fisek f={f} /></Salon>
 				<Actor c={CAN} pose={{...POSES.ayakta, view: -16, head: {yaw: -4, roll: 5 + Math.sin(f / 9) * 4}, l: {h: [0.3, -0.5 + Math.sin(f / 4) * 0.05, 0.3], pole: [1, 0.3, -0.4], hand: 'open', dir: [0.1 + Math.sin(f / 4) * 0.3, -1, 0.1]}}} expr={SMILE} blink={blinkAt(f, 110, 190)} x={960 + (1 - cik) * 480} y={690} s={2.05} headFront={<Sapka c="#4a8fd0" />} />
 				<Layer>
 					<defs><clipPath id="yy-agiz2"><rect x={-60} y={-60} width={1200} height={1515} /></clipPath></defs>
@@ -373,7 +390,7 @@ export const Son: React.FC = () => {
 				{goster > 0.05 ? <Layer><g transform={`translate(${M.l[0] + 8} ${M.l[1] - 96}) rotate(${Math.sin(f / 7) * 7}) scale(${goster})`}><path d="M0 -36 V-4" stroke="#e8c877" strokeWidth={5} /><rect x={-12} y={-10} width={24} height={16} fill="#e8c877" /><circle cy={62} r={62} fill={RENK[1]} /><path d="M-58 72 A62 62 0 0 0 58 72 A80 80 0 0 1 -58 72 Z" opacity={0.2} /><text y={92} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={84} fill="#fff">?</text><ellipse cx={-28} cy={34} rx={12} ry={18} fill="#fff" opacity={0.6} transform="rotate(30 -28 34)" /></g></Layer> : null}
 				<Layer><KutuOn x={750} y={1450} s={1.08} /></Layer>
 				{f >= MUTLU - 2 ? <Confetti n={80} seed="mutlu" f={(f - MUTLU) * 4 + 20} colors={KONFETI} fall={3} size={1.2} /> : null}
-			</Cam>
+			</Cam></Kadraj>
 			<Shade a={1} /><Tel f={f} />
 			{f < 84 ? <AbsoluteFill style={{opacity: 1 - range(f, 77, 83)}}><Txt top={210} a="AĞACINA İLK" b="HANGİ GÜN?" size={116} /></AbsoluteFill> : null}
 			{f >= MUTLU ? <AbsoluteFill style={{opacity: 1 - range(f, MUTLU + 26, MUTLU + 34), transform: `scale(${pop(f, MUTLU)})`, transformOrigin: '540px 330px'}}><Txt top={210} a="MUTLU" b="YILLAR!" size={150} /></AbsoluteFill> : null}
