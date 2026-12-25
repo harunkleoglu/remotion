@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """YouTube Analytics çekici: video başına metrikler, elde tutma eğrisi, trafik kaynağı, kitle.
 
-Kimlik: OAuth erişim belirteci (yt-analytics.readonly + youtube.readonly) ağ katmanında
-youtubeanalytics.googleapis.com ve youtube.googleapis.com isteklerine eklenir; betik belirteç tutmaz.
+Kimlik: scripts/kit/yt_oturum.py (kalıcı oturum); betik anahtar tutmaz.
 
 Kullanım:
   python3 scripts/kit/yt_analiz.py [baslangic=2026-12-01] [bitis=bugün]
@@ -13,13 +12,13 @@ import json
 import os
 import sys
 
-import requests
+from yt_oturum import oturum
 
 A = 'https://youtubeanalytics.googleapis.com/v2/reports'
 D = 'https://youtube.googleapis.com/youtube/v3'
 start = sys.argv[1] if len(sys.argv) > 1 else '2026-12-01'
 end = sys.argv[2] if len(sys.argv) > 2 else dt.date.today().isoformat()
-S = requests.Session()
+S = oturum()
 
 
 def get(url, **params):
