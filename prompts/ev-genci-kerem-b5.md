@@ -1,12 +1,22 @@
 # Ev Genci Kerem · Bölüm 5: Fikirler
 
-**Durum:** Seçim bekliyor. Kullanıcı Tayfun Abi'yi sevdi, diziye renk kattığını söyledi; bu yüzden her fikirde var.
+**Durum:** Seçim bekliyor. Kullanıcı Tayfun Abi'yi sevdi, diziye renk kattığını söyledi; ama Bölüm 5 için ondan ayrı hikâyeler istedi (üçüncü tur).
 **Kural:** Bölüm 4 iş üzerineydi, bu bölüm iş aramak üzerine değil (hikaye-dosyasi.md, §1). Açık ip: Ajan 3 Kerem'i takip ediyor.
 
-## İkinci tur (seçim bekliyor)
+## Üçüncü tur (seçim bekliyor, Tayfun yok)
+1. **Biz Kalkalım Artık** (öneri): Misafirler kapıda vedalaşır ama gitmez. Kapıda mevsimler geçer. İçten an: gidince ev sessizleşir, Anne "Ne çabuk gittiler" der.
+2. **43 Kişi Bakıyor:** Kerem bir lamba beğenir, "43 kişi bakıyor" yazar; 43 kişi gerçekten odasındadır.
+3. **Reklamsız Ev:** Evdeki her şey aboneliğe geçer. Buzdolabı reklamdan sonra açılır.
+4. **Robot Değilim:** Doğrulama soruları büyüdükçe büyür, Kerem insan olduğunu kanıtlayamaz.
+5. **Son Dilim:** Tabakta tek börek kalır. "Sen ye" savaşı uluslararası krize döner.
+6. **Yoldayım:** Kerem ile Emre birbirine "yoldayım" yazar, ikisi de yataktadır.
+7. **Hesap Bende:** Kerem ile Emre hesabı ödemek için dövüşür, ikisi de kaybetmeyi umar.
+8. **Poşet Poşeti:** Kerem poşet çekmecesinin içine düşer, dipte Baba çay içmektedir.
+
+## İkinci tur (Tayfun'lu, seçilmedi)
 Yön: ajan şakası yok. Her fikirde Tayfun'un yeni ve tuhaf bir girişimi, tek bakışta anlaşılan bir görüntü var.
 
-1. **Ev Genci Deneyimi** (öneri): Tayfun, Kerem'in odasını tükenmiş plaza çalışanlarına "ev genci deneyimi" diye kiralar. Anne'nin bağırması pakete dahil. İçten an: Anne meyve getirince misafir ağlar.
+1. **Ev Genci Deneyimi**: Tayfun, Kerem'in odasını tükenmiş plaza çalışanlarına "ev genci deneyimi" diye kiralar. Anne'nin bağırması pakete dahil. İçten an: Anne meyve getirince misafir ağlar.
 2. **Satılık Sıra:** Kerem ile Emre uzun bir sıraya ne için olduğunu bilmeden girer. En önde Tayfun vardır, sattığı şey sıranın kendisidir.
 3. **Asansör Daire:** Tayfun emlakçı olur, gösterdiği ev bir asansördür.
 4. **Altın Günü:** Tayfun, Anne'nin altın gününe yatırım sunumu yapar, teyzeler onu soyup soğana çevirir.
