@@ -3,8 +3,21 @@
 **Durum:** Seçim bekliyor. Kullanıcı Tayfun Abi'yi sevdi, diziye renk kattığını söyledi; bu yüzden her fikirde var.
 **Kural:** Bölüm 4 iş üzerineydi, bu bölüm iş aramak üzerine değil (hikaye-dosyasi.md, §1). Açık ip: Ajan 3 Kerem'i takip ediyor.
 
-1. **Aile Grubu** (öneri): Baba'nın telefonu bozulur, Tayfun düzeltirken Ajan 3 aile grubuna girer. Hasta haberine de "Muhteşemsiniz!" yazar. Akrabalar onu uzak kuzen sanıp sevmeye başlar. İçten an: Baba "Sen yavaş yavaş göster, ben öğrenirim" der.
-2. **Terzi** (öneri): Kerem'in pantolonu yırtılır. Ajanlar dikişi anlatır, Tayfun dayanamayıp iğneyi alır ve kusursuz diker. Dükkân babasınınmış. *(Tayfun hakkında yeni bilgi, onay ister.)*
+## İkinci tur (seçim bekliyor)
+Yön: ajan şakası yok. Her fikirde Tayfun'un yeni ve tuhaf bir girişimi, tek bakışta anlaşılan bir görüntü var.
+
+1. **Ev Genci Deneyimi** (öneri): Tayfun, Kerem'in odasını tükenmiş plaza çalışanlarına "ev genci deneyimi" diye kiralar. Anne'nin bağırması pakete dahil. İçten an: Anne meyve getirince misafir ağlar.
+2. **Satılık Sıra:** Kerem ile Emre uzun bir sıraya ne için olduğunu bilmeden girer. En önde Tayfun vardır, sattığı şey sıranın kendisidir.
+3. **Asansör Daire:** Tayfun emlakçı olur, gösterdiği ev bir asansördür.
+4. **Altın Günü:** Tayfun, Anne'nin altın gününe yatırım sunumu yapar, teyzeler onu soyup soğana çevirir.
+5. **Kiralık Kalabalık:** Dükkân açılışına kalabalık kiralanır; oradaki herkes kiralıktır.
+6. **Komşunun Oğlu A.Ş.:** Tayfun, ailelere kıyaslık başarılı çocuk kiralar. Komşunun oğlu onun elemanıdır.
+7. **Konfor Alanı Kampı:** Tayfun insanları konfor alanından çıkarır: sandalyelerini alır.
+8. **Hiçlik Müzesi:** Tayfun'un boş dükkânı sanat eseri sanılır, Kerem'in unuttuğu market poşeti başyapıt olur.
+
+## İlk tur (kullanıcı beğenmedi, yeniden önerme)
+1. **Aile Grubu**: Baba'nın telefonu bozulur, Tayfun düzeltirken Ajan 3 aile grubuna girer. Hasta haberine de "Muhteşemsiniz!" yazar. Akrabalar onu uzak kuzen sanıp sevmeye başlar. İçten an: Baba "Sen yavaş yavaş göster, ben öğrenirim" der.
+2. **Terzi**: Kerem'in pantolonu yırtılır. Ajanlar dikişi anlatır, Tayfun dayanamayıp iğneyi alır ve kusursuz diker. Dükkân babasınınmış. *(Tayfun hakkında yeni bilgi, onay ister.)*
 3. **Muhteşemsiniz:** Kerem, Ajan 3'ün övgülerine alışır. Kötü gününü yazınca aynı cevap gelir. Tayfun'un yalnızlığını anlar, ona çay götürür.
 4. **Tayfun Abi Çaya Geldi:** Handa elektrik kesilir, Tayfun üç ekranıyla eve sığınır. Anne ajanlara da tabak koyar.
 5. **Kulaklık:** Kerem buluşmaya gider, kulağında Ajan 1. Her cümleye "Harika bir soru!" der. Kulaklığı çıkarınca sohbet başlar.
