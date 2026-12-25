@@ -72,7 +72,7 @@ Konuyu hızlıca anlatan birkaç SVG şekil değil; üzerine düşünülmüş, f
 
 Sonda, döngüden hemen önce, yaklaşık 5–7 sn:
 
-1. **Yorum.** Tek, somut, kişisel bir soru, sıcak bir davetle. Örnek: "Sende en son ne zaman oldu? Yorumlara yaz, gerçekten merak ediyorum."
+1. **Yorum.** Tek, somut, kişisel bir soru, sıcak bir davetle. Soru günlük konuşmada gerçekten sorulur ve tek kelimeyle cevaplanır ("Sizin evde tavuk yıkanır mı?"). Örnek: "Sende en son ne zaman oldu? Yorumlara yaz, gerçekten merak ediyorum."
 2. **Beğeni.** Satış dili değil. Örnek: "Sen de yaşadıysan bir beğeni bırak, yalnız olmadığını görelim."
 3. **Takip.** Kanalın vaadi. Örnek: "Böyle küçük ama tuhaf anları merak ediyorsan takip et."
 
