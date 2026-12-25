@@ -151,7 +151,7 @@ export const CanSahne: React.FC = () => {
 	const pose: Pose = {...POSES.ayakta, view: -8 + sal * 5, lean: 3 + g * 3, shrug: soz ? 4 + 4 * Math.max(0, sal) : 0, head: {pitch: soz ? -4 : 3 + g * 3, yaw: soz ? sal * 13 : -8 * g, roll: soz ? sal * 3 : 0}};
 	const C = kur(CAN, at, pose, soz
 		? {r: {p: [308 - sal * 34, 1010 - Math.abs(sal) * 14], z: 130, hand: 'open', pole: [0.9, 0.5, -0.4], dir: [0.35, -0.8, 0.5]}, l: {p: [842 - sal * 34, 1010 - Math.abs(sal) * 14], z: 130, hand: 'open', pole: [0.9, 0.5, -0.4], dir: [0.35, -0.8, 0.5]}}
-		: {r: {p: [mix(700, 276, g) + kar * 12 * g, mix(1150, 1165, g) - Math.sin(g * Math.PI) * 130 + kar * 9 * g], z: 125, hand: 'open', pole: [0.9, 0.3, -0.5]}, l: {p: [848, 1172], z: 110, hand: 'open', pole: [0.9, 0.3, -0.5]}});
+		: {r: {p: [mix(610, 276, g) + kar * 12 * g, mix(1050, 1165, g) - Math.sin(g * Math.PI) * 70 + kar * 9 * g], z: 125, hand: 'open', pole: [0.9, 0.3, -0.5]}, l: {p: [848, 1172], z: 110, hand: 'open', pole: [0.9, 0.3, -0.5]}});
 	const can = <Actor c={CAN} pose={C.pose} expr={dark ? DONUK : GURUR} talk={soz ? 0.35 + 0.35 * Math.sin(f / 2) : 0} blink={dark ? blinkAt(f, 158, 170, 176) : blinkAt(f, 28, 92)} x={at.x} y={at.y} s={at.s} rim={dark ? 'rgba(157,255,60,0.55)' : RIM} />;
 	const st = dark ? GECE : undefined;
 	return (
@@ -160,7 +160,7 @@ export const CanSahne: React.FC = () => {
 				<Oda dark={dark} dolap={false} />
 				{can}
 				<Layer><Counter y={TEZ} dark={dark} /><g style={st}><Salad x={262} y={1384} s={1.12} part="back" /><RawBird x={812} y={1352} s={0.95} /></g></Layer>
-				{soz ? null : <><Kirp d="0px 780px, 392px 780px, 392px 1300px, 0px 1300px">{can}</Kirp><Eller at={[[C.r[0], C.r[1] + 30], C.l]} r={62} glow={dark}>{can}</Eller></>}
+				{soz ? null : <><Kirp d="0px 780px, 392px 780px, 392px 1300px, 0px 1300px">{can}</Kirp><Eller at={g > 0.8 ? [[C.r[0], C.r[1] + 30], C.l] : [C.l]} r={62} glow={dark}>{can}</Eller></>}
 				<Layer><g style={st}><Salad x={262} y={1384} s={1.12} part="front" /></g></Layer>
 				{dark ? <>
 					<Izler f={f} p={[{x: 250, y: 1306, s: 0.78, rot: -12}, {x: 548, y: 1366, s: 0.66, rot: -72}, {x: 700, y: 1560, s: 1, rot: 14, flip: true}, {x: 390, y: 1290, s: 0.55, rot: 20}]} k={(i) => KARA2 + 3 + i * 5} />
@@ -255,8 +255,8 @@ export const Deney: React.FC = () => {
 					<rect y={874} width={1080} height={12} fill="#fff" opacity={0.7} />
 					{[0, 1, 2, 3].map((i) => <Marul key={i} x={150 + i * 260} y={784} s={0.6} f={f} gel={YIKA + i * 3} yan={i === 1 ? YAN1 : undefined} />)}
 					{[0, 1, 2].map((i) => <Marul key={i} x={205 + i * 335} y={1350} s={0.78} f={f} gel={YIKAMA + i * 4} yan={i === 1 ? YAN2 : undefined} />)}
-					{f < YAN1 ? <g transform={`translate(840 540) scale(${pop(f, YIKA)})`}><RawBird x={18} y={0} s={0.42} board={false} /><Musluk x={-52} y={14} s={0.33} su={1} f={f} /></g> : null}
-					{f >= YIKAMA && f < YAN2 ? <g transform={`translate(860 1040) scale(${pop(f, YIKAMA)})`}><RawBird x={0} y={0} s={0.48} board={false} /></g> : null}
+					{f < YAN1 && !yakin ? <g transform={`translate(840 540) scale(${pop(f, YIKA)})`}><RawBird x={18} y={0} s={0.42} board={false} /><Musluk x={-52} y={14} s={0.33} su={1} f={f} /></g> : null}
+					{f >= YIKAMA && f < YAN2 && !yakin ? <g transform={`translate(860 1040) scale(${pop(f, YIKAMA)})`}><RawBird x={0} y={0} s={0.48} board={false} /></g> : null}
 				</Layer>
 				{yakin ? null : <><Baslik y={420} t="YIKAYANLAR" yuzde="%26" f={f} at={YIKA} yan={YAN1 + 4} renk="#8fd6f5" /><Baslik y={930} t="YIKAMAYANLAR" yuzde="%31" f={f} at={YIKAMA} yan={YAN2 + 4} renk="#ffd23f" /></>}
 			</Cam></Kadraj>
@@ -406,10 +406,10 @@ export const Sira: React.FC = () => {
 		const k = easeIn(range(f, 14, 24));
 		const at = {x: 540, y: 500, s: 2.1};
 		const ky = mix(960, 1176, k) + Math.max(0, impulse(f, 24)) * -14;
-		const M = kur(MERT, at, {...POSES.ayakta, view: 0, lean: 3 + k * 5, head: {pitch: 8 + k * 5, yaw: Math.sin(f / 9) * 4}}, {r: {p: [334, ky - 4], z: 130, hand: 'open', pole: [0.9, 0.4, -0.4]}, l: {p: [746, ky - 4], z: 130, hand: 'open', pole: [0.9, 0.4, -0.4]}});
+		const M = kur(MERT, at, {...POSES.ayakta, view: 0, lean: 3 + k * 5, head: {pitch: 8 + k * 5, yaw: Math.sin(f / 9) * 4}}, {r: {p: [mix(290, 326, k), ky - 4], z: 130, hand: 'open', pole: [0.9, 0.4, -0.4]}, l: {p: [mix(790, 754, k), ky - 4], z: 130, hand: 'open', pole: [0.9, 0.4, -0.4]}});
 		const m = <Actor c={MERT} pose={M.pose} expr={RAHAT} blink={blinkAt(f, 8)} x={at.x} y={at.y} s={at.s} rim={RIM} />;
 		sahne = <><Oda dolap={false} />{m}<Layer><Counter y={TEZ} /><Salad x={540} y={1392} s={1.22} part="back" /><Salad x={540} y={1392} s={1.22} part="front" />
-			<path d={`M284 ${ky + 26} C300 ${ky - 130} 780 ${ky - 130} 796 ${ky + 26} Z`} fill="#d9f1ff" opacity={0.6} stroke="#fff" strokeWidth={8} /><rect x={276} y={ky + 16} width={528} height={24} rx={12} fill="#4f8fc9" /><circle cx={540} cy={ky - 104} r={24} fill="#4f8fc9" /></Layer><Eller at={[M.r, M.l]} r={66}>{m}</Eller></>;
+			<path d={`M284 ${ky + 26} C300 ${ky - 130} 780 ${ky - 130} 796 ${ky + 26} Z`} fill="#d9f1ff" opacity={0.6} stroke="#fff" strokeWidth={8} /><rect x={276} y={ky + 16} width={528} height={24} rx={12} fill="#4f8fc9" /><circle cx={540} cy={ky - 104} r={24} fill="#4f8fc9" /></Layer><Kirp d={`0px 850px, ${mix(344, 372, k)}px 850px, ${mix(344, 372, k)}px 1150px, 346px 1192px, 300px 1192px, 300px 1230px, 0px 1230px`}>{m}</Kirp><Kirp d={`${mix(736, 708, k)}px 850px, 1080px 850px, 1080px 1230px, 780px 1230px, 780px 1192px, 734px 1192px, ${mix(736, 708, k)}px 1150px`}>{m}</Kirp></>;
 	} else if (f < ADIM[2]) {
 		const t = f - ADIM[1];
 		const it = easeInOut(range(t, 2, 18));
