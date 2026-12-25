@@ -2,6 +2,8 @@
 
 İki oturum birlikte çalışır: **yerel oturum** (kullanıcının bilgisayarı) yalnız Blender'ı, **bulut oturumu** ("Video Üretimi") Remotion'u, sesleri ve kurguyu yapar. Bilgisayara Remotion, Node ya da ses araçları kurulmaz.
 
+> **Rafta (25 Aralık 2026):** Kullanıcı Blender planını şimdilik iptal etti. Bölümler eski yöntemle, yalnız Remotion ile yapılıyor.
+
 Durum işaretleri: **[denendi]** 25 Aralık 2026'da bulut makinesinde çalıştırıldı · **[öneri]** henüz denenmedi, önce küçük bir parçada sına.
 
 ## 1. Kim ne yapıyor
