@@ -18,7 +18,7 @@ import time
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-CHROME = "/opt/pw-browsers/chromium"
+CHROME = os.environ.get("BROWSER", "/opt/pw-browsers/chromium")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from safezone import ZONES, scan  # noqa: E402
 
@@ -59,7 +59,7 @@ def main():
     # 2. Render
     if render:
         t0 = time.time()
-        r = sh(["npx", "remotion", "render", comp, video, f"--browser-executable={CHROME}", "--crf=18", "--log=error"] + ([f"--gl={os.environ['GL']}"] if os.environ.get("GL") else []))
+        r = sh(["npx", "remotion", "render", comp, video, "--crf=18", "--log=error"] + ([f"--browser-executable={CHROME}"] if os.path.exists(CHROME) else []) + ([f"--gl={os.environ['GL']}"] if os.environ.get("GL") else []))
         ok = r.returncode == 0 and os.path.exists(video)
         add("Render", PASS if ok else FAIL, f"{time.time() - t0:.0f} sn → {os.path.relpath(video, ROOT)}" if ok else (r.stdout + r.stderr).strip()[-600:])
         if not ok:

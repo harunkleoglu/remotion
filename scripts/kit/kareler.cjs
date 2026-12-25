@@ -6,7 +6,9 @@ const {selectComposition, renderStill, openBrowser} = require('@remotion/rendere
 
 (async () => {
 	const [id, out, scale, ...frames] = process.argv.slice(2);
-	const browserExecutable = '/opt/pw-browsers/chromium';
+	// BROWSER ile değiştirilir; dosya yoksa (kendi bilgisayarında) Remotion kendi tarayıcısını indirir
+	const tarayici = process.env.BROWSER || '/opt/pw-browsers/chromium';
+	const browserExecutable = fs.existsSync(tarayici) ? tarayici : null;
 	const chromiumOptions = process.env.GL ? {gl: process.env.GL} : {};
 	const serveUrl = await bundle({entryPoint: path.resolve(__dirname, '../../src/index.ts')});
 	const puppeteerInstance = await openBrowser('chrome', {browserExecutable, chromiumOptions});

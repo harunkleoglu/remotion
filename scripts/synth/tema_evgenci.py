@@ -17,7 +17,7 @@ import numpy as np
 from pedalboard import Pedalboard, Reverb, HighpassFilter, LowpassFilter, Compressor
 from pedalboard.io import AudioFile
 
-SF2 = '/usr/share/sounds/sf2/FluidR3_GM.sf2'
+SF2 = os.environ.get('SF2', '/usr/share/sounds/sf2/FluidR3_GM.sf2')
 SR = 44100
 OUT = sys.argv[1] if len(sys.argv) > 1 and __name__ == '__main__' else '.'
 if __name__ == '__main__':
