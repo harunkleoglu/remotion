@@ -20,7 +20,7 @@
 - **Söylenmeyecek:** "evlilik yüzüğü bu yüzden bu parmakta", "ameliyat işe yarar / yaptır", Schumann'ın elini bununla sakatladığı (nedeni tartışmalı), kalkarsa ya da kalkmazsa sağlık yorumu.
 - **Deneme koşulu:** Boştaki el düz bir yere konur; orta parmak avuç içine kıvrılıp ikinci boğumu yere değer, öteki dört parmağın ucu yerde kalır. Zorlamadan. Yedek (açıklama): "Avucun havaya kalkıyorsa olmaz, elini sabit tut."
 
-## Kapı 2: Kanca atölyesi (taslaklar: `docs/yuzuk-parmagi/kanca-taslaklari.jpg`, seçim bekliyor)
+## Kapı 2: Kanca atölyesi (taslaklar: `docs/yuzuk-parmagi/kanca-taslaklari.jpg`, 1 onaylandı; 2 `takildi` sahnesinde şaka, 3 `ip` sahnesinin görüntüsü)
 
 | # | Tür | İlk cümle | Ekran yazısı | İlk kare | Kendini görme | Merak | Sessiz test | Hız | Vaat | Toplam |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -37,7 +37,7 @@
 **Başlık (kancayla aynı soru):** Bu Parmağını Kaldıramazsın 🖐️ (Hemen Dene) #shorts
 **İlk 5 sn:** bağlam: senin elin / bedel: kendi parmağına söz geçiremeyeceksin / açık soru: gerçekten kalkmıyor mu, neden?
 
-## Kapı 3: Senaryo ve çekimler (taslak)
+## Kapı 3: Senaryo ve çekimler (metin onaylandı, seslendirildi)
 
 | İşaret | Görüntü | Kadraj | Ses |
 |---|---|---|---|
@@ -45,7 +45,7 @@
 | dene | Tepeden sade el: orta parmak içe kıvrılıyor, kalanlar masada; oklar yönü gösterir | Tepeden, sabit ve okunur | Müzik kısılır |
 | say | Başparmak, işaret, serçe sırayla kalkar; her birinde yeşil onay | Her parmakta kısa yakın plan | Yükselen üç nota |
 | yuzuk | Yüzük parmağı titrer, kalkmaz. ~2 sn bekleme: izleyici dener | Çok yakın | Dördüncü nota gelmez, saat tık |
-| takildi | Mert kendi elinde deniyor, eline inanamayarak bakıyor | Yüz yakın | Kısa komik düşüş |
+| takildi | Mert megafonla bağırıyor; yüzük parmağı kulaklık takmış, uyuyor (kanca 2) | Mert yakın → parmak yakın | Megafon cızırtısı, kulaklıktan minik ezgi |
 | ip | Elin sırtı saydam: Mert ipi çekiyor, düğüm geriliyor, yandaki ipte Can çay içiyor | Dalış → iplerde kaydırma → düğüm yakın → Can | Tel gerilmesi, çay höpürtüsü |
 | piyano | Eski piyano salonu; mum ışığı, piyanistin elinde bir ip "tık" diye kesiliyor (temsilî, kan ve yara yok) | Yan geniş → tuşlar | Piyano ezgisi |
 | ac | Can kalkıyor, düğüm boşalıyor, yüzük parmağı fırlıyor, Mert uçuyor. **Videonun en iyi karesi** | Geniş, ardından tepeden el | Dördüncü nota nihayet, ezgi açılır |
@@ -68,6 +68,7 @@
 
 ## Yapım notları
 
-- "yüzük parmağı." sonrasına ~2 sn sessizlik eklenir (kör noktadaki gibi); izleyicinin denemesi için.
+- Ses: tek çekim, 280 kredi. `scripts/synth/yuzuk_vo.py` üç yere sessizlik ekler (+0,6 "kalsın." / +1,7 "yüzük parmağı." / +0,35 "kaldır."), izleyicinin denemesi için; konuşma hızı değişmez. Ses 44,0 sn, video ~45 sn.
+- 1. kancada Mert büyütülür, yüzü daha okunur ve zorlanmış olur.
 - El videonun yıldızı: `src/RingFinger/hand.tsx` → `BigHand` (her parmak kendi açısıyla kıvrılır), `handGeo` (parmak üstündeki noktalar), `Rope`.
 - Halat, düğüm ve parmak gerçekten temas eder; çekiş parmaktan ipe, ipten Mert'in gövdesine geçer.
