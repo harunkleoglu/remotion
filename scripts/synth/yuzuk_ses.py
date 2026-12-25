@@ -185,7 +185,7 @@ for k in (1, 14, 26):
 add(SFX, hava(.8, 200, 2200), F('ip', 6), -24)
 for i, nt in enumerate(('G4', 'D5', 'B4', 'E5')):
 	add(SFX, tel(hz(nt) / 2, .7), F('ip', 70 + 6 * i), -21, (i - 1.5) / 4)
-add(SFX, pof(), F('ip', 92), -21)
+add(SFX, tok(300, .12), F('ip', 92), -22)
 hamle(T['ip'], 98, 143, 6, -26)
 add(SFX, tok(260, .15), F('ip', 149), -19)
 add(SFX, hopurtu(), F('ip', 164), -22)

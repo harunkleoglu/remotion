@@ -1,7 +1,7 @@
 // "Bu parmağını kaldıramazsın" · sahneler. Kareler sahne içi yereldir; konuşma anları timing.ts'e göre.
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
-import {blinkAt, Cam, mix, Pill, pop, Puff} from '../BlindSpot/Shots';
+import {blinkAt, Cam, mix, Pill, pop} from '../BlindSpot/Shots';
 import {Txt} from '../Bread/Hooks';
 import {Character} from '../Cast/Character';
 import {CharacterSpec, Expression} from '../Cast/characters';
@@ -217,7 +217,7 @@ export const Yuzuk: React.FC = () => {
 
 // ---------------------------------------------------------------- 5 · parmağın seni dinlemiyor
 export const YANI = 38;
-const TAK_PLAN: Kesme[] = [[17, YANI, 1.75, 480, 1080, 980, 1.85], [YANI, 90, 1.42, 800, 740, 860, 1.6]];
+const TAK_PLAN: Kesme[] = [[17, YANI, 1.42, 640, 850, 960, 1.48], [YANI, 90, 1.42, 800, 740, 860, 1.6]];
 export const Takildi: React.FC = () => {
 	const f = useCurrentFrame();
 	resetIds();
@@ -255,7 +255,7 @@ export const Takildi: React.FC = () => {
 				</Layer>
 			</Cam></Kadraj>
 			{Ust}
-			{f < YANI ? <Txt top={200} a="PARMAĞIN SENİ" b="DİNLEMİYOR" size={120} /> : null}
+			{f < 17 ? <Txt top={200} a="PARMAĞIN SENİ" b="DİNLEMİYOR" size={120} /> : null}
 		</AbsoluteFill>
 	);
 };
@@ -345,7 +345,6 @@ export const Ip: React.FC = () => {
 						<>
 							{f >= DUGUM ? <CanOturan f={f} x={m[0]} y={m[1] + 8} ic={f < KILITLEN ? Math.sin(range(f, DUGUM + 16, KIV - 6) * Math.PI) : easeInOut(range(f, KILITLEN + 2, KILITLEN + 12))} /> : null}
 							{f >= MERTGEL - 4 ? <MertIp f={f} p={sari(0.62)} guc={f > KIV + 20 ? 1.2 : 1} /> : null}
-							{f >= MERTGEL - 4 && f < MERTGEL + 9 ? <Layer><Puff f={f} at={MERTGEL - 4} x={sari(0.62)[0] + 150} y={sari(0.62)[1] + 90} s={1.1} /></Layer> : null}
 						</>
 					)}
 				</Saydam>
@@ -416,7 +415,7 @@ const AC_PLAN: Kesme[] = [[0, 24, 1.7, 650, 1200, 960, 1.6], [24, AC, 2.1, 560, 
 /** Havada takla atan / masada yatan Mert. t: 0 fırladı … 1 düştü */
 const UcanMert: React.FC<{f: number; t: number; expr: Expression; talk?: number}> = ({f, t, expr, talk = 0}) => {
 	const e = Math.min(1, t);
-	const x = mix(890, 812, e), y = mix(880, 996, e) - Math.sin(e * Math.PI) * 190, r = mix(-20, -450, easeInOut(e * 0.9 + 0.1 * e)), s = mix(1.12, 0.72, e);
+	const x = mix(890, 812, e), y = mix(880, 1004, e) - Math.sin(e * Math.PI) * 190, r = mix(-20, -450, easeInOut(e * 0.9 + 0.1 * e)), s = mix(1.12, 0.6, e);
 	const sal = (k: number) => Math.sin(f * 0.9 + k) * (1 - e);
 	const P = {...POSES.ayakta, view: mix(-40, 78, easeInOut(e)), head: {pitch: -8 + sal(1) * 14, roll: sal(2) * 10}, r: {h: [0.5, -0.2 + sal(0) * 0.5 + e * 0.55, 0.35] as V3, pole: [1, 0.4, -0.4] as V3, hand: 'open' as const}, l: {h: [0.5, -0.1 + sal(3) * 0.5 + e * 0.6, 0.35] as V3, pole: [1, 0.4, -0.4] as V3, hand: 'open' as const}, legR: {fwd: 0.35 * (1 - e) + sal(1) * 0.25, out: 0.12, lift: 0.2 * (1 - e)}, legL: {fwd: -0.2 * (1 - e) - sal(1) * 0.25, out: 0.12, lift: 0.1 * (1 - e)}};
 	return <Layer><g transform={`translate(${x} ${y - (e >= 1 ? Math.max(0, impulse(f, DUS)) * 30 : 0)}) rotate(${r}) scale(${s}) translate(0 -372)`}><Character c={MERT} pose={P} expr={expr} talk={talk} shadow={false} /></g></Layer>;
@@ -457,7 +456,7 @@ export const Ac: React.FC = () => {
 			<Kadraj f={f} plan={[[MASADA, FIRLA, 1.32, 560, 1060, 960, 1.42]]}><Cam z={1 + (Math.max(0, impulse(f, FIRLA)) + Math.max(0, impulse(f, DUS))) * 0.03} dy={impulse(f, DUS) * 14}>
 				<Masa y={900} wall={WALL[0]} wall2={WALL[1]} />
 				{fir ? <Layer><g opacity={range(f, FIRLA, FIRLA + 5) * 0.5} transform={`translate(${tie[0]} ${tie[1]}) rotate(${f * 0.7})`}>{Array.from({length: 12}, (_, i) => <path key={i} transform={`rotate(${i * 30})`} d="M0 0 L-70 -1500 L70 -1500 Z" fill="#ffe9a0" opacity={0.35} />)}</g></Layer> : null}
-				{t >= 1 ? <Layer><ellipse cx={812} cy={1046} rx={280} ry={18} fill="#2a1206" opacity={0.45} /></Layer> : null}
+				{t >= 1 ? <Layer><ellipse cx={812} cy={1046} rx={236} ry={16} fill="#2a1206" opacity={0.45} /></Layer> : null}
 				{fir ? <UcanMert f={f} t={t} expr={SOK} talk={t < 1 ? 0.7 : 0} /> : null}
 				<HandShadow at={at} />
 				<Layer><BigHand {...at} /></Layer>
@@ -474,7 +473,7 @@ export const Ac: React.FC = () => {
 
 // ---------------------------------------------------------------- 9 · Can yine oturuyor: kilit kapanır → ilk kare
 export const GELDI = 62, ZIPLA = 100, OTUR = 113;
-const SON_PLAN: Kesme[] = [[62, ZIPLA - 4, 1.3, 520, 900, 960, 1.36], [OTUR + 4, 140, 1.4, 470, 1090, 980, 1.3]];
+const SON_PLAN: Kesme[] = [[62, ZIPLA - 4, 1.27, 612, 900, 960, 1.31], [OTUR + 4, 140, 1.4, 470, 1090, 980, 1.3]];
 export const Son: React.FC = () => {
 	const f = useCurrentFrame();
 	resetIds();
@@ -500,7 +499,7 @@ export const Son: React.FC = () => {
 				{f < OTUR + 4 ? (
 					<>
 						<Masa y={900} wall={WALL[0]} wall2={WALL[1]} />
-						<Layer><ellipse cx={812} cy={1046} rx={280} ry={18} fill="#2a1206" opacity={0.45} /></Layer>
+						<Layer><ellipse cx={812} cy={1046} rx={236} ry={16} fill="#2a1206" opacity={0.45} /></Layer>
 						<UcanMert f={f + 300} t={1} expr={f < 58 ? E('Sersem', 0.6, [Math.sin(f / 5) * 3, Math.cos(f / 5) * 2], [-4, -4, 2, -2], 'o') : E('Bakış', 1.1, [0, -2], [-4, -1, 0, 0], 'side')} talk={0} />
 						{z <= 0 ? <><Actor c={CAN} pose={cp.pose} expr={f > GELDI ? E('Sakin', 0.9, [2, 1.4], [-3, 1, 0, 0], 'neutral') : KEYIF} blink={blinkAt(f, 40, 84)} x={canAt.x} y={canAt.y} s={canAt.s} /><Layer><Cay x={cp.l[0] + 4} y={cp.l[1] - 30} f={f} s={0.92} /></Layer></> : null}
 						<HandShadow at={at} />
