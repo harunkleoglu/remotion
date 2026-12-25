@@ -16,11 +16,11 @@ import {nextId, S} from './paint';
 export type HandFrame = {o: V3; X: V3; Y: V3; N: V3};
 export type Proj = {P: (p: V3) => V2; Z: (p: V3) => number; dv: (d: V3) => V3};
 
-type Finger = {curl: [number, number, number]; spread: number};
-type ShapeDef = {fingers: [Finger, Finger, Finger, Finger]; thumb: {opp: number; curl: [number, number]; out?: number}};
+export type Finger = {curl: [number, number, number]; spread: number};
+export type ShapeDef = {fingers: [Finger, Finger, Finger, Finger]; thumb: {opp: number; curl: [number, number]; out?: number}};
 
 /** işaret, orta, yüzük, serçe: taban (x, y), boğum boyları, kalınlık */
-const BASE: {x: number; y: number; seg: [number, number, number]; r: number}[] = [
+export const BASE: {x: number; y: number; seg: [number, number, number]; r: number}[] = [
 	{x: 0.14, y: 0.45, seg: [0.2, 0.125, 0.09], r: 0.056},
 	{x: 0.047, y: 0.47, seg: [0.22, 0.14, 0.1], r: 0.058},
 	{x: -0.047, y: 0.46, seg: [0.2, 0.13, 0.095], r: 0.054},
@@ -62,7 +62,7 @@ const holdShape = (h: Hold): ShapeDef => ({
  * Parmak kenar çizgisi: kapsül zincirinin iki yanı (eklem halkaları çizilmez) ve istenirse yuvarlak uç.
  * Böylece parmaklar ayrı çubuklar değil, elin devamı gibi okunur.
  */
-const sideLines = (ps: V2[], rs: number[], tip: boolean): string => {
+export const sideLines = (ps: V2[], rs: number[], tip: boolean): string => {
 	const n = ps.length;
 	const nrm = (i: number): V2 => {
 		const a = ps[Math.max(0, i - 1)];
@@ -90,10 +90,10 @@ const sideLines = (ps: V2[], rs: number[], tip: boolean): string => {
 };
 
 type Item = {k: number; el?: React.ReactNode; skin?: string; line?: string};
-type Pt = {p: V3; r: number};
+export type Pt = {p: V3; r: number};
 
 /** Parmak zinciri: eklem noktaları ve kalınlıklar (yerel) */
-const fingerChain = (i: number, f: Finger): Pt[] => {
+export const fingerChain = (i: number, f: Finger): Pt[] => {
 	const b = BASE[i];
 	const sp = (f.spread * Math.PI) / 180;
 	const dir0: V3 = [Math.sin(sp), Math.cos(sp), 0];
@@ -108,7 +108,7 @@ const fingerChain = (i: number, f: Finger): Pt[] => {
 	});
 	return pts;
 };
-const thumbChain = (t: ShapeDef['thumb']): Pt[] => {
+export const thumbChain = (t: ShapeDef['thumb']): Pt[] => {
 	const o = t.opp;
 	const out = t.out ?? 0;
 	const d0 = norm([0.72 + out - 0.45 * o, 0.62 - 0.1 * out, 0.8 * o]);

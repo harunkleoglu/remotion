@@ -3,7 +3,7 @@
 İlkeler: `docs/kanal-ilkeleri.md` · **Seri:** Beden
 **Kompozisyon:** YuzukParmagi · **Kod:** `src/RingFinger/` (onaydan sonra) · **Ses klasörü:** public/yuzuk-parmagi/ · **Hedef süre:** ~45 sn
 
-## Kapı 1: Ana fikir (onay bekliyor)
+## Kapı 1: Ana fikir (onaylandı)
 
 - **Tek cümle:** Orta parmağın kıvrıkken yüzük parmağın kalkmaz, çünkü elinin sırtındaki ipleri birbirine bağlı.
 - **Görsel metafor: "elin içindeki ip ekibi".** Elin sırtı saydamlaşır, içeride her parmağın bir ipi var. Mert yüzük parmağının ipine asılıyor. İp yandaki ipe düğümlü ve onun üstünde Can oturmuş çay içiyor (kıvrık orta parmak). Can kalkınca ip boşalır, yüzük parmağı fırlar, Mert sırtüstü düşer.
@@ -20,12 +20,12 @@
 - **Söylenmeyecek:** "evlilik yüzüğü bu yüzden bu parmakta", "ameliyat işe yarar / yaptır", Schumann'ın elini bununla sakatladığı (nedeni tartışmalı), kalkarsa ya da kalkmazsa sağlık yorumu.
 - **Deneme koşulu:** Boştaki el düz bir yere konur; orta parmak avuç içine kıvrılıp ikinci boğumu yere değer, öteki dört parmağın ucu yerde kalır. Zorlamadan. Yedek (açıklama): "Avucun havaya kalkıyorsa olmaz, elini sabit tut."
 
-## Kapı 2: Kanca atölyesi (taslak çizimleri onaydan sonra)
+## Kapı 2: Kanca atölyesi (taslaklar: `docs/yuzuk-parmagi/kanca-taslaklari.jpg`, seçim bekliyor)
 
 | # | Tür | İlk cümle | Ekran yazısı | İlk kare | Kendini görme | Merak | Sessiz test | Hız | Vaat | Toplam |
 |---|---|---|---|---|---|---|---|---|---|---|
 | **1** | Görsel sürpriz | Bu parmağını kaldıramazsın. | BU PARMAĞIN KİLİTLİ | Dev el masada; Mert yüzük parmağına halat bağlamış çekiyor, parmak kıpırdamıyor | 5 | 5 | 5 | 5 | 5 | **25** |
-| **2** | Ters köşe | Beynin emir veriyor, parmağın dinlemiyor. | PARMAĞIN SENİ DİNLEMİYOR | Mert kendi eline bağırıyor | 4 | 5 | 4 | 4 | 4 | **21** |
+| **2** | Ters köşe | Beynin emir veriyor, parmağın dinlemiyor. | PARMAĞIN SENİ DİNLEMİYOR | Mert megafonla bağırıyor; yüzük parmağı kulaklık takmış, uyuyor | 4 | 5 | 4 | 4 | 4 | **21** |
 | **3** | Görsel sürpriz | Elinin içinde bir düğüm var. | ELİNDE BİR DÜĞÜM VAR | Saydam el, düğümlü iki ip | 3 | 5 | 5 | 5 | 4 | **22** |
 | 4 | Soru | Hangi parmağın sana ait değil? | HANGİ PARMAK? | Beş parmak, biri soluk | 4 | 4 | 3 | 5 | 2 | 18 |
 | 5 | An | Elini masaya koy, bir şey göstereceğim. | ELİNİ MASAYA KOY | Masada el | 5 | 3 | 4 | 4 | 4 | 20 |
@@ -33,7 +33,7 @@
 | 7 | Ters köşe | En güçlü insan bile bunu yapamıyor. | — | Halterci | 2 | 4 | 4 | 4 | 1 | 15 (iddia kanıtsız, elendi) |
 | 8 | Soru | Yüzük parmağın neden tek başına kalkmaz? | NEDEN KALKMIYOR? | El | 4 | 4 | 3 | 3 | 5 | 19 |
 
-**Öneri:** 1 ile açılır; 3 açıklama sahnesinin görüntüsü olur. Çizilecek taslaklar: 1, 2, 3 (6 numara 3 ile eşit puanda, ama deneme sahnesinde zaten yaşanıyor).
+**Öneri:** 1 ile açılır; 3 açıklama sahnesinin görüntüsü olur. Taslağı çizilenler: 1, 2, 3 (6 numara 3 ile eşit puanda, ama deneme sahnesinde zaten yaşanıyor).
 **Başlık (kancayla aynı soru):** Bu Parmağını Kaldıramazsın 🖐️ (Hemen Dene) #shorts
 **İlk 5 sn:** bağlam: senin elin / bedel: kendi parmağına söz geçiremeyeceksin / açık soru: gerçekten kalkmıyor mu, neden?
 
@@ -69,5 +69,5 @@
 ## Yapım notları
 
 - "yüzük parmağı." sonrasına ~2 sn sessizlik eklenir (kör noktadaki gibi); izleyicinin denemesi için.
-- El videonun yıldızı: parmakları tek tek kalkıp kıvrılabilen yeni bir büyük el çizilmeli (`src/Cast/hand3d.tsx` eklem yapısı kullanılabilir).
+- El videonun yıldızı: `src/RingFinger/hand.tsx` → `BigHand` (her parmak kendi açısıyla kıvrılır), `handGeo` (parmak üstündeki noktalar), `Rope`.
 - Halat, düğüm ve parmak gerçekten temas eder; çekiş parmaktan ipe, ipten Mert'in gövdesine geçer.
