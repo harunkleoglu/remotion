@@ -105,16 +105,16 @@ export const B5Sahne3: React.FC = () => {
 			{shot('komsu', 'yuz2') ? <Ekran5 f={f} hak={2} z={1 + 0.06 * easeInOut(range(t, N, N + 3.2))}><Baslik no="Soru 4" satir={['Komşunun oğlundan başarılı', 'olduğunuz kareleri seçin.']} /><Kareler ic={() => <div style={{position: 'absolute', inset: 0, background: '#fbf9fd', border: '4px dashed #cdbbdc'}} />} /><Alt t={t} /><Imlec {...yol(t, [[N + 0.9, 860, 1440], [N + 1.35, kare(4).x, kare(4).y], [N + 1.6, kare(4).x, kare(4).y], [N + 1.95, kare(2).x, kare(2).y], [N + 2.15, kare(2).x, kare(2).y], [N + 2.55, kare(6).x, kare(6).y], [N + 3.2, kare(6, 20, 14).x, kare(6, 20, 14).y]])} /></Ekran5> : null}
 			{shot('yuz2', 'gul') ? <Yuz f={f} expr={{...KIRIK, look: [0, 0.8 - 0.4 * s01(t, 8.6)]}} talk={kt} blink={goz(t, 7.5, 8.95)} pose={{...TABAN, lean: 2, shrug: -2 * s01(t, 7.4), head: {pitch: 6, roll: -3}}} push={1.08 + 0.05 * range(t, 7.3, 9.3)} saat={21.6} /> : null}
 			{shot('gul', 'corap') ? (
-				<Ekran5 f={f} hak={2} kam={0.5} z={1.02}>
+				<Ekran5 f={f} hak={2} kam={0.5} z={(U < 1.5 ? 1.02 : U < 3.6 ? 1.13 : 1.04) + 0.006 * U} origin="540px 960px">
 					<Baslik no="Soru 5" satir={['Kameraya doğal bir', 'şekilde gülümseyin.']} />
 					<Kamera f={f} cerceve={U > 5.35 || (U > 2.45 && U < 3.6) ? '#ff5a4d' : '#fff'} yazi={U > 5.35 ? 'Bunu misafire yapıyorsunuz.' : U > 2.45 && U < 4.1 ? 'Daha doğal.' : undefined}>
 						<KamOda f={f} saat={21.7} /><Sandalye5 />
-						<Layer><Kisi c={KEREM_EV} pose={{...TABAN, lean: 4 * s01(U, 1.5) - 3 * s01(U, 3.6), head: {pitch: -3 * s01(U, 1.5) + 5 * s01(U, 3.65) - 4 * s01(U, 5.4), roll: 9 * s01(U, 3.65, 0.35) - 9 * s01(U, 5.5, 0.35)}}} expr={gulus} talk={U >= 1.55 && U < 3.3 ? 0.62 * s01(U, 1.55, 0.2) : 0} blink={goz(U, 1.4, 3.35, 5.7, 6.2)} x={540} y={640 + 2 * Math.sin(f / 20)} s={3.2} /></Layer>
+						<Layer><Kisi c={KEREM_EV} pose={{...TABAN, lean: 4 * s01(U, 1.5) - 3 * s01(U, 3.6), head: {pitch: -3 * s01(U, 1.5) + 5 * s01(U, 3.65) - 4 * s01(U, 5.4), roll: 9 * s01(U, 3.65, 0.35) - 9 * s01(U, 5.5, 0.35)}}} expr={gulus} talk={U >= 1.55 && U < 3.3 ? 0.62 * s01(U, 1.55, 0.2) : 0} blink={goz(U, 1.4, 3.35, 5.7, 6.2)} x={540} y={640 - 95 * s01(U, 3.55, 0.45) + 2 * Math.sin(f / 20)} s={3.2 + 1.5 * s01(U, 3.55, 0.45)} /></Layer>
 					</Kamera>
 				</Ekran5>
 			) : null}
 			{shot('corap', 'masa') ? (
-				<Ekran5 f={f} hak={2} kam={0.5} z={1.02}>
+				<Ekran5 f={f} hak={2} kam={0.5} z={C < 2.1 ? 1.02 : C < 4.05 ? 1.1 + 0.12 * easeInOut(range(C, 2.1, 4.05)) : 1.04 + 0.03 * range(C, 4.05, 6.2)} origin="540px 960px">
 					<Baslik no="Soru 6" satir={['Bir çorabın eşini', 'gösterin. 30 saniye.']} />
 					<Kamera f={f} sure={sure}>
 						<KamOda f={f} saat={21.75} />

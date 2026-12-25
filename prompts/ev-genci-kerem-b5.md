@@ -1,6 +1,6 @@
 # Ev Genci Kerem · Bölüm 5 "Robot Değilim": Senaryo
 
-**Durum:** Onaylandı. Sesler üretildi (613 kredi); video yapılıyor.
+**Durum:** Video tamamlandı (`docs/evgenci/b5-bolum5.mp4`). Seslendirme 613 kredi; müzik ve efektler kodla (`scripts/synth/b5_ses.py`).
 **Fikir (kullanıcı):** Kerem bir doğrulama testine takılır, sorular gittikçe absürtleşir. Pes edecekken Ajan 3 bilgisayarına sızıp yardım teklif eder. Kerem inatlaşır, sonunda "robot musun" testini robota çözdürür.
 **Format:** 9:16, 1080×1920, 30 fps · tahmini 2 dk
 **"Bu benim" anı:** Trafik ışığının direği de sayılıyor mu?
