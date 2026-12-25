@@ -119,3 +119,25 @@ Saat önerisi genel gözleme dayanır (Türkiye'de hafta içi akşam 19–22 ara
 > Tanıdık vasıtasıyla gittiğin en garip iş görüşmesi neydi? 👇
 
 **Kapak:** `docs/evgenci/b4-kapak.jpg` (9:16), `docs/evgenci/b4-kapak-4x5.jpg` (4:5)
+
+## Bölüm 5 metinleri
+
+**YouTube başlık:** Robot Olmadığımı Kanıtlayamadım | Ev Genci Kerem #5
+
+**YouTube açıklama:**
+> Tek yapması gereken bir kutuyu işaretlemekti. Sonra sorular kişiselleşti.
+> Bölüm 5: Robot Değilim
+> #evgencikerem #yapayzeka #robotdeğilim #animasyon #komedi #shorts
+
+**Instagram açıklama:**
+> Trafik ışığının direği de sayılıyor mu? 🚦
+> Bu soruda takılan arkadaşını etiketle.
+> #evgencikerem #robotdeğilim #yapayzeka #evgenci #animasyon #komedi
+
+**TikTok açıklama:**
+> "Pazartesiye benzeyen kareleri seçin." 🤖 #evgencikerem #robotdeğilim #yapayzeka #komedi #animasyon
+
+**Sabit yorum (üç platformda):**
+> Direği de sayılıyor mu? 👇
+
+**Kapak:** `docs/evgenci/b5-kapak.jpg` (9:16), `docs/evgenci/b5-kapak-4x5.jpg` (4:5)

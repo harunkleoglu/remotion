@@ -94,6 +94,11 @@ Anne ile Baba'nın adı, mesleği ve şehir hiç söylenmedi. Gerekirse bilinçl
 - **Kerem hakkında öğrendiğimiz:** Bildiğini belli etmez, arkadaşını utandırmaz.
 - **Bağ:** "Ajan 3 sizi takip etmeye başladı." Sokak lambası yanar, koşarlar.
 
+### Bölüm 5 · Robot Değilim
+- **Olay:** Kerem eve koşup Ajan 3'ü engellemek ister, iş·ağ "robot olmadığınızı doğrulayın" der. Sorular trafik ışığından "Komşunun oğlundan başarılı olduğunuz kareleri seçin"e kadar gider. Tek hakkı kalınca Ajan 3 bilgisayarına sızıp yardım teklif eder. Kerem inatlaşır ama son soruyu ("En son ne zaman mutluydunuz?") cevaplayamaz ve laptopu ona iter. Ajan 3 tek hamlede B4'ün sonundaki kareyi seçer: Emre'yle sokakta güldükleri an.
+- **Kerem hakkında öğrendiğimiz:** Mutlu olduğu anı kendisi fark etmemiş.
+- **Bağ:** "Ajan 3 artık doğrulanmış bir insan. ✓" Ardından: "Kerem, hesabınızda robot etkinliği tespit edildi."
+
 ## 6. Zaman çizgisi
 
 | Gün | Ne olur |
@@ -101,7 +106,7 @@ Anne ile Baba'nın adı, mesleği ve şehir hiç söylenmedi. Gerekirse bilinçl
 | 1. gün | B1: sabah on birden geceye. Aynı gece B2·S1: ilanı okur |
 | 2. gün | B2'nin geri kalanı: sabahtan akşama form, Baba, ret, çamaşır görevi |
 | Sonraki bir gün | B3: gündüzden akşama balkon, sonra yağmur. Kesin gün söylenmedi |
-| B3'ün ertesi günü | B4: gündüz balkon, ardından iş hanı, akşamüstü 18.47'de sokak |
+| B3'ün ertesi günü | B4: gündüz balkon, ardından iş hanı, akşamüstü 18.47'de sokak. Aynı akşam B5: Kerem'in odası, 18.54'ten gece 02.15'e |
 
 **Bilinen tutarsızlık:** B1·S5'te misafirler Kerem'in odasında yatacaktı ama B2'de aynı gece ve ertesi sabah Kerem odasında. Misafirleri hiç görmedik. İstersek bir replikle kapatırız ("Misafirler gelmedi, çarşaf hâlâ bende."), istemezsek konuyu açmayız.
 
@@ -114,24 +119,27 @@ Anne ile Baba'nın adı, mesleği ve şehir hiç söylenmedi. Gerekirse bilinçl
 | Anne'nin böldüğü an | B1·S4, B2·S6, B3·S6 | Kerem tam bir şeye başlarken gelir |
 | "Yeni mezun" | B1, B2 | Kerem kendine hâlâ böyle der. Seyrek kullanılır, altındaki hüzün açıklanmaz |
 | İçilemeyen keyif çayı | B2·S5, S6, B4·S2 | Kerem ne zaman keyifle çayına uzansa bölünür. B4·S2'de Anne'nin sesiyle hayal patlar, bardak ağzına varmaz. Çalışırken içtiği çay sayılmaz (B2·S3'te form doldururken bardağı bitirdi) |
-| Baba'nın çayı | B1, B2, B3 | Onunki hep dolu ve hep içiliyor |
+| Baba'nın çayı | B1, B2, B3, B5 | Onunki hep dolu ve hep içiliyor |
 | "…bana … öğretti" | B3 | Yalnız hatırlatma olarak, seyrek |
 | Berk'in düşüş pozu | B3·S1, S4 | Seyrek |
-| Çoraplar | B3, B4 | On dört tek çorap. B4'te kuruyorlar ve kaçış bahanesi oluyorlar |
+| Çoraplar | B3, B4, B5 | On dört tek çorap. B4'te kuruyorlar ve kaçış bahanesi oluyorlar. B5'te "bir çorabın eşini gösterin" sorusunu geçemez, üstüne yapışıp kalırlar |
 | "Ocakta yemek var" | B3·S4, B4·S4 | Seyrek |
-| "Muhteşemsiniz!" | B4 | Ajan 3 yersiz anda söyler |
+| "Muhteşemsiniz!" | B4, B5 | Ajan 3 yersiz anda söyler. B5'te ilk kez sesli |
+| "Yarın bakarım." | B5 | Kerem'in zor karardan kaçma cümlesi. Seyrek |
 
 ## 8. Açık ipler
 
-1. **Ajan 3, Kerem'i iş·ağ'da takip ediyor.** Ne istediği belli değil.
+1. **Ajan 3 artık "doğrulanmış insan", Kerem ise robot sanılıyor.** Kerem onu engellemedi ("Yarın bakarım."). Ne istediği hâlâ belli değil; sokakta fotoğraflarını çekecek kadar yakında.
 2. Emre evdekilere hâlâ her sabah işe gittiğini söylüyor.
 3. Kerem'in çorap gönderisi ilgi gördü (sayaç 9.414'e kadar çıktı). Sonucu gösterilmedi.
 4. Diploma hâlâ yerde.
-5. Komşunun oğlu hiç görünmedi.
+5. Komşunun oğlu hiç görünmedi (B5'te yalnız sorunun içinde geçti).
 6. Kerem mezun olalı epey oldu ama kendine hâlâ "yeni mezun" diyor. İzleyici bunu henüz duymadı.
 7. Yemek yandı, şeker bitti. Anne'nin tepkisini yalnız kadraj dışından duyuyoruz.
 
 **Kapananlar (B4):** Emre çaya geldi. ZİYARETÇİ kartı konuşulmadan kapandı.
+
+**Not (B5):** Anne ve Baba Ajan 3'ü bilmiyor; Anne "İyi. Selam söyle." deyip geçti.
 
 ## 9. Öneriler (onay bekliyor)
 
@@ -161,10 +169,11 @@ Anne ile Baba'nın adı, mesleği ve şehir hiç söylenmedi. Gerekirse bilinçl
 | Bölüm | Konu | Türü | Kerem hakkında ne öğreniriz |
 |---|---|---|---|
 | 4 (yapıldı) | Emre çaya gelir, "tanıdık bir abi"nin yapay zekâ ofisine giderler (`prompts/ev-genci-kerem-b4.md`) | Arkadaş, iş | Arkadaşını utandırmaz, bildiğini belli etmez |
-| 5 | Evin teknik servisi (4) | Aile, teknoloji | Babasına kıyamaz |
-| 6 | Bir kahve (6) | Aşk, para | Dürüst olunca daha çok sevilir |
-| 7 | Çorap uzmanı (12) | İş | Yalanla kazanmak ona yakışmaz |
-| 8 | Yalnız kaldığı ev (10) | Büyümek | Evi sandığından çok sever |
+| 5 (yapıldı) | Robot olmadığını kanıtlayamaz, testi robota çözdürür (`prompts/ev-genci-kerem-b5.md`) | Teknoloji | Mutlu olduğu anı fark etmemiş |
+| 6 | Evin teknik servisi (4) | Aile, teknoloji | Babasına kıyamaz |
+| 7 | Bir kahve (6) | Aşk, para | Dürüst olunca daha çok sevilir |
+| 8 | Çorap uzmanı (12) | İş | Yalanla kazanmak ona yakışmaz |
+| 9 | Yalnız kaldığı ev (10) | Büyümek | Evi sandığından çok sever |
 | Sezon sonu | Diploma duvara asılır, Kerem keyif çayını ilk kez bölünmeden içer | | Kendini iş üzerinden tanımlamayı bırakır |
 
 **Karar isteyen sorular:**
