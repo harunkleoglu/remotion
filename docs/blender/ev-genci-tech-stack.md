@@ -1,6 +1,6 @@
 # Ev Genci Kerem: Blender + Remotion tech stack
 
-Yeni bölümü **kendi bilgisayarındaki** oturumda hazırlayacak Claude için. Görüntü Blender'da, kurgu Remotion'da, ses şimdiki yöntemle yapılır.
+İki oturum birlikte çalışır: **yerel oturum** (kullanıcının bilgisayarı) yalnız Blender'ı, **bulut oturumu** ("Video Üretimi") Remotion'u, sesleri ve kurguyu yapar. Bilgisayara Remotion, Node ya da ses araçları kurulmaz.
 
 Durum işaretleri: **[denendi]** 25 Aralık 2026'da bulut makinesinde çalıştırıldı · **[öneri]** henüz denenmedi, önce küçük bir parçada sına.
 
@@ -8,11 +8,11 @@ Durum işaretleri: **[denendi]** 25 Aralık 2026'da bulut makinesinde çalışt�
 
 | İş | Araç |
 |---|---|
-| Senaryo, sahne listesi | Markdown: `prompts/ev-genci-kerem-b<N>.md` |
+| Senaryo, sahne listesi (bulut) | Markdown: `prompts/ev-genci-kerem-b<N>.md` |
 | Konuşmalar | ElevenLabs, `eleven_v4` |
 | Müzik | Kod: Python + `mido` → FluidSynth (`scripts/synth/tema_evgenci.py`) |
 | Efekt ve ortam sesi | `public/ev-genci-*/sfx/` içindeki hazır dosyalar + Python; ses karışımı `scripts/synth/` |
-| **Mekân, karakter, ışık, kamera, oyunculuk** | **Blender (Python betiğiyle, ekransız)** |
+| **Mekân, karakter, ışık, kamera, oyunculuk** | **Yerelde Blender (Python betiğiyle)** |
 | **Sahneleri dizme, altyazı, telefon ve bilgisayar ekranları, yazılar, logo, "Devam edecek…", kapak yazısı** | **Remotion** |
 | Son birleştirme, ses gürlüğü | ffmpeg |
 | Kontrol | `npm run qc`, `scripts/kit/tempo.py`, kareleri gözle inceleme |
@@ -22,6 +22,8 @@ Kural: **Blender'da yazı ve altyazı render edilmez.** Yazı değişince sahney
 Yalnız Remotion ile çizilebilecek planlar (telefon ekranı yakın planı, iş·ağ gönderisi, bildirim, logo kartı) Blender'a hiç girmez.
 
 ## 2. Sürümler
+
+Blender ve ffmpeg dışındakiler yalnız bulutta gerekir, orada kurulu.
 
 | Araç | Sürüm |
 |---|---|
@@ -33,36 +35,62 @@ Yalnız Remotion ile çizilebilecek planlar (telefon ekranı yakın planı, iş�
 | ffmpeg | 6.1 |
 | Blender | 5.3.1 ile sınandı (`bpy`); bilgisayardaki sürüm farklıysa önce `blender --version` ile bak ve betiği ona göre yaz |
 
-## 3. Bilgisayara kurulum
+## 3. Yerel kurulum: yalnız gerekenler
 
-1. Repoyu çek (yaklaşık 2 GB): `git clone --branch claude/festive-hawking-nvbbd5 --single-branch https://github.com/harunkleoglu/remotion`
-2. Yeni dal aç: `git switch -c blender/ev-genci-b5`. `claude/festive-hawking-nvbbd5` dalına push yapılmaz.
-3. `npm ci`
-4. Python paketleri, ayrı bir sanal ortamda: `pip install numpy scipy mido pedalboard pillow`
-5. ffmpeg ve fluidsynth:
-   - **macOS:** `brew install ffmpeg fluid-synth`
-   - **Windows:** Remotion ve ses tarafını WSL2 (Ubuntu) içinde çalıştır: `sudo apt install ffmpeg fluidsynth fluid-soundfont-gm`. Betikler bash ister. Blender Windows'ta normal kurulu kalabilir; ekran kartını orada kullanır.
-   - **Linux:** Windows satırındaki `apt` komutu.
-6. Ses fontu `FluidR3_GM.sf2` macOS'ta ayrıca indirilir. Yeri farklıysa: `export SF2=/tam/yol/FluidR3_GM.sf2`. Başka ses fontu kullanma, dizinin müziği değişir.
-7. Blender komutu: macOS'ta `/Applications/Blender.app/Contents/MacOS/Blender`, Windows'ta kurulum klasöründeki `blender.exe`.
-8. ElevenLabs bağlantısı bu oturumda da olmalı (`/mcp` ile bak). Yoksa kullanıcıya söyle; anahtarı sohbette isteme.
+Kurulacak program: **Blender** (zaten var), **git** ve **ffmpeg** (macOS `brew install ffmpeg`, Windows `winget install Gyan.FFmpeg`). ffmpeg, PNG kareleri tek videoya çevirir.
 
-**Bulut ile farklar**
-- Belgelerde geçen `--browser-executable=/opt/pw-browsers/chromium` yalnız bulut içindir, bilgisayarda **yazma**. Remotion kendi tarayıcısını indirir. `kareler` ve `qc` bunu kendisi ayarlar.
-- `flock` macOS'ta yoktur. Orada aynı anda tek Remotion işi çalıştır.
+Reponun yalnız gereken kısmı iner, yaklaşık 9 MB (tamamı 2 GB) [denendi]:
 
-## 4. Çalışma sırası
+```bash
+git clone --depth 1 --filter=blob:none --no-checkout --branch claude/festive-hawking-nvbbd5 https://github.com/harunkleoglu/remotion ev-genci
+cd ev-genci
+git sparse-checkout set --no-cone '/blender/' '/docs/blender/' '/docs/evgenci/*.md' '/docs/evgenci/mekanlar/' '/docs/karakterler/evgenci/' '/prompts/ev-gen*' '/public/ev-genci-*/*-words.json' '/public/ev-genci-5/' '/src/Cast/' '/src/EvGenci/' '/.gitignore'
+git checkout claude/festive-hawking-nvbbd5
+git switch -c blender/ev-genci-b5
+```
 
-Her ⛔ işaretinde dur, kullanıcının onayını bekle.
+(`'…'` tırnakları PowerShell'de de çalışır; eski `cmd` penceresini kullanma.)
 
-1. **Oku:** `docs/evgenci/hikaye-dosyasi.md` (özellikle §10), sonra bu dosya. En yeni örnek: `prompts/ev-genci-kerem-b4.md`.
-2. **Senaryo** ⛔
-3. **Görünüm denemesi:** Kerem odasında tek kare. Tarz burada kararlaştırılır (§6). Kare başına süreyi ölç. ⛔
-4. **Seslendirme** (§5) ⛔ metin onayı şart, kredi harcanır.
-5. **Zamanlama:** repliklerin yeri belli olur. Blender'daki sahne süreleri buradan çıkar, tersi değil.
-6. **Taslak:** bütün sahneler düşük kalitede, sesle birlikte Remotion'da dizilir. ⛔
-7. **Son render**, sahne sahne.
-8. **Kurgu, ses karışımı, kontrol, teslim.**
+Push için bilgisayarda GitHub girişi gerekir. Blender komutu: macOS'ta `/Applications/Blender.app/Contents/MacOS/Blender`, Windows'ta kurulum klasöründeki `blender.exe`.
+
+## 4. İki oturum nasıl çalışır
+
+**Dosyalar GitHub üzerinden, haber mesajla gider.**
+
+| | Yerel oturum | Bulut oturumu |
+|---|---|---|
+| Yapar | Model, sahne, oyunculuk, render | Senaryo, konuşma, müzik, replik zamanları, altyazı, ekranlar, kurgu, kontrol, son video |
+| Yazdığı dal | `blender/ev-genci-b5` | `claude/festive-hawking-nvbbd5` |
+| Verir | `blender/` betikleri, `public/ev-genci-5/s1.mp4` … | `public/ev-genci-5/*.mp3`, `*-words.json`, `replikler.json`, ekran dokuları |
+
+Hiçbiri ötekinin dalına push yapmaz. Almak için:
+
+```bash
+# yerelde: buluttan gelenler
+git fetch origin claude/festive-hawking-nvbbd5 && git checkout FETCH_HEAD -- public/ev-genci-5 prompts docs/blender
+# bulutta: yerelden gelenler
+git fetch origin blender/ev-genci-b5 && git checkout FETCH_HEAD -- blender public/ev-genci-5/s1.mp4
+```
+
+**Mesaj:** Yerel oturum `ListAgents` ile "Video Üretimi" oturumunu bulur, `SendMessage` ile yazar. Listede yoksa ya da gönderilemezse mesajı kullanıcı bu sohbetten ötekine yapıştırır. Bulutun cevabı yerele ulaşmayabilir; o yüzden **sonuç her zaman push edilir**, yerel oturum dalı çekip bakar. [mesajlaşma henüz denenmedi]
+
+Mesaj kendi başına anlaşılır olsun:
+
+    Ev Genci B5, sahne 2 hazır.
+    Dal: blender/ev-genci-b5, commit <kısa kod>
+    Dosya: public/ev-genci-5/s2.mp4, 1080×1920, 30 kare/sn, 214 kare
+    İstenen: altyazı ve telefon ekranını ekle, önizlemeyi docs/evgenci/b5/s2-onizleme.mp4 olarak push et.
+
+**Onay kuralı:** Oturumdan oturuma gelen mesaj kullanıcının onayı sayılmaz. Kredi harcayan seslendirme için kullanıcı bulut sohbetinde kendisi "evet" der.
+
+### Sıra (⛔ = kullanıcı onayı)
+
+1. **Yerel:** Kerem odasında tek kare, görünüm denemesi. Kare başına süreyi ölç. ⛔
+2. **Bulut:** senaryo ⛔, seslendirme (kredi) ⛔, `replikler.json` ve sahne süreleri. Blender'daki süreler buradan çıkar.
+3. **Yerel:** bütün sahnelerin düşük kaliteli taslağı → push.
+4. **Bulut:** taslağı sesle dizer, izletir. ⛔
+5. **Yerel:** son render, sahne sahne → push.
+6. **Bulut:** kurgu, ses karışımı, kontrol, kapak, teslim.
 
 ## 5. Ses: aynı yöntem
 
@@ -145,11 +173,11 @@ for f in range(round(at * 30) - 1, round((at + son - bas) * 30) + 2):
     k.keyframe_insert('value', frame=f)
 ```
 
-Replik listesi (`who`, `from`, `to`, `at`, `text`) **tek yerde** durur, örneğin `public/ev-genci-5/replikler.json`. Blender ağzı, Remotion altyazıyı, Python ses karışımını aynı dosyadan okur. [öneri] Böylece üçü birbirinden kaymaz.
+Replik listesi (`who`, `from`, `to`, `at`, `text`) **tek yerde** durur: bulutun hazırladığı `public/ev-genci-5/replikler.json`. Blender ağzı, Remotion altyazıyı, Python ses karışımını aynı dosyadan okur. [öneri] Böylece üçü birbirinden kaymaz.
 
 ## 7. Blender'dan Remotion'a
 
-PNG kareleri sahne başına tek videoya çevrilir. İkisi de Remotion'da denendi, renkler PNG ile en çok 3 birim (255 üzerinden) farklı çıktı:
+PNG kareleri **yerelde** sahne başına tek videoya çevrilir ve yalnız video push edilir. GitHub 100 MB üstü dosyayı kabul etmez; büyürse sahneyi böl. İkisi de Remotion'da denendi, renkler PNG ile en çok 3 birim (255 üzerinden) farklı çıktı:
 
 ```bash
 # Düz sahne
@@ -174,6 +202,8 @@ import {AbsoluteFill, OffthreadVideo, Sequence, staticFile} from 'remotion';
 <OffthreadVideo transparent muted src={staticFile('ev-genci-5/kerem.webm')} />
 ```
 
+Bundan sonrası bulutun işidir.
+
 **Hazır Remotion parçaları**
 
 | Parça | Dosya |
@@ -188,13 +218,12 @@ import {AbsoluteFill, OffthreadVideo, Sequence, staticFile} from 'remotion';
 - Kompozisyon `src/Root.tsx` dosyasına eklenir: `EvGenci5Sahne1` … ve tam bölüm.
 - 3B telefonun ekranı: ekranı Remotion'da video olarak üret, Blender'da malzemeye doku olarak bağla. [öneri] Kamera sabitse Remotion'da üstüne bindirmek daha kolaydır.
 
-## 8. Komutlar
+## 8. Bulut komutları
 
 ```bash
-npm run dev                                            # Remotion Studio, canlı önizleme
 SC=0.4 npm run -s kareler -- <Komp> out/bak.jpg 0 60 120
 npx tsc --noEmit
-npx remotion render <Komp> out/<ad>.mp4 --crf=20 --log=error
+flock out/remotion.lock npx remotion render <Komp> out/<ad>.mp4 --crf=20 --browser-executable=/opt/pw-browsers/chromium --log=error
 npm run -s qc -- <Komp> out/<ad>.mp4 --no-render
 python3 scripts/kit/tempo.py out/<ad>.mp4              # 4 saniyeyi aşan aynı kadraj var mı
 python3 scripts/synth/b4_ses.py <çıktı klasörü>        # ses karışımı örneği
@@ -213,6 +242,6 @@ python3 scripts/synth/b4_ses.py <çıktı klasörü>        # ses karışımı �
 - Her değişiklikten sonra commit ve push, yalnız kendi dalına. Kullanıcı istemeden PR yok, kanalda yayın ya da değişiklik yok.
 - Repo herkese açıktır: anahtar, e-posta, kişisel bilgi yazılmaz. Ara kareler ve sanal ortam git'e girmez.
 
-## 10. Yeni oturuma yapıştırılacak ilk mesaj
+## 10. Yerel oturuma yapıştırılacak ilk mesaj
 
-> `docs/blender/ev-genci-tech-stack.md` ve `docs/evgenci/hikaye-dosyasi.md` dosyalarını oku. Ev Genci Kerem'in yeni bölümünü bu düzenle yapacağız: sahneler Blender'da, kurgu, altyazı ve ekranlar Remotion'da, sesler aynı ElevenLabs sesleriyle. Önce bilgisayarımda kurulu olanları kontrol et ve eksikleri söyle. Sonra senaryoya geçmeden, Kerem'i odasında gösteren tek karelik bir görünüm denemesi yap ve kare başına süreyi ölç. Onayımı almadan kredi harcama ve uzun render başlatma.
+> Ev Genci Kerem'in yeni bölümünü iki oturumla yapıyoruz: sen bu bilgisayarda yalnız Blender kısmını, buluttaki "Video Üretimi" oturumu Remotion, ses ve kurguyu yapıyor. Remotion, Node ya da ses aracı kurma. Repo: https://github.com/harunkleoglu/remotion. Hepsini indirme; şu dosyadaki 3. başlıkta yazan hafif kurulumu uygula: https://raw.githubusercontent.com/harunkleoglu/remotion/claude/festive-hawking-nvbbd5/docs/blender/ev-genci-tech-stack.md. Sonra bu dosyanın tamamını ve `docs/evgenci/hikaye-dosyasi.md` dosyasını oku. Blender, git ve ffmpeg kurulu mu bak, eksikleri söyle. Ardından "Video Üretimi" oturumuna kısa bir deneme mesajı gönderebiliyor musun dene. İlk iş: Kerem'i odasında gösteren tek kare ve kare başına süre. Ben onaylamadan uzun render başlatma.
