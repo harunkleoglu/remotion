@@ -40,7 +40,7 @@
 **Kanal sahibinin düzeltmesi:** "tavuktan sonra" belirsizdi. İlk cümle eylemi açıkça söyler ("çiğ tavuğa dokundun"), tavuk ilk karede görünür.
 **İlk 5 sn:** bağlam: tavuktan sonra senin mutfağın / bedel: çiğ yenen salata / açık soru: Can yıkamadıysa nasıl bulaştı?
 
-## Kapı 3: Senaryo ve çekimler (onay bekliyor)
+## Kapı 3: Senaryo ve çekimler (metin onaylandı, seslendirildi)
 
 | İşaret | Görüntü | Kadraj | Ses |
 |---|---|---|---|
@@ -71,3 +71,7 @@
 ```
 
 **Açıklamaya yazılacak not:** Yeşil iz temsilîdir. Oranlar, önceden bilgilendirilmeyen gruba aittir; araştırmada hastalık yapmayan, izlenebilir bir bakteri kullanıldı. Tavuğu yıkamak önerilmez; iyi pişirin.
+
+## Yapım notları
+
+- Ses: tek çekim, 342 kredi, Mustafa Silici, eleven_v4, 49,9 sn. Etiketsiz.
