@@ -22,7 +22,7 @@
   - Bilgilendirilmiş grupta oranlar yıkayanlarda %30, yıkamayanlarda %15. Yani **"yıkamamak daha kötü" denmez**; "yıkamayanların da neredeyse üçte biri" denirse açıklamaya grup bilgisi yazılır.
 - **Söylenmeyecek:** "tavuğu yıkayabilirsin", "yıkamak önemsiz"; yıkamak hâlâ önerilmiyor. Hastalık oranı, ölüm sayısı, "bütün tavuklarda var". Yeşil iz temsilîdir.
 
-## Kapı 2: Kanca atölyesi (taslaklar: `docs/cig-tavuk/kanca-taslaklari.jpg`, onay bekliyor)
+## Kapı 2: Kanca atölyesi (taslaklar: `docs/cig-tavuk/kanca-taslaklari.jpg`, 3 onaylandı)
 
 | # | Tür | İlk cümle | Ekran yazısı | İlk kare | Kendini görme | Merak | Sessiz test | Hız | Vaat | Toplam |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -35,16 +35,38 @@
 | 7 | Soru | Tavuktan sonra ilk nereye dokundun? | İLK NEREYE DOKUNDUN? | Havada parlayan el | 5 | 4 | 3 | 4 | 4 | 20 |
 | 8 | Ters köşe | Tavuk yıkanmaz. Ama mesele bu değil. | MESELE YIKAMAK DEĞİL | Kapatılan musluk | 3 | 4 | 2 | 5 | 5 | 19 |
 
-**Öneri:** 1 ile açılır; 2 ikinci vuruş (4–6. sn), 3 büyük ödül (ışık kapanır, 28–35. sn).
-**Başlık:** Tavuğu Yıkamadın, Yine Bulaştı! 🍗
-**İlk 5 sn:** bağlam: senin mutfağın / bedel: çiğ yenen salata / açık soru: yıkamadıysam nasıl bulaştı?
+**Seçilen:** 3 (kanal sahibi). 1 ikinci vuruş olur (Can'ın salatası), 2 suçlu sahnesinin görüntüsü. Parlama baştan harcandığı için sondaki ödül tersidir: ışık kapanır, mutfak kapkaranlık ve temiz; tek parlayan, izleyicinin elindeki telefondur.
+**Başlık:** Mikrobu Görebilseydin… 🍗 (Tavuktan Sonra Mutfağın)
+**İlk 5 sn:** bağlam: tavuktan sonra senin mutfağın / bedel: çiğ yenen salata / açık soru: Can yıkamadıysa nasıl bulaştı?
 
-## Akış (senaryo değil, onaydan sonra yazılacak)
+## Kapı 3: Senaryo ve çekimler (onay bekliyor)
 
-1. Can yıkamadı, gururlu; salatası parlıyor.
-2. Mert yıkadı; onun da salatası parlıyor. İkisi birbirine bakar.
-3. Teşhis sırası: musluk masum değil, ama tek suçlu o değil.
-4. 300 kişilik mutfak gözlemi.
-5. Işık kapanır: tuzluk, dolap kulpu, telefon, salata.
-6. Çözüm bir sıra: önce salata, sonra tavuk, sonra sabunla el, lavabo ve tezgâh; iyi pişir.
-7. Kapanış sorusu: "Tavuktan sonra ilk nereye dokunuyorsun?" → Can yine salataya uzanır, döngü.
+| İşaret | Görüntü | Kadraj | Ses |
+|---|---|---|---|
+| isik | Şalter iner, mor ışık; Mert feneri gezdirir, el izleri tek tek yanar | Geniş → izlere hızlı yaklaşma | Şalter "tak", her izde kısa "vın" |
+| can | Işık açık: Can gururla omuz silker. Tak, karanlık: salatası parlıyor, gülümsemesi donar | Can yakın → salata yakın | Müzik durur |
+| deney | Kuş bakışı deneme mutfakları; iki marul yan yana, parça parça yeşerir (dörtte bir / neredeyse üçte bir) | Kuş bakışı → marullar | Tık tık yanma |
+| suclu | Teşhis sırası: ışık musluktan ele kayar, elin ıslığı kesilir | Geniş → ele yaklaşma | Islık, plak çizilmesi |
+| gez | Parlayan el tek hamlede tuzluk, dolap, telefon, salata; her biri ayrı kare | 4 hızlı yakın plan | Yükselen dört nota |
+| ad | Musluk kapanır; dört iz çizgiyle birbirine bağlanır, ağın ortasında el | Yukarı çekilme | Kısa sessizlik |
+| sira | Sıra değişir: Mert önce salatayı kapatıp kenara koyar, sonra tavuk fırına, köpüklü eller, lavabo | 4 kısa kesme | Köpük, fırın "ding" |
+| yorum | Mert şalteri indirir: kapkaranlık, tertemiz. **Videonun en iyi karesi:** karanlıkta yalnız iki çift göz | Geniş | Cırcır böceği |
+| begen | Karanlıkta tek bir şey parlar: Can'ın telefonu, ekranında el izi | Telefona yakın | "Vın" |
+| takip | Can telefona uzanır, Mert engel olmaya atlar; ışık yanar söner → ilk kare | Geniş, döngü | Şalter "tak" |
+
+### Tutma haritası (§5c)
+
+| Saniye | Bu videoda |
+|---|---|
+| 0–2 | "Mikrobu görebilseydin" = başlık = parlayan mutfak |
+| 2–5 | Senin mutfağın; çiğ yenen salata |
+| 5–13 | Can yıkamadı, onunki de parlıyor; 300 kişilik gözlem |
+| 13–30 | Marullar → komik teşhis sırası → dört hızlı temas |
+| 30–38 | Doğru sıra; ışık kapanır, mutfak tertemiz |
+| 38–45 | Çağrı, parlayan telefon şakasının üstüne; döngü |
+
+```seslendirme
+{isik} Mikrobu görebilseydin, tavuktan sonra mutfağın böyle *parlardı.* {can} Can tavuğu hiç *yıkamadı.* Ama onun salatası da *parlıyor.* Nasıl yani? {deney} Bir araştırmada insanları yemek yaparken izlediler. Uyarılmayan grupta, tavuğu yıkayanların marulunun *dörtte birinde* iz çıktı. Yıkamayanların… neredeyse *üçte birinde.* {suclu} Herkes musluğu suçluyor. Ama *elin* de geziyor: {gez} tuzluk… dolap… telefon… *salata.* {ad} Bunun adı *çapraz bulaşma.* Tavuğu yıkama, evet. Ama iş orada bitmiyor. {sira} Önce salatanı yap, tavuğa *en son* dokun. Sonra elini sabunla, lavaboyu temizle. {yorum} Sen tavuktan sonra ilk nereye *dokunuyorsun?* Yorumlara yaz. {begen} Ama beğenmeden önce… *elini yıka.* {takip} Takip etmeyi de unutma.
+```
+
+**Açıklamaya yazılacak not:** Yeşil iz temsilîdir. Oranlar, önceden bilgilendirilmeyen gruba aittir; araştırmada hastalık yapmayan, izlenebilir bir bakteri kullanıldı. Tavuğu yıkamak önerilmez; iyi pişirin.
