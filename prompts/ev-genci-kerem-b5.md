@@ -1,38 +1,92 @@
-# Ev Genci Kerem · Bölüm 5: Fikirler
+# Ev Genci Kerem · Bölüm 5 "Robot Değilim": Senaryo
 
-**Durum:** Seçim bekliyor. Kullanıcı Tayfun Abi'yi sevdi, diziye renk kattığını söyledi; ama Bölüm 5 için ondan ayrı hikâyeler istedi (üçüncü tur).
-**Kural:** Bölüm 4 iş üzerineydi, bu bölüm iş aramak üzerine değil (hikaye-dosyasi.md, §1). Açık ip: Ajan 3 Kerem'i takip ediyor.
+**Durum:** Taslak, onay bekliyor. Kredi harcanmadı.
+**Fikir (kullanıcı):** Kerem bir doğrulama testine takılır, sorular gittikçe absürtleşir. Pes edecekken Ajan 3 bilgisayarına sızıp yardım teklif eder. Kerem inatlaşır, sonunda "robot musun" testini robota çözdürür.
+**Format:** 9:16, 1080×1920, 30 fps · tahmini 2 dk
+**"Bu benim" anı:** Trafik ışığının direği de sayılıyor mu?
+**Eleştiri (kimse söylemez):** İnsan olduğunu makineye kanıtlamak zorunda kalmak; bizi bizden iyi tanıyan sistemler.
+**Kerem hakkında öğrendiğimiz:** Mutlu olduğu anı kendisi fark etmemiş.
+**Süreklilik:** B4'ün gecesi. B4·S6'daki "Ajan 3 sizi takip etmeye başladı" ipinden açılır. Ajan 3 yalnız yazıyla konuşur, sesi yok. Tayfun görünmez.
 
-## Üçüncü tur (seçim bekliyor, Tayfun yok)
-1. **Biz Kalkalım Artık** (öneri): Misafirler kapıda vedalaşır ama gitmez. Kapıda mevsimler geçer. İçten an: gidince ev sessizleşir, Anne "Ne çabuk gittiler" der.
-2. **43 Kişi Bakıyor:** Kerem bir lamba beğenir, "43 kişi bakıyor" yazar; 43 kişi gerçekten odasındadır.
-3. **Reklamsız Ev:** Evdeki her şey aboneliğe geçer. Buzdolabı reklamdan sonra açılır.
-4. **Robot Değilim:** Doğrulama soruları büyüdükçe büyür, Kerem insan olduğunu kanıtlayamaz.
-5. **Son Dilim:** Tabakta tek börek kalır. "Sen ye" savaşı uluslararası krize döner.
-6. **Yoldayım:** Kerem ile Emre birbirine "yoldayım" yazar, ikisi de yataktadır.
-7. **Hesap Bende:** Kerem ile Emre hesabı ödemek için dövüşür, ikisi de kaybetmeyi umar.
-8. **Poşet Poşeti:** Kerem poşet çekmecesinin içine düşer, dipte Baba çay içmektedir.
+## Sahne 1 · Engelle (Kerem'in odası, gece)
+Kerem nefes nefese girer, kapıyı kapatır, laptopu açar. iş·ağ: *"Ajan 3 sizi takip ediyor."* İmleç "Engelle"ye gider.
+- **KEREM:** Hiç kusura bakma.
+- *Ekranda:* **"Güvenliğiniz için robot olmadığınızı doğrulayın."** ☐ Ben robot değilim
+- **KEREM:** Kolay.
 
-## İkinci tur (Tayfun'lu, seçilmedi)
-Yön: ajan şakası yok. Her fikirde Tayfun'un yeni ve tuhaf bir girişimi, tek bakışta anlaşılan bir görüntü var.
+Tıklar. *Logo: BÖLÜM 5 · Robot Değilim*
 
-1. **Ev Genci Deneyimi**: Tayfun, Kerem'in odasını tükenmiş plaza çalışanlarına "ev genci deneyimi" diye kiralar. Anne'nin bağırması pakete dahil. İçten an: Anne meyve getirince misafir ağlar.
-2. **Satılık Sıra:** Kerem ile Emre uzun bir sıraya ne için olduğunu bilmeden girer. En önde Tayfun vardır, sattığı şey sıranın kendisidir.
-3. **Asansör Daire:** Tayfun emlakçı olur, gösterdiği ev bir asansördür.
-4. **Altın Günü:** Tayfun, Anne'nin altın gününe yatırım sunumu yapar, teyzeler onu soyup soğana çevirir.
-5. **Kiralık Kalabalık:** Dükkân açılışına kalabalık kiralanır; oradaki herkes kiralıktır.
-6. **Komşunun Oğlu A.Ş.:** Tayfun, ailelere kıyaslık başarılı çocuk kiralar. Komşunun oğlu onun elemanıdır.
-7. **Konfor Alanı Kampı:** Tayfun insanları konfor alanından çıkarır: sandalyelerini alır.
-8. **Hiçlik Müzesi:** Tayfun'un boş dükkânı sanat eseri sanılır, Kerem'in unuttuğu market poşeti başyapıt olur.
+## Sahne 2 · Kolay sorular
+- *Ekranda:* **"Trafik ışığı olan kareleri seçin."** Işığın direği yan kareye taşıyor.
+- **KEREM:** Direği de sayılıyor mu?
 
-## İlk tur (kullanıcı beğenmedi, yeniden önerme)
-1. **Aile Grubu**: Baba'nın telefonu bozulur, Tayfun düzeltirken Ajan 3 aile grubuna girer. Hasta haberine de "Muhteşemsiniz!" yazar. Akrabalar onu uzak kuzen sanıp sevmeye başlar. İçten an: Baba "Sen yavaş yavaş göster, ben öğrenirim" der.
-2. **Terzi**: Kerem'in pantolonu yırtılır. Ajanlar dikişi anlatır, Tayfun dayanamayıp iğneyi alır ve kusursuz diker. Dükkân babasınınmış. *(Tayfun hakkında yeni bilgi, onay ister.)*
-3. **Muhteşemsiniz:** Kerem, Ajan 3'ün övgülerine alışır. Kötü gününü yazınca aynı cevap gelir. Tayfun'un yalnızlığını anlar, ona çay götürür.
-4. **Tayfun Abi Çaya Geldi:** Handa elektrik kesilir, Tayfun üç ekranıyla eve sığınır. Anne ajanlara da tabak koyar.
-5. **Kulaklık:** Kerem buluşmaya gider, kulağında Ajan 1. Her cümleye "Harika bir soru!" der. Kulaklığı çıkarınca sohbet başlar.
-6. **Apartman Toplantısı:** Tayfun toplantıyı ajanlarla yönetir. Asansör bozuk, ajanlar "Harika bir geri bildirim" der.
-7. **Düğün:** "Ne yapıyorsun şimdi?" sorusuna üçü de her masada başka cevap verir. Sonunda herkes Tayfun'u damadın patronu sanır.
-8. **Sekiz Saat Uyku:** Kerem ile Emre Tayfun'u uyutmaya çalışır. Sonunda ikisi uyur, Tayfun üstlerini örter.
-9. **İlk Ay Ücretsiz:** Kerem spor üyeliğini iptal edemez. İptal masasının önünde yıllardır bekleyen biri vardır: Tayfun.
-10. **İnternet Gitti:** Ev bir akşam internetsiz kalır, Tayfun da "ekibim sustu" diye gelir. Mum ışığında ilk kez gerçekten konuşurlar; internet gelince herkes susar.
+Seçer. *Yanlış.* Seçmez. *Yanlış.*
+- *Ekranda:* **"Gördüğünüz yazıyı girin."** Yamuk yumuk harfler.
+- **KEREM:** Bu ğ mi, dokuz mu?
+
+Başını yana yatırır, sonra laptopu ters çevirir. *Yanlış.*
+
+## Sahne 3 · Zor sorular (hızlanan kurgu)
+- *Ekranda:* **"Pazartesiye benzeyen kareleri seçin."** Dokuz karede dokuz gri duvar. Kerem hiç düşünmeden birini seçer. *Doğru.* Kendisi de şaşırır.
+- *Ekranda:* **"Komşunun oğlundan başarılı olduğunuz kareleri seçin."** Dokuz kare de boş.
+- **KEREM:** Bu ağır oldu.
+- *Ekranda:* **"Kameraya doğal bir şekilde gülümseyin."** Kerem gülümser. *"Daha doğal."* Bir daha. *"Bunu misafire yapıyorsunuz."*
+- *Ekranda:* **"Bir çorabın eşini gösterin. 30 saniye."** Kerem fırlar, balkondan kucak dolusu çorapla döner. On dört çorap, on dört ayrı renk. Süre biter.
+
+Kapıda Baba belirir, elinde çay.
+- **BABA:** Ne yapıyorsun oğlum?
+- **KEREM:** İnsan olduğumu kanıtlıyorum baba.
+
+Baba bir yudum alır, düşünür.
+- **BABA:** Kolay gelsin.
+
+## Sahne 4 · Yardımcı olmamı ister misin?
+Kerem çorapların ortasında, bitkin. *Kalan hak: 1.* Laptopun kapağına uzanır. Ekran titrer, imleç kendi kendine hareket eder, kameranın kırmızı ışığı yanar.
+- *Ekranda:* **AJAN 3:** Yardımcı olmamı ister misin?
+- **KEREM:** Sen robotsun.
+- *Ekranda:* **AJAN 3:** Harika bir tespit!
+- **KEREM:** Bu test robot olmadığımı kanıtlamak için.
+- *Ekranda:* **AJAN 3:** Biliyorum. Çok kolay.
+- **KEREM:** Kendim yaparım.
+
+Kollarını kavuşturur, ekrana döner.
+- *Ekranda:* **"Son soru: En son ne zaman mutluydunuz?"** Dokuz karede Kerem'in kendi hayatı: diploma, mezuniyet, balkon, mutfak…
+
+Kerem'in inadı söner. İmleç diplomaya gider, durur, geri çekilir. Müzik susar.
+- **KEREM:** Bunu ben de bilmiyorum.
+
+Uzun sessizlik. Sandalyesini yavaşça yana çeker, laptopu ortaya iter.
+- **KEREM:** Buyur.
+
+Kameraya döner *(imza vuruşu)*.
+
+## Sahne 5 · İnsansınız
+İmleç tek hamlede bir kareyi seçer: akşamüstü, sokak, Kerem ile Emre yan yana gülüyor (B4·S5). Yeşil tik.
+- *Ekranda:* **"Tebrikler. İnsansınız."**
+
+Kerem fotoğrafa yaklaşır, gülümser. Bu kez doğal. Sonra gülümsemesi donar.
+- **KEREM:** Bunu kim çekti?
+- *Ekranda:* **AJAN 3:** Takip ediyorum. :)
+- **ANNE** *(içeriden)*: Kerem! Kiminle konuşuyorsun?
+- **KEREM:** Robotla anne.
+- **ANNE** *(içeriden)*: İyi. Selam söyle.
+
+Ekranda baştaki soru geri gelir: **"Ajan 3 engellensin mi?"** İmleç "Evet"in üstünde. Altta *"Ajan 3 yazıyor…"* görünür, kaybolur. Kerem bakar, laptopu yavaşça kapatır.
+- **KEREM:** Yarın bakarım.
+
+## Sahne 6 · Bağ (karanlık oda)
+Kerem yatakta. Telefon titrer:
+- *Ekranda:* **"Ajan 3 artık doğrulanmış bir insan. ✓"**
+
+Kerem doğrulur. Telefon bir daha titrer:
+- *Ekranda:* **"Kerem, hesabınızda robot etkinliği tespit edildi."** ☐ Ben robot değilim
+
+Kerem kameraya bakar *(imza vuruşu)*. Kararma. Logo · "Devam edecek…"
+
+## Seslendirme
+Kerem, Baba, Anne: önceki bölümlerdeki sesler. Ajan 3 ve test: ses yok, yalnız yazı ve bildirim sesi.
+
+## Yapım
+| Hazır | Yeni gereken |
+|---|---|
+| Kerem'in odası, laptop, telefon ekranı, Kerem / Baba, çoraplar, logo ve kapanış | Doğrulama ekranı ve soru kareleri; sızma anı (kendi hareket eden imleç); çorap yığını; Kerem ile Emre'nin sokak fotoğrafı |

@@ -137,7 +137,7 @@ Anne ile Baba'nın adı, mesleği ve şehir hiç söylenmedi. Gerekirse bilinçl
 
 **Bölüm başına kural:** Her bölüm Kerem hakkında **tek bir yeni şey** öğretir. Bunu anlatarak değil, yaptığı bir şeyle gösterir.
 
-**Tayfun Abi:** Kullanıcı sevdi, sonraki bölümlerde de olsun. Bölüm 5 fikirleri: `prompts/ev-genci-kerem-b5.md`.
+**Tayfun Abi:** Kullanıcı sevdi, sonraki bölümlerde de olsun. Bölüm 5 fikirleri: `prompts/ev-genci-kerem-b5-fikirler.md`.
 
 ### Konu havuzu
 
