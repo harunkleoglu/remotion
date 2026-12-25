@@ -67,7 +67,7 @@ Anne ile Baba'nın adı, mesleği ve şehir hiç söylenmedi. Gerekirse bilinçl
 
 ## 4. Dünya
 
-- **Ev:** apartmanda 7 numara. Gördüğümüz yerler: Kerem'in odası, mutfak, salon, koridor, balkon, kapı önü. Diploma çerçevesi Kerem'in odasında **yerde, duvara yaslı duruyor; asılmadı.**
+- **Ev:** apartmanda 7 numara. Gördüğümüz yerler: Kerem'in odası, mutfak, salon, koridor, balkon, kapı önü. Diploma çerçevesi Kerem'in odasında **yerde, duvara yaslı duruyor; asılmadı.**  Oda referansı: `docs/evgenci/mekanlar/kerem-odasi.jpg` (kod: `src/EvGenci/OdaReferans.tsx`).
 - **iş·ara (mavi):** iş ilanı ve başvuru uygulaması. **iş·ağ (mor):** onun sosyal ağı. İkisi de kurgusal; gerçek platform adı kullanılmaz.
 - **Dünyanın kuralı:** Garip olanı yalnız Kerem garip bulur, diğer herkes için her şey normaldir.
 - **Renk:** gerçek hayat soğuk, hayal ve sahte ilham sıcak.
