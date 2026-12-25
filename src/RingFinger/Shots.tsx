@@ -60,7 +60,7 @@ const Asil: React.FC<{f: number; guc?: number; can?: React.ReactNode}> = ({f, gu
 			<Layer><ellipse cx={850} cy={1302} rx={210} ry={24} fill="#2a1206" opacity={0.4} /><Rope d={`M${M.r.join(' ')} L${M.l.join(' ')} Q${M.l[0] + 100} ${M.l[1] + 70} ${M.l[0] + 80 + sark} ${M.l[1] + 380} q0 110 ${120 - sark} 100`} w={24} /></Layer>
 			<Actor c={MERT} pose={M.pose} expr={c > 0.55 ? HIKK : ZORLA} talk={c * 0.5} x={M1.x + kay * 0.4} y={M1.y} s={M1.s} />
 			<Layer>
-				<Rope d={`M${tie.join(' ')} Q${orta[0] + tit * 5} ${orta[1] + bel + tit * 7} ${lerp2(tie, M.r, 0.9).join(' ')}`} w={24} />
+				<Rope d={`M${tie.join(' ')} Q${orta[0] + tit * 5} ${orta[1] + bel + tit * 7} ${lerp2(tie, M.r, 0.985).join(' ')}`} w={24} />
 				<Sargi p={tie} w={g.L * 0.05} />
 				<Isinlar p={tie} k={c} />
 				<Ter f={f} x={M1.x + 20} y={M1.y + 20} />
@@ -462,7 +462,7 @@ export const Ac: React.FC = () => {
 				<HandShadow at={at} />
 				<Layer><BigHand {...at} /></Layer>
 				{fir ? <GevsekHalat tie={tie} k={range(f, FIRLA, FIRLA + 14)} w={g.L * 0.05} /> : (
-					<><Layer><Rope d={`M${hz.r.join(' ')} L${hz.l.join(' ')} Q${hz.l[0] + 100} ${hz.l[1] + 70} ${hz.l[0] + 80} ${hz.l[1] + 380}`} w={24} /></Layer><Actor c={MERT} pose={hz.pose} expr={HIKK} x={M.x} y={M.y} s={M.s} /><Layer><Rope d={`M${tie.join(' ')} L${lerp2(tie, hz.r, 0.9).join(' ')}`} w={24} /><Sargi p={tie} w={g.L * 0.05} /></Layer></>
+					<><Layer><Rope d={`M${hz.r.join(' ')} L${hz.l.join(' ')} Q${hz.l[0] + 100} ${hz.l[1] + 70} ${hz.l[0] + 80} ${hz.l[1] + 380}`} w={24} /></Layer><Actor c={MERT} pose={hz.pose} expr={HIKK} x={M.x} y={M.y} s={M.s} /><Layer><Rope d={`M${tie.join(' ')} L${lerp2(tie, hz.r, 0.985).join(' ')}`} w={24} /><Sargi p={tie} w={g.L * 0.05} /></Layer></>
 				)}
 				<Layer>{fir ? <><Isinlar p={[tie[0], tie[1] - 30]} k={1} /><Confetti n={50} seed="yz" f={(f - FIRLA) * 5 + 60} colors={KONFETI} fall={3} size={1.1} /></> : null}<Tik f={f} at={FIRLA + 6} p={[tie[0] - 20, tie[1] - 200]} s={1.15} />{t >= 1 ? <Yildiz f={f} x={600} y={930} /> : null}</Layer>
 			</Cam></Kadraj>
@@ -512,6 +512,18 @@ export const Son: React.FC = () => {
 				) : <Asil f={f - 173 + HAMLE * 20} can={oturan} />}
 			</Cam></Kadraj>
 			{Ust}
+		</AbsoluteFill>
+	);
+};
+
+/** Kapak: yazı ve Mert 3:4 ve 4:5 kırpmanın içinde */
+export const YuzukKapak: React.FC = () => {
+	resetIds();
+	return (
+		<AbsoluteFill style={{background: WALL[0]}}>
+			<Cam dy={190}><Asil f={2} guc={1.1} /></Cam>
+			<AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(10,16,30,0.9) 0%, rgba(10,16,30,0.55) 26%, rgba(0,0,0,0) 40%)'}} />
+			<Txt top={318} a="BU PARMAĞIN" b="KİLİTLİ" size={138} />
 		</AbsoluteFill>
 	);
 };

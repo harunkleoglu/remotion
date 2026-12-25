@@ -11,6 +11,7 @@ export const YuzukParmagi: React.FC = () => (
 		dir="yuzuk-parmagi"
 		chunks={CHUNKS}
 		duration={YUZUK_FRAMES}
+		voice="karisim.mp3"
 		music={null}
 		vignette={0.35}
 		engage={[T.yorum + 1.3, T.begen + 0.9, T.takip + 1.5]}

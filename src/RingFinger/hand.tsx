@@ -59,7 +59,9 @@ export const BigHand: React.FC<HandAt & {skin?: string; sh?: string; sleeve?: st
 			return P(add(cen, add(scl(s, cx * b.r * 0.66), add(scl(d, Math.sin(t) * b.r * 0.98), scl(n, -Math.abs(cx) * b.r * 0.22)))));
 		});
 		const path = smoothClosed(pts);
-		return <g><path d={path} fill="#f8d6c4" stroke={sh} strokeWidth={L * 0.0035} /><path d={path} fill="#fff" opacity={0.3} transform={`translate(${-L * 0.004} ${-L * 0.006})`} style={{clipPath: 'inset(0 45% 0 0)'}} /></g>;
+		const o = pts.reduce((q, v): V2 => [q[0] + v[0] / 18, q[1] + v[1] / 18], [0, 0] as V2);
+		const parla = smoothClosed(pts.map((v): V2 => [o[0] + (v[0] - o[0]) * 0.42 - b.r * L * 0.16, o[1] + (v[1] - o[1]) * 0.6 - b.r * L * 0.1]));
+		return <g><path d={path} fill="#f8d6c4" stroke={sh} strokeWidth={L * 0.0035} /><path d={parla} fill="#fff" opacity={0.35} /></g>;
 	};
 	chains.forEach((ch, i) => {
 		const k = ch.reduce((t, q) => t + W(q.p)[2], 0) / 4;
@@ -105,6 +107,8 @@ export const BigHand: React.FC<HandAt & {skin?: string; sh?: string; sleeve?: st
 					);
 				})}
 				<use href={`#${id}`} clipPath={`url(#${pc})`} />
+				<filter id={`${pc}f`} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation={L * 0.0065} /></filter>
+				<g filter={`url(#${pc}f)`}>
 				{/* el sırtında kirişlerin hafif kabartısı */}
 				{chains.map((ch, i) => {
 					const a = P([ch[0].p[0], ch[0].p[1] - 0.05, -0.08]);
@@ -115,8 +119,9 @@ export const BigHand: React.FC<HandAt & {skin?: string; sh?: string; sleeve?: st
 				{chains.map((ch, i) => {
 					const q = P([ch[0].p[0], ch[0].p[1] - 0.005, -0.075]);
 					const big = at.def.fingers[i].curl[0] > 60;
-					return <g key={i}><ellipse cx={q[0]} cy={q[1]} rx={L * (big ? 0.05 : 0.036)} ry={L * (big ? 0.034 : 0.022)} fill="#fff" opacity={big ? 0.3 : 0.18} /><path d={`M${q[0] - L * 0.026} ${q[1] + L * 0.02} q${L * 0.026} ${L * 0.012} ${L * 0.052} 0`} fill="none" stroke={sh} strokeWidth={L * 0.005} strokeLinecap="round" opacity={0.5} /></g>;
+					return <g key={i}><ellipse cx={q[0]} cy={q[1]} rx={L * (big ? 0.05 : 0.036)} ry={L * (big ? 0.034 : 0.022)} fill="#fff" opacity={big ? 0.16 : 0.2} /><path d={`M${q[0] - L * 0.026} ${q[1] + L * 0.02} q${L * 0.026} ${L * 0.012} ${L * 0.052} 0`} fill="none" stroke={sh} strokeWidth={L * 0.005} strokeLinecap="round" opacity={0.5} /></g>;
 				})}
+				</g>
 			</g>
 			<S d={hullPath([...circlePts([at.x - L * 0.1, cuffY + L * 0.05], L * 0.07, 16), ...circlePts([at.x + L * 0.1, cuffY + L * 0.05], L * 0.07, 16), [at.x - L * 0.25, cuffY + L * 0.9], [at.x + L * 0.25, cuffY + L * 0.9]])} fill={sleeve} sh={sleeveSh} off={[-L * 0.05, -L * 0.02]} blur={L * 0.03} />
 			<path d={`M${at.x - L * 0.165} ${cuffY + L * 0.08} Q${at.x} ${cuffY + L * 0.15} ${at.x + L * 0.165} ${cuffY + L * 0.08}`} fill="none" stroke={sleeveSh} strokeWidth={L * 0.012} />
