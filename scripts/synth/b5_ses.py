@@ -4,7 +4,7 @@ Replikler B5Sahne*.tsx listelerinden okunur; her replik kayıttaki gerçek sessi
 Öncelik sırası: konuşma > efekt > müzik > ortam. Ortam ve müzik konuşma sırasında kendiliğinden alçalır.
 Müzik kodla çalar (tema_evgenci: FluidSynth), kredi yok.
 Kullanım: python3 -I scripts/synth/b5_ses.py <çıktı klasörü>
-Videoya ekleme: -af "volume=9dB,alimiter=limit=0.8:level=false:attack=2"
+Videoya ekleme: -af "volume=12.3dB,alimiter=limit=0.71:level=false:attack=2"
 """
 import os
 import re

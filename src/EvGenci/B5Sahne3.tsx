@@ -44,7 +44,7 @@ const Sandalye5: React.FC<{rot?: number; en?: number}> = ({rot = 0, en = 1}) => 
 );
 /** Masa tepeden: on dört çorap yan yana; iki el iki çorabı tutup karşılaştırır */
 const MasaTepe: React.FC<{u: number; sure: number}> = ({u, sure}) => {
-	const DUR = [[0, 3], [6, 9], [9, 11]]; // karşılaştırılan çiftler
+	const DUR = [[0, 3], [9, 6], [9, 11]]; // karşılaştırılan çiftler
 	const d = Math.min(2, Math.floor(u / 0.95));
 	const k = easeInOut(range(u - d * 0.95, 0, 0.32));
 	const yer = (i: number): [number, number] => [150 + (i % 4) * 236 + (i > 11 ? 236 : 0), 300 + Math.floor(i / 4) * 300];
