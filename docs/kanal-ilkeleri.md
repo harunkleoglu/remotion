@@ -24,6 +24,7 @@ Kanca, videonun en çok emek verilen kısmıdır. Her video için **kanca atöly
    - İlk yarım saniyede hareket başlamalı.
    - İlk kelimeyle birlikte bir ses vurgusu gelmeli.
 5. Başlık, ilk cümle ve 0. kare **aynı soruyu** sorar; kelimeleri birebir aynı olmak zorunda değil. Başlığa tıklayan ya da akışta duran kişi ilk 2 saniyede "doğru yerdeyim" der.
+6. **Konu ilk cümlede açıkça söylenir.** Hangi nesne, hangi eylem? "Tavuktan sonra" değil, "Çiğ tavuğa dokundun". Konunun nesnesi ilk karede görünür. Videoyu hiç bilmeyen biri tek cümleyle konuyu söyleyebilmeli.
 
 Yayından sonra "izlemeye devam edenler" oranı not edilir. %45'in altında kalan kancaların neden tutmadığı bu dosyaya yazılır.
 

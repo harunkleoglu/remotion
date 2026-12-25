@@ -117,20 +117,17 @@ export const TavukKancaC: React.FC = () => {
 				<g transform={`translate(${lx} ${ly}) rotate(-6)`}><rect x={-78} y={-19} width={112} height={38} rx={12} fill="#22203a" /><path d="M34 -19 L68 -34 L68 34 L34 19 Z" fill="#3b3860" /><ellipse cx={68} cy={0} rx={9} ry={34} fill="#efe3ff" /></g>
 				<Counter y={1330} dark />
 				<g style={{filter: 'saturate(0.55) brightness(0.62) hue-rotate(-20deg)'}}><Salad x={800} y={1372} s={0.86} part="back" /><Salad x={800} y={1372} s={0.86} part="front" /></g>
-				{/* tuzluk ve telefon */}
-				<path d="M150 1364 L162 1240 L238 1240 L250 1364 Z" fill="#7a6cc4" /><path d="M158 1240 Q200 1190 242 1240 Z" fill="#a99cf0" />
-				<path d="M330 1366 L350 1338 L510 1338 L500 1366 Z" fill="#0e0a22" stroke="#8f7fe0" strokeWidth={5} />
+				<g style={{filter: 'saturate(0.8) brightness(0.86) hue-rotate(-14deg)'}}><RawBird x={318} y={1348} s={1} /></g>
 			</Layer>
-			<Actor c={MERT} pose={{...M.pose}} expr={SOK} x={-4000} y={at.y} s={at.s} />
 			<Layer filter="drop-shadow(0 0 20px rgba(157,255,60,1))">
 				<Print x={738} y={700} s={0.95} rot={-6} /><Print x={740} y={985} s={0.95} rot={5} />
 				<Print x={960} y={1180} s={1.05} rot={18} flip /><Print x={905} y={620} s={0.8} rot={-24} />
-				<Print x={800} y={1312} s={0.72} rot={-14} /><Print x={200} y={1306} s={0.62} rot={8} /><Print x={424} y={1352} s={0.46} rot={80} />
-				<Print x={590} y={1374} s={0.7} rot={-60} /><Print x={230} y={1560} s={0.95} rot={-20} /><Print x={640} y={1530} s={0.95} rot={26} flip />
+				<Print x={800} y={1312} s={0.72} rot={-14} /><Print x={300} y={1262} s={0.85} rot={-16} />
+				<Print x={614} y={1366} s={0.6} rot={76} /><Print x={230} y={1560} s={0.95} rot={-20} /><Print x={640} y={1530} s={0.95} rot={26} flip />
 				{[[500, 1290, 8], [655, 1420, 10], [1010, 900, 12], [880, 800, 9], [330, 1470, 13], [120, 1420, 10], [560, 1440, 8], [920, 1440, 14]].map(([x, y, r], i) => <Blob key={i} x={x} y={y} r={r} />)}
 			</Layer>
 			<Ust c="12,6,34" />
-			<Txt top={196} a="MİKROBU" b="GÖREBİLSEYDİN" size={122} accent={IZ} />
+			<Txt top={196} a="ÇİĞ TAVUĞA DOKUNDUN" b="MUTFAĞIN BU HALDE" size={78} accent={IZ} />
 		</AbsoluteFill>
 	);
 };
