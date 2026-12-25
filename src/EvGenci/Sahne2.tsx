@@ -183,7 +183,7 @@ export const AnneDoor: React.FC<{start: number; push?: number; tilt?: number; li
 };
 
 /** Yastıkta Kerem (yan yatmış, yüzü kameraya). mode: 'uyku' | 'konus' | 'kamera' */
-const KeremPillow: React.FC<{start: number; mode: 'konus' | 'sessiz' | 'kamera'}> = ({start, mode}) => {
+export const KeremPillow: React.FC<{start: number; mode: 'konus' | 'sessiz' | 'kamera'; ov?: Expression}> = ({start, mode, ov}) => {
 	const lf = useCurrentFrame();
 	const f = lf + start;
 	let talk = talkAt(L, 'kerem', f);
@@ -217,7 +217,7 @@ const KeremPillow: React.FC<{start: number; mode: 'konus' | 'sessiz' | 'kamera'}
 				</defs>
 				<rect width={W} height={H} fill="url(#s23-wall)" />
 				{/* pencere ışığı + perde */}
-				<rect x={-60} y={120} width={360} height={620} fill="#eef4fa" opacity={0.85} />
+				<rect x={-60} y={120} width={360} height={620} fill={ov ? '#33456a' : '#eef4fa'} opacity={0.85} />
 				<rect x={-80} y={100} width={150} height={760} fill="#c9b8a0" />
 				{/* poster, raf */}
 				<rect x={600} y={220} width={260} height={360} fill="#2f3a4c" />
@@ -233,7 +233,7 @@ const KeremPillow: React.FC<{start: number; mode: 'konus' | 'sessiz' | 'kamera'}
 				<path d="M200 900 Q500 860 900 880" fill="none" stroke="#dcd8d0" strokeWidth={6} />
 			</Layer>
 			<AbsoluteFill style={{transform: 'translate(250px, 1000px) rotate(-90deg) scale(4.6)', transformOrigin: '0 0', filter: 'drop-shadow(-6px 4px 6px rgba(0,0,0,0.25))'}}>
-				<Actor c={KEREM_PIJAMA} pose={{id: 'yan', name: 'Yan yatış', view: 0, r: REST, l: REST}} expr={expr} talk={talk} blink={blink} cam={9} x={0} y={0} s={1} shadow={false} />
+				<Actor c={KEREM_PIJAMA} pose={{id: 'yan', name: 'Yan yatış', view: 0, r: REST, l: REST}} expr={ov ?? expr} talk={ov ? 0 : talk} blink={blink} cam={9} x={0} y={0} s={1} shadow={false} />
 			</AbsoluteFill>
 			<Layer>
 				{/* yastığın öndeki kabarıklığı: yanak yastığa gömülür */}
@@ -248,7 +248,7 @@ const KeremPillow: React.FC<{start: number; mode: 'konus' | 'sessiz' | 'kamera'}
 				<rect x={-50} y={1320} width={W + 100} height={700} fill="#cfd3d8" />
 				<rect x={-50} y={1320} width={W + 100} height={700} fill="#5f7d9c" opacity={0.85} />
 				{/* pencereden yüze düşen huzme */}
-				<path d="M-80 380 L420 380 L760 1400 L200 1400 Z" fill="#eaf2fb" opacity={0.14 * (1 - dim)} style={{mixBlendMode: 'screen'}} />
+				<path d="M-80 380 L420 380 L760 1400 L200 1400 Z" fill="#eaf2fb" opacity={ov ? 0 : 0.14 * (1 - dim)} style={{mixBlendMode: 'screen'}} />
 			</Layer>
 			<AbsoluteFill style={{background: 'radial-gradient(55% 40% at 50% 46%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.9) 100%)', opacity: dim}} />
 		</AbsoluteFill>

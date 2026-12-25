@@ -38,9 +38,13 @@ const B_YUDUM: Pose = {...B_TUT, id: 'b-kapi-yudum', head: {pitch: 0, yaw: -2}, 
 const KUCAK: Pose = {...TABAN, id: 'k-kucak', name: 'Kucak dolusu', lean: -3, head: {pitch: 2}, r: {h: [-0.3, 0.52, 0.6], pole: [1, 0.7, -0.2], hand: 'open', dir: [-1, -0.1, 0.2]}, l: {h: [-0.3, 0.6, 0.6], pole: [1, 0.7, -0.2], hand: 'open', dir: [-1, -0.1, 0.2]}};
 const IKI: Pose = {...TABAN, id: 'k-iki', name: 'İki elde iki çorap', head: {pitch: 2, yaw: 24}, r: {h: [0.02, 0.22, 0.55], pole: [1, 0.9, -0.2], hand: 'fist', dir: [0, -1, 0.3]}, l: {h: [0.02, 0.22, 0.55], pole: [1, 0.9, -0.2], hand: 'fist', dir: [0, -1, 0.3]}};
 
+/** boş sandalye (kamera görüntüsünde) */
+const Sandalye5: React.FC<{rot?: number; en?: number}> = ({rot = 0, en = 1}) => (
+	<Layer><g transform={`translate(540 1500) rotate(${rot}) scale(${en} 1)`}><path d="M-250 -560 Q0 -640 250 -560 L270 300 H-270 Z" fill="#23272d" /><path d="M-250 -560 Q0 -640 250 -560" fill="none" stroke="#474d55" strokeWidth={14} /></g></Layer>
+);
 /** Masa tepeden: on dört çorap yan yana; iki el iki çorabı tutup karşılaştırır */
 const MasaTepe: React.FC<{u: number; sure: number}> = ({u, sure}) => {
-	const DUR = [[0, 3], [6, 9], [12, 8]]; // karşılaştırılan çiftler
+	const DUR = [[0, 3], [6, 9], [9, 11]]; // karşılaştırılan çiftler
 	const d = Math.min(2, Math.floor(u / 0.95));
 	const k = easeInOut(range(u - d * 0.95, 0, 0.32));
 	const yer = (i: number): [number, number] => [150 + (i % 4) * 236 + (i > 11 ? 236 : 0), 300 + Math.floor(i / 4) * 300];
@@ -68,11 +72,11 @@ const MasaTepe: React.FC<{u: number; sure: number}> = ({u, sure}) => {
 					</g>
 				);
 			})}
-			<g transform="translate(540 1440)">
+			<g transform="translate(540 1660)">
 				<rect x={-190} y={-100} width={380} height={190} rx={40} fill={sure <= 3 ? '#d8382c' : '#3c2358'} stroke="#fff" strokeWidth={6} />
 				<text textAnchor="middle" y={42} fontFamily="Inter, sans-serif" fontSize={sure === 0 ? 62 : 120} fontWeight={900} fill="#fff">{sure === 0 ? 'Süre doldu.' : `0:${String(sure).padStart(2, '0')}`}</text>
 			</g>
-			{red > 0 ? <g transform="translate(540 1250)" opacity={red}><circle r={62} fill="#d8382c" stroke="#fff" strokeWidth={8} /><path d="M-24 -24 L24 24 M24 -24 L-24 24" stroke="#fff" strokeWidth={16} strokeLinecap="round" /></g> : null}
+			{red > 0 ? <g transform="translate(540 1495)" opacity={red}><circle r={62} fill="#d8382c" stroke="#fff" strokeWidth={8} /><path d="M-24 -24 L24 24 M24 -24 L-24 24" stroke="#fff" strokeWidth={16} strokeLinecap="round" /></g> : null}
 		</Layer>
 	);
 };
@@ -104,7 +108,7 @@ export const B5Sahne3: React.FC = () => {
 				<Ekran5 f={f} hak={2} kam={0.5} z={1.02}>
 					<Baslik no="Soru 5" satir={['Kameraya doğal bir', 'şekilde gülümseyin.']} />
 					<Kamera f={f} cerceve={U > 5.35 || (U > 2.45 && U < 3.6) ? '#ff5a4d' : '#fff'} yazi={U > 5.35 ? 'Bunu misafire yapıyorsunuz.' : U > 2.45 && U < 4.1 ? 'Daha doğal.' : undefined}>
-						<KamOda f={f} saat={21.7} />
+						<KamOda f={f} saat={21.7} /><Sandalye5 />
 						<Layer><Kisi c={KEREM_EV} pose={{...TABAN, lean: 4 * s01(U, 1.5) - 3 * s01(U, 3.6), head: {pitch: -3 * s01(U, 1.5) + 5 * s01(U, 3.65) - 4 * s01(U, 5.4), roll: 9 * s01(U, 3.65, 0.35) - 9 * s01(U, 5.5, 0.35)}}} expr={gulus} talk={U >= 1.55 && U < 3.3 ? 0.62 * s01(U, 1.55, 0.2) : 0} blink={goz(U, 1.4, 3.35, 5.7, 6.2)} x={540} y={640 + 2 * Math.sin(f / 20)} s={3.2} /></Layer>
 					</Kamera>
 				</Ekran5>
@@ -114,7 +118,7 @@ export const B5Sahne3: React.FC = () => {
 					<Baslik no="Soru 6" satir={['Bir çorabın eşini', 'gösterin. 30 saniye.']} />
 					<Kamera f={f} sure={sure}>
 						<KamOda f={f} saat={21.75} />
-						<Layer><g transform={`translate(540 1500) rotate(${C > 2 ? Math.sin((C - 2) * 5) * 7 * Math.exp(-(C - 2) * 0.9) : 0}) scale(${C > 1.9 ? 0.82 + 0.18 * Math.abs(Math.cos((C - 1.9) * 3.2 * Math.exp(-(C - 1.9) * 0.7))) : 1} 1)`}><path d="M-250 -560 Q0 -640 250 -560 L270 300 H-270 Z" fill="#23272d" /><path d="M-250 -560 Q0 -640 250 -560" fill="none" stroke="#474d55" strokeWidth={14} /></g></Layer>
+						<Sandalye5 rot={C > 2 ? Math.sin((C - 2) * 5) * 7 * Math.exp(-(C - 2) * 0.9) : 0} en={C > 1.9 ? 0.82 + 0.18 * Math.abs(Math.cos((C - 1.9) * 3.2 * Math.exp(-(C - 1.9) * 0.7))) : 1} />
 						{C < 2.05 ? <Layer><Kisi c={KEREM_EV} pose={{...TABAN, lean: 14 * git, bend: 8 * git, head: {pitch: 4 - 4 * s01(C, 1.2), yaw: 38 * s01(C, 1.25, 0.25)}}} view={50 * git} expr={{...EXPRESSIONS[0], eyeOpen: 0.85 + 0.45 * s01(C, 0.85, 0.15), look: [2 * s01(C, 1.2, 0.15), 0.5 - 0.5 * s01(C, 1.2, 0.15)], brows: [-5 * s01(C, 0.85), -5 * s01(C, 0.85), 1, 0]}} x={540 + 1000 * git} y={640 - 110 * Math.sin(git * Math.PI * 0.6)} s={3.2} /></Layer> : null}
 						{C > 4.05 ? <Layer><Kisi c={KEREM_EV} pose={{...KUCAK, lean: -3 + 8 * (1 - gel), head: {pitch: 2, yaw: -20 * (1 - gel)}}} view={-34 * (1 - gel)} expr={{...EXPRESSIONS[0], eyeOpen: 1.25, look: [0, 0.4], brows: [-5, -5, 1, -2]}} talk={0.26 + 0.16 * Math.sin(C * 9)} x={540 + 1000 * (1 - gel)} y={640 - 18 * Math.abs(Math.sin(C * 9)) * (1 - 0.6 * gel)} s={3.2}>
 							<g>{SOCKS.map((c, i) => <Sock key={i} c={c} k={i} x={-78 + (i % 5) * 34 + (i > 9 ? 16 : 0)} y={252 - Math.floor(i / 5) * 34 - (i % 2) * 6} s={0.62} rot={[-70, 40, 100, -35, 62, 118, -98][i % 7]} peg={false} />)}</g><Takili n={3} />
@@ -124,7 +128,7 @@ export const B5Sahne3: React.FC = () => {
 			) : null}
 			{shot('masa', 'baba1') ? <AbsoluteFill style={{transform: `scale(${1.02 + 0.05 * range(M, 0, 3)})`, transformOrigin: '540px 900px'}}><MasaTepe u={M} sure={Math.max(0, 5 - Math.floor(M * 2.4))} /></AbsoluteFill> : null}
 			{shot('baba1', 'kerem') ? <AnneDoor start={B5S3.baba1} c={BABA} who="baba" lines={L} pose={B_TUT} expr={() => MERAK} push={0.05} /> : null}
-			{shot('kerem', 'baba2') ? <Yuz f={f} expr={{...YORGUN, look: [1.7 * (1 - s01(t, 29.75, 0.15)), 0]}} talk={kt} blink={goz(t, 27.8, 29.7)} pose={{...IKI, head: {pitch: 2, yaw: 24, roll: -2}}} push={0.94 + 0.03 * range(t, 27.6, 30.1)} saat={22.2}><Takili n={3} /><EldeCorap x={-85} y={206} i={0} rot={4} /><EldeCorap x={85} y={206} i={3} rot={-4} /></Yuz> : null}
+			{shot('kerem', 'baba2') ? <Yuz f={f} expr={{...YORGUN, look: [1.7 * (1 - s01(t, 29.75, 0.15)), 0]}} talk={kt} blink={goz(t, 27.8, 29.7)} pose={{...IKI, head: {pitch: 2, yaw: 24, roll: -2}}} s={3.25} push={1 + 0.03 * range(t, 27.6, 30.1)} saat={22.2}><Takili n={3} /><EldeCorap x={-85} y={206} i={4} rot={4} /><EldeCorap x={85} y={206} i={8} rot={-4} /></Yuz> : null}
 			{f >= B5S3.baba2 ? <AnneDoor start={B5S3.baba2} c={BABA} who="baba" lines={L} pose={{...lerpPose(B_TUT, B_YUDUM, yud), view: 8}} expr={() => (yud > 0.5 ? YUDUM : B2 < 2.2 ? DUSUN : {...MERAK, brows: [0, 0, 0.3, 0.5]})} exit={easeInOut(range(B2, 3.35, 4.5))} /> : null}
 			<Grade vignette={0.35} />
 			<Subtitle lines={L} f={f} bottom={330} cuts={Object.values(B5S3)} />

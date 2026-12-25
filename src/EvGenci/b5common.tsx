@@ -247,7 +247,7 @@ const Mutfak: React.FC = () => (
 export const MUTLU = 7;
 export const Hayat: React.FC<{i: number}> = ({i}) => (
 	<>
-		{i === 0 ? <Foto y={330}><TopDown /></Foto> : null}
+		{i === 0 ? <Foto y={170}><TopDown /></Foto> : null}
 		{i === 1 ? <Mutfak /> : null}
 		{i === 2 ? <Foto y={560}><Layer><Room f={0} glow={1} eve={1} /><Desk y={1430} screen f={0} eve={1} /></Layer><Person c={KEREM_EV} pose={TYPE_BACK(0)} expr={FOCUS} x={430} y={640} s={1.75} /></Foto> : null}
 		{i === 3 ? <Foto y={540}><Mezuniyet /></Foto> : null}
@@ -341,7 +341,7 @@ export const MASA_Y = 1350;
  * Kerem masada, laptopun arkasından bakış. kx/lx: Kerem'in ve laptopun yatay kayması · kapak: açıklık (0 kapalı … 1 açık)
  * isik: ekran ışığı · ters: laptop baş aşağı tutuluyor · parmak: kapağın üst kenarını tutan el (kapağa göre x)
  */
-export const MasaOn: React.FC<{f: number; pose: Pose; expr: Expression; c?: CharacterSpec; talk?: number; blink?: number; view?: number; kx?: number; lx?: number; ly?: number; kapak?: number; lrot?: number; isik?: number; ajan?: number; saat?: number; corap?: number; takili?: number; parmak?: number[]; push?: number; ky?: number; on?: React.ReactNode; titre?: number}> = ({f, pose, expr, c = KEREM_EV, talk = 0, blink = 0, view = 0, kx = 0, lx = 0, ly = 0, kapak = 1, lrot = 0, isik = 1, ajan = 0, saat, corap = 0, takili = 0, parmak = [], push = 1, ky = 0, on, titre = 0}) => {
+export const MasaOn: React.FC<{f: number; pose: Pose; expr: Expression; c?: CharacterSpec; talk?: number; blink?: number; view?: number; kx?: number; lx?: number; ly?: number; kapak?: number; lrot?: number; isik?: number; ajan?: number; saat?: number; corap?: number; takili?: number; parmak?: number[]; push?: number; ky?: number; on?: React.ReactNode; titre?: number; yan?: number}> = ({yan = 0, f, pose, expr, c = KEREM_EV, talk = 0, blink = 0, view = 0, kx = 0, lx = 0, ly = 0, kapak = 1, lrot = 0, isik = 1, ajan = 0, saat, corap = 0, takili = 0, parmak = [], push = 1, ky = 0, on, titre = 0}) => {
 	const h = 26 + 276 * kapak;
 	const L = 540 + lx;
 	const by = MASA_Y + 12 + ly;
@@ -381,6 +381,8 @@ export const MasaOn: React.FC<{f: number; pose: Pose; expr: Expression; c?: Char
 						{lrot > 90 ? <path d="M-262 0 H262 L232 46 H-232 Z" fill="#40454f" /> : <rect x={-262} y={-14} width={524} height={22} rx={8} fill="#50565f" />}
 						<path d={`M-250 -10 L-${244 - 12 * (1 - kapak)} ${-h + 14} Q-244 ${-h} -230 ${-h} H230 Q244 ${-h} ${244 - 12 * (1 - kapak)} ${-h + 14} L250 -10 Z`} fill="url(#b5-kapak)" />
 						{kapak > 0.25 ? <g transform={`translate(0 ${-h / 2 - 4}) scale(1 ${kapak})`}><circle r={30} fill="#dfe3ea" opacity={0.75} /><path d="M-13 12 V-10 M-13 -10 L0 4 L13 -10 M13 -10 V12" stroke="#7b818c" strokeWidth={6} fill="none" strokeLinecap="round" strokeLinejoin="round" /></g> : null}
+						{/* yan kenarı iten el */}
+						{yan ? <g transform={`translate(${yan * 246} ${-h * 0.5})`}>{[-33, -11, 11, 33].map((o) => <rect key={o} x={-30} y={o - 11} width={62} height={22} rx={11} fill={c.colors.skin} stroke={c.colors.skinSh} strokeWidth={2.5} />)}</g> : null}
 						{parmak.map((px) => (
 							<g key={px} transform={`translate(${px} ${-h})`}>
 								{[-33, -11, 11, 33].map((o, i) => <g key={o}><rect x={o - 11} y={-26} width={22} height={62 - Math.abs(i - 1.4) * 7} rx={11} fill={c.colors.skin} stroke={c.colors.skinSh} strokeWidth={2.5} /></g>)}
@@ -437,7 +439,7 @@ export const EngelSoru: React.FC<{f: number; k?: number; ustu?: number; bas?: nu
 	<svg width={W} height={H} style={{position: 'absolute', inset: 0}} fontFamily={SANS}>
 		<rect width={W} height={H} fill="#1c1226" opacity={0.55 * k} />
 		<g transform={`translate(540 860) scale(${0.85 + 0.15 * easeOut(k)}) translate(-540 -860)`} opacity={Math.min(1, k * 2)}>
-			<rect x={128} y={600} width={824} height={yaziyor > 0 ? 650 : 570} rx={34} fill="#fff" />
+			<rect x={128} y={600} width={824} height={570 + 80 * yaziyor} rx={34} fill="#fff" />
 			<AjanYuz x={540} y={712} r={66} f={f} />
 			<text x={540} y={868} textAnchor="middle" fontSize={62} fontWeight={900} fill={INK}>Ajan 3</text>
 			<text x={540} y={944} textAnchor="middle" fontSize={62} fontWeight={900} fill={INK}>engellensin mi?</text>
