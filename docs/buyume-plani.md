@@ -131,7 +131,7 @@ Notlar:
 
 ---
 
-### Konu havuzu v3 (25 Aralık 2026; önerildi, henüz seçilmedi)
+### Konu havuzu v3 (25 Aralık 2026; 3 numara seçildi)
 
 "Kat" = benzer konudaki rakip videonun kendi kanal ortancasını aşma katı (24 Aralık taraması). Kaynaklar hatırlanan başlangıç noktalarıdır; senaryodan önce doğrulanır.
 
@@ -139,7 +139,7 @@ Notlar:
 |---|---|---|---|---|
 | 1 | Sınavda ilk cevabı değiştirmek | "İlk cevabını sakın değiştirme" derler | Ya Olsa, C şıkkı: 18 kat | Kruger ve ark. 2005 |
 | 2 | Yağlı ekmek neden yağlı tarafına düşer | Suçlu yağ değil, masan | Ekmek videomuz | Matthews 1995 |
-| 3 | Kalkmayan yüzük parmağı | Bu parmağını kaldıramazsın | Neden Ki? bilek testi: 15,7 kat | Ortak parmak tendonları |
+| 3 ✅ seçildi | Kalkmayan yüzük parmağı (`prompts/yuzuk-parmagi.md`) | Bu parmağını kaldıramazsın | Neden Ki? bilek testi: 15,7 kat | Ortak parmak tendonları |
 | 4 | Yüzde hesabının hilesi | 50'nin yüzde 8'i kaç? | Matematik Molası: 7,1 kat | Aritmetik |
 | 5 | Asansörün halatı koparsa | Halat koptu. Şimdi ne olacak? | Küçük Hikayeci: 5,2 kat | Otis güvenlik freni |
 | 6 | Ciddi anda gülme krizi | Gülmemen gereken yerde neden gülersin | Bilgi Blink: 9,1 kat | Araştırılacak |
