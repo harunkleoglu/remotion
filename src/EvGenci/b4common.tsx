@@ -1,5 +1,6 @@
 // Bölüm 4 ortak parçaları: mekânlar (cam ofis, iş hanı, Tayfun'un ofisi, akşam sokağı) ve nesneler.
 import React from 'react';
+import {TayfunKart} from './TayfunKart';
 import {AbsoluteFill, random} from 'remotion';
 import {CharacterProps} from '../Cast/Character';
 import {Expression} from '../Cast/characters';
@@ -11,20 +12,9 @@ import {Bokeh, Confetti, H, Layer, Rays, W} from './props';
 // ---------- Tayfun ----------
 /** 3B dağınık saç ve göz altı morlukları karakter tanımında; burada yalnız boynundaki el yazması kart */
 export const Tayfun: React.FC<Omit<CharacterProps, 'c'> & {x: number; y: number; s: number; rot?: number; blur?: number; card?: boolean}> = ({card = true, view = 0, ...p}) => {
-	// kart göğüsle birlikte döner: yandan daralır, arkadayken görünmez
-	const a = (view * Math.PI) / 180;
-	const on = Math.cos(a) > 0.12;
 	return (
 		<Person {...p} c={TAYFUN} view={view}>
-			{card && on ? (
-				<g transform={`translate(${Math.sin(a) * 30} 0) scale(${Math.cos(a)} 1)`}>
-					<path d="M-17 122 C-15 150 -7 180 -3 196 M17 122 C15 150 7 180 3 196" stroke="#5fc9b0" strokeWidth={3.4} fill="none" />
-					<g transform="translate(0 195) rotate(3)">
-						<rect x={-27} y={0} width={54} height={42} rx={4} fill="#fff" stroke="#c9c9c9" strokeWidth={0.8} />
-						<text textAnchor="middle" fontFamily={SANS} fontSize={8} fontWeight={800} fill="#2a2a2a"><tspan x={0} y={13}>CEO</tspan><tspan x={0} y={24}>CTO</tspan><tspan x={0} y={35}>ÇAYCI</tspan></text>
-					</g>
-				</g>
-			) : null}
+			{card ? <TayfunKart view={view} /> : null}
 		</Person>
 	);
 };

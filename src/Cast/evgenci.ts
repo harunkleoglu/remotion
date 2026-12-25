@@ -6,7 +6,7 @@ const keremBase = (o: Omit<Partial<CharacterSpec>, 'colors'> & {colors: Partial<
 	...KEREM,
 	age: '26',
 	role: 'Dizinin ana karakteri · yeni mezun, iş arıyor',
-	about: ['Yeni mezun, hâlâ ailesinin yanında.', 'Her gün iş arıyor; dışarıdan öyle görünmüyor.', 'Kameraya dönüp iç geçirir.'],
+	about: ['Yeni mezun, hâlâ ailesinin yanında.', 'Her gün iş arıyor, kimse görmüyor.', 'Kameraya dönüp iç geçirir.'],
 	use: ['Ev Gencinin Günlüğü (dizi)', 'Kameraya konuşma anları', 'Aile sahneleri'],
 	stubble: 0.09,
 	rib: false,

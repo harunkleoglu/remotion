@@ -7,6 +7,9 @@ import {Character} from './Character';
 import {CAST, CharacterSpec, EXPRESSIONS} from './characters';
 import {EV_CAST} from './evgenci';
 import {MEMORY_CAST} from './memory';
+import {EMRE} from '../EvGenci/b3cast';
+import {TAYFUN} from '../EvGenci/b4cast';
+import {TayfunKart} from '../EvGenci/TayfunKart';
 import {Hand, HAND_SHAPES, HandShape, HeldProp} from './hands';
 import {Hand3D, handFrame, Proj} from './hand3d';
 import {circlePts, hullPath, norm, scl, V3} from './geom';
@@ -15,7 +18,7 @@ import {POSE_LIST, POSES, PoseId} from './poses';
 
 const INK = '#2a2430';
 const PAPER = '#f5f0e7';
-const ALL = [...CAST, ...EV_CAST, ...MEMORY_CAST];
+const ALL = [...CAST, ...EV_CAST, ...MEMORY_CAST, EMRE, TAYFUN];
 export const byId = (id: string) => ALL.find((c) => c.id === id) ?? CAST[0];
 const MAXH = Math.max(...CAST.map((c) => c.body.H));
 
@@ -93,6 +96,7 @@ export const CharacterSheet: React.FC<{id: string}> = ({id}) => {
 				<line x1={120} y1={GROUND} x2={640} y2={GROUND} stroke={INK} strokeWidth={1.5} opacity={0.25} />
 				<g transform={`translate(${fx} ${top}) scale(${SCALE})`}>
 					<Character c={c} expr={EXPRESSIONS[0]} />
+					{id === 'tayfun' ? <TayfunKart /> : null}
 				</g>
 				<text x={fx} y={GROUND + 46} textAnchor="middle" fontFamily={SANS} fontSize={18} fontWeight={600} letterSpacing="0.2em" fill={INK} opacity={0.55}>
 					ÖNDEN · TAM BOY
@@ -201,6 +205,7 @@ export const TurnSheet: React.FC<{id: string}> = ({id}) => {
 						<g key={t.v}>
 							<g transform={`translate(${x} ${ground - c.body.H * sc}) scale(${sc})`}>
 								<Character c={c} pose={POSES.ayakta} view={t.v} expr={EXPRESSIONS[0]} />
+								{id === 'tayfun' ? <TayfunKart view={t.v} /> : null}
 							</g>
 							<text x={x} y={ground + 50} textAnchor="middle" fontFamily={SANS} fontSize={26} fontWeight={700} fill={INK}>
 								{t.name}

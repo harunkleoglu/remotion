@@ -30,6 +30,10 @@ const tutamlar = () => {
 export const TAYFUN: CharacterSpec = {
 	...BABA, id: 'tayfun', name: 'Tayfun Abi', age: '45', mustache: undefined, glasses: undefined, glassesLow: undefined, wrinkles: true, stubble: 0.42, jaw: 0.36, browW: 5, inner: '#d8743c',
 	body: {...BABA.body, shW: 92, waistW: 62, hipW: 70, neckW: 13, headW: 72, eyeW: 11},
+	role: '"Tayfun Global"in tek çalışanı',
+	about: ['Uykusuz, yalnız, hep heyecanlı.', 'Üç yapay zekâ ajanıyla çalışır.', 'Kötü biri değil.'],
+	use: ['Ev Gencinin Günlüğü (dizi)', 'İş hanı, eksi ikinci kat', 'Yapay zekâ ve iş hayatı'],
+	outfit: 'Füme ceket, içinde turuncu üst, gri pantolon, bej ayakkabı, boynunda el yazması kart',
 	hair: KEREM.hair, hairLines: undefined, spikes: tutamlar(), bags: '#6d4660',
 	colors: {...BABA.colors, skin: '#dcb394', skinSh: '#a9816a', blush: '#b98078', lip: '#9a6660', iris: '#4a5a4a', brow: '#3b302a',
 		hair: '#4b403a', hairSh: '#2c2420', hairHi: '#857a72',

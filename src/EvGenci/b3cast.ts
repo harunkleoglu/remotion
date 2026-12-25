@@ -23,6 +23,10 @@ export const GURU: CharacterSpec = {
 };
 export const EMRE: CharacterSpec = {
 	...KEREM, id: 'emre', name: 'Emre', age: '26', rib: false, seams: undefined, stubble: 0, jaw: 0.34, inner: '#f3f1ec', glasses: '#2c2f36',
+	role: 'Kerem\'in üniversiteden arkadaşı',
+	about: ['Şakacı, rahat görünür.', 'Üç aydır işsiz, evdekilere söylemedi.', 'Her sabah parkta oturur.'],
+	use: ['Ev Gencinin Günlüğü (dizi)', 'Çay sohbeti', 'iş·ağ gönderisi'],
+	outfit: 'Deve tüyü rengi ceket, kırık beyaz tişört, koyu lacivert pantolon, krem spor ayakkabı, yuvarlak gözlük',
 	hair: ARDA.hair, curls: ARDA.curls, hairLines: undefined,
 	colors: {...KEREM.colors, skin: '#e0ab86', skinSh: '#b67f5f', hair: '#3a2519', hairSh: '#20130c', hairHi: '#6b4a34', brow: '#2f1e14',
 		top: '#b59a72', topSh: '#8d7450', innerSh: '#d2cdc2', bottom: '#2f3645', bottomSh: '#1d2230'},

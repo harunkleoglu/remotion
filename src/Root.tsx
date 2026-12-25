@@ -246,7 +246,7 @@ export const RemotionRoot: React.FC = () => {
       <Still id="EvGenciYuzler" component={EvGenciFaces} width={1920} height={1080} />
       <Still id="ElReferansKerem" component={HandsSheet3} width={1920} height={1800} defaultProps={{ id: "kerem-ev" }} />
       <Still id="ElReferansBaba" component={HandsSheet3} width={1920} height={1800} defaultProps={{ id: "baba" }} />
-      {(["anne", "baba", "kerem-ev"] as const).map((id) => {
+      {(["anne", "baba", "kerem-ev", "emre", "tayfun"] as const).map((id) => {
         const n = id === "kerem-ev" ? "Kerem26" : id[0].toUpperCase() + id.slice(1);
         return (
           <React.Fragment key={id}>
