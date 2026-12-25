@@ -74,3 +74,28 @@
 - 1. kancada Mert büyütülür, yüzü daha okunur ve zorlanmış olur.
 - El videonun yıldızı: `src/RingFinger/hand.tsx` → `BigHand` (her parmak kendi açısıyla kıvrılır), `handGeo` (parmak üstündeki noktalar), `Rope`.
 - Halat, düğüm ve parmak gerçekten temas eder; çekiş parmaktan ipe, ipten Mert'in gövdesine geçer.
+
+## Yayın paketi
+
+**Başlık (YouTube):** Bu Parmağını Kaldıramazsın 🖐️ (Hemen Dene) #shorts
+
+**Açıklama (YouTube):**
+Elini masaya koy, orta parmağını içe kıvır, diğer parmak uçların masada kalsın. Şimdi yüzük parmağını kaldırmayı dene.
+
+Parmaklarını doğrultan kirişler elinin sırtından geçer ve yüzük parmağınınki komşularına bağlıdır. Orta parmak kıvrılınca yüzük parmağı da tutulur. Bağın kalınlığı kişiden kişiye değiştiği için bazıları parmağını biraz kaldırabilir. Avucun havalanıyorsa elini sabit tutup yeniden dene, parmağını zorlama.
+
+1884'te cerrah William S. Forbes, bu bağı aralarında piyanistlerin de olduğu 14 kişide kestiğini yazdı. Bu bir öneri değil, yalnızca tarihten bir not.
+
+Sende kalktı mı?
+
+Kaynaklar: von Schroeder ve ark. (1990), doi.org/10.1016/s0363-5023(09)90021-1 · Lang & Schieber (2004), doi.org/10.1152/jn.00480.2004 (PubMed) · Forbes (1884), Boston Medical and Surgical Journal, doi.org/10.1056/NEJM188412251112601
+
+#nasılyani #beden #ilginçbilgiler #denebunu #shorts
+
+**Instagram / TikTok:**
+Bu parmağını kaldıramazsın 🖐️ Elini masaya koy, orta parmağını içe kıvır ve yüzük parmağını kaldırmayı dene. Sende kalktı mı? Yaz 👇
+#nasılyani #ilginçbilgiler #beden #dene #keşfet
+
+**Sabit yorum:** Sende kalktı mı? "Kalktı" ya da "kalkmadı" yaz 👇 (Avucun havalanırsa sayılmaz 😄)
+
+**Kapak:** `docs/yuzuk-parmagi/kapak.jpg`
