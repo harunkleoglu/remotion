@@ -14,7 +14,7 @@ import {BigHand, DUZ, HandAt} from '../RingFinger/hand';
 import {Blob, Counter, IZ, Print, RawBird, Salad} from './parts';
 
 export const SOK: Expression = {name: 'Şok', eyeOpen: 1.25, look: [-1, 1], brows: [-6, -6, 2, 0], mouth: 'o'};
-const Ust: React.FC<{c: string}> = ({c}) => <AbsoluteFill style={{background: `linear-gradient(180deg, rgba(${c},0.88) 0%, rgba(${c},0.5) 21%, rgba(${c},0) 35%)`}} />;
+export const Ust: React.FC<{c: string}> = ({c}) => <AbsoluteFill style={{background: `linear-gradient(180deg, rgba(${c},0.88) 0%, rgba(${c},0.5) 21%, rgba(${c},0) 35%)`}} />;
 
 /** A · Can tavuğu yıkamadı, gururlu; ama parlayan eli salatanın içinde */
 export const TavukKancaA: React.FC = () => {
@@ -46,15 +46,17 @@ export const TavukKancaA: React.FC = () => {
 	);
 };
 
-const Yuz: React.FC<{x: number; y: number; s?: number; mood: 'korku' | 'islik' | 'uzgun'}> = ({x, y, s = 1, mood}) => (
+export const Yuz: React.FC<{x: number; y: number; s?: number; mood: 'korku' | 'islik' | 'uzgun' | 'yakalandi' | 'rahat'}> = ({x, y, s = 1, mood}) => (
 	<g transform={`translate(${x} ${y}) scale(${s})`}>
 		{[-34, 34].map((e) => <g key={e}><ellipse cx={e} cy={0} rx={24} ry={mood === 'islik' ? 20 : 30} fill="#fff" /><circle cx={e + (mood === 'islik' ? 11 : -5)} cy={mood === 'islik' ? -7 : 5} r={11} fill="#1d1a2b" /></g>)}
 		{mood === 'islik'
 			? <><path d="M-58 -34 Q-34 -46 -12 -34 M12 -38 Q36 -52 58 -40" fill="none" stroke="#3a1d10" strokeWidth={9} strokeLinecap="round" /><circle cx={6} cy={52} r={11} fill="#3a1d10" /></>
+			: mood === 'rahat' ? <><path d="M-58 -44 Q-34 -56 -12 -44 M12 -44 Q34 -56 58 -44" fill="none" stroke="#2a2030" strokeWidth={9} strokeLinecap="round" /><path d="M-28 44 q28 30 56 0" fill="none" stroke="#2a2030" strokeWidth={9} strokeLinecap="round" /></>
+			: mood === 'yakalandi' ? <><path d="M-60 -52 Q-34 -66 -12 -50 M12 -50 Q36 -66 60 -52" fill="none" stroke="#3a1d10" strokeWidth={9} strokeLinecap="round" /><path d="M-32 56 l16 -10 l16 10 l16 -10 l16 10" fill="none" stroke="#3a1d10" strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" /></>
 			: <><path d="M-60 -34 L-20 -48 M60 -34 L20 -48" stroke="#2a2030" strokeWidth={9} strokeLinecap="round" /><path d="M-24 60 q24 -26 48 0" fill="none" stroke="#2a2030" strokeWidth={9} strokeLinecap="round" /></>}
 	</g>
 );
-const Tabela: React.FC<{x: number; y: number; t: string}> = ({x, y, t}) => (
+export const Tabela: React.FC<{x: number; y: number; t: string}> = ({x, y, t}) => (
 	<div style={{position: 'absolute', left: x - 130, top: y, width: 260, textAlign: 'center', fontFamily: SANS, fontWeight: 900, fontSize: 46, color: '#1c1a26', background: '#f6f1e4', border: '7px solid #1c1a26', borderRadius: 8, padding: '8px 0', boxSizing: 'border-box'}}>{t}</div>
 );
 

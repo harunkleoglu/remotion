@@ -59,6 +59,7 @@ import { KorKancaA, KorKancaB, KorKancaC } from "./BlindSpot/Hooks";
 import { YUZUK_FRAMES, YuzukParmagi } from "./RingFinger/Reel";
 import { MarkaKapak, MarkaProfil, MarkaTanitim } from "./Marka/Marka";
 import { YuzukKapak } from "./RingFinger/Shots";
+import { CigTavuk, TAVUK_FRAMES } from "./RawChicken/Reel";
 import { TavukKancaA, TavukKancaB, TavukKancaC } from "./RawChicken/Hooks";
 import { YuzukKancaA, YuzukKancaB, YuzukKancaC } from "./RingFinger/Hooks";
 import { EkmekKancaA, EkmekKancaB, EkmekKancaC } from "./Bread/Hooks";
@@ -213,6 +214,7 @@ export const RemotionRoot: React.FC = () => {
       <Still id="MarkaKapak" component={MarkaKapak} width={2560} height={1440} defaultProps={{kilavuz: false}} />
       <Still id="MarkaTanitim" component={MarkaTanitim} width={1080} height={1350} />
       <Still id="YuzukKapak" component={YuzukKapak} width={1080} height={1920} />
+      <Composition id="CigTavuk" component={CigTavuk} durationInFrames={TAVUK_FRAMES} fps={30} width={1080} height={1920} />
       <Still id="TavukKancaA" component={TavukKancaA} width={1080} height={1920} />
       <Still id="TavukKancaB" component={TavukKancaB} width={1080} height={1920} />
       <Still id="TavukKancaC" component={TavukKancaC} width={1080} height={1920} />

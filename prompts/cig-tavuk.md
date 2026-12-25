@@ -75,3 +75,4 @@
 ## Yapım notları
 
 - Ses: tek çekim, 342 kredi, Mustafa Silici, eleven_v4, 49,9 sn. Etiketsiz.
+- Sahneler: `src/RawChicken/Shots.tsx`, sıralama `Reel.tsx`, storyboard `docs/cig-tavuk/storyboard.jpg`. Ses karışımı (müzik, efekt) henüz yok.
