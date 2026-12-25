@@ -11,11 +11,11 @@ import {reach} from '../Cast/reach';
 import {Actor, Layer} from '../EvGenci/props';
 import {BigHand, DUZ, HandAt, handGeo, KILITLI, Rope} from './hand';
 
-const ZOR: Expression = {name: 'Zorlanma', eyeOpen: 0.55, look: [-2, 1], brows: [4, 4, -3, 2], mouth: 'side'};
-const BAGIR: Expression = {name: 'Bağırma', eyeOpen: 1.1, look: [-1, 2], brows: [5, 5, -3, 2], mouth: 'o'};
-const KEYIF: Expression = {name: 'Keyif', eyeOpen: 0.6, look: [0, 0.6], brows: [-2, -2, 0.5, 0], mouth: 'smile'};
+export const ZOR: Expression = {name: 'Zorlanma', eyeOpen: 0.55, look: [-2, 1], brows: [4, 4, -3, 2], mouth: 'side'};
+export const BAGIR: Expression = {name: 'Bağırma', eyeOpen: 1.1, look: [-1, 2], brows: [5, 5, -3, 2], mouth: 'o'};
+export const KEYIF: Expression = {name: 'Keyif', eyeOpen: 0.6, look: [0, 0.6], brows: [-2, -2, 0.5, 0], mouth: 'smile'};
 
-const Masa: React.FC<{y: number; wall: string; wall2: string}> = ({y, wall, wall2}) => (
+export const Masa: React.FC<{y: number; wall: string; wall2: string}> = ({y, wall, wall2}) => (
 	<>
 		<AbsoluteFill style={{background: `radial-gradient(70% 36% at 62% 30%, ${wall2}, ${wall})`}} />
 		<Layer>
@@ -28,8 +28,8 @@ const Masa: React.FC<{y: number; wall: string; wall2: string}> = ({y, wall, wall
 	</>
 );
 const Golge: React.FC<{at: HandAt}> = ({at}) => <Layer blur={22} opacity={0.5}><g transform={`translate(${at.L * 0.05} ${at.L * 0.045})`} style={{filter: 'brightness(0)'}}><BigHand {...at} /></g></Layer>;
-const Ust = <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(10,16,30,0.8) 0%, rgba(10,16,30,0.45) 20%, rgba(0,0,0,0) 34%)'}} />;
-const lerp2 = (a: V2, b: V2, t: number): V2 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+export const Ust = <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(10,16,30,0.8) 0%, rgba(10,16,30,0.45) 20%, rgba(0,0,0,0) 34%)'}} />;
+export const lerp2 = (a: V2, b: V2, t: number): V2 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 
 /** A · Mert dev yüzük parmağına halatla asılıyor, parmak kıpırdamıyor */
 export const YuzukKancaA: React.FC = () => {

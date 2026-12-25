@@ -68,6 +68,8 @@
 
 ## Yapım notları
 
+- Storyboard: `docs/yuzuk-parmagi/storyboard.jpg` (`src/RingFinger/Shots.tsx`). `takildi` = kanca 2; piyanist sahnesinde makas yalnız saydam eldeki bağı keser (yara yok, "temsilî anlatım" yazısı).
+
 - Ses: tek çekim, 280 kredi. `scripts/synth/yuzuk_vo.py` üç yere sessizlik ekler (+0,6 "kalsın." / +1,7 "yüzük parmağı." / +0,35 "kaldır."), izleyicinin denemesi için; konuşma hızı değişmez. Ses 44,0 sn, video ~45 sn.
 - 1. kancada Mert büyütülür, yüzü daha okunur ve zorlanmış olur.
 - El videonun yıldızı: `src/RingFinger/hand.tsx` → `BigHand` (her parmak kendi açısıyla kıvrılır), `handGeo` (parmak üstündeki noktalar), `Rope`.

@@ -24,8 +24,8 @@ const Tel: React.FC<{f: number}> = ({f}) => <Layer><Isiklar x0={-20} y0={60} x1=
 const KUTU_SUS: Sus[] = [{t: 0.3, u: -0.3, c: RENK[1]}, {t: 0.5, u: 0.5, c: RENK[0]}, {t: 0.62, u: -0.5, c: RENK[2]}, {t: 0.78, u: 0.1, c: RENK[1]}];
 
 /** Sahne içi kesmeler: [başlangıç, bitiş, ölçek, odak x, odak y, ekrandaki y, bitiş ölçeği]. Aralık dışında geniş plan. Sahnenin kenarı görünmez. */
-type Kesme = [number, number, number, number, number, number, number?];
-const Kadraj: React.FC<{f: number; plan: Kesme[]; children: React.ReactNode}> = ({f, plan, children}) => {
+export type Kesme = [number, number, number, number, number, number, number?];
+export const Kadraj: React.FC<{f: number; plan: Kesme[]; children: React.ReactNode}> = ({f, plan, children}) => {
 	const k = plan.find(([a, b]) => f >= a && f < b);
 	const z = k ? mix(k[2], k[6] ?? k[2] + 0.06, (f - k[0]) / (k[1] - k[0])) : 1;
 	const sinir = (v: number, boy: number) => Math.min(0, Math.max(boy - boy * z, v));

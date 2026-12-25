@@ -30,7 +30,9 @@ export const handGeo = ({x, y, L, elev, pitch = 14, yaw = 0, def}: HandAt) => {
 	const chains = def.fingers.map((f, i) => fingerChain(i, f));
 	/** parmak üzerinde nokta: j eklem (0 kök … 3 uç), t bir sonrakine oran */
 	const on = (i: number, j: number, t = 0): V2 => P(mix(chains[i][j].p, chains[i][Math.min(3, j + 1)].p, t));
-	return {fr, W, P, chains, on, L};
+	/** başparmağın ucu */
+	const bas = P(thumbChain(def.thumb)[3].p);
+	return {fr, W, P, chains, on, bas, L};
 };
 
 export const BigHand: React.FC<HandAt & {skin?: string; sh?: string; sleeve?: string; sleeveSh?: string; glow?: string; glassy?: number}> = ({skin = '#eab58f', sh = '#c98862', sleeve = '#f2b632', sleeveSh = '#cf8d1c', glow, glassy = 0, ...at}) => {
@@ -74,7 +76,7 @@ export const BigHand: React.FC<HandAt & {skin?: string; sh?: string; sleeve?: st
 		const folded = at.def.fingers[i].curl[0] > 60;
 		parts.push({
 			k, d: caps(ch), line: sideLines(ch.map((q) => P(q.p)), ch.map((q) => q.r * L), true),
-			nail: folded ? null : <g><path d={kir} fill="none" stroke={sh} strokeWidth={L * 0.006} strokeLinecap="round" opacity={0.55} />{nail(ch[2], ch[3], back)}</g>,
+			nail: folded ? null : <g><path d={kir} fill="none" stroke={sh} strokeWidth={L * 0.006} strokeLinecap="round" opacity={0.55 * Math.max(0, 1 - Math.abs(at.def.fingers[i].curl[0]) / 45)} />{nail(ch[2], ch[3], back)}</g>,
 		});
 	});
 	const tp = thc.slice(1);
@@ -130,3 +132,41 @@ export const Rope: React.FC<{d: string; w: number; color?: string; dark?: string
 		<path d={d} stroke={dark} strokeWidth={w * 0.6} strokeDasharray={`${w * 0.16} ${w * 0.62}`} strokeLinecap="butt" opacity={0.6} />
 	</g>
 );
+
+export const lerpDef = (a: HandDef, b: HandDef, t: number): HandDef => {
+	const m = (x: number, y: number) => x + (y - x) * t;
+	return {
+		fingers: a.fingers.map((f, i) => ({curl: f.curl.map((v, j) => m(v, b.fingers[i].curl[j])), spread: m(f.spread, b.fingers[i].spread)})) as HandDef['fingers'],
+		thumb: {opp: m(a.thumb.opp, b.thumb.opp), curl: [m(a.thumb.curl[0], b.thumb.curl[0]), m(a.thumb.curl[1], b.thumb.curl[1])], out: m(a.thumb.out ?? 0, b.thumb.out ?? 0)},
+	};
+};
+/** Parmakları kaldırır: k = [başparmak, işaret, orta, yüzük, serçe], 0 yerde … 1 havada */
+export const lift = (d: HandDef, k: [number, number, number, number, number]): HandDef => ({
+	fingers: d.fingers.map((f, i) => ({curl: [f.curl[0] - 44 * k[i + 1], f.curl[1] - 8 * k[i + 1], f.curl[2] - 4 * k[i + 1]], spread: f.spread})) as HandDef['fingers'],
+	thumb: {opp: d.thumb.opp - 0.95 * k[0], curl: [d.thumb.curl[0], d.thumb.curl[1]], out: (d.thumb.out ?? 0) - 0.22 * k[0]},
+});
+
+/** Elin masaya düşen gerçek gölgesi: her nokta yüksekliği kadar kayar; kalkan parmağın gölgesi parmaktan ayrılır. h: elin tamamının ek yüksekliği */
+export const HandShadow: React.FC<{at: HandAt; h?: number}> = ({at, h = 0}) => {
+	const g = handGeo(at);
+	const e = (at.elev * Math.PI) / 180;
+	const up: V3 = [0, -Math.cos(e), Math.sin(e)];
+	const near: V3 = [0, Math.sin(e), Math.cos(e)];
+	const ref = handGeo({...at, def: KILITLI});
+	const zemin = dot(ref.W(ref.chains[0][3].p), up) - 0.05 * at.L;
+	const Q = (p: V3): V2 => {
+		const w = g.W(p);
+		const y = Math.max(0, dot(w, up) - zemin) + h;
+		const q = add(sub(w, scl(up, y - h)), add([y * 0.42, 0, 0], scl(near, y * 0.2)));
+		return [q[0], q[1]];
+	};
+	const caps = (pts: Pt[]) => pts.slice(0, -1).map((a, j) => hullPath([...circlePts(Q(a.p), a.r * at.L, 12), ...circlePts(Q(pts[j + 1].p), pts[j + 1].r * at.L, 12)])).join(' ');
+	const palm = hullPath(([[0.08, 0.0, 0], [-0.07, 0.0, 0], [0.15, 0.41, 0], [-0.135, 0.4, 0]] as V3[]).flatMap((p) => circlePts(Q(p), 0.055 * at.L, 12)));
+	const b = Q([0, 0, 0]);
+	const arm = hullPath([...circlePts(b, 0.13 * at.L, 14), ...circlePts([b[0], b[1] + at.L * 0.6], 0.2 * at.L, 14)]);
+	return (
+		<div style={{position: 'absolute', inset: 0, filter: `blur(${16 + h * 0.06}px)`, opacity: 0.5 - Math.min(0.25, h / 900)}}>
+			<svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{overflow: 'visible'}}><path d={[...g.chains.map(caps), caps(thumbChain(at.def.thumb)), palm, arm].join(' ')} fill="#1c0b03" /></svg>
+		</div>
+	);
+};

@@ -56,6 +56,7 @@ import { KapakKasap, KapakKorNokta } from "./Kapaklar/Kapaklar";
 import { KorKapak } from "./BlindSpot/Kapak";
 import { KOR_FRAMES, KorNokta } from "./BlindSpot/Reel";
 import { KorKancaA, KorKancaB, KorKancaC } from "./BlindSpot/Hooks";
+import { YUZUK_FRAMES, YuzukParmagi } from "./RingFinger/Reel";
 import { YuzukKancaA, YuzukKancaB, YuzukKancaC } from "./RingFinger/Hooks";
 import { EkmekKancaA, EkmekKancaB, EkmekKancaC } from "./Bread/Hooks";
 import { EkmekKapak } from "./Bread/Kapak";
@@ -191,6 +192,7 @@ export const RemotionRoot: React.FC = () => {
       <Still id="KapakKorNokta" component={KapakKorNokta} width={1080} height={1920} />
       <Still id="KapakKasap" component={KapakKasap} width={1080} height={1920} />
       <Still id="KasapKapak" component={KasapKapak} width={1080} height={1920} />
+      <Composition id="YuzukParmagi" component={YuzukParmagi} durationInFrames={YUZUK_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="YillarHizlaniyor" component={YillarHizlaniyor} durationInFrames={YIL_FRAMES} fps={30} width={1080} height={1920} />
       <Still id="YilKapak" component={YilKapak} width={1080} height={1920} />
       <Still id="YilKancaA" component={YilKancaA} width={1080} height={1920} />
