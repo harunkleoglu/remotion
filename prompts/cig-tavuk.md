@@ -75,4 +75,34 @@
 ## Yapım notları
 
 - Ses: tek çekim, 342 kredi, Mustafa Silici, eleven_v4, 49,9 sn. Etiketsiz.
-- Sahneler: `src/RawChicken/Shots.tsx`, sıralama `Reel.tsx`, storyboard `docs/cig-tavuk/storyboard.jpg`. Ses karışımı (müzik, efekt) henüz yok.
+- Sahneler: `src/RawChicken/Shots.tsx`, sıralama `Reel.tsx`, storyboard `docs/cig-tavuk/storyboard.jpg`. Ses karışımı `scripts/synth/tavuk_ses.py` (kredi yok): her bulaşma dört notalık motiften bir nota, doğru sıra majöre çözülür.
+
+## Yayın paketi
+
+**Başlık (YouTube):** Çiğ Tavuğa Dokunduktan Sonra Mutfağın 🍗 #shorts
+
+**Açıklama (YouTube):**
+Tavuğu yıkamamak doğru, ama tek başına yetmiyor. Asıl mesele çapraz bulaşma: çiğ tavuğa değen elin dokunduğu her yere mikrop taşıması.
+
+Doğru sıra:
+1. Önce salatanı yap, üstünü kapat.
+2. Tavuğa en son dokun.
+3. Elini sabunla yıka.
+4. Lavaboyu ve tezgâhı temizle.
+Tavuğu da iyice pişir.
+
+Videodaki araştırmada 300 kişi tavuk ve salata hazırladı. Önceden "yıkamayın" denmeyen grupta marula bakteri bulaşma oranı tavuğu yıkayanlarda %26, yıkamayanlarda %31 çıktı. Bu, "yıkamak daha iyi" demek değil: tavuğu yıkamak önerilmiyor, çünkü sıçrayan su da bakteri taşıyor. Araştırmada zararsız, izlenebilir bir bakteri kullanıldı. Videodaki yeşil izler temsilidir.
+
+Sizin evde tavuk yıkanır mı?
+
+Kaynaklar: Shumaker ve ark. (2022), Journal of Food Protection, doi.org/10.4315/JFP-21-397 · Carmody ve ark. (2022), Physics of Fluids, doi.org/10.1063/5.0083979 (PubMed)
+
+#nasılyani #mutfak #ilginçbilgiler #tavuk #shorts
+
+**Instagram / TikTok:**
+Çiğ tavuğa dokundun, sonra tuzluk, dolap, telefon… 🍗 Tavuğu yıkamamak yetmiyor, asıl mesele elinin gezdiği yerler. Sizin evde tavuk yıkanır mı? Yaz 👇
+#nasılyani #ilginçbilgiler #mutfak #tavuk #keşfet
+
+**Sabit yorum:** Sizin evde tavuk yıkanır mı? "Yıkanır" ya da "yıkanmaz" yaz 👇 (Telefonuna dokunmadan önce elini yıkadın, değil mi? 😄)
+
+**Kapak:** `docs/cig-tavuk/kapak.jpg`

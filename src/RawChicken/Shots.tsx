@@ -517,3 +517,15 @@ export const Son: React.FC = () => {
 		</AbsoluteFill>
 	);
 };
+
+/** Kapak: yazı, yüz ve parlayan izler 3:4 ve 4:5 kırpmanın içinde */
+export const TavukKapak: React.FC = () => {
+	resetIds();
+	return (
+		<AbsoluteFill style={{background: '#150d33'}}>
+			<Cam z={1.06} dy={70} cx={560} cy={1100}><Acilis f={6} yan={() => -99} /></Cam>
+			<AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(12,6,34,0.95) 0%, rgba(12,6,34,0.7) 26%, rgba(12,6,34,0) 38%)'}} />
+			<Txt top={318} a="ÇİĞ TAVUĞA" b="DOKUNDUN" size={140} accent={IZ} />
+		</AbsoluteFill>
+	);
+};

@@ -11,7 +11,7 @@ export const CigTavuk: React.FC = () => (
 		dir="cig-tavuk"
 		chunks={CHUNKS}
 		duration={TAVUK_FRAMES}
-		voice="voiceover.mp3"
+		voice="karisim.mp3"
 		music={null}
 		vignette={0.35}
 		engage={[T.yorum + 1.85, T.begen + 0.5, T.takip + 0.2]}
