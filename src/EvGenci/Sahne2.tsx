@@ -264,7 +264,7 @@ export const TitleCard: React.FC<{ep?: number; title?: string}> = ({ep = 1, titl
 	const stamp = pop < 1 ? 1.35 - 0.4 * easeOut(pop) + 0.05 * Math.sin(pop * Math.PI) : 1;
 	const sub = smooth01(range(f, 26, 38));
 	return (
-		<AbsoluteFill style={{transform: `translateY(${(1 - slide) * 1920}px) rotate(${(1 - slide) * 4 - 1.2}deg)`, transformOrigin: '540px 960px'}}>
+		<AbsoluteFill style={{transform: `translateY(${(1 - slide) * 1920}px) rotate(${(1 - slide) * 4 - 1.2}deg) scale(1.05)`, transformOrigin: '540px 960px'}}>
 			<AbsoluteFill style={{background: '#f1ead9'}}>
 				<svg width={W} height={H}>
 					{Array.from({length: 34}, (_, i) => (
