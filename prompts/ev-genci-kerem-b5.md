@@ -6,7 +6,7 @@
 **"Bu benim" anı:** Trafik ışığının direği de sayılıyor mu?
 **Eleştiri (kimse söylemez):** İnsan olduğunu makineye kanıtlamak zorunda kalmak; bizi bizden iyi tanıyan sistemler.
 **Kerem hakkında öğrendiğimiz:** Mutlu olduğu anı kendisi fark etmemiş.
-**Süreklilik:** B4'ün gecesi. B4·S6'daki "Ajan 3 sizi takip etmeye başladı" ipinden açılır. Ajan 3 yalnız yazıyla konuşur, sesi yok. Tayfun görünmez.
+**Süreklilik:** B4'ün gecesi. B4·S6'daki "Ajan 3 sizi takip etmeye başladı" ipinden açılır. Ajan 3 B4'te yalnız yazıyordu; Kerem'in bilgisayarına sızınca ilk kez sesi duyulur. Sözleri ekranda da yazar. Tayfun görünmez.
 
 ## Sahne 1 · Engelle (Kerem'in odası, gece)
 Kerem nefes nefese girer, kapıyı kapatır, laptopu açar. iş·ağ: *"Ajan 3 sizi takip ediyor."* İmleç "Engelle"ye gider.
@@ -42,11 +42,11 @@ Baba bir yudum alır, düşünür.
 
 ## Sahne 4 · Yardımcı olmamı ister misin?
 Kerem çorapların ortasında, bitkin. *Kalan hak: 1.* Laptopun kapağına uzanır. Ekran titrer, imleç kendi kendine hareket eder, kameranın kırmızı ışığı yanar.
-- *Ekranda:* **AJAN 3:** Yardımcı olmamı ister misin?
+- **AJAN 3** *(ses + ekran)*: Yardımcı olmamı ister misin?
 - **KEREM:** Sen robotsun.
-- *Ekranda:* **AJAN 3:** Harika bir tespit!
+- **AJAN 3** *(ses + ekran)*: Harika bir tespit!
 - **KEREM:** Bu test robot olmadığımı kanıtlamak için.
-- *Ekranda:* **AJAN 3:** Biliyorum. Çok kolay.
+- **AJAN 3** *(ses + ekran)*: Biliyorum. Çok kolay.
 - **KEREM:** Kendim yaparım.
 
 Kollarını kavuşturur, ekrana döner.
@@ -57,6 +57,7 @@ Kerem'in inadı söner. İmleç diplomaya gider, durur, geri çekilir. Müzik su
 
 Uzun sessizlik. Sandalyesini yavaşça yana çeker, laptopu ortaya iter.
 - **KEREM:** Buyur.
+- **AJAN 3** *(ses + ekran)*: Muhteşemsiniz!
 
 Kameraya döner *(imza vuruşu)*.
 
@@ -66,7 +67,7 @@ Kameraya döner *(imza vuruşu)*.
 
 Kerem fotoğrafa yaklaşır, gülümser. Bu kez doğal. Sonra gülümsemesi donar.
 - **KEREM:** Bunu kim çekti?
-- *Ekranda:* **AJAN 3:** Takip ediyorum. :)
+- **AJAN 3** *(ses + ekran)*: Takip ediyorum. *(ekranda sonuna `:)` ekler)*
 - **ANNE** *(içeriden)*: Kerem! Kiminle konuşuyorsun?
 - **KEREM:** Robotla anne.
 - **ANNE** *(içeriden)*: İyi. Selam söyle.
@@ -84,7 +85,10 @@ Kerem doğrulur. Telefon bir daha titrer:
 Kerem kameraya bakar *(imza vuruşu)*. Kararma. Logo · "Devam edecek…"
 
 ## Seslendirme
-Kerem, Baba, Anne: önceki bölümlerdeki sesler. Ajan 3 ve test: ses yok, yalnız yazı ve bildirim sesi.
+Kerem, Baba, Anne: önceki bölümlerdeki sesler. Doğrulama testinin sesi yok, yalnız yazı.
+
+**Ajan 3 (kadın sesi, robot efektli):** önerilen Bade `yLicw52DLpAN2Snhr13z`, seçim bekliyor. Diğer adaylar: Leal `ziMAY4m8ZekRpg0ZskkJ`, Öykü Arel `BxCViLAxox0EqpBjvqwR`. Örnekler: `docs/evgenci/ses/b5-ajan-aday/`. Beş replik için tahmin: 153 kredi.
+Efekt kodla verilir: `scripts/synth/robot_sesi.py` (süre değişmez, kelime zamanları kayıttakiyle aynı kalır).
 
 ## Yapım
 | Hazır | Yeni gereken |

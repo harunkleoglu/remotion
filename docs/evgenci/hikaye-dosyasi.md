@@ -59,7 +59,7 @@ Yeni bölüm yazmadan önce bu dosya okunur, bölüm bitince güncellenir.
 | **Baba** (57) | Tok sesli, kısa cümleli; elinde ince belli çay | Yardım etmek ister, önerileri eski dünyadan gelir | "Git, yüz yüze konuş. Kendini göster." |
 | **Emre** (26) | Üniversiteden arkadaşı; kıvırcık saç, yuvarlak gözlük. iş·ağ'da "yeni yolculuk" duyurdu, aslında üç aydır işsiz; plaza fotoğrafında boynunda ZİYARETÇİ kartı var | Kerem gerçeği biliyor, yüzüne vurmadı, çaya çağırdı. Emre de onun bildiğini anladı (B4·S5). Evdekilere her sabah "işe gidiyorum" deyip parkta oturuyor | "Hayatta bir şey tatlı olsun kanka." |
 | **Tayfun Abi** (~45) | Emre'nin "tanıdık bir abi"si. İş hanının eksi ikinci katında "Tayfun Global": tek kişi, üç yapay zekâ ajanı. Yaka kartı: CEO, CTO, ÇAYCI. Uykusuz ve yalnız; kötü biri değil | Onlara ne iş yaptığını söyleyemedi, maaş sorusunu ajanına sordu | "Onu da onlar buluyor." |
-| **Ajan 1, 2, 3** | Yazar, kontrol eder, motive eder. Yalnız ekran yazısıyla konuşurlar | Ajan 3, Kerem'i iş·ağ'da takip etti | "Muhteşemsiniz!" |
+| **Ajan 1, 2, 3** | Yazar, kontrol eder, motive eder. B4'te yalnız ekran yazısıyla konuşurlar; Ajan 3'ün B5'te robot efektli kadın sesi var (taslak) | Ajan 3, Kerem'i iş·ağ'da takip etti | "Muhteşemsiniz!" |
 | **Komşunun oğlu** | Yalnız adı geçti: işe başlamış | Anne'nin kıyas ölçüsü | (hiç görünmedi) |
 | **Berk A., Levent K., Guru Kaan, Tolga B.** | iş·ağ'daki paylaşımcılar | Kerem'i tanımazlar, gönderisine "Kesinlikle." yazdılar | "Ve bu bana… liderliği öğretti." |
 
