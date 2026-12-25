@@ -66,7 +66,7 @@ const ASLEEP_FACEDOWN: Pose = {
 
 // ---------- oda ----------
 /** Sabah: yatağın tepeden görünüşü */
-const TopDown: React.FC = () => {
+export const TopDown: React.FC<{empty?: boolean}> = ({empty = false}) => {
 	const f = useCurrentFrame();
 	const z = 1 + easeInOut(f / (S2.anne1 - S2.tepe)) * 0.06;
 	const breathe = Math.sin(f / 22) * 0.006;
@@ -96,7 +96,7 @@ const TopDown: React.FC = () => {
 				<rect x={300} y={210} width={480} height={240} rx={70} fill="#f6f5f2" />
 				<path d="M330 330 q90 30 200 0 q120 -30 220 10" fill="none" stroke="#d6d3cc" strokeWidth={5} />
 			</Layer>
-			<Actor c={KEREM_PIJAMA} pose={ASLEEP_FACEDOWN} expr={ASLEEP} x={520} y={240} s={1.6 * (1 + breathe)} shadow={false} />
+			{empty ? null : <Actor c={KEREM_PIJAMA} pose={ASLEEP_FACEDOWN} expr={ASLEEP} x={520} y={240} s={1.6 * (1 + breathe)} shadow={false} />}
 			<Layer>
 				{/* yorgan: kalçadan aşağısı, kıvrımlı */}
 				<path d="M170 760 C320 700 520 800 700 730 C820 690 900 740 930 720 L930 1710 L170 1710 Z" fill="#5f7d9c" />
@@ -121,8 +121,9 @@ const TopDown: React.FC = () => {
 
 /** Kapı: Kerem'in yatağından bakış. Kapı aralığında Anne, arkada sıcak koridor ışığı */
 /** Kapı aralığında Anne (Kerem'in odasından bakış). Sahne 4'te de kullanılır: lines/expr/exit ile. exit: 0→1 Anne kapıdan çekilir */
-export const AnneDoor: React.FC<{start: number; push?: number; tilt?: number; lines?: Line[]; expr?: (f: number) => Expression; exit?: number; pose?: Pose; front?: React.ReactNode}> = ({
+export const AnneDoor: React.FC<{start: number; push?: number; tilt?: number; lines?: Line[]; expr?: (f: number) => Expression; exit?: number; pose?: Pose; front?: React.ReactNode; empty?: boolean}> = ({
 	start,
+	empty = false,
 	push = 0,
 	tilt = 0,
 	lines = L,
@@ -139,7 +140,7 @@ export const AnneDoor: React.FC<{start: number; push?: number; tilt?: number; li
 	const pose: Pose = {...basePose, view: (basePose.view ?? 0) + exit * 70, head: {...basePose.head, roll: tilt}};
 	return (
 		<AbsoluteFill style={{background: '#1b1e24', transform: `scale(${z})`, transformOrigin: '520px 640px'}}>
-			<Layer blur={6}>
+			<Layer blur={empty ? 0 : 6}>
 				<defs>
 					<linearGradient id="s22-hall" x1="0" y1="0" x2="0" y2="1">
 						<stop offset="0" stopColor="#f6d6a6" />
@@ -150,7 +151,7 @@ export const AnneDoor: React.FC<{start: number; push?: number; tilt?: number; li
 				<rect x={260} y={0} width={600} height={H} fill="url(#s22-hall)" />
 				<rect x={600} y={330} width={180} height={230} fill="#8c6a4c" />
 				<rect x={615} y={345} width={150} height={200} fill="#c9a77e" />
-				<circle cx={420} cy={120} r={160} fill="#fff1d6" opacity={0.6} />
+				{empty ? null : <circle cx={420} cy={120} r={160} fill="#fff1d6" opacity={0.6} />}
 			</Layer>
 			<Layer>
 				{/* oda duvarı (soğuk) + kapı kasası */}
@@ -163,7 +164,7 @@ export const AnneDoor: React.FC<{start: number; push?: number; tilt?: number; li
 				<path d="M40 -20 L240 60 L240 1980 L40 2100 Z" fill="#000" opacity={0.12} />
 				<rect x={196} y={1020} width={34} height={14} rx={6} fill="#b8b2a6" />
 			</Layer>
-			<Actor c={ANNE} pose={pose} expr={expr} talk={talk} blink={(f % 97) < 4 ? 1 : 0} x={560 + exit * 520} y={300} s={2.75} rim="rgba(255,214,160,0.5)" />
+			{empty ? null : <Actor c={ANNE} pose={pose} expr={expr} talk={talk} blink={(f % 97) < 4 ? 1 : 0} x={560 + exit * 520} y={300} s={2.75} rim="rgba(255,214,160,0.5)" />}
 			{front ? <Layer>{front}</Layer> : null}
 			{exit > 0 ? (
 				<Layer>

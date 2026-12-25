@@ -103,7 +103,7 @@ const ANNE_TEAPOT: Pose = {
 
 // ---------- set ----------
 /** Mutfak duvarı: fayans, dolaplar, pencere, tavan lambası. side: pencerenin yeri */
-export const Kitchen: React.FC<{f: number; window?: 'left' | 'right'; tone?: number}> = ({f, window = 'left', tone = 0}) => {
+export const Kitchen: React.FC<{f: number; window?: 'left' | 'right'; tone?: number; glow?: boolean}> = ({f, window = 'left', tone = 0, glow = true}) => {
 	const wx = window === 'left' ? 40 : 640;
 	return (
 		<>
@@ -147,13 +147,13 @@ export const Kitchen: React.FC<{f: number; window?: 'left' | 'right'; tone?: num
 			<rect x={window === 'left' ? 698 : 378} y={-20} width={4} height={60} fill="#3d342c" />
 			<path d={`M${window === 'left' ? 640 : 320} 40 L${window === 'left' ? 760 : 440} 40 L${window === 'left' ? 790 : 470} 110 L${window === 'left' ? 610 : 290} 110 Z`} fill="#d97a4a" />
 			<ellipse cx={window === 'left' ? 700 : 380} cy={112} rx={90} ry={14} fill="#fff1c9" />
-			<circle cx={window === 'left' ? 700 : 380} cy={170} r={240} fill="#ffd9a0" opacity={0.18 + 0.02 * Math.sin(f / 9)} />
+			{glow ? <circle cx={window === 'left' ? 700 : 380} cy={170} r={240} fill="#ffd9a0" opacity={0.18 + 0.02 * Math.sin(f / 9)} /> : null}
 		</>
 	);
 };
 
 /** Masanın ön kenarı (yan açı): örtü + üstünde eşyalar. y = masa üst çizgisi */
-const TableFront: React.FC<{y: number; items?: 'baba' | 'kerem' | 'anne'}> = ({y, items}) => (
+export const TableFront: React.FC<{y: number; items?: 'baba' | 'kerem' | 'anne'}> = ({y, items}) => (
 	<>
 		<defs>
 			<pattern id="s3-cloth" width="44" height="44" patternUnits="userSpaceOnUse">
@@ -190,7 +190,7 @@ const TableFront: React.FC<{y: number; items?: 'baba' | 'kerem' | 'anne'}> = ({y
 );
 
 /** 3.1 Tepeden kurulu masa */
-const TopTable: React.FC = () => {
+export const TopTable: React.FC = () => {
 	const f = useCurrentFrame();
 	const k = easeInOut(f / (S3.baba1 - S3.masa));
 	const glass = (x: number, y: number, key: string) => (

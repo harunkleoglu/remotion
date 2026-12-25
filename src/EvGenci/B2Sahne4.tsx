@@ -184,8 +184,9 @@ const Hall: React.FC<{cam: Cam}> = ({cam}) => {
 	);
 };
 
-const RoomShell: React.FC<{cam: Cam}> = ({cam}) => {
+const RoomShell: React.FC<{cam: Cam; seam?: boolean}> = ({cam, seam = false}) => {
 	const z0 = ZB;
+	const dikis = seam ? {stroke: WALL, sw: 2} : {}; // duvar parçalarının arasındaki ince çizgiyi kapatır
 	return (
 		<g>
 			<Poly cam={cam} pts={rectY(CEIL, XL, XR, ZF, ZB)} fill="#9c8b77" />
@@ -193,9 +194,9 @@ const RoomShell: React.FC<{cam: Cam}> = ({cam}) => {
 			<Poly cam={cam} pts={rectX(XL, ZF, ZB, 0, CEIL)} fill={shade(WALL, 0.86)} />
 			<Poly cam={cam} pts={rectX(XR, ZF, ZB, 0, CEIL)} fill={shade(WALL, 0.95)} />
 			{/* arka duvar: kapı boşluğu çevresinde üç parça */}
-			<Poly cam={cam} pts={rectZ(z0, XL, DOOR.x0, 0, CEIL)} fill={WALL} />
-			<Poly cam={cam} pts={rectZ(z0, DOOR.x1, XR, 0, CEIL)} fill={WALL} />
-			<Poly cam={cam} pts={rectZ(z0, DOOR.x0, DOOR.x1, DOOR.h, CEIL)} fill={WALL} />
+			<Poly cam={cam} pts={rectZ(z0, XL, DOOR.x0, 0, CEIL)} fill={WALL} {...dikis} />
+			<Poly cam={cam} pts={rectZ(z0, DOOR.x1, XR, 0, CEIL)} fill={WALL} {...dikis} />
+			<Poly cam={cam} pts={rectZ(z0, DOOR.x0, DOOR.x1, DOOR.h, CEIL)} fill={WALL} {...dikis} />
 			{/* söveler (duvar kalınlığı): yalnız kameradan görünen yüzler */}
 			{cam.x > DOOR.x0 ? <Poly cam={cam} pts={rectX(DOOR.x0, z0, z0 + T, 0, DOOR.h)} fill="#c9b8a0" /> : null}
 			{cam.x < DOOR.x1 ? <Poly cam={cam} pts={rectX(DOOR.x1, z0, z0 + T, 0, DOOR.h)} fill="#c9b8a0" /> : null}
@@ -363,6 +364,36 @@ const Salon: React.FC<{cam: Cam; f: number; look: Look; bgBlur?: number}> = ({ca
 				<Lights cam={cam} f={f} />
 			</Layer>
 		</AbsoluteFill>
+	);
+};
+
+/** Salon, kimse yokken (mekân referansı): aynı oda, aynı kameralar. aci: geniş (kapı tarafı) ya da berjer tarafı */
+export const SalonBos: React.FC<{aci: 'genis' | 'berjer'}> = ({aci}) => {
+	const yakin = aci === 'berjer'; // yakın açıda sehpaların üstü boş
+	const cam: Cam = aci === 'genis' ? CAM_W : {x: -1.35, y: 1.35, z: 1.5, yaw: 48, f: 1180, cx: 540, cy: 860};
+	const faceTV = heading(TV.x - BABA_AT.x, (TV.z0 + TV.z1) / 2 - BABA_AT.z);
+	const bp = place(cam, {x: BABA_AT.x, z: BABA_AT.z, H: BABA.body.H, m: 1.75, face: faceTV, mid: 0.85});
+	const chair = useArmchair(BABA, BABA_HOLD, bp.view, bp.cam);
+	return (
+		<Layer>
+			<Hall cam={cam} />
+			<Poly cam={cam} pts={rectY(0, DOOR.x0, DOOR.x1, ZB - 0.01, ZB + T + 0.01)} fill="#4a372a" />
+			<RoomShell cam={cam} seam />
+			<Faces cam={cam} faces={[...tvFaces(), ...lampFaces()]} />
+			<TvScreen cam={cam} f={0} />
+			<g transform={`translate(${bp.x} ${bp.y}) scale(${bp.s})`}>
+				{chair.back}
+				{chair.front}
+			</g>
+			{yakin ? (
+				<>
+					<Faces cam={cam} faces={sideFaces().slice(0, 12)} />
+					<Faces cam={cam} faces={coffeeFaces().slice(0, 24)} />
+					<Faces cam={cam} faces={coffeeFaces().slice(24, 30)} />
+				</>
+			) : <Faces cam={cam} faces={[...sideFaces(), ...coffeeFaces()]} />}
+			<Lights cam={cam} f={0} />
+		</Layer>
 	);
 };
 

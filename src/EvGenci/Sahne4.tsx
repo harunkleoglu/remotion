@@ -460,6 +460,35 @@ export const ShotChair: React.FC<{start: number; expr: Expression; gesture?: boo
 	);
 };
 
+/** Daire kapısının önü (apartman koridoru), boş. off: otomatik sönmüş */
+export const KapiOnu: React.FC<{off?: number}> = ({off = 0}) => (
+	<Layer>
+		<defs>
+			<radialGradient id="s410-lamp" cx="0.5" cy="0" r="0.9">
+				<stop offset="0" stopColor="#ffd98a" stopOpacity={0.7} />
+				<stop offset="1" stopColor="#ffd98a" stopOpacity={0} />
+			</radialGradient>
+		</defs>
+		<rect width={W} height={H} fill="#b9a98e" />
+		<rect x={0} y={1500} width={W} height={420} fill="#8d8170" />
+		{/* daire kapısı (simetrik) */}
+		<rect x={290} y={330} width={500} height={1180} fill="#6a4a34" />
+		<rect x={330} y={380} width={420} height={500} fill="#5c3f2c" />
+		<rect x={330} y={930} width={420} height={520} fill="#5c3f2c" />
+		<circle cx={540} cy={520} r={12} fill="#1b1b1b" />
+		<rect x={700} y={880} width={22} height={70} rx={8} fill="#c9b07a" />
+		<rect x={500} y={240} width={80} height={40} rx={6} fill="#d9d2c2" />
+		<text x={540} y={270} textAnchor="middle" fontFamily={SANS} fontSize={22} fontWeight={700} fill="#4a4036">
+			7
+		</text>
+		{/* paspas */}
+		<rect x={360} y={1500} width={360} height={70} rx={8} fill="#6d5a44" />
+		{/* tavan lambası (otomatik) */}
+		<ellipse cx={540} cy={60} rx={90} ry={26} fill={off ? '#776f5e' : '#fff3cf'} />
+		<rect width={W} height={H} fill="url(#s410-lamp)" />
+	</Layer>
+);
+
 /** 4.10 Sert kesme: apartman kapısı önünde, iki elde poşet. Merdiven otomatiği söner. */
 const ShotBags: React.FC = () => {
 	const f = useCurrentFrame();
@@ -469,31 +498,7 @@ const ShotBags: React.FC = () => {
 	return (
 		<AbsoluteFill style={{background: '#000'}}>
 			<AbsoluteFill style={{opacity: light}}>
-				<Layer>
-					<defs>
-						<radialGradient id="s410-lamp" cx="0.5" cy="0" r="0.9">
-							<stop offset="0" stopColor="#ffd98a" stopOpacity={0.7} />
-							<stop offset="1" stopColor="#ffd98a" stopOpacity={0} />
-						</radialGradient>
-					</defs>
-					<rect width={W} height={H} fill="#b9a98e" />
-					<rect x={0} y={1500} width={W} height={420} fill="#8d8170" />
-					{/* daire kapısı (simetrik) */}
-					<rect x={290} y={330} width={500} height={1180} fill="#6a4a34" />
-					<rect x={330} y={380} width={420} height={500} fill="#5c3f2c" />
-					<rect x={330} y={930} width={420} height={520} fill="#5c3f2c" />
-					<circle cx={540} cy={520} r={12} fill="#1b1b1b" />
-					<rect x={700} y={880} width={22} height={70} rx={8} fill="#c9b07a" />
-					<rect x={500} y={240} width={80} height={40} rx={6} fill="#d9d2c2" />
-					<text x={540} y={270} textAnchor="middle" fontFamily={SANS} fontSize={22} fontWeight={700} fill="#4a4036">
-						7
-					</text>
-					{/* paspas */}
-					<rect x={360} y={1500} width={360} height={70} rx={8} fill="#6d5a44" />
-					{/* tavan lambası (otomatik) */}
-					<ellipse cx={540} cy={60} rx={90} ry={26} fill={off ? '#776f5e' : '#fff3cf'} />
-					<rect width={W} height={H} fill="url(#s410-lamp)" />
-				</Layer>
+				<KapiOnu off={off} />
 				<Actor c={KEREM_DIS} pose={BAGS} expr={BLANK} blink={0} x={540} y={600} s={1.9} rim="rgba(255,217,138,0.35)" />
 			</AbsoluteFill>
 			{/* söndükten sonra: kapının altından sızan ışık */}

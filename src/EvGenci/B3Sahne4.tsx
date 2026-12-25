@@ -105,7 +105,7 @@ const Flames: React.FC<{x: number; y: number; f: number; s?: number}> = ({x, y, 
 	</g>
 );
 /** Ocak: ön kenarı kameraya bakar. y = üst yüzey (tencere tabanı y - 34) */
-const Stove: React.FC<{y: number; f: number; x?: number}> = ({y, f, x = 540}) => (
+export const Stove: React.FC<{y: number; f: number; x?: number; on?: boolean}> = ({y, f, x = 540, on = true}) => (
 	<g>
 		<path d={`M-60 ${y - 70} H${W + 60} V${y + 60} H-60 Z`} fill="#d6d3cd" />
 		<path d={`M-60 ${y - 70} H${W + 60} V${y - 62} H-60 Z`} fill="#fff" opacity={0.6} />
@@ -115,7 +115,7 @@ const Stove: React.FC<{y: number; f: number; x?: number}> = ({y, f, x = 540}) =>
 		<rect x={60} y={y + 300} width={960} height={H} rx={24} fill="#2d2a28" />
 		<rect x={120} y={y + 340} width={840} height={26} rx={13} fill="#b9b5ae" />
 		<ellipse cx={x} cy={y + 6} rx={210} ry={26} fill="#1d1b1a" />
-		<Flames x={x} y={y + 4} f={f} />
+		{on ? <Flames x={x} y={y + 4} f={f} /> : null}
 		<path d={`M${x - 250} ${y - 30} H${x + 250} M${x - 200} ${y - 30} V${y + 14} M${x + 200} ${y - 30} V${y + 14}`} stroke="#141312" strokeWidth={14} strokeLinecap="round" />
 	</g>
 );
@@ -180,6 +180,20 @@ const KeremKapi: React.FC<{f: number; t: number}> = ({f, t}) => {
 	);
 };
 
+/** Baba'nın otuz yıllık mutfak sandalyesi: arkalık, oturak, ayaklar */
+export const Sandalye: React.FC = () => (
+	<>
+		{/* sandalye: arkalık ve arka ayaklar */}
+		<g stroke="#5d3d25" strokeWidth={30} strokeLinecap="round" fill="none">
+			<path d="M430 800 L444 1660 M790 800 L776 1660" />
+			<path d="M432 850 H788 M436 960 H784 M440 1070 H780" strokeWidth={42} stroke="#7a5233" />
+		</g>
+		<path d="M400 1236 H812 L836 1300 H376 Z" fill="#7a5233" />
+		<rect x={376} y={1296} width={460} height={30} fill="#5d3d25" />
+		<path d="M396 1316 L390 1700 M816 1316 L822 1700" stroke="#5d3d25" strokeWidth={32} strokeLinecap="round" />
+	</>
+);
+
 // ---------- 4.2 ----------
 const BabaSandalye: React.FC<{f: number; t: number}> = ({f, t}) => {
 	const lt = t - B3S4.baba / 30;
@@ -196,14 +210,7 @@ const BabaSandalye: React.FC<{f: number; t: number}> = ({f, t}) => {
 				<rect x={-60} y={1500} width={W + 120} height={600} fill="url(#s4-fl)" />
 				{[1560, 1650, 1780].map((y) => <path key={y} d={`M-60 ${y} H${W + 60}`} stroke="#6a5139" strokeWidth={4} opacity={0.5} />)}
 				<ellipse cx={560} cy={1690} rx={400} ry={46} fill="#000" opacity={0.28} />
-				{/* sandalye: arkalık ve arka ayaklar */}
-				<g stroke="#5d3d25" strokeWidth={30} strokeLinecap="round" fill="none">
-					<path d="M430 800 L444 1660 M790 800 L776 1660" />
-					<path d="M432 850 H788 M436 960 H784 M440 1070 H780" strokeWidth={42} stroke="#7a5233" />
-				</g>
-				<path d="M400 1236 H812 L836 1300 H376 Z" fill="#7a5233" />
-				<rect x={376} y={1296} width={460} height={30} fill="#5d3d25" />
-				<path d="M396 1316 L390 1700 M816 1316 L822 1700" stroke="#5d3d25" strokeWidth={32} strokeLinecap="round" />
+				<Sandalye />
 			</Layer>
 			<Person c={BABA} pose={pose} expr={proud > 0.5 ? {...B_FAR, look: [0, 0], brows: [-3, -3, 1, 0.5], mouth: t > lineEnd(L[7]) ? 'smile' : 'neutral'} : B_FAR} talk={talkAt(L, 'baba', f)} blink={b(1.4) || b(3.9) || b(5.6) ? 1 : 0} shadow={false} x={600} y={190} s={2.0} />
 			<Smoke id="s4-sd" f={f} x={1000} y={1500} w={260} a={0.4} n={10} r={170} h={1300} />
@@ -224,7 +231,7 @@ const BasketFront: React.FC = () => (
 		<path d="M-215 -300 C-140 -248 140 -248 215 -300" stroke="#f0d9ae" strokeWidth={18} fill="none" strokeLinecap="round" />
 	</g>
 );
-const Koridor: React.FC<{f: number}> = ({f}) => (
+export const Koridor: React.FC<{f: number}> = ({f}) => (
 	<Layer>
 		<defs>
 			<linearGradient id="s4-hw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#cbbda4" /><stop offset="1" stopColor="#e6d8bd" /></linearGradient>
