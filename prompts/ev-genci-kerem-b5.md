@@ -87,7 +87,7 @@ Kerem kameraya bakar *(imza vuruşu)*. Kararma. Logo · "Devam edecek…"
 ## Seslendirme
 Kerem, Baba, Anne: önceki bölümlerdeki sesler. Doğrulama testinin sesi yok, yalnız yazı.
 
-**Ajan 3 (kadın sesi, robot efektli):** seçim bekliyor. İlk tur (Bade, Leal, Öykü Arel; metalik efekt) beğenilmedi. İkinci tur: Bade `yLicw52DLpAN2Snhr13z` ile dört efekt (asistan, tekduze, koro, sarki), Rabia `Hb5qNBvhefmvcGi8juh1` ile asistan. Örnekler: `docs/evgenci/ses/b5-ajan-aday/`. Beş replik için tahmin: 153 kredi.
+**Ajan 3:** ✅ Rabia `Hb5qNBvhefmvcGi8juh1` + `robot_sesi.py` `asistan` efekti (kullanıcı seçti). Örnek: `docs/evgenci/ses/b5-ajan3-ornek.mp3`.
 Efekt kodla verilir: `scripts/synth/robot_sesi.py` (süre değişmez, kelime zamanları kayıttakiyle aynı kalır).
 
 ## Yapım
