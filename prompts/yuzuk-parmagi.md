@@ -84,7 +84,7 @@ Elini masaya koy, orta parmağını içe kıvır, diğer parmak uçların masada
 
 Parmaklarını doğrultan kirişler elinin sırtından geçer ve yüzük parmağınınki komşularına bağlıdır. Orta parmak kıvrılınca yüzük parmağı da tutulur. Bağın kalınlığı kişiden kişiye değiştiği için bazıları parmağını biraz kaldırabilir. Avucun havalanıyorsa elini sabit tutup yeniden dene, parmağını zorlama.
 
-1884'te cerrah William S. Forbes, bu bağı aralarında piyanistlerin de olduğu 14 kişide kestiğini yazdı. Bu bir öneri değil, yalnızca tarihten bir not.
+1884'te cerrah William S. Forbes, bu bağı 14 kişide kestiğini bildirdi; aralarında genç bir piyanist ve bir müzik profesörü de vardı. Bu bir öneri değil, yalnızca tarihten bir not. Sen evde deneme!
 
 Sende kalktı mı?
 
