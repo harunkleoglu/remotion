@@ -8,7 +8,7 @@ import {CharacterSpec, Expression} from '../Cast/characters';
 import {V2, V3} from '../Cast/geom';
 import {CAN, MERT} from '../Cast/memory';
 import {resetIds} from '../Cast/paint';
-import {POSES, walkCycle} from '../Cast/poses';
+import {Pose, POSES, walkCycle} from '../Cast/poses';
 import {reach} from '../Cast/reach';
 import {Actor, Confetti, easeIn, easeInOut, easeOut, Layer, range} from '../EvGenci/props';
 import {SANS} from '../Kit/Look';
@@ -300,20 +300,18 @@ const Saydam: React.FC<IpHali> = ({f, def = DUZ, ten = 0, ip = 1, kay = 0, dugum
 	);
 };
 const RIM = 'rgba(120,200,255,0.5)';
-const Cay: React.FC<{x: number; y: number; f: number; s?: number; rot?: number}> = ({x, y, f, s = 1, rot = 0}) => (
-	<g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
-		<path d="M-21 -34 Q-24 -8 -13 8 Q-24 26 -19 40 L19 40 Q24 26 13 8 Q24 -8 21 -34 Z" fill="#c4481c" stroke="#fff" strokeWidth={4} /><path d="M-21 -34 L21 -34 L22 -22 L-22 -22 Z" fill="#fff" opacity={0.75} />
-		<path d={`M-7 -48 q${-9 - Math.sin(f / 5) * 5} -13 0 -26 q${9 + Math.sin(f / 5) * 5} -13 0 -24 M9 -48 q${-9 + Math.sin(f / 6) * 5} -13 0 -26`} fill="none" stroke="#fff" strokeWidth={5} strokeLinecap="round" opacity={0.7} />
-	</g>
-);
-/** Can oturmuş çayını içiyor. (x, y): oturduğu yer; ic: 0 bardak kucakta … 1 ağızda; kalk: 0 oturuyor … 1 ayakta */
+/** Can keyifle oturuyor, elleri dizinde. (x, y): oturduğu yer; ic: 0 sakin … 1 keyfi yerinde (başını sallar, dizine vurur); kalk: 0 oturuyor … 1 ayakta */
 const CanOturan: React.FC<{f: number; x: number; y: number; s?: number; ic: number; kalk?: number; expr?: Expression; rim?: string; view?: number}> = ({f, x, y, s = 0.68, ic, kalk = 0, expr = KEYIF, rim = RIM, view = 24}) => {
 	const at = {x: x - 14, y: y - mix(606, 740, kalk) * s, s};
 	const k = 1 - kalk;
-	const P = {...POSES.oturma, view, prop: undefined, root: [0, 0.58 * k, -0.05 * k] as V3, lean: -4 * k, head: {pitch: -2 - ic * 5, yaw: -6, roll: Math.sin(f / 14) * 3}, legR: {fwd: 0.5 * k, out: 0.03}, legL: {fwd: 0.48 * k + Math.sin(f / 6) * 0.05 * k, out: 0.05}};
+	const P = {...POSES.oturma, view, prop: undefined, root: [0, 0.58 * k, -0.05 * k] as V3, lean: (-4 - ic * 5) * k, head: {pitch: -2 - ic * 6, yaw: -6, roll: Math.sin(f / 14) * 3 + ic * Math.sin(f / 4) * 5}, legR: {fwd: 0.5 * k, out: 0.03}, legL: {fwd: 0.48 * k + Math.sin(f / 6) * 0.05 * k, out: 0.05}};
 	const bas = at.y + 213 * k * s;
-	const K = reach(CAN, at, P, {r: {p: [at.x - mix(74, 46, ic) * s * 1.3, bas + mix(270, 118, ic) * s], z: 86, hand: 'fist', pole: [0.9, 0.7, -0.3]}, l: {p: [at.x + 96 * s, bas + mix(330, 330, kalk) * s], z: 60, hand: 'relaxed'}});
-	return <><Actor c={CAN} pose={K.pose} expr={expr} blink={blinkAt(f, 30, 95, 150, 210)} x={at.x} y={at.y} s={s} rim={rim} shadow={false} /><Layer><Cay x={K.r[0] - 4} y={K.r[1] - 34 * s * 1.3} f={f} s={s * 1.35} rot={ic * 12} /></Layer></>;
+	const vur = ic * Math.max(0, Math.sin(f / 2.6)) * 26;
+	const K = reach(CAN, at, P, {
+		r: {p: [at.x + mix(6, -88, kalk) * s, bas + (mix(352, 330, kalk) - vur) * s], z: mix(150, 60, kalk), hand: 'relaxed', pole: [1, 0.4, -0.4]},
+		l: {p: [at.x + mix(112, 96, kalk) * s, bas + mix(346, 330, kalk) * s], z: mix(120, 60, kalk), hand: 'relaxed', pole: [1, 0.4, -0.4]},
+	}).pose;
+	return <Actor c={CAN} pose={K} expr={expr} blink={blinkAt(f, 30, 95, 150, 210)} x={at.x} y={at.y} s={s} rim={rim} shadow={false} />;
 };
 /** Mert saydam elde sarı ipi çekiyor */
 const MertIp: React.FC<{f: number; p: V2; guc?: number; expr?: Expression}> = ({f, p, guc = 1, expr}) => {
@@ -491,7 +489,10 @@ export const Son: React.FC = () => {
 	const w = walkCycle((f / 26) % 1);
 	const yuru = f < GELDI;
 	const canAt = {x: cy.x, y: ayak - 740 * cy.s, s: cy.s};
-	const cp = reach(CAN, canAt, {...(yuru ? w : POSES.ayakta), view: yuru ? 62 : 30, head: {yaw: yuru ? 10 : 16, pitch: 4, roll: Math.sin(f / 9) * 3}}, {l: {p: [canAt.x + 58, canAt.y + (yuru ? 190 : mix(190, 98, Math.sin(range(f, GELDI + 12, ZIPLA - 6) * Math.PI))) * 0.9], z: 90, hand: 'fist', pole: [0.9, 0.7, -0.3]}});
+	const egil = easeInOut(range(f, GELDI + 4, GELDI + 16)) * (1 - easeInOut(range(f, ZIPLA - 10, ZIPLA)));
+	const cp: Pose = yuru ? {...w, view: 50, head: {yaw: 10, pitch: 4, roll: Math.sin(f / 9) * 3}} : reach(CAN, canAt, {...POSES.ayakta, view: 30, lean: egil * 12, head: {yaw: 16, pitch: 4 + egil * 10, roll: egil * 5 + Math.sin(f / 9) * 3}}, {
+		r: {p: [canAt.x - mix(70, 62, egil) * canAt.s, canAt.y + mix(340, 318, egil) * canAt.s], z: mix(50, 30, egil), hand: egil > 0.5 ? 'fist' : 'relaxed', pole: [1, 0.2, -0.5]},
+	}).pose;
 	const oturan = <CanOturan f={f} x={bog[0] + 6} y={bog[1] - 14 + impulse(f, OTUR) * 16} s={0.66} ic={easeInOut(range(f, 132, 146))} rim="rgba(0,0,0,0)" />;
 	return (
 		<AbsoluteFill style={{background: '#123'}}>
@@ -501,7 +502,7 @@ export const Son: React.FC = () => {
 						<Masa y={900} wall={WALL[0]} wall2={WALL[1]} />
 						<Layer><ellipse cx={812} cy={1046} rx={236} ry={16} fill="#2a1206" opacity={0.45} /></Layer>
 						<UcanMert f={f + 300} t={1} expr={f < 58 ? E('Sersem', 0.6, [Math.sin(f / 5) * 3, Math.cos(f / 5) * 2], [-4, -4, 2, -2], 'o') : E('Bakış', 1.1, [0, -2], [-4, -1, 0, 0], 'side')} talk={0} />
-						{z <= 0 ? <><Actor c={CAN} pose={cp.pose} expr={f > GELDI ? E('Sakin', 0.9, [2, 1.4], [-3, 1, 0, 0], 'neutral') : KEYIF} blink={blinkAt(f, 40, 84)} x={canAt.x} y={canAt.y} s={canAt.s} /><Layer><Cay x={cp.l[0] + 4} y={cp.l[1] - 30} f={f} s={0.92} /></Layer></> : null}
+						{z <= 0 ? <><Actor c={CAN} pose={cp} expr={f > GELDI ? E('Sakin', 0.9, [2, 1.4], [-3, 1, 0, 0], 'neutral') : KEYIF} blink={blinkAt(f, 40, 84)} x={canAt.x} y={canAt.y} s={canAt.s} /></> : null}
 						<HandShadow at={at} />
 						<Layer><BigHand {...at} /></Layer>
 						<GevsekHalat tie={tie} k={1} w={g.L * 0.05} />

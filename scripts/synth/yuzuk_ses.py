@@ -125,11 +125,6 @@ def tel(f=196, d=.9):
 	return filt(sum(np.sin(2 * np.pi * f * k * t) / k * np.exp(-t * (3 + 2 * k)) for k in range(1, 7)), 120, 5000, .25)
 
 
-def hopurtu(d=.42):
-	t = t_(d)
-	return filt(noise(t) * np.sin(np.pi * t / d) * (.5 + .5 * np.sin(2 * np.pi * (24 + 30 * t) * t)), 900, 4200)
-
-
 def cizirti(d=.3):
 	t = t_(d)
 	return filt(np.sign(np.sin(2 * np.pi * (240 + 60 * np.sin(2 * np.pi * 5 * t)) * t)) * np.sin(np.pi * t / d) ** .5, 600, 2600)
@@ -188,15 +183,12 @@ for i, nt in enumerate(('G4', 'D5', 'B4', 'E5')):
 add(SFX, tok(300, .12), F('ip', 92), -22)
 hamle(T['ip'], 98, 143, 6, -26)
 add(SFX, tok(260, .15), F('ip', 149), -19)
-add(SFX, hopurtu(), F('ip', 164), -22)
 add(SFX, gum(), F('ip', 174), -15)
 add(SFX, gicirti(.6, 70), F('ip', 196), -21)
 add(SFX, tok(150), F('ip', 216), -18)
-add(SFX, hopurtu(), F('ip', 238), -21)
 add(SFX, hava(.3), F('piyano', 47), -25)
 add(SFX, makas(), F('piyano', 80), -14)
 add(SFX, tel(300, .6), F('piyano', 84), -19)
-add(SFX, hopurtu(), F('ac', 34), -22)
 add(SFX, tok(300, .12), F('ac', 50), -22)
 add(SFX, tok(260, .12), F('ac', 62), -22)
 add(SFX, can(hz('D5'), .8), F('ac', 74), -22)
@@ -212,7 +204,6 @@ for i in range(4):
 	add(SFX, can(1800 + 240 * i, .4), F('yorum', 4 + 13 * i), -31)
 for k in range(8, 62, 13):  # Can'ın adımları
 	add(SFX, tok(230, .09), F('yorum', k), -27, -.4 + k / 100)
-add(SFX, hopurtu(), F('yorum', 82), -24)
 add(SFX, kayma(320, 520, .35), F('yorum', 101), -25)
 add(SFX, gum(), F('yorum', 113), -15)
 add(SFX, tik(1500), F('yorum', 116), -14)  # kilit
