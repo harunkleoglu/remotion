@@ -3,12 +3,12 @@
 // 2.1 tepeden uyuyan Kerem · 2.2/2.4/2.6 kapıda Anne · 2.3/2.5/2.7 yastıkta Kerem · 2.8 kameraya bakış · 2.9 dizi adı
 import React from 'react';
 import {AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame} from 'remotion';
-import {Expression} from '../Cast/characters';
+import {CharacterSpec, Expression} from '../Cast/characters';
 import {ANNE, KEREM_PIJAMA} from '../Cast/evgenci';
 import {resetIds} from '../Cast/paint';
 import {Pose, REST} from '../Cast/poses';
 import {Grade, SANS, SERIF} from '../Kit/Look';
-import {DialogAudio, Line, lineEnd, Subtitle, talkAt} from './dialog';
+import {DialogAudio, Line, lineEnd, Subtitle, talkAt, Who} from './dialog';
 import {Actor, Bokeh, easeInOut, easeOut, H, Layer, range, smooth01, W} from './props';
 
 // ---------- diyalog (from/to: ses dosyasındaki sn, at: sahnedeki sn) ----------
@@ -121,8 +121,10 @@ export const TopDown: React.FC<{empty?: boolean}> = ({empty = false}) => {
 
 /** Kapı: Kerem'in yatağından bakış. Kapı aralığında Anne, arkada sıcak koridor ışığı */
 /** Kapı aralığında Anne (Kerem'in odasından bakış). Sahne 4'te de kullanılır: lines/expr/exit ile. exit: 0→1 Anne kapıdan çekilir */
-export const AnneDoor: React.FC<{start: number; push?: number; tilt?: number; lines?: Line[]; expr?: (f: number) => Expression; exit?: number; pose?: Pose; front?: React.ReactNode; empty?: boolean}> = ({
+export const AnneDoor: React.FC<{start: number; push?: number; tilt?: number; lines?: Line[]; expr?: (f: number) => Expression; exit?: number; pose?: Pose; front?: React.ReactNode; empty?: boolean; c?: CharacterSpec; who?: Who}> = ({
 	start,
+	c = ANNE,
+	who = 'anne',
 	empty = false,
 	push = 0,
 	tilt = 0,
@@ -135,7 +137,7 @@ export const AnneDoor: React.FC<{start: number; push?: number; tilt?: number; li
 	const lf = useCurrentFrame();
 	const f = lf + start;
 	const z = 1 + easeOut(lf / 30) * push;
-	const talk = talkAt(lines, 'anne', f);
+	const talk = talkAt(lines, who, f);
 	const expr = exprFn ? exprFn(f) : f >= fr(L[2].at) && f < fr(L[3].at) ? SKEPTIC : STERN;
 	const pose: Pose = {...basePose, view: (basePose.view ?? 0) + exit * 70, head: {...basePose.head, roll: tilt}};
 	return (
@@ -164,7 +166,7 @@ export const AnneDoor: React.FC<{start: number; push?: number; tilt?: number; li
 				<path d="M40 -20 L240 60 L240 1980 L40 2100 Z" fill="#000" opacity={0.12} />
 				<rect x={196} y={1020} width={34} height={14} rx={6} fill="#b8b2a6" />
 			</Layer>
-			{empty ? null : <Actor c={ANNE} pose={pose} expr={expr} talk={talk} blink={(f % 97) < 4 ? 1 : 0} x={560 + exit * 520} y={300} s={2.75} rim="rgba(255,214,160,0.5)" />}
+			{empty ? null : <Actor c={c} pose={pose} expr={expr} talk={talk} blink={(f % 97) < 4 ? 1 : 0} x={560 + exit * 520} y={300} s={2.75} rim="rgba(255,214,160,0.5)" />}
 			{front ? <Layer>{front}</Layer> : null}
 			{exit > 0 ? (
 				<Layer>

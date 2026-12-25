@@ -88,6 +88,9 @@ import { B4Sahne2, B4SAHNE2_FRAMES } from "./EvGenci/B4Sahne2";
 import { B4Sahne3, B4SAHNE3_FRAMES } from "./EvGenci/B4Sahne3";
 import { B4Sahne4, B4SAHNE4_FRAMES } from "./EvGenci/B4Sahne4";
 import { B4Sahne5, B4SAHNE5_FRAMES } from "./EvGenci/B4Sahne5";
+import {B5Sahne1, B5SAHNE1_FRAMES} from './EvGenci/B5Sahne1';
+import {B5Sahne2, B5SAHNE2_FRAMES} from './EvGenci/B5Sahne2';
+import {B5Sahne3, B5SAHNE3_FRAMES} from './EvGenci/B5Sahne3';
 import { B4Sahne6, B4SAHNE6_FRAMES } from "./EvGenci/B4Sahne6";
 import { P1Cartoon, P2Editorial, P3Anime, P4Story, P5Pixel } from "./Styles2D/People";
 import { StilDuz, StilCizgi, StilKagit, StilRiso, StilSuluboya } from "./Styles2D/Styles";
@@ -180,6 +183,9 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="EvGenci4Sahne4" component={B4Sahne4} durationInFrames={B4SAHNE4_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="EvGenci4Sahne5" component={B4Sahne5} durationInFrames={B4SAHNE5_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="EvGenci4Sahne6" component={B4Sahne6} durationInFrames={B4SAHNE6_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="EvGenci5Sahne1" component={B5Sahne1} durationInFrames={B5SAHNE1_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="EvGenci5Sahne2" component={B5Sahne2} durationInFrames={B5SAHNE2_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="EvGenci5Sahne3" component={B5Sahne3} durationInFrames={B5SAHNE3_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="EvGenci2Sahne1" component={B2Sahne1} durationInFrames={B2SAHNE1_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="EvGenci2Sahne2" component={B2Sahne2} durationInFrames={B2SAHNE2_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="EvGenci2Sahne3" component={B2Sahne3} durationInFrames={B2SAHNE3_FRAMES} fps={30} width={1080} height={1920} />
