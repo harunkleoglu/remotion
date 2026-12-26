@@ -49,18 +49,39 @@
 
 **Öneri:** A. İzleyici yalnız oyunu oynadığını sanır, numara en çok burada çalışır. B daha merak uyandırır ama herkesi odaya baktırır, 5'ini de bulan çoğalır. C dürüst bir sınavdır ama sürprizi yoktur.
 **A'nın kuralı:** Odayı baştan gizlemeyiz; ama oyundan önce odanın adı da geçmez. Başlık da oyunu söyler: "Bilye hangi bardakta?"
-**Seçilen:** _kanal sahibi seçecek_
+**Seçilen:** A (kanal sahibi). **Başlık:** Bilye Hangi Bardakta? 👀
 
-## Akış taslağı (A seçilirse; metin kanca onayından sonra yazılır)
+## Kapı 3: Senaryo ve çekimler (metin onay bekliyor)
+
+| İşaret | Görüntü | Kadraj | Ses |
+|---|---|---|---|
+| bilye | Mert bardağı kaldırmış, sağda bilye; bardak kapanır | Sabit geniş (oyun kadrajı) | Bardak "tok" |
+| kural | Üç bardak hizalanır, Mert parmaklarını çıtlatır | Aynı kadraj; oda tamamen görünür | Müzik başlar |
+| karis | Bilyeli bardak sağdan ortaya, sonra yine sağa; perde ve tablo yavaşça değişir | Aynı kadraj | Kayma sesleri |
+| hizli | Hızlı üç takas, bilye sola gelir; saksı, lamba ve ceket yavaşça değişir | Aynı kadraj | Müzik hızlanır, durur |
+| sor | Mert soldaki bardağı kaldırır: bilye orada | Bilyeye yaklaşma | "Ding" |
+| oda | Mert'in gülümsemesi donar, göz odaya kayar | Mert yakın → geniş | Müzik kesilir |
+| geri | Bütün oyun geriye sarar, eşyalar eski hâline döner; bu kez Can eşyaları taşırken görünür | Geniş, geri sarma | Bant geri sarma |
+| bes | Beş eşya tek tek: eski / yeni yan yana. **En iyi kare:** ceketin son düğmesini Can ilikliyor | 5 hızlı yakın plan | Yükselen beş nota |
+| ad | Tek perde: yavaşça değişir (kimse bakmaz) / aniden değişir (herkes döner) | Orta, karşılaştırma | Kısa sessizlik |
+| yorum | Mert beş parmağını gösterir, Can bazılarını tek tek kapatır | Orta | Tık tık |
+| begen | Can beğeni düğmesini tablo diye duvara asar | Yakın | Çekiç |
+| takip | Bardaklar yine dizilir, bilye sağda; bu arada bardakların rengi yavaşça değişir → ilk kare | İlk kadraj, döngü | "Tok" |
+
+### Tutma haritası (§5c)
 
 | Saniye | Bu videoda |
 |---|---|
 | 0–2 | "Bilyeden gözünü ayırma" = başlık = bilye |
-| 2–5 | Bardak kapanır; kural: sonunda soracağız |
-| 5–17 | Bardaklar karışır, iki kez hızlanır; arkada 5 değişim sırayla ve yavaşça olur |
-| 17–21 | "Hangisinde?" kısa bekleme, bardak kalkar: buldun. "Peki odada ne değişti?" |
-| 21–32 | Geri sarma; oda eski hâline döner. Sonra tek tek: perde, tablo, saksı, lamba, ceket. Can eşyaları taşırken yakalanır |
-| 32–38 | Adı ve nedeni: değişim yavaşsa dikkatini çekmeyebiliyor |
-| 38–45 | "5'te kaç?" Yorum, beğeni, takip; son vuruşta bir şey daha değişir → döngü |
+| 2–5 | Üç bardak, bir bilye; sonunda soru var |
+| 5–13 | Oyun: önce yavaş, sonra hızlı |
+| 13–30 | "Solda, bildin mi?" → "Peki odada ne değişti?" → geri sarma ve beş eşya |
+| 30–38 | Adı ve nedeni; yavaş / ani karşılaştırması |
+| 38–45 | "Beşte kaç?" şakası; gizli 6. değişim; döngü |
 
-**Son vuruş fikri:** Çağrı sırasında 6. bir şey değişir (bardakların rengi) ve yalnız sabit yorumda sorulur. İkinci izleme için neden olur.
+```seslendirme
+{bilye} Bilyeden gözünü *ayırma.* {kural} Üç bardak, bir bilye. Sonunda bir *soru* var. {karis} Bilye sağda… ortaya geçti… yine *sağda.* Güzel gidiyorsun. {hizli} Şimdi hızlanıyor… sakın kaçırma… ve *durdu.* {sor} Hangisinde? … *Solda.* Bildin, değil mi? {oda} Peki… odada ne *değişti?* {geri} Hadi geri saralım. {bes} Perde… tablo… saksı… lamba… hatta Mert'in *ceketi.* Beşi de gözünün önünde değişti. {ad} Nasıl yani? Buna *değişim körlüğü* deniyor. Değişim yeterince yavaşsa, büyük bile olsa dikkatini *çekmeyebiliyor.* {yorum} Sen beşte *kaç* yakaladın? Dürüstçe yoruma yaz. {begen} Kaçırdıysan *beğen,* {takip} sıradakini kaçırmamak için *takip et.*
+```
+
+**Sabit yorum:** "Bir şey daha değişti ama videoda söylemedik. Bulan var mı? 👀" (cevap: bardakların rengi, kapanışta)
+**Açıklamaya yazılacak not:** Bu bir gösteridir, dikkat testi değildir. Kaynaklar yukarıda.
