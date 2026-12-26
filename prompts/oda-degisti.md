@@ -80,7 +80,7 @@
 | 38–45 | "Beşte kaç?" şakası; gizli 6. değişim; döngü |
 
 ```seslendirme
-{bilye} Bilyeden gözünü *ayırma.* {kural} Üç bardak, bir bilye. Sonunda bir *soru* var. {karis} Bilye sağda… ortaya geçti… yine *sağda.* Güzel gidiyorsun. {hizli} Şimdi hızlanıyor… sakın kaçırma… ve *durdu.* {sor} Hangisinde? … *Solda.* Bildin, değil mi? {oda} Peki… odada ne *değişti?* {geri} Hadi geri saralım. {bes} Perde… tablo… saksı… lamba… hatta Mert'in *ceketi.* Beşi de gözünün önünde değişti. {ad} Nasıl yani? Buna *değişim körlüğü* deniyor. Değişim yeterince yavaşsa, büyük bile olsa dikkatini *çekmeyebiliyor.* {yorum} Sen beşte *kaç* yakaladın? Dürüstçe yoruma yaz. {begen} Kaçırdıysan *beğen,* {takip} sıradakini kaçırmamak için *takip et.*
+{bilye} Bilyeden gözünü *ayırma.* {kural} Üç bardak, bir bilye. Sonunda bir *soru* var. {karis} Bilye sağda… ortaya geçti… yine *sağda.* Güzel gidiyorsun. {hizli} Şimdi hızlanıyor… sakın kaçırma… ve *durdu.* {sor} Hangisinde?… *Solda.* Bildin, değil mi? {oda} Peki… odada ne *değişti?* {geri} Hadi geri saralım. {bes} Perde… tablo… saksı… lamba… hatta Mert'in *ceketi.* Beşi de gözünün önünde değişti. {ad} Nasıl yani? Buna *değişim körlüğü* deniyor. Değişim yeterince yavaşsa, büyük bile olsa dikkatini *çekmeyebiliyor.* {yorum} Sen beşte *kaç* yakaladın? Dürüstçe yoruma yaz. {begen} Kaçırdıysan *beğen,* {takip} sıradakini kaçırmamak için *takip et.*
 ```
 
 **Sabit yorum:** "Bir şey daha değişti ama videoda söylemedik. Bulan var mı? 👀" (cevap: bardakların rengi, kapanışta)
