@@ -246,5 +246,9 @@ export const Son: React.FC = () => {
 	return <Oyun g={0} f={f} d={degis(0)} kalkis={easeOut(range(f, 10, 20))} mor={morluk(f + T.takip * 30)} />;
 };
 export const OdaKapak: React.FC = () => (
-	<AbsoluteFill style={{background: '#14222c'}}><Oyun g={0} /><Ust /><Txt top={270} a="BİLYE" b="HANGİ BARDAKTA?" size={104} /></AbsoluteFill>
+	<AbsoluteFill style={{background: '#14222c'}}>
+		<Cam dy={200}><Oyun g={0} /></Cam>
+		<AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(8,18,26,0.97) 0%, rgba(8,18,26,0.92) 24%, rgba(8,18,26,0) 36%)'}} />
+		<Txt top={290} a="BİLYE" b="HANGİ BARDAKTA?" size={104} />
+	</AbsoluteFill>
 );
