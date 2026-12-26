@@ -92,4 +92,25 @@
 - Sahneler: `src/RoomChange/oyun.tsx` (bardak, bilye ve eller tek kareden hesaplanır; oyun geri sarılabilir), `Shots.tsx`, sıralama `Reel.tsx`, storyboard `docs/oda-degisti/storyboard.jpg`.
 - Beş değişim 5,9–14,1. saniyeler arasında: perde, tablo, saksı, lamba, ceket. Oyun kadrajı 4–15,8. saniyede bilerek sabittir (tempo uyarısı beklenir).
 - Mert'in yeni ceketi turuncu: bordo, Can'ın kazağıyla karışıyordu.
-- Sıradaki: ses karışımı `scripts/synth/oda_ses.py` (kod, kredi yok).
+- Ses karışımı `scripts/synth/oda_ses.py` (kod, kredi yok): oyunun ezgisi geri sarma sahnesinde gerçekten tersten çalar; beş değişim beş yükselen notadır. Bardakların gizli renk değişimine ses konmadı.
+
+## Yayın paketi
+
+**Başlık (YouTube):** Bilye Hangi Bardakta? 👀 #shorts
+
+**Açıklama (YouTube):**
+Üç bardak, bir bilye. Bilyeyi bulmak kolay… ama sen ona bakarken odada başka şeyler de oldu. Beşte kaç yakaladın?
+
+Buna değişim körlüğü deniyor: bir değişim yeterince yavaşsa ya da dikkatin başka yerdeyse, büyük bile olsa gözünden kaçabiliyor. Bu video bir gösteridir, dikkat testi değildir. Kaçırdıysan sende bir sorun yok!
+
+Kaynaklar (PubMed): Simons & Levin (1997), doi.org/10.1016/S1364-6613(97)01080-2 · Simons, Franconeri & Reimer (2000), doi.org/10.1068/p3104
+
+#nasılyani #ilginçbilgiler #dikkat #algı #shorts
+
+**Instagram / TikTok:**
+Bilyeden gözünü ayırma 👀 Sonunda bir soru var. Beşte kaç yakaladın? Dürüstçe yaz 👇
+#nasılyani #ilginçbilgiler #dikkat #algı #keşfet
+
+**Sabit yorum:** Bir şey daha değişti ama videoda söylemedik. Bulan var mı? 👀
+
+**Kapak:** `docs/oda-degisti/kapak.jpg` · **Video:** `docs/oda-degisti/oda-degisti.mp4`

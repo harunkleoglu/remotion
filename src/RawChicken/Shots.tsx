@@ -469,9 +469,11 @@ export const Sira: React.FC = () => {
 };
 
 // ---------------------------------------------------------------- 8 · ışık kapanır; karanlıkta telefon parlar
+/** Can'ın telefonu: ölçek ve ekran ortasının avuca göre yeri (px) */
+const TELB = 1.35, TELX = -47, TELY = -14;
 export const SALTER = 42, TEL = 90, YIKADI = 134;
 const Gozler: React.FC<{x: number; y: number; s: number; look: V2; blink: number}> = ({x, y, s, look, blink}) => <g transform={`translate(${x} ${y + 59 * s})`}>{[-17, 17].map((e) => <g key={e} transform={`translate(${e * s} 0)`}><ellipse rx={11 * s} ry={12.5 * s * (1 - blink * 0.92)} fill="#fff" />{blink < 0.6 ? <circle cx={look[0] * s} cy={look[1] * s} r={5.2 * s} fill="#15101f" /> : null}</g>)}</g>;
-const SON_PLAN: Kesme[] = [[TEL, 112, 1.75, 640, 1080, 980, 1.9], [YIKADI, 166, 1.35, 560, 860, 860, 1.42]];
+const SON_PLAN: Kesme[] = [[TEL, 112, 2.3, 700, 960, 900, 2.45], [YIKADI, 166, 1.35, 560, 860, 860, 1.42]];
 export const Son: React.FC = () => {
 	const f = useCurrentFrame();
 	resetIds();
@@ -489,7 +491,7 @@ export const Son: React.FC = () => {
 	const tk = easeOut(range(f, TEL - 8, TEL));
 	const telAt: V2 = [mix(690, 676, tk), 1050 + sal * 5 + it * 40];
 	const C = kur(CAN, cAt, {...POSES.ayakta, view: -24, lean: 2, shrug: it * 5, head: {pitch: tel ? 14 - it * 12 : 2, yaw: -10 - it * 12, roll: -sal * 2}}, {
-		r: tel || tk > 0 ? {p: telAt, z: 130, hand: 'fist', pole: [0.7, 0.9, -0.3]} : f < 30 ? {p: [640 - sal * 26, 1030], z: 120, hand: 'open', pole: [0.6, 0.8, -0.4], dir: [0.3, -0.6, 0.6]} : undefined,
+		r: tel || tk > 0 ? {p: telAt, z: 130, hand: 'phone', pole: [0.7, 0.9, -0.3], dir: [0, -1, 0.1], tel: {goster: true, boy: TELB, egim: -8, renk: '#3f7a35'}} : f < 30 ? {p: [640 - sal * 26, 1030], z: 120, hand: 'open', pole: [0.6, 0.8, -0.4], dir: [0.3, -0.6, 0.6]} : undefined,
 	});
 	const rim = tel ? 'rgba(157,255,60,0.5)' : dark ? 'rgba(60,40,120,0.0)' : RIM;
 	const gor = !dark ? 1 : tel ? 0.66 : 0;
@@ -507,8 +509,7 @@ export const Son: React.FC = () => {
 				{!dark && uz > 0.3 ? <Eller at={[M.r]} r={60}>{mert}</Eller> : null}
 				{dark && !tel ? <Layer><Gozler {...mAt} x={mAt.x + 4} look={[f > 66 ? 4 : -3, 0]} blink={blinkAt(f, 50, 74)} /><Gozler {...cAt} x={cAt.x - 8} look={[f > 66 ? -4 : 2, 0]} blink={blinkAt(f, 56, 80)} /></Layer> : null}
 				{tel ? <>
-					<Layer filter={PARLA}><Telefon x={C.r[0] - 8} y={C.r[1] - 66} s={0.33} rot={-8} on={false} /><g transform={`translate(${C.r[0] - 8} ${C.r[1] - 66}) rotate(-8)`}><rect x={-55} y={-113} width={110} height={226} rx={12} fill="#cfff9c" opacity={0.35} /><Print x={2} y={0} s={0.72 * pop(f, TEL + 1)} rot={0} /></g></Layer>
-					<Eller at={[[C.r[0] + 6, C.r[1] + 10]]} r={40}><AbsoluteFill style={{filter: 'brightness(0.66)'}}>{can}</AbsoluteFill></Eller>
+					<Layer filter={PARLA}><Print x={C.r[0] + TELX} y={C.r[1] + TELY} s={0.36 * pop(f, TEL + 1)} rot={-8} /></Layer>
 					<AbsoluteFill style={{background: `radial-gradient(34% 22% at ${(telAt[0] / 1080) * 100}% ${((telAt[1] - 60) / 1920) * 100}%, rgba(157,255,60,${0.34 + 0.06 * Math.sin(f / 4)}), rgba(157,255,60,0) 100%)`}} />
 					{it > 0 ? <Izler f={f} p={[{x: C.r[0] + 66, y: C.r[1] + 150, s: 0.5, rot: 10}]} k={() => YIKADI + 4} /> : null}
 				</> : null}

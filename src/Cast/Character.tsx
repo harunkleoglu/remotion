@@ -4,9 +4,9 @@
 import React from 'react';
 import {CharacterSpec, Expression, EXPRESSIONS} from './characters';
 import {Eye, Mouth} from './face';
-import {add, circlePts, cross, scl, ellipsoidPts, hull, hullPath, ik, mix, mm, mv, norm, rotX, rotY, rotZ, smooth, smoothClosed, sub, sub2, V2, V3, warpPath} from './geom';
+import {add, circlePts, cross, dot, scl, ellipsoidPts, hull, hullPath, ik, mix, mm, mv, norm, rotX, rotY, rotZ, smooth, smoothClosed, sub, sub2, V2, V3, warpPath} from './geom';
 import {Hand3D, handFrame, phoneFrame} from './hand3d';
-import {ArmPose, LegPose, Pose, POSES} from './poses';
+import {ArmPose, LegPose, Pose, POSES, TelAyar} from './poses';
 import {nextId, rr, S} from './paint';
 
 export type CharacterProps = {
@@ -371,7 +371,12 @@ export const Character: React.FC<CharacterProps> = ({c, pose = POSES.ayakta, exp
 
 	// ---------- kollar ----------
 	/** telefonun ekranı hep yüze bakar; tamamen yatmasın diye biraz gövdeye doğrultulur */
-	const telFrame = (w: V3, s: 1 | -1) => {
+	const telFrame = (w: V3, s: 1 | -1, t?: TelAyar) => {
+		if (t?.goster) {
+			const a = ((t.egim ?? 0) * Math.PI) / 180;
+			const ters = (v: V3): V3 => [dot(v, dirV([1, 0, 0])), dot(v, dirV([0, 1, 0])), dot(v, dirV([0, 0, 1]))];
+			return phoneFrame(w, ters([0, -0.08, 1]), ters([Math.sin(a), -Math.cos(a), 0]), s);
+		}
 		const yuz = chest([0, 62, 22]);
 		const orta = add(w, mv(Rc, [-s * b.handL * 0.2, -b.handL * 0.35, 0]));
 		return phoneFrame(w, add(norm(sub(yuz, orta)), mv(Rc, [0, 0, -0.75])), mv(Rc, [0, -1, 0.15]), s);
@@ -424,11 +429,12 @@ export const Character: React.FC<CharacterProps> = ({c, pose = POSES.ayakta, exp
 				{c.rib && !c.shortSleeve ? <path d={hullPath([...circlePts(P(wr), rW + 0.5), ...circlePts(P(cuff), rW + 1)])} fill={sleeveSh} opacity={0.65} /> : null}
 				<Hand3D
 					c={c}
-					fr={ap.hand === 'phone' && !ap.prop ? telFrame(wr, s) : handFrame(wr, hd, scl(mv(Rc, vs(ap.palm ?? [-1, 0, 0.15])), ap.flip ? -1 : 1), s, ap.prop === 'glass' ? {tilt: ap.propTilt ?? 0} : undefined)}
+					fr={ap.hand === 'phone' && !ap.prop ? telFrame(wr, s, ap.tel) : handFrame(wr, hd, scl(mv(Rc, vs(ap.palm ?? [-1, 0, 0.15])), ap.flip ? -1 : 1), s, ap.prop === 'glass' ? {tilt: ap.propTilt ?? 0} : undefined)}
 					pr={{P, Z, dv: dirV}}
 					shape={ap.hand ?? 'relaxed'}
 					prop={ap.prop}
 					propTilt={ap.propTilt}
+					tel={ap.tel}
 				/>
 			</g>,
 		);

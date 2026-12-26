@@ -11,6 +11,7 @@ export const OdaDegisti: React.FC = () => (
 		dir="oda-degisti"
 		chunks={CHUNKS}
 		duration={ODA_FRAMES}
+		voice="karisim.mp3"
 		music={null}
 		vignette={0.3}
 		engage={[T.yorum + 2.5, T.begen + 0.8, T.takip + 1.4]}

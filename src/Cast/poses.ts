@@ -11,7 +11,9 @@ import {HandShape, HeldProp} from './hands';
  * pole: dirseğin bakacağı yön. dir: parmakların yönü (göğüs çerçevesinde, x dışa +).
  * palm: avuç içinin baktığı yön (aynı çerçeve; verilmezse içe, gövdeye doğru). flip: avucu ters çevir.
  */
-export type ArmPose = {h: V3; at?: 'shoulder' | 'chin' | 'knee'; pole?: V3; hand?: HandShape; dir?: V3; palm?: V3; flip?: boolean; prop?: HeldProp; propTilt?: number};
+/** Elde telefon ayarı. goster: ekran tutanın yüzüne değil izleyiciye bakar; boy: ölçek (1 = gerçek); egim: derece; renk: ekranın düz rengi */
+export type TelAyar = {goster?: boolean; boy?: number; egim?: number; renk?: string};
+export type ArmPose = {h: V3; at?: 'shoulder' | 'chin' | 'knee'; pole?: V3; hand?: HandShape; dir?: V3; palm?: V3; flip?: boolean; prop?: HeldProp; propTilt?: number; tel?: TelAyar};
 /** Bacak: ayak bileği yerde; fwd ileri, out yana, lift yerden yükseklik (bacak boyu biriminde). */
 export type LegPose = {fwd?: number; out?: number; lift?: number; pole?: V3; toe?: number};
 export type HeadPose = {yaw?: number; pitch?: number; roll?: number};

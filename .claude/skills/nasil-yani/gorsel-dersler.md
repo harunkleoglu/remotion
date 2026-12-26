@@ -30,5 +30,5 @@ Kullanıcının düzelttiği ya da kontrolde yakalanan hatalar. Sahne çizerken 
 
 ## Telefon ve yaka
 
-- **Elde telefon:** ekran her zaman tutanın yüzüne bakar; izleyici önden bakınca telefonun arkasını görür. `hand: 'phone'` bunu kendisi hesaplar (`phoneFrame`, `src/Cast/hand3d.tsx`), `dir` ve `palm` vermek gerekmez. Parmaklar arkadan sarar, başparmak yakın kenarda durur. Kontrol: `TelefonReferans`.
+- **Elde telefon:** ekran her zaman tutanın yüzüne bakar; izleyici önden bakınca telefonun arkasını görür. `hand: 'phone'` bunu kendisi hesaplar (`phoneFrame`, `src/Cast/hand3d.tsx`), `dir` ve `palm` vermek gerekmez. Parmaklar arkadan sarar, başparmak yakın kenarda durur. Ekran izleyiciye gösterilecekse `tel: {goster: true}` verilir; telefonu ayrı çizip elin üstüne koyma. Kontrol: `TelefonReferans`.
 - **Yaka:** tişört yakası ile önü tek parça görünür, aralarından ceket rengi görünmez. Kıyafet ya da gövde değişince bütün kadroyu `YakaReferans` ile dört açıdan kontrol et.

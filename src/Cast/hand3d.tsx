@@ -12,6 +12,7 @@ import {CharacterSpec} from './characters';
 import {add, circlePts, cross, dot, hullPath, mix, norm, scl, sub, sub2, V2, V3} from './geom';
 import {GLASS, HandShape, HeldProp, PROP_ART} from './hands';
 import {nextId, S} from './paint';
+import type {TelAyar} from './poses';
 
 export type HandFrame = {o: V3; X: V3; Y: V3; N: V3};
 export type Proj = {P: (p: V3) => V2; Z: (p: V3) => number; dv: (d: V3) => V3};
@@ -45,7 +46,8 @@ export const SHAPES: Record<HandShape, ShapeDef> = {
 const TEL = {aci: 42, en: 0.37, boy: 0.78, kalin: 0.035, u: 0.45, w: 0.285, n: 0.075};
 const telEksen = () => { const a = (TEL.aci * Math.PI) / 180; return {U: [Math.cos(a), Math.sin(a), 0] as V3, V: [-Math.sin(a), Math.cos(a), 0] as V3}; };
 /** Köşeleri yuvarlak dikdörtgen (telefon düzleminde), n yüksekliğinde */
-const telYuz = (en: number, boy: number, r: number, n: number, du = 0, dw = 0): V3[] => {
+const telYuz = (o: number, en0: number, boy0: number, r0: number, n: number, du0 = 0, dw0 = 0): V3[] => {
+	const [en, boy, r, du, dw] = [en0 * o, boy0 * o, r0 * o, du0 * o, dw0 * o + (TEL.en * (o - 1)) / 2]; // büyüyünce yakın kenar başparmakta kalır
 	const {U, V} = telEksen();
 	const pts: V3[] = [];
 	([[1, 1, 0], [-1, 1, 90], [-1, -1, 180], [1, -1, 270]] as const).forEach(([su, sw, a0]) => {
@@ -168,7 +170,7 @@ export const thumbChain = (t: ShapeDef['thumb']): Pt[] => {
  * Eli çizer (derinliğe göre sıralanmış tek grup).
  * shape: el şekli; prop: elde eşya. propTilt: eşyanın dünyada eğimi (derece, saat yönü +).
  */
-export const Hand3D: React.FC<{c: CharacterSpec; fr: HandFrame; pr: Proj; shape: HandShape; prop?: HeldProp; propTilt?: number}> = ({c, fr, pr, shape, prop, propTilt = 0}) => {
+export const Hand3D: React.FC<{c: CharacterSpec; fr: HandFrame; pr: Proj; shape: HandShape; prop?: HeldProp; propTilt?: number; tel?: TelAyar}> = ({c, fr, pr, shape, prop, propTilt = 0, tel}) => {
 	const L = c.body.handL;
 	const col = c.colors;
 	const hold = prop ? HOLDS[prop] : undefined;
@@ -284,10 +286,11 @@ export const Hand3D: React.FC<{c: CharacterSpec; fr: HandFrame; pr: Proj; shape:
 		items.push({k: pr.Z(anchor) + (upright ? -1 : 1), el: <g key="prop" transform={`translate(${a2[0]} ${a2[1]}) rotate(${upright ? propTilt : handAng})`}>{PROP_ART[prop](L)}</g>});
 	}
 	if (telefon) {
+		const o = tel?.boy ?? 1;
 		const q = (pts: V3[]) => pts.map((p) => pr.P(W(p)));
 		const poly = (pts: V2[]) => `M${pts.map((p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' L')} Z`;
-		const a = q(telYuz(TEL.en, TEL.boy, 0.05, TEL.n));
-		const b = q(telYuz(TEL.en, TEL.boy, 0.05, TEL.n + TEL.kalin));
+		const a = q(telYuz(o, TEL.en, TEL.boy, 0.05, TEL.n));
+		const b = q(telYuz(o, TEL.en, TEL.boy, 0.05, TEL.n + TEL.kalin));
 		const on = onde > 0; // ekran izleyiciye mi dönük
 		items.push({
 			k: palmK + onde * 1,
@@ -295,16 +298,16 @@ export const Hand3D: React.FC<{c: CharacterSpec; fr: HandFrame; pr: Proj; shape:
 				<g key="phone" strokeLinejoin="round">
 					<path d={hullPath([...a, ...b])} fill="#3a4150" />
 					<path d={poly(on ? b : a)} fill="#1d2029" stroke="#565e70" strokeWidth={L * 0.012} />
-					{on ? (
+					{on && tel?.renk ? <path d={poly(q(telYuz(o, TEL.en - 0.035, TEL.boy - 0.045, 0.035, TEL.n + TEL.kalin)))} fill={tel.renk} /> : on ? (
 						<>
-							<path d={poly(q(telYuz(TEL.en - 0.035, TEL.boy - 0.045, 0.035, TEL.n + TEL.kalin)))} fill="#b7d3f7" />
-							<path d={poly(q(telYuz(TEL.en - 0.1, 0.12, 0.02, TEL.n + TEL.kalin, 0.24)))} fill="#ffffff" opacity={0.75} />
-							<path d={poly(q(telYuz(TEL.en - 0.1, 0.26, 0.02, TEL.n + TEL.kalin, 0.01)))} fill="#8fb4e8" />
+							<path d={poly(q(telYuz(o, TEL.en - 0.035, TEL.boy - 0.045, 0.035, TEL.n + TEL.kalin)))} fill="#b7d3f7" />
+							<path d={poly(q(telYuz(o, TEL.en - 0.1, 0.12, 0.02, TEL.n + TEL.kalin, 0.24)))} fill="#ffffff" opacity={0.75} />
+							<path d={poly(q(telYuz(o, TEL.en - 0.1, 0.26, 0.02, TEL.n + TEL.kalin, 0.01)))} fill="#8fb4e8" />
 						</>
 					) : (
 						<>
-							<path d={poly(q(telYuz(0.13, 0.17, 0.035, TEL.n, 0.27, 0.085)))} fill="#343a48" />
-							{[0.305, 0.235].map((du) => <path key={du} d={poly(q(telYuz(0.05, 0.05, 0.024, TEL.n, du, 0.085)))} fill="#0b0c10" />)}
+							<path d={poly(q(telYuz(o, 0.13, 0.17, 0.035, TEL.n, 0.27, 0.085)))} fill="#343a48" />
+							{[0.305, 0.235].map((du) => <path key={du} d={poly(q(telYuz(o, 0.05, 0.05, 0.024, TEL.n, du, 0.085)))} fill="#0b0c10" />)}
 						</>
 					)}
 				</g>

@@ -6,7 +6,7 @@ import {ArmPose, Pose} from './poses';
 
 const inv = (m: M3): M3 => [m[0], m[3], m[6], m[1], m[4], m[7], m[2], m[5], m[8]];
 /** p: avucun ekrandaki yeri (px). z: gövdenin önüne uzaklık (karakter birimi, baş = 100). */
-export type Reach = {p: V2; z?: number; hand?: ArmPose['hand']; pole?: V3; dir?: V3; palm?: V3; flip?: boolean};
+export type Reach = {p: V2; z?: number; hand?: ArmPose['hand']; pole?: V3; dir?: V3; palm?: V3; flip?: boolean; tel?: ArmPose['tel']};
 
 export const reach = (c: CharacterSpec, at: {x: number; y: number; s: number}, pose: Pose, to: {r?: Reach; l?: Reach}): {pose: Pose; r: V2; l: V2} => {
 	const b = c.body;
@@ -26,7 +26,7 @@ export const reach = (c: CharacterSpec, at: {x: number; y: number; s: number}, p
 		const vs = (v: V3): V3 => [v[0] * side, v[1], v[2]];
 		const shRef: V3 = [side * (b.shW - 17), b.sh + 25 - (pose.shrug ?? 0), -2];
 		const sh = chest(shRef);
-		const arm: ArmPose = t ? {hand: t.hand ?? base.hand, pole: t.pole ?? base.pole, dir: t.dir, palm: t.palm, flip: t.flip, h: [0, 0, 0]} : base;
+		const arm: ArmPose = t ? {hand: t.hand ?? base.hand, pole: t.pole ?? base.pole, dir: t.dir, palm: t.palm, flip: t.flip, tel: t.tel, h: [0, 0, 0]} : base;
 		const pole = mv(Rc, vs(arm.pole ?? [0.3, 0, -1]));
 		const palmOf = (target: V3) => {
 			const {mid, end} = ik(sh, target, UA, FA, pole);
