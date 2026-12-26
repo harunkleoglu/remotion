@@ -6,13 +6,13 @@ import {CharacterSpec} from '../Cast/characters';
 import {MERT} from '../Cast/memory';
 import {Layer} from '../EvGenci/props';
 
-export type Degisim = {perde?: number; tablo?: number; lamba?: number; bitki?: number; ceket?: number};
+export type Degisim = {perde?: number; tablo?: number; lamba?: number; bitki?: number; ceket?: number; duvar?: number};
 const renk = (k: number, a: string, b: string) => interpolateColors(k, [0, 1], [a, b]);
 
-/** Ceketi yeşilden bordoya dönen Mert */
-export const mertCeket = (k = 0): CharacterSpec => ({...MERT, id: 'mert-ceket', colors: {...MERT.colors, top: renk(k, MERT.colors.top, '#8d3a4e'), topSh: renk(k, MERT.colors.topSh, '#5f2436')}});
+/** Ceketi yeşilden turuncuya dönen Mert */
+export const mertCeket = (k = 0): CharacterSpec => ({...MERT, id: 'mert-ceket', colors: {...MERT.colors, top: renk(k, MERT.colors.top, '#cf6a2c'), topSh: renk(k, MERT.colors.topSh, '#974616')}});
 
-const Bitki: React.FC<{k: number}> = ({k}) => (
+export const Bitki: React.FC<{k: number}> = ({k}) => (
 	<g>
 		<g opacity={1 - k}>{[-52, -26, 0, 26, 52].map((a, i) => <path key={a} transform={`rotate(${a})`} d={`M0 0 Q${-26} -70 0 ${-150 + Math.abs(i - 2) * 16} Q26 -70 0 0 Z`} fill={i % 2 ? '#3f8a5a' : '#56a56f'} />)}</g>
 		<g opacity={k}><path d="M-30 6 V-92 Q-30 -130 0 -130 Q30 -130 30 -92 V6 Z" fill="#4d9a63" /><path d="M-30 -34 H-54 Q-64 -34 -64 -46 V-74 M30 -52 H52 Q62 -52 62 -64 V-88" stroke="#4d9a63" strokeWidth={24} strokeLinecap="round" fill="none" />{[-14, 4, 20].map((x) => <path key={x} d={`M${x} -112 V0`} stroke="#37774a" strokeWidth={4} />)}<circle cy={-134} r={13} fill="#f07a9a" /></g>
@@ -22,14 +22,14 @@ const Bitki: React.FC<{k: number}> = ({k}) => (
 
 /** Oda: solda perdeli pencere ve saksı, sağda tablo ve raf üstü lamba. x 0…1080, zemin y≈1500 */
 export const Oda: React.FC<{d?: Degisim; blur?: number}> = ({d = {}, blur = 0}) => {
-	const {perde = 0, tablo = 0, lamba = 0, bitki = 0} = d;
+	const {perde = 0, tablo = 0, lamba = 0, bitki = 0, duvar = 0} = d;
 	const p1 = renk(perde, '#e0a53a', '#3f7fb5');
 	const p2 = renk(perde, '#b87f22', '#2b5c8a');
 	const l1 = renk(lamba, '#f2e2bd', '#e2604f');
 	return (
 		<Layer blur={blur}>
 			<defs>
-				<linearGradient id="od-duvar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#24404f" /><stop offset="0.35" stopColor="#4b7f8c" /><stop offset="1" stopColor="#6fa3a6" /></linearGradient>
+				<linearGradient id="od-duvar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={renk(duvar, '#24404f', '#7a2f55')} /><stop offset="0.35" stopColor={renk(duvar, '#4b7f8c', '#d8668f')} /><stop offset="1" stopColor={renk(duvar, '#6fa3a6', '#f2a6b8')} /></linearGradient>
 				<linearGradient id="od-gok" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8fd0ee" /><stop offset="1" stopColor="#e6f4ee" /></linearGradient>
 				<radialGradient id="od-isik" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#ffe1a0" stopOpacity={0.6} /><stop offset="1" stopColor="#ffe1a0" stopOpacity={0} /></radialGradient>
 			</defs>
@@ -62,7 +62,7 @@ export const Oda: React.FC<{d?: Degisim; blur?: number}> = ({d = {}, blur = 0}) 
 export const OnMasa: React.FC<{y: number}> = ({y}) => (
 	<g>
 		<defs><linearGradient id="od-masa" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#2f7a55" /><stop offset="1" stopColor="#174430" /></linearGradient></defs>
-		<rect x={-60} y={y} width={1200} height={1980 - y} fill="#6d3f22" /><rect x={-60} y={y} width={1200} height={16} fill="#b87a4b" /><path d={`M30 ${y + 34} H1050 L1140 1980 H-60 Z`} fill="url(#od-masa)" />
+		<rect x={-60} y={y} width={1200} height={2300 - y} fill="#6d3f22" /><rect x={-60} y={y} width={1200} height={16} fill="#b87a4b" /><path d={`M30 ${y + 34} H1050 L1190 2300 H-110 Z`} fill="url(#od-masa)" />
 	</g>
 );
 /** Ters duran bardak: (x, y) ağzın masaya değdiği orta nokta */
@@ -73,4 +73,20 @@ export const Bardak: React.FC<{x: number; y: number; s?: number; rot?: number; c
 );
 export const Bilye: React.FC<{x: number; y: number; r?: number}> = ({x, y, r = 40}) => (
 	<g><ellipse cx={x + 6} cy={y + r * 0.92} rx={r} ry={r * 0.24} fill="#06170f" opacity={0.5} /><circle cx={x} cy={y} r={r} fill="#ffce3a" /><path d={`M${x - r * 0.7} ${y + r * 0.4} Q${x} ${y - r * 0.9} ${x + r * 0.75} ${y + r * 0.2} Q${x + r * 0.2} ${y - r * 0.1} ${x - r * 0.7} ${y + r * 0.4} Z`} fill="#f0672c" /><circle cx={x - r * 0.34} cy={y - r * 0.42} r={r * 0.2} fill="#fff" /></g>
+);
+/** Yelkenli tablo, elde taşınırken. (0,0) merkez */
+export const EskiTablo: React.FC = () => (
+	<g><rect x={-112} y={-95} width={224} height={190} fill="#5a3b27" /><rect x={-96} y={-79} width={192} height={158} fill="#ffd9a0" /><circle cx={50} cy={-43} r={18} fill="#ef7d4a" /><rect x={-96} y={33} width={192} height={46} fill="#3b86a8" /><path d="M-46 37 H30 L14 59 H-32 Z" fill="#7a3b26" /><path d="M-8 29 V-59 L-54 29 Z" fill="#fff" /><path d="M0 29 V-43 L34 29 Z" fill="#e8534a" /></g>
+);
+/** Askıda Mert'in yeşil ceketi. (0,0) askının kancası */
+export const AskidaCeket: React.FC = () => (
+	<g strokeLinejoin="round">
+		<path d="M0 0 V-14 Q0 -34 16 -34 Q32 -34 30 -18" stroke="#b9c0c4" strokeWidth={7} fill="none" strokeLinecap="round" /><path d="M0 0 L-104 48 H104 Z" fill="none" stroke="#8a6240" strokeWidth={12} />
+		<path d="M-34 14 L-112 48 L-150 300 L-104 308 L-92 170 V360 H92 V170 L104 308 L150 300 L112 48 L34 14 Q0 40 -34 14 Z" fill="#2f6f6a" /><path d="M-34 14 Q0 40 34 14 L10 360 H-10 Z" fill="#1f4f4b" /><path d="M-92 170 L-86 96 M92 170 L86 96" stroke="#1f4f4b" strokeWidth={6} />
+		{[110, 180, 250, 320].map((y) => <circle key={y} cx={26} cy={y} r={6} fill="#1f4f4b" />)}
+	</g>
+);
+/** Omza atılmış eski perde */
+export const EskiPerde: React.FC = () => (
+	<g><path d="M-120 -30 Q0 -64 120 -30 L132 250 Q100 270 70 250 Q36 272 0 252 Q-36 272 -70 250 Q-100 270 -132 250 Z" fill="#e0a53a" /><path d="M-80 -34 Q-90 110 -70 250 M0 -46 V252 M80 -34 Q90 110 70 250" stroke="#b87f22" strokeWidth={9} fill="none" /></g>
 );

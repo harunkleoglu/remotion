@@ -31,6 +31,8 @@ export type CharacterProps = {
 	talk?: number;
 	/** zemin gölgesi */
 	shadow?: boolean;
+	/** yalnız kollar ve eller (gövde masanın arkasında, kollar önünde kalan sahneler için ikinci katman) */
+	only?: 'arms';
 };
 
 type Part = {k: number; el: React.ReactNode};
@@ -85,7 +87,7 @@ const interp = <T extends {y: number}>(rows: T[], y: number, get: (r: T) => numb
 	return get(rows[rows.length - 1]);
 };
 
-export const Character: React.FC<CharacterProps> = ({c, pose = POSES.ayakta, expr, view, cam = 6, blink = 0, wink, headA = 1, headFront, headBack, talk = 0, shadow = true}) => {
+export const Character: React.FC<CharacterProps> = ({c, pose = POSES.ayakta, expr, view, cam = 6, blink = 0, wink, headA = 1, headFront, headBack, talk = 0, shadow = true, only}) => {
 	const b = c.body;
 	const col = c.colors;
 	const e = expr ?? pose.expr ?? EXPRESSIONS[0];
@@ -781,6 +783,7 @@ export const Character: React.FC<CharacterProps> = ({c, pose = POSES.ayakta, exp
 	const grx = Math.max(b.shW * 1.1, Math.abs(feet[0][0] - feet[1][0]) * 0.5 + b.shoeW * 1.2);
 
 	parts.sort((a, b2) => a.k - b2.k);
+	if (only) return <g>{parts.filter((p) => String((p.el as React.ReactElement | null)?.key ?? '').startsWith('arm')).map((p) => p.el)}</g>;
 	return (
 		<g>
 			{shadow ? <ellipse cx={gx} cy={gy + 2} rx={grx} ry={12 + 6 * Math.abs(Math.sin((yaw * Math.PI) / 180))} fill="#000" opacity={0.09} /> : null}

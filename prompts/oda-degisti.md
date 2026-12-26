@@ -19,7 +19,7 @@
 | 2 | Tablo | yelkenli → dağ | orta |
 | 3 | Saksı | yapraklı bitki → çiçekli kaktüs | zor |
 | 4 | Lamba başlığı | krem → kırmızı | zor |
-| 5 | Mert'in ceketi | yeşil → bordo | kolay görünür, en çok şaşırtan |
+| 5 | Mert'in ceketi | yeşil → turuncu | kolay görünür, en çok şaşırtan |
 
 - Her biri **kesmesiz, tek kadrajda, yavaşça** değişir; sırayla başlarlar. Oda hep görünürdür, bulanıklaştırılmaz, önüne bir şey geçmez. Hile yok: geri sarınca izleyici hepsini gerçekten görür.
 - Oyun gerçek olmalı: bilye takip edilebilir hızda karışır ve sonunda gerçekten söylediğimiz bardaktadır.
@@ -88,4 +88,8 @@
 
 ## Yapım notları
 
-- Ses: tek çekim, 272 kredi, Mustafa Silici, eleven_v4, 43,9 sn. Etiketsiz. Dinleme onayı bekleniyor.
+- Ses: tek çekim, 272 kredi, Mustafa Silici, eleven_v4, 43,9 sn. Etiketsiz. Dinlendi, onaylandı.
+- Sahneler: `src/RoomChange/oyun.tsx` (bardak, bilye ve eller tek kareden hesaplanır; oyun geri sarılabilir), `Shots.tsx`, sıralama `Reel.tsx`, storyboard `docs/oda-degisti/storyboard.jpg`.
+- Beş değişim 5,9–14,1. saniyeler arasında: perde, tablo, saksı, lamba, ceket. Oyun kadrajı 4–15,8. saniyede bilerek sabittir (tempo uyarısı beklenir).
+- Mert'in yeni ceketi turuncu: bordo, Can'ın kazağıyla karışıyordu.
+- Sıradaki: ses karışımı `scripts/synth/oda_ses.py` (kod, kredi yok).
