@@ -51,7 +51,7 @@
 **A'nın kuralı:** Odayı baştan gizlemeyiz; ama oyundan önce odanın adı da geçmez. Başlık da oyunu söyler: "Bilye hangi bardakta?"
 **Seçilen:** A (kanal sahibi). **Başlık:** Bilye Hangi Bardakta? 👀
 
-## Kapı 3: Senaryo ve çekimler (metin onay bekliyor)
+## Kapı 3: Senaryo ve çekimler (metin onaylandı, seslendirildi)
 
 | İşaret | Görüntü | Kadraj | Ses |
 |---|---|---|---|
@@ -85,3 +85,7 @@
 
 **Sabit yorum:** "Bir şey daha değişti ama videoda söylemedik. Bulan var mı? 👀" (cevap: bardakların rengi, kapanışta)
 **Açıklamaya yazılacak not:** Bu bir gösteridir, dikkat testi değildir. Kaynaklar yukarıda.
+
+## Yapım notları
+
+- Ses: tek çekim, 272 kredi, Mustafa Silici, eleven_v4, 43,9 sn. Etiketsiz. Dinleme onayı bekleniyor.
