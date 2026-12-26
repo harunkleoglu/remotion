@@ -27,3 +27,8 @@ Kullanıcının düzelttiği ya da kontrolde yakalanan hatalar. Sahne çizerken 
 - Etkileşim simgeleri kalabalık görüntüde kaybolur: `engageTop` ile sade bir alana taşı, `engageHide` ile döngüden önce kaldır.
 - İzleyicinin yaklaşık üçte biri tablet ve TV'den geliyor (Aralık 2026); kare büyük ekranda da temiz olmalı.
 - Alt 380 px ve sağ düğme sütunu platform arayüzüne ayrılır (`src/Kit/safe.ts`).
+
+## Telefon ve yaka
+
+- **Elde telefon:** ekran her zaman tutanın yüzüne bakar; izleyici önden bakınca telefonun arkasını görür. `hand: 'phone'` bunu kendisi hesaplar (`phoneFrame`, `src/Cast/hand3d.tsx`), `dir` ve `palm` vermek gerekmez. Parmaklar arkadan sarar, başparmak yakın kenarda durur. Kontrol: `TelefonReferans`.
+- **Yaka:** tişört yakası ile önü tek parça görünür, aralarından ceket rengi görünmez. Kıyafet ya da gövde değişince bütün kadroyu `YakaReferans` ile dört açıdan kontrol et.

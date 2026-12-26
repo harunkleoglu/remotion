@@ -13,8 +13,8 @@ import {TayfunKart} from '../EvGenci/TayfunKart';
 import {Hand, HAND_SHAPES, HandShape, HeldProp} from './hands';
 import {Hand3D, handFrame, Proj} from './hand3d';
 import {circlePts, hullPath, norm, scl, V3} from './geom';
-import {resetIds} from './paint';
-import {POSE_LIST, POSES, PoseId} from './poses';
+import {nextId, resetIds} from './paint';
+import {mirrorPose, POSE_LIST, POSES, PoseId} from './poses';
 
 const INK = '#2a2430';
 const PAPER = '#f5f0e7';
@@ -610,6 +610,56 @@ export const MemoryFaces: React.FC = () => {
 						);
 					}),
 				)}
+			</svg>
+		</AbsoluteFill>
+	);
+};
+
+// ---------- Elde telefon referansı: iki el, altı bakış açısı; altta yakın plan ----------
+export const PhoneSheet: React.FC<{id?: string}> = ({id = 'mert'}) => {
+	resetIds();
+	const c = [...EV_CAST, ...MEMORY_CAST, ...CAST].find((x) => x.id === id) ?? CAST[0];
+	const views = [-60, -28, 0, 28, 60, 150];
+	return (
+		<AbsoluteFill style={{background: PAPER}}>
+			<svg width={2160} height={2000} viewBox="0 0 2160 2000">
+				{[0, 1].map((el) => views.map((v, i) => {
+					const pose = el ? mirrorPose({...POSES.telefon, view: 0}) : POSES.telefon;
+					const kid = nextId('tel');
+					const ch = () => <Character c={c} pose={pose} view={v} />;
+					return (
+						<g key={`${el}${v}`}>
+							<g transform={`translate(${180 + i * 360} ${60 + el * 1000}) scale(0.62)`}>{ch()}</g>
+							<clipPath id={kid}><rect x={10 + i * 360} y={560 + el * 1000} width={340} height={400} /></clipPath>
+							<g clipPath={`url(#${kid})`}><rect x={10 + i * 360} y={560 + el * 1000} width={340} height={400} fill="#dfe8ea" /><g transform={`translate(${180 + i * 360} ${760 + el * 1000}) scale(2.1) translate(${-(el ? -1 : 1) * 40 * Math.cos((v * Math.PI) / 180) - 95 * Math.sin((v * Math.PI) / 180)} -235)`}>{ch()}</g></g>
+							<text x={180 + i * 360} y={50 + el * 1000} textAnchor="middle" fontFamily={SANS} fontSize={24} fill={INK}>{v}°</text>
+						</g>
+					);
+				}))}
+			</svg>
+		</AbsoluteFill>
+	);
+};
+
+// ---------- Yaka referansı: bütün kadro, dört açı, yakın plan ----------
+export const YakaSheet: React.FC = () => {
+	resetIds();
+	const all = [...MEMORY_CAST, ...EV_CAST, EMRE, TAYFUN, ...CAST];
+	const views = [-38, 0, 32, 160];
+	return (
+		<AbsoluteFill style={{background: PAPER}}>
+			<svg width={2160} height={2400} viewBox="0 0 2160 2400">
+				{all.map((c, i) => views.map((v, j) => {
+					const x = (i % 3) * 720 + j * 178, y = Math.floor(i / 3) * 400;
+					const kid = nextId('yk');
+					return (
+						<g key={`${c.id}${v}`}>
+							<clipPath id={kid}><rect x={x + 4} y={y + 34} width={172} height={350} /></clipPath>
+							<g clipPath={`url(#${kid})`}><rect x={x + 4} y={y + 34} width={172} height={350} fill="#dfe8ea" /><g transform={`translate(${x + 90} ${y - 40}) scale(1.55)`}><Character c={c} pose={{...POSES.ayakta, view: v, head: j === 2 ? {pitch: 18, roll: 5} : j === 1 ? {roll: -5} : {}, lean: j === 1 ? 8 : 0}} /></g></g>
+							{j ? null : <text x={x + 8} y={y + 26} fontFamily={SANS} fontSize={22} fill={INK}>{c.id}</text>}
+						</g>
+					);
+				}))}
 			</svg>
 		</AbsoluteFill>
 	);

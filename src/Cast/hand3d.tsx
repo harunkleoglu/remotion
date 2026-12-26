@@ -33,7 +33,40 @@ export const SHAPES: Record<HandShape, ShapeDef> = {
 	open: {fingers: [fg(0, 4, 2, 8), fg(0, 3, 2, 2), fg(0, 4, 2, -5), fg(2, 5, 3, -13)], thumb: {opp: 0, curl: [0, 4], out: 0.3}},
 	point: {fingers: [fg(0, 3, 0, 2), fg(85, 100, 50, 0), fg(88, 100, 50, -3), fg(90, 100, 50, -6)], thumb: {opp: 0.85, curl: [25, 20]}},
 	fist: {fingers: [fg(85, 100, 55, 2), fg(88, 100, 55, 0), fg(90, 100, 55, -3), fg(92, 100, 55, -6)], thumb: {opp: 0.9, curl: [30, 20]}},
-	phone: {fingers: [fg(14, 85, 40, 2), fg(14, 88, 40, 0), fg(16, 88, 40, -2), fg(20, 85, 40, -4)], thumb: {opp: 0.35, curl: [10, 8]}},
+	// parmaklar telefonun arkasından geçer, uzak kenarda kıvrılıp uçlarıyla ön yüze tutunur; başparmak yakın kenarda
+	phone: {fingers: [fg(4, 58, 62, 6), fg(4, 72, 62, 1), fg(6, 74, 60, -3), fg(10, 70, 58, -8)], thumb: {opp: 0.42, curl: [6, 16], out: 0.1}},
+};
+
+/**
+ * Elde telefon, gerçek bir kutu. Birim: L (el boyu ≈ 19 cm); telefon ≈ 7,2 × 15 cm.
+ * ACI: telefonun uzun ekseni ile başparmak yönü (X) arasındaki açı; tek elle tutuşta parmaklar arkadan çapraz geçer.
+ * u: uzun eksen boyunca, w: parmakların uzandığı kenara doğru, n: avuçtan ekrana.
+ */
+const TEL = {aci: 42, en: 0.37, boy: 0.78, kalin: 0.035, u: 0.45, w: 0.285, n: 0.075};
+const telEksen = () => { const a = (TEL.aci * Math.PI) / 180; return {U: [Math.cos(a), Math.sin(a), 0] as V3, V: [-Math.sin(a), Math.cos(a), 0] as V3}; };
+/** Köşeleri yuvarlak dikdörtgen (telefon düzleminde), n yüksekliğinde */
+const telYuz = (en: number, boy: number, r: number, n: number, du = 0, dw = 0): V3[] => {
+	const {U, V} = telEksen();
+	const pts: V3[] = [];
+	([[1, 1, 0], [-1, 1, 90], [-1, -1, 180], [1, -1, 270]] as const).forEach(([su, sw, a0]) => {
+		for (let i = 0; i <= 5; i++) {
+			const a = ((a0 + i * 18) * Math.PI) / 180;
+			const u = TEL.u + du + su * (boy / 2 - r) + Math.cos(a) * r;
+			const w = TEL.w + dw + sw * (en / 2 - r) + Math.sin(a) * r;
+			pts.push([U[0] * u + V[0] * w, U[1] * u + V[1] * w, n]);
+		}
+	});
+	return pts;
+};
+/** Telefon tutan elin çerçevesi: ekran `ekran` yönüne bakar, telefonun üstü `ust` yönüne en yakın durur. */
+export const phoneFrame = (o: V3, ekran: V3, ust: V3, s: number): HandFrame => {
+	const N = norm(ekran);
+	let u = sub(ust, scl(N, dot(ust, N)));
+	if (Math.hypot(...u) < 0.15) u = sub([0, 0, 1], scl(N, N[2]));
+	const U = norm(u);
+	const V = scl(cross(N, U), s);
+	const a = (TEL.aci * Math.PI) / 180;
+	return {o, N, X: sub(scl(U, Math.cos(a)), scl(V, Math.sin(a))), Y: add(scl(U, Math.sin(a)), scl(V, Math.cos(a)))};
 };
 
 /**
@@ -143,7 +176,7 @@ export const Hand3D: React.FC<{c: CharacterSpec; fr: HandFrame; pr: Proj; shape:
 	const W = (p: V3): V3 => add(fr.o, add(add(scl(fr.X, p[0] * L), scl(fr.Y, p[1] * L)), scl(fr.N, p[2] * L)));
 	const items: Item[] = [];
 	/** kapsüller dizisini tek parça (birleşik yol) olarak çizer */
-	const part = (pts: Pt[], key: string, kBias = 0, tipCap = true) => {
+	const part = (pts: Pt[], key: string, kBias = 0, tipCap = true, kSabit?: number) => {
 		const d = pts
 			.slice(0, -1)
 			.map((a, j) => {
@@ -151,7 +184,7 @@ export const Hand3D: React.FC<{c: CharacterSpec; fr: HandFrame; pr: Proj; shape:
 				return hullPath([...circlePts(pr.P(W(a.p)), a.r * L, 14), ...circlePts(pr.P(W(b.p)), b.r * L, 14)]);
 			})
 			.join(' ');
-		const k = pts.reduce((s, q) => s + pr.Z(W(q.p)), 0) / pts.length + kBias;
+		const k = kSabit ?? pts.reduce((s, q) => s + pr.Z(W(q.p)), 0) / pts.length + kBias;
 		items.push({k, skin: d, line: sideLines(pts.map((q) => pr.P(W(q.p))), pts.map((q) => q.r * L), tipCap)});
 	};
 	const towardViewer = (dLocal: V3) => pr.dv(sub(W(dLocal), fr.o))[2] / L;
@@ -174,6 +207,10 @@ export const Hand3D: React.FC<{c: CharacterSpec; fr: HandFrame; pr: Proj; shape:
 	const palmC = W([0.01, 0.26, 0]);
 	const palmK = pr.Z(palmC);
 	const palmD = hullPath(palm2D);
+	const telefon = shape === 'phone' && !prop;
+	/** avuç normalinin izleyiciye dönüklüğü; telefonda sıra derinlikten değil katmandan gelir */
+	const onde = towardViewer([0, 0, 1]) >= 0 ? 1 : -1;
+	const kat = (n: number) => (telefon ? palmK + onde * n : undefined);
 	items.push({k: palmK, skin: palmD, line: palmD});
 	if (backVis > 0.35) {
 		// el sırtı: parmak kökü boğumları
@@ -206,8 +243,8 @@ export const Hand3D: React.FC<{c: CharacterSpec; fr: HandFrame; pr: Proj; shape:
 	// ---------- parmaklar: kök boğumu ve uç (iki parça), tırnak ----------
 	const chains = def.fingers.map((f, i) => fingerChain(i, f));
 	chains.forEach((ch, i) => {
-		part(ch.slice(0, 2), `f${i}a`, -0.012 * L, false);
-		part(ch.slice(1), `f${i}b`);
+		part(ch.slice(0, 2), `f${i}a`, -0.012 * L, false, kat(0.1 + i * 0.01));
+		part(ch.slice(1), `f${i}b`, 0, true, kat(2 + i * 0.01));
 		const tip = ch[3];
 		const pre = ch[2];
 		const d = norm(sub(tip.p, pre.p));
@@ -221,15 +258,15 @@ export const Hand3D: React.FC<{c: CharacterSpec; fr: HandFrame; pr: Proj; shape:
 			const ang = (Math.atan2(ax[1], ax[0]) * 180) / Math.PI;
 			const len = Math.hypot(ax[0], ax[1]);
 			items.push({
-				k: pr.Z(W(tip.p)) + 0.02,
+				k: telefon ? palmK + onde * (2 + i * 0.01) + 0.004 : pr.Z(W(tip.p)) + 0.02,
 				el: <ellipse key={`n${i}`} cx={nc[0]} cy={nc[1]} rx={Math.max(tip.r * L * 0.35, len * 0.28)} ry={tip.r * L * 0.5} transform={`rotate(${ang} ${nc[0]} ${nc[1]})`} fill="#ffffff" opacity={0.25 * Math.min(1, (vis - 0.3) * 3)} />,
 			});
 		}
 	});
 
 	// ---------- başparmak ----------
-	part([{p: thenar, r: 0.072}, th[2]], 'ta', 0, false);
-	part(th.slice(2), 'tb');
+	part([{p: thenar, r: 0.072}, th[2]], 'ta', 0, false, kat(0.5));
+	part(th.slice(2), 'tb', 0, true, kat(2.2));
 
 	// ---------- eşya ----------
 	if (hold && prop) {
@@ -246,18 +283,30 @@ export const Hand3D: React.FC<{c: CharacterSpec; fr: HandFrame; pr: Proj; shape:
 		const handAng = (Math.atan2(yv[1], yv[0]) * 180) / Math.PI - 90;
 		items.push({k: pr.Z(anchor) + (upright ? -1 : 1), el: <g key="prop" transform={`translate(${a2[0]} ${a2[1]}) rotate(${upright ? propTilt : handAng})`}>{PROP_ART[prop](L)}</g>});
 	}
-	if (shape === 'phone' && !prop) {
-		// telefon avuçta, uzun kenarı başparmak yönünde; ekranı avucun baktığı yöne
-		const cen = W([0.0, 0.42, 0.06]);
-		const c2 = pr.P(cen);
-		const xv = sub2(pr.P(add(cen, scl(fr.X, 10))), c2);
-		const ang = (Math.atan2(xv[1], xv[0]) * 180) / Math.PI + 90;
-		const sq = Math.max(0.15, Math.abs(pr.dv(fr.N)[2])); // yandan görünürken incelir
+	if (telefon) {
+		const q = (pts: V3[]) => pts.map((p) => pr.P(W(p)));
+		const poly = (pts: V2[]) => `M${pts.map((p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' L')} Z`;
+		const a = q(telYuz(TEL.en, TEL.boy, 0.05, TEL.n));
+		const b = q(telYuz(TEL.en, TEL.boy, 0.05, TEL.n + TEL.kalin));
+		const on = onde > 0; // ekran izleyiciye mi dönük
 		items.push({
-			k: pr.Z(cen),
+			k: palmK + onde * 1,
 			el: (
-				<g key="phone" transform={`translate(${c2[0]} ${c2[1]}) rotate(${ang}) scale(${sq} 1)`}>
-					{PROP_ART.phone(L, backVis > 0)}
+				<g key="phone" strokeLinejoin="round">
+					<path d={hullPath([...a, ...b])} fill="#3a4150" />
+					<path d={poly(on ? b : a)} fill="#1d2029" stroke="#565e70" strokeWidth={L * 0.012} />
+					{on ? (
+						<>
+							<path d={poly(q(telYuz(TEL.en - 0.035, TEL.boy - 0.045, 0.035, TEL.n + TEL.kalin)))} fill="#b7d3f7" />
+							<path d={poly(q(telYuz(TEL.en - 0.1, 0.12, 0.02, TEL.n + TEL.kalin, 0.24)))} fill="#ffffff" opacity={0.75} />
+							<path d={poly(q(telYuz(TEL.en - 0.1, 0.26, 0.02, TEL.n + TEL.kalin, 0.01)))} fill="#8fb4e8" />
+						</>
+					) : (
+						<>
+							<path d={poly(q(telYuz(0.13, 0.17, 0.035, TEL.n, 0.27, 0.085)))} fill="#343a48" />
+							{[0.305, 0.235].map((du) => <path key={du} d={poly(q(telYuz(0.05, 0.05, 0.024, TEL.n, du, 0.085)))} fill="#0b0c10" />)}
+						</>
+					)}
 				</g>
 			),
 		});

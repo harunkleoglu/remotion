@@ -26,7 +26,7 @@ import { AlarmdanOnceReel, DURATION as ALARMDANONCE_DUR } from "./Wake/Reel";
 import { HookA as WakeA, HookB as WakeB, HookC as WakeC } from "./Wake/Hooks";
 import { HookA as PhantomA, HookB as PhantomB, HookC as PhantomC } from "./Phantom/Hooks";
 import { PhantomThumbnail } from "./Phantom/Thumbnail";
-import { CharacterSheet, TurnSheet, PoseSheet, HandsSheet, CastLineup, Cutout, CutoutSeries, CUTOUTS, EvGenciLineup, MemoryLineup, MemoryFaces, EvGenciFaces, HandsSheet3 } from "./Cast/Sheet";
+import { CharacterSheet, TurnSheet, PoseSheet, HandsSheet, CastLineup, Cutout, CutoutSeries, CUTOUTS, EvGenciLineup, MemoryLineup, MemoryFaces, EvGenciFaces, HandsSheet3, PhoneSheet, YakaSheet } from "./Cast/Sheet";
 import { CastDemo, CAST_DEMO_FRAMES } from "./Cast/Demo";
 import { Sahne1, SAHNE1_FRAMES } from "./EvGenci/Sahne1";
 import { Sahne2, SAHNE2_FRAMES } from "./EvGenci/Sahne2";
@@ -268,6 +268,8 @@ export const RemotionRoot: React.FC = () => {
         );
       })}
       <Still id="EvGenciYuzler" component={EvGenciFaces} width={1920} height={1080} />
+      <Still id="YakaReferans" component={YakaSheet} width={2160} height={2400} />
+      <Still id="TelefonReferans" component={PhoneSheet} width={2160} height={2000} defaultProps={{ id: "mert" }} />
       <Still id="ElReferansKerem" component={HandsSheet3} width={1920} height={1800} defaultProps={{ id: "kerem-ev" }} />
       <Still id="ElReferansBaba" component={HandsSheet3} width={1920} height={1800} defaultProps={{ id: "baba" }} />
       {(["anne", "baba", "kerem-ev", "emre", "tayfun"] as const).map((id) => {

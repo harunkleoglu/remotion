@@ -5,7 +5,7 @@ import React from 'react';
 import {CharacterSpec, Expression, EXPRESSIONS} from './characters';
 import {Eye, Mouth} from './face';
 import {add, circlePts, cross, scl, ellipsoidPts, hull, hullPath, ik, mix, mm, mv, norm, rotX, rotY, rotZ, smooth, smoothClosed, sub, sub2, V2, V3, warpPath} from './geom';
-import {Hand3D, handFrame} from './hand3d';
+import {Hand3D, handFrame, phoneFrame} from './hand3d';
 import {ArmPose, LegPose, Pose, POSES} from './poses';
 import {nextId, rr, S} from './paint';
 
@@ -297,6 +297,8 @@ export const Character: React.FC<CharacterProps> = ({c, pose = POSES.ayakta, exp
 
 	// ---------- gövde ----------
 	const tid = nextId('ct');
+	const kenar = (sd: number) => `${c.stole ? `L${sd * (nk - 4)} ${b.sh - 4}` : `L${sd * (nk - 1)} ${b.sh + 6}`} L${sd * b.waistW * 0.32} ${b.hem}`;
+	const kenarGeri = c.stole ? `L${-(nk - 4)} ${b.sh - 4}` : `L${-(nk - 1)} ${b.sh + 6}`;
 	const det = (d: string) => warpPath(d, (x, y) => P(torsoSurf(x, y)));
 	push(
 		torsoK,
@@ -317,7 +319,11 @@ export const Character: React.FC<CharacterProps> = ({c, pose = POSES.ayakta, exp
 				) : null}
 				{c.inner ? (
 					<g opacity={frontFacing}>
-						<S d={det(`M${-nk + 4} ${b.sh - 4} Q0 ${b.sh + 12} ${nk - 4} ${b.sh - 4} L${b.waistW * 0.32} ${b.hem} Q0 ${b.hem + 6} ${-b.waistW * 0.32} ${b.hem} Z`)} fill={c.inner} sh={col.innerSh} off={[-4, -4]} />
+						{/* içteki tişört: yaka halkasının altından kesintisiz iner; ceketin ön kenarı boyundan eteğe tek çizgi */}
+						<S d={det(`M${-nk} ${b.sh - 8} L${nk} ${b.sh - 8} ${kenar(1)} Q0 ${b.hem + 6} ${-b.waistW * 0.32} ${b.hem} ${kenarGeri} Z`)} fill={c.inner} sh={col.innerSh} off={[-4, -4]} />
+						{c.stole ? null : [-1, 1].map((sd) => (
+							<path key={sd} d={det(`M${sd * nk} ${b.sh - 8} ${kenar(sd)}`)} fill="none" stroke={col.topSh} strokeWidth={1.6} strokeLinejoin="round" opacity={0.8} />
+						))}
 						{[0, 1, 2, 3].map((k) => {
 							const q = P(torsoSurf(b.waistW * 0.34 + 2, b.sh + 50 + k * 46, 2));
 							return <circle key={k} cx={q[0]} cy={q[1]} r={2.6} fill={col.topSh} />;
@@ -364,6 +370,12 @@ export const Character: React.FC<CharacterProps> = ({c, pose = POSES.ayakta, exp
 	}
 
 	// ---------- kollar ----------
+	/** telefonun ekranı hep yüze bakar; tamamen yatmasın diye biraz gövdeye doğrultulur */
+	const telFrame = (w: V3, s: 1 | -1) => {
+		const yuz = chest([0, 62, 22]);
+		const orta = add(w, mv(Rc, [-s * b.handL * 0.2, -b.handL * 0.35, 0]));
+		return phoneFrame(w, add(norm(sub(yuz, orta)), mv(Rc, [0, 0, -0.75])), mv(Rc, [0, -1, 0.15]), s);
+	};
 	const UA = b.waist - 6 - (b.sh + 22) + 4;
 	const FA = b.crotch - 8 - (b.waist - 6) + 2;
 	const AL = UA + FA;
@@ -412,7 +424,7 @@ export const Character: React.FC<CharacterProps> = ({c, pose = POSES.ayakta, exp
 				{c.rib && !c.shortSleeve ? <path d={hullPath([...circlePts(P(wr), rW + 0.5), ...circlePts(P(cuff), rW + 1)])} fill={sleeveSh} opacity={0.65} /> : null}
 				<Hand3D
 					c={c}
-					fr={handFrame(wr, hd, scl(mv(Rc, vs(ap.palm ?? [-1, 0, 0.15])), ap.flip ? -1 : 1), s, ap.prop === 'glass' ? {tilt: ap.propTilt ?? 0} : undefined)}
+					fr={ap.hand === 'phone' && !ap.prop ? telFrame(wr, s) : handFrame(wr, hd, scl(mv(Rc, vs(ap.palm ?? [-1, 0, 0.15])), ap.flip ? -1 : 1), s, ap.prop === 'glass' ? {tilt: ap.propTilt ?? 0} : undefined)}
 					pr={{P, Z, dv: dirV}}
 					shape={ap.hand ?? 'relaxed'}
 					prop={ap.prop}
@@ -714,19 +726,28 @@ export const Character: React.FC<CharacterProps> = ({c, pose = POSES.ayakta, exp
 	);
 
 	// boyun + yaka, sonra baş
-	const collarPts = ring({y: b.sh - 5, rx: nk + 1, rz: nk * 0.85 + 1, zc: -3}, chest, 40);
+	const icli = Boolean(c.inner) && !c.hood;
 	const ctrZ = Z(chest([0, b.sh - 5, -3]));
-	const vis = collarPts.map((q) => Z(q) >= ctrZ);
-	// görünen yarıyı sürekli bir çizgi olarak al
-	let startI = vis.findIndex((v, i) => v && !vis[(i - 1 + vis.length) % vis.length]);
-	if (startI < 0) startI = 0;
-	const half: V2[] = [];
-	for (let i = 0; i < collarPts.length; i++) {
-		const j = (startI + i) % collarPts.length;
-		if (!vis[j]) break;
-		half.push(P(collarPts[j]));
-	}
-	const collarD = half.length > 1 ? 'M' + half.map((q) => `${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join(' L') : '';
+	/** Boynu saran halkanın izleyiciye bakan yarısı. sarkma: önde aşağı iniş; */
+	const yaka = (rx: number, y: number, sarkma: number): string => {
+		const n = 40;
+		const at = Array.from({length: n}, (_, i) => {
+			const a = (i / n) * Math.PI * 2;
+			const q = chest([Math.cos(a) * rx, y + sarkma * Math.max(0, Math.sin(a)), -3 + Math.sin(a) * rx * 0.85]);
+			return {q, vis: Z(q) >= ctrZ - 0.01};
+		});
+		let d = '';
+		const bas = at.findIndex((v, i) => v.vis && !at[(i - 1 + n) % n].vis);
+		let acik = false;
+		for (let i = 0; i < n; i++) {
+			const v = at[(Math.max(0, bas) + i) % n];
+			if (v.vis) d += `${acik ? 'L' : 'M'}${P(v.q)[0].toFixed(1)} ${P(v.q)[1].toFixed(1)} `;
+			acik = v.vis;
+		}
+		return d;
+	};
+	const collarD = icli ? yaka(nk - 2.5, b.sh - 7, 5) : yaka(nk + 1, b.sh - 5, 0);
+	const ceketYaka = icli ? yaka(nk + 1.5, b.sh - 4, 0) : '';
 	push(
 		torsoK + 0.5,
 		<g key="neck">
@@ -739,8 +760,9 @@ export const Character: React.FC<CharacterProps> = ({c, pose = POSES.ayakta, exp
 			</g>
 			{collarD ? (
 				<>
-					<path d={collarD} fill="none" stroke={c.inner && !c.hood ? c.inner : col.top} strokeWidth={7} strokeLinecap="round" />
-					<path d={collarD} fill="none" stroke={col.topSh} strokeWidth={1.2} opacity={0.7} transform="translate(0 3)" />
+					<path d={collarD} fill="none" stroke={icli ? c.inner : col.top} strokeWidth={icli ? 6 : 7} strokeLinecap="round" strokeLinejoin="round" />
+					<path d={collarD} fill="none" stroke={icli ? col.innerSh ?? col.topSh : col.topSh} strokeWidth={1.2} opacity={icli ? frontFacing : 0.7} transform={`translate(0 ${icli ? 3.4 : 3})`} />
+					{ceketYaka ? <path d={ceketYaka} fill="none" stroke={col.top} strokeWidth={8} strokeLinejoin="round" opacity={1 - frontFacing} /> : null}
 				</>
 			) : null}
 		</g>,
