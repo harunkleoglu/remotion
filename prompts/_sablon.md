@@ -1,12 +1,15 @@
-# {{BASLIK}}: Video Planı (kanal ilkeleri v2)
+# {{BASLIK}}: Video Planı (kanal ilkeleri v3)
 
 İlkeler: `docs/kanal-ilkeleri.md` · Referans: `prompts/kapi-esigi-v2.md`
-**Kompozisyon:** {{COMP}} · **Ses klasörü:** public/{{SLUG}}/ · **Süre:** 40–55 sn (etkileşim kapanışı dahil)
+**Kompozisyon:** {{COMP}} · **Ses klasörü:** public/{{SLUG}}/ · **Süre:** 35–45 sn, en çok ~95 kelime
 
 ## Kapı 1: Ana fikir
 - **Tek cümle:** (İzleyici bu videodan ne hissederek ve ne bilerek çıkacak?)
 - **Görsel metafor:** (Hikâyeyi taşıyan tek görsel fikir.)
-- **Karakter:** (Kim, nerede, hangi an?)
+- **Karakter:** (Tanıdığımız kim, ne istiyor, hangi huyu devreye giriyor?)
+- **Espri:** (Karakterden doğan en az bir an.)
+- **Neden geri gelsin:** (Süren iddia, skor ya da izleyici yorumu.)
+- **Bizden başkası aynen yapabilir mi?**
 - **Duygusal yay:** (Başta ne hissediyor, sonda ne hissediyor?)
 
 ## Kapı 2: Kanca atölyesi
@@ -38,19 +41,18 @@
 | {hook} | | | | | |
 | … | | | | | |
 | {yorum} | "… Yorumlara yaz…" | | | | |
-| {begen} | "… bir beğeni bırak…" | | | | |
-| {takip} | "… takip et." | | | | Döngüye geçiş |
+| {son} | (son espri, ilk kareye dönüş) | | | | Döngüye geçiş |
 
-## Tutma haritası (ilkeler §5c)
+## Tutma haritası (ilkeler §4)
 
 | Saniye | Görev | Bu videoda |
 |---|---|---|
 | 0–2 | Başlık = ilk cümle = 0. kare | |
 | 2–5 | Bağlam + bedel + merak | |
 | 5–13 | Aksiyon (açıklama değil olay) | |
-| 13–30 | Hızlı → sakin → daha büyük | |
-| 30–38 | Büyük ödül: en iyi kare | |
-| 38–45 | Çağrı, olayın üstünde; son vuruş; döngü | |
+| 13–28 | Hızlı → sakin → daha büyük | |
+| 28–37 | Büyük ödül: en iyi kare | |
+| Son 5–6 | Tek istek; son espri; döngü | |
 
 Aynı mekân ve ölçekte art arda sahne var mı? · 4 sn'yi aşan kadraj var mı? · Silinse fark edilmeyecek cümle var mı?
 

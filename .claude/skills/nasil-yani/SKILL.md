@@ -6,13 +6,13 @@ description: >-
 
 # Nasıl Yani? video üretimi
 
-Kullanıcıyla Türkçe, kısa ve sade konuş. Kalite hızdan önce gelir.
+Kullanıcıyla Türkçe, kısa ve sade konuş. Kanala günde 1 video girer; yetişmezse kalite kuralı esnetilmez, stoktaki video yayınlanır.
 
 ## Önce oku
 
 | İş | Dosya |
 |---|---|
-| Her video | `docs/kanal-ilkeleri.md` (kanca, metin, görüntü, kapılar) ve `docs/kanal-kiti.md` (komutlar, bileşenler) |
+| Her video | `docs/kanal-ilkeleri.md` (v3: konu, geri gelme nedeni, kanca, tutma, kapanış, onaylar) ve `docs/kanal-kiti.md` (komutlar, bileşenler) |
 | Konu önerme | `docs/video-takip.csv` ve `prompts/` (yapılmış konuyu yeniden önerme), en yeni `docs/analiz-*.md`, `docs/buyume-plani.md` |
 | Sahne ve karakter | [gorsel-dersler.md](gorsel-dersler.md), `docs/karakterler.md` |
 | Yayın günü | `docs/yayin-takvimi.md` |
@@ -24,15 +24,17 @@ Bu dosya ile `docs/` çelişirse ve hangisinin yeni olduğu belli değilse kulla
 ## Kapılar
 
 Onay gelmeden sonraki kapıya geçme: **1** fikir ve metafor → **2** kanca (8 aday, en iyi 3'ünün ilk kare taslağı) → **3** senaryo ve çekim listesi → **4** seslendirme → **5** storyboard → **6** render ve kontrol.
+Günlük tempoda 1. ve 2. kapı haftada bir, 7 konu için toplu onaylanır.
 Kullanıcı "tamamla" derse 5 ve 6'yı durmadan bitir. Kredi harcayan 4. kapı için metin onayı şarttır.
 
 ## Metin
 
-- **Süre 40–45 sn, en çok ~95 kelime.** Kısaltma seslendirmeden önce yapılır; sonradan hızlandırma ya da kesme yok.
+- **Süre 35–45 sn, en çok ~95 kelime.** Kısaltma seslendirmeden önce yapılır; sonradan hızlandırma ya da kesme yok.
 - **4–6. saniyede somut bir tırmanış gelir.** Vaat cümlesi ("sandığından ilginç") yok.
 - **Cevap ortadan önce verilmez.** Olgunun adı söylenirken aynı cümlede yeni bir merak açılır.
-- **Tutma haritası:** her senaryoda `docs/kanal-ilkeleri.md` §5c tablosu doldurulur (ilk 5 sn'de bağlam + bedel + merak, 5. sn'de aksiyon, 30–38. sn'de büyük ödül, sonda son vuruş).
-- **Kapanış:** yorum (cevabı iki kelimelik tek soru), beğeni, takip. Çözümden sonra en çok 5–6 sn. Son kare ilk kareye döner.
+- **Tutma haritası:** her senaryoda `docs/kanal-ilkeleri.md` §4 tablosu doldurulur. En riskli bölüm 5–13. saniye.
+- **Karakter ve mizah:** §2 uygulanır: tanıdık karakter, en az bir gerçek espri, sessiz bakış yerine söz ya da hareket.
+- **Kapanış:** seslendirmede tek istek (varsayılan: iki kelimelik yorum sorusu); diğerleri yalnız simge. Çözümden sonra en çok 5–6 sn. Son kare ilk kareye döner.
 - **Uygulamalı deneyde koşulu söyle:** mesafe, ekran, "olmadıysa şunu dene". Kör nokta videosunda söylenmediği için izleyicide çalışmadı.
 - **Uydurma bilgi yok.** Kesin / tahmin / söylenmeyecek listesi ve kaynak bağlantısı senaryo dosyasına yazılır. Okunamayan kaynak için "yalnız özet okundu" notu düşülür.
 
@@ -55,9 +57,9 @@ Kullanıcı "tamamla" derse 5 ve 6'yı durmadan bitir. Kredi harcayan 4. kapı i
 7. `npm run -s qc -- <Komp> out/<slug>.mp4 --no-render`. ❌ varken teslim etme; ⚠️ varsa görsele bakıp nedenini söyle.
    Ardından `python3 -I scripts/kit/tempo.py out/<slug>.mp4`: 4 sn'yi aşan aynı kadraj varsa düzelt ya da nedenini söyle (bakış deneyi istisna). Aynı ölçümü storyboard'da çekim listesinden de yap; renderı bekleme.
 8. Kapak: metin ve yüz 3:4 ve 4:5 kırpmanın içinde kalır. 0. kare de kapak kadar güçlü olmalı.
-9. Yayından önce kullanıcıya 3 kişilik sıkılma testini hatırlat (§5c).
+9. Yayından önce kullanıcıya 3 kişilik sıkılma testini hatırlat (konuyu bilmeyen 3 kişi: nerede sıkıldın, ne anlattı, sonuna kadar izler miydin).
 10. Teslim: video, kapak, başlık, YouTube açıklaması, Instagram/TikTok metni, sabit yorum. Onaylı dosyalar `docs/<slug>/` altına.
-11. `docs/video-takip.csv`'ye satır ekle.
+11. `docs/video-takip.csv`'ye satır ekle (seri, kanca türü ve metni elle). Sayılar: `python3 scripts/kit/takip.py`.
 12. **Drive yedeği** (kullanıcı isteği): biten video, kapak ve metinler kullanıcının Drive'ındaki "Nasıl Yani" ya da "Ev Genci Kerem" klasörüne yüklenir. Drive bağlayıcısı çağrı başına ~7,5 MB dosya alır; sığmayanı bölme, kullanıcıya söyle.
 
 Sesi kulakla dinleyemezsin. Ölçüm sonuçlarını söyle, dinlemeyi kullanıcıdan iste.

@@ -1,6 +1,19 @@
 # Yayın takvimi: 14 Aralık 2026 – 10 Ocak 2027
 
-> **Güncelleme (12 Ara):** Kanal sahibinin kararıyla tempo **her gün** olacak.
+> **Geçerli düzen (27 Ara): günde 1 video.** Aşağıdaki eski tablo yalnız konu fikri olarak durur; tarihleri ve saatleri geçersizdir.
+>
+> | Gün | Video | Durum |
+> |---|---|---|
+> | 28 Ara Pzt | Çiğ tavuk | ✅ hazır |
+> | 29 Ara Sal | **boş** | |
+> | 30 Ara Çar | Yıllar neden hızlanıyor | ✅ hazır |
+> | 31 Ara Per | **boş** | |
+> | 1 Oca Cum → | **boş** | haftalık 7 konu birlikte seçilecek |
+>
+> - Haftalık dağılım: 4 ev ve aile halleri · 2 kendin dene · 1 serbest.
+> - Kredi (27 Ara): Starter hesapta 25.205 kaldı, 15 Ocak'ta yenileniyor, aylık 32.316. Video başına ~700 ile günlük tempoya yeter. Ücretsiz hesapta 801 kaldı; yeni sesler Starter hesapta üretilir.
+
+> **Eski not (12 Ara), geçersiz:** Kanal sahibinin kararıyla tempo **her gün** olacak.
 > - 14–20 Aralık: **günde 1** video. Bu hafta stok birikir (hedef: 20 Aralık'ta 4 hazır video).
 > - 21 Aralık'tan itibaren: **günde 2** video, öğle (12:30) ve akşam (20:00). Her iki slot da hipotezdir; 2 hafta sonra veriye göre kaydırılır.
 > - Onaylar toplu yapılır. Haftada bir oturumda sonraki haftanın 7–14 konusu için kapı 1–2 (fikir, metafor, kanca) birlikte seçilir. Video başına yalnızca kapı 3 (metin) onayı kalır.

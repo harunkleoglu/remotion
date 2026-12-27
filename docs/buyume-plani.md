@@ -4,6 +4,13 @@ Hazırlanma: 11 Aralık 2026 · Dayanak: 7–11 Aralık YouTube verileri (8 vide
 
 > Kanal 5 günlük ve elimizde 8 video var. Aşağıdaki çıkarımlar güçlü sinyaller ama kesin kanıt değil; her biri deneyle doğrulanacak bir hipotez olarak ele alınır.
 
+> **Güncelleme (27 Aralık 2026), aşağıdakilerin önüne geçer:**
+> - **Tempo:** günde 1 video (kanal sahibinin kararı).
+> - **Ana ölçü:** haftalık izlenme süresi değil, 1.000 izlenmede gelen abone (şu an ~0,8; hedef 3).
+> - **Kimlik:** ana hat ev ve aile halleri. Dağılım ve konu soruları: `docs/kanal-ilkeleri.md` §1–2.
+> - **Çürüyen kural:** "İzlemeye devam %40'ın altındaysa ~250'de kalır." Kolektif Coşku sonradan 1.292'ye çıktı; %28 ile "Öyle Olmamıştı" 1.932 izlendi.
+> - **10.000 hedefi** 27 Aralık'ta Yüzük Parmağı ile geçildi.
+
 ---
 
 ## 1. Durum tespiti (veri)
@@ -182,7 +189,7 @@ Ayrıntılar `docs/kanal-ilkeleri.md` §1'de: 8 aday, puanlama, 3 ilk kare tasla
 
 ## 8. Yayın düzeni
 
-- **Sıklık:** Kalite öncelikli olduğu için **haftada 3 video** (Pazartesi, Çarşamba, Cuma). Kalite kapıları korunarak 4–5'e çıkmak ancak 4. haftadan sonra değerlendirilir.
+- **Sıklık:** **günde 1 video.** Stok hedefi 2 video.
 - **Saat:** İlk 2 hafta 19:00 ve 21:00 dönüşümlü denenir. Ardından YouTube Analytics'teki "izleyicilerin YouTube'da olduğu zamanlar" verisine göre sabitlenir.
 - **Somut takvim:** `docs/yayin-takvimi.md` (14 Ara – 10 Oca; konu sırası, saat testi, kredi bütçesi).
 - **Tampon:** Her zaman yayına hazır 2 video stokta olur. Kalite baskı altında düşmesin diye.
@@ -259,4 +266,5 @@ Benden istenenler (Studio'dan paylaşırsan analize eklerim):
 
 ## Öğrendiklerimiz (her hafta güncellenir)
 
-- *11 Aralık:* İzlemeye devam ≥ %40 olan videolar ~1.200, altındakiler ~250 görüntülemede kaldı. Tavan ~1.400. Etkileşim neredeyse sıfır.
+- *11 Aralık:* İlk ölçüm: 8 video, tavan ~1.400, etkileşim neredeyse sıfır. (O günkü "%40 altı ~250" çıkarımı 27 Aralık'ta çürüdü.)
+- *27 Aralık:* En büyük kayıp 4–13. saniyede. Uzun videonun daha küçük bölümü izleniyor. 15 abonenin 8'i iki mutfak videosundan. Yüzük Parmağı 28,5 saatte 10.671.
