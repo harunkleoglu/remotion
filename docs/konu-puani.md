@@ -48,3 +48,23 @@ Her 10 yeni videoda tablo yeniden sınanır. Puan **üretimden önce** yazılır
 | Yıllar hızlanıyor (hazır) | 2 | 1 | 3 | 3 | 44 |
 | Çocukluk evin küçülmüş | 1 | 1 | 4 | 3 | 42 |
 | Gece üçte ev sesi | 2 | 1 | 2 | 2 | 36 |
+
+## Beş rollü eleştiri (27 Aralık 2026)
+
+Roller: canlandırılmış izleyici (38 ve 16 yaş), bilim denetçisi, Shorts stratejisti, komedi yazarı, rakip denetçisi. İzleyici rolü gerçek veri değildir; rakip sayıları konu başına 1–2 aramaya dayanır.
+Yukarıdaki puanlar üretimden önceki kayıt olarak değiştirilmedi; seçimde bu tablo geçerlidir.
+
+| Konu | Karar | Neden | Videoda söylenmeyecek |
+|---|---|---|---|
+| Evde kim daha çok iş yapıyor | Yap | Komedi güçlü, "toplam 100'ü geçer" açısı aramada çıkmadı; 16 yaş kararsız | "Her çiftte 100'ü geçer", çift sayısı |
+| Annenin terliği | Yap | Açı boş, iki izleyici de kalıyor | "Şempanze bunu yapamaz" (fırlatır, ama daha yavaş ve isabetsiz) |
+| Sıcak yemek dolaba | Yap | Talep kanıtı güçlü | "Kaynar tencereyi koy", "Teyze tamamen yanılıyor" (resmî öneriler çelişiyor) |
+| Evin kokuyor | Kancayı değiştir, yap | Açılış güçlü ama aynı kanca yapılmış | "Bir tek sen bilmiyorsun", "hiç duyamazsın" |
+| Islak saç | Düzelt, yap | Kavga canlı, konu kalabalık | "Üşümenin hiç etkisi yok" ya da "etkisi kanıtlandı" |
+| Üç ayrı gün | Yalnız 31 Aralık | Yalnız 13.00–14.00 TR arasında doğru | Saat vermeden "şu an", "yılda bir kez" |
+| Gece sesi, tombala | Yedek | Cevap sönük / talep belirsiz | |
+| Çay, bulaşık, beş saniye | Çıkar | Doymuş; çayın kancası neredeyse aynen yapılmış | |
+| Mesaj atma, ara | Çıkar | Öğüt gibi; deney yalnız 7,5–12 yaş 68 kızla | "Yetişkinde de böyle" |
+| Çocukluk evi | Çıkar | Bilimsel dayanak zayıf | |
+
+**Nermin Teyze ile Can:** düz skor tablosu yetmez. Skoru Nermin Teyze tutar ve kıvırır; haksız çıkınca "Ben onu geçen sene dedim" der, bazen gerçekten haklıdır. Haftada en çok 2 video.
