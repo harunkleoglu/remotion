@@ -244,7 +244,7 @@ const Kalabalik: React.FC<{f: number}> = ({f}) => (
 			<rect x={-100} y={-100} width={1300} height={2200} fill="url(#kb-a)" />
 			{[0, 1, 2, 3].map((i) => <path key={i} d={`M-100 ${220 + i * 520} Q300 ${80 + i * 520} 640 ${240 + i * 520} T1200 ${160 + i * 520} V${430 + i * 520} Q800 ${540 + i * 520} 420 ${400 + i * 520} T-100 ${480 + i * 520} Z`} fill="url(#kb-b)" />)}
 			<rect x={-100} y={-100} width={1300} height={2200} fill="url(#kb-i)" />
-			{Array.from({length: 187}, (_, i) => { const x = (i % 11) * 108 + ((Math.floor(i / 11) % 2) * 54) - 20 + (rnd(i, 3) - 0.5) * 36, y = Math.floor(i / 11) * 118 + 20 + (rnd(i, 5) - 0.5) * 36, d = Math.hypot(x - 540, y - 860) / 26; return <MiniYumak key={i} x={x} y={y} r={33 + rnd(i, 8) * 9} cs={[0, 1, 2].map((k) => RENK[(i + k * 2) % 5])} yan={easeOut(range(f, 4 + d, 10 + d))} rot={rnd(i, 9) * 180} />; })}
+			{Array.from({length: 187}, (_, i) => { const x = (i % 11) * 108 + ((Math.floor(i / 11) % 2) * 54) - 20 + (rnd(i, 3) - 0.5) * 36, y = Math.floor(i / 11) * 118 + 20 + (rnd(i, 5) - 0.5) * 36, d = Math.hypot(x - 540, y - 860) / 26; return <MiniYumak key={i} x={x} y={y} r={33 + rnd(i, 8) * 9} cs={[0, 1, 2].map((k) => RENK[(i + k * 2) % 5])} yan={easeOut(range(f, d, 6 + d))} rot={rnd(i, 9) * 180} />; })}
 		</Layer>
 	</Cam>
 );
@@ -280,8 +280,8 @@ export const Arastirma: React.FC = () => {
 	const ev = k30(22.76, T.arastirma);
 	return (
 		<AbsoluteFill style={{background: YUN.gece.d}}>
-			{f < ev ? <><Kalabalik f={f} /><AbsoluteFill style={{background: 'radial-gradient(circle at 50% 42%, rgba(26,12,28,0.82) 0%, rgba(26,12,28,0.5) 24%, rgba(26,12,28,0) 42%)', opacity: range(f, 6, 14)}} />
-				<Cam z={pop(f, 9)} cy={800}><AbsoluteFill style={{top: 640, height: 'auto', alignItems: 'center', fontFamily: SANS, fontWeight: 900, color: '#ffd23f', textShadow: '0 6px 0 rgba(0,0,0,0.45), 0 0 44px rgba(0,0,0,0.8)'}}><div style={{fontSize: 216, lineHeight: 1, letterSpacing: '-0.03em'}}>{Math.round(1700 * easeOut(range(f, 9, 40))).toLocaleString('tr-TR')}+</div><div style={{fontSize: 92, color: '#fff'}}>KİŞİ</div><div style={{fontSize: 34, fontWeight: 700, color: '#ffe9c4', marginTop: 14}}>Deffler ve ark., 2016 · beş çalışma</div></AbsoluteFill></Cam></>
+			{f < ev ? <><Kalabalik f={f} /><AbsoluteFill style={{background: 'radial-gradient(circle at 50% 42%, rgba(26,12,28,0.82) 0%, rgba(26,12,28,0.5) 24%, rgba(26,12,28,0) 42%)', opacity: range(f, 0, 6)}} />
+				<Cam z={pop(f, 3)} cy={800}><AbsoluteFill style={{top: 640, height: 'auto', alignItems: 'center', fontFamily: SANS, fontWeight: 900, color: '#ffd23f', textShadow: '0 6px 0 rgba(0,0,0,0.45), 0 0 44px rgba(0,0,0,0.8)'}}><div style={{fontSize: 216, lineHeight: 1, letterSpacing: '-0.03em'}}>{Math.round(1700 * easeOut(range(f, 3, 36))).toLocaleString('tr-TR')}+</div><div style={{fontSize: 92, color: '#fff'}}>KİŞİ</div><div style={{fontSize: 34, fontWeight: 700, color: '#ffe9c4', marginTop: 14}}>Deffler ve ark., 2016 · beş çalışma</div></AbsoluteFill></Cam></>
 				: <AileEvi f={f - ev} />}
 			{f < ev ? null : <div style={{position: 'absolute', top: 176, width: '100%', textAlign: 'center', fontFamily: SANS, fontWeight: 700, fontSize: 32, color: '#ffe9c4', opacity: 0.9, textShadow: '0 2px 10px rgba(0,0,0,0.8)'}}>Deffler ve ark., 2016 · beş çalışma</div>}
 		</AbsoluteFill>
@@ -289,6 +289,13 @@ export const Arastirma: React.FC = () => {
 };
 
 // ---------------------------------------------------------------- 9 · Boncuk yumağın içinden çıkar
+/** Yumağın içinden bakan Boncuk ve sallanan yaması. u: çıkma 0…1 */
+const YumaktakiKopek: React.FC<{X: number; Y: number; u: number; f: number; sall: number}> = ({X, Y, u, f, sall}) => (
+	<><ellipse cx={X} cy={Y + 40} rx={250 * u} ry={236 * u} fill="#2a1626" />
+						<Boncuk x={X} y={Y + mix(230, 150, u)} s={1.62 * u} govde={false} tasma={false} egim={Math.sin(f / 4) * 7} kulak={0.35 + Math.sin(f / 3) * 0.3} dil={0.9 + Math.sin(f / 2.5) * 0.3} kirp={blinkAt(f, 44)} />
+						<Ip d={`M${X - 268} ${Y + 130} Q${X} ${Y + 330} ${X + 268} ${Y + 120}`} y={YUN.hardal} w={38} /><Ip d={`M${X - 250} ${Y + 190} Q${X - 20} ${Y + 372} ${X + 250} ${Y + 186}`} y={YUN.mavi} w={38} /><Ip d={`M${X - 214} ${Y + 250} Q${X} ${Y + 404} ${X + 220} ${Y + 240}`} y={YUN.yesil} w={38} />
+						<g transform={`translate(${X} ${Y + 296}) rotate(${sall})`}><Ip d="M0 0 V110" y={YUN.kirmizi} w={14} /><Isim uid="kp1" x={0} y={170} t="BONCUK" c={YUN.kirmizi} h={148 * Math.min(1, u)} rot={-3} /></g></>
+);
 export const Kopek: React.FC = () => {
 	const f = useCurrentFrame();
 	resetIds();
@@ -300,10 +307,7 @@ export const Kopek: React.FC = () => {
 				<Cam z={1.3} cy={Y}><OrguDunya f={f} ix={X} iy={Y} /></Cam>
 				<Layer filter="drop-shadow(0 26px 22px rgba(20,8,26,.6))"><g transform={`translate(${f < cik ? Math.sin(f * 2.4) * 9 : 0} 0)`}><Yumak uid="kp" x={X} y={Y} r={440} c={YUN.krem} karisik={RENK} rot={f < cik ? Math.sin(f * 1.7) * 4 : 0} /></g></Layer>
 				<Layer>
-					{u > 0 ? <><ellipse cx={X} cy={Y + 40} rx={250 * u} ry={236 * u} fill="#2a1626" />
-						<Boncuk x={X} y={Y + mix(230, 150, u)} s={1.62 * u} govde={false} tasma={false} egim={Math.sin(f / 4) * 7} kulak={0.35 + Math.sin(f / 3) * 0.3} dil={0.9 + Math.sin(f / 2.5) * 0.3} kirp={blinkAt(f, 44)} />
-						<Ip d={`M${X - 268} ${Y + 130} Q${X} ${Y + 330} ${X + 268} ${Y + 120}`} y={YUN.hardal} w={38} /><Ip d={`M${X - 250} ${Y + 190} Q${X - 20} ${Y + 372} ${X + 250} ${Y + 186}`} y={YUN.mavi} w={38} /><Ip d={`M${X - 214} ${Y + 250} Q${X} ${Y + 404} ${X + 220} ${Y + 240}`} y={YUN.yesil} w={38} />
-						<g transform={`translate(${X} ${Y + 296}) rotate(${sall})`}><Ip d="M0 0 V110" y={YUN.kirmizi} w={14} /><Isim uid="kp1" x={0} y={170} t="BONCUK" c={YUN.kirmizi} h={148 * Math.min(1, u)} rot={-3} /></g></> : null}
+					{u > 0 ? <YumaktakiKopek X={X} Y={Y} u={u} f={f} sall={sall} /> : null}
 				</Layer>
 				<Layer>{f >= cik ? Array.from({length: 22}, (_, i) => { const q = f - cik, a = rnd(i, 2) * 6.28, v = 16 + rnd(i, 4) * 22; const o = 1 - q / 24; return o > 0 ? <path key={i} transform={`translate(${X + Math.cos(a) * (200 + q * v)} ${Y + Math.sin(a) * (200 + q * v) + q * q * 0.7}) rotate(${q * 14 + i * 40})`} d="M-26 0 q13 -16 26 0 t26 0" fill="none" stroke={RENK[i % 5].c} strokeWidth={9} strokeLinecap="round" opacity={o} /> : null; }) : null}</Layer>
 			</Cam>
@@ -320,7 +324,7 @@ export const Kedi: React.FC = () => {
 	return (
 		<AbsoluteFill style={{background: '#1d1428'}}>
 			<Cam dy={dy * 0.35}><OrguDunya f={f} isik={1 - 0.85 * u} ix={540} iy={760} /></Cam>
-			<Layer><g transform={`translate(0 ${dy})`}><Yumak uid="ky" x={540} y={800} r={440} c={YUN.krem} karisik={RENK} /><path d="M540 1240 V1960" stroke={YUN.gri.c} strokeWidth={5} strokeDasharray="16 18" opacity={0.5} /></g></Layer>
+			<Layer><g transform={`translate(0 ${dy})`}><Yumak uid="ky" x={540} y={800} r={440} c={YUN.krem} karisik={RENK} /><YumaktakiKopek X={540} Y={800} u={1} f={f + 59} sall={Math.sin((f + 49) / 5) * 4} /><path d="M540 1240 V1960" stroke={YUN.gri.c} strokeWidth={5} strokeDasharray="16 18" opacity={0.5} /></g></Layer>
 			<Layer><defs><radialGradient id="kd-s"><stop offset="0" stopColor="#cfe0ff" stopOpacity={0.42} /><stop offset="1" stopColor="#cfe0ff" stopOpacity={0} /></radialGradient></defs><ellipse cx={560} cy={2150 + dy} rx={560} ry={520} fill="url(#kd-s)" />
 				<g transform={`translate(0 ${dy})`}><ellipse cx={560} cy={2470} rx={420} ry={52} fill="#0d0814" opacity={0.45} /><Duman x={690} y={2080} s={1.06} look={[-0.3 + 0.3 * range(f, 30, 36), 0]} egim={-3} kus={0.8} kuyruk={Math.sin(f / 7) * 7} kirp={blinkAt(f, 34)} kulak={[0, impulse(f, 30) * 16]} /><KediYumagi uid="kd1" x={330} y={2420} s={1.15} /></g></Layer>
 		</AbsoluteFill>
