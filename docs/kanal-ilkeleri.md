@@ -18,6 +18,8 @@ Konu üretime girmeden dört soruya da "evet" denir:
 3. **Bizden başkası aynen yapabilir mi?** Yapabiliyorsa karakter, mizah ya da bakış açısı eklenir.
 4. Cevap kaynaklı mı ve tek fikre sığıyor mu?
 
+Sonra konu `docs/konu-puani.md` ile puanlanır. Puan kaba bir elemedir, tahmin değildir; 50 altının kancası güçlendirilir.
+
 ## 2. Neden geri gelsin?
 
 - **Kalıcı kadro.** Konu rastgele birinin değil, tanıdığımız birinin başına gelir. Karakterin bir isteği, bir huyu ve tekrar eden bir sözü vardır; videolar arasında değişmez.
