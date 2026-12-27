@@ -1,12 +1,12 @@
 # Annen Seni Neden Köpeğin Adıyla Çağırıyor?: Video Planı (kanal ilkeleri v3)
 
 İlkeler: `docs/kanal-ilkeleri.md` · **Kompozisyon:** YanlisIsim · **Kod:** `src/YanlisIsim/` · **Ses klasörü:** public/yanlis-isim/ · **Hedef:** 40–45 sn
-**Durum:** senaryo, üç kanca taslağı ve dünya karesi hazır; kanal sahibinin onayı bekleniyor.
+**Durum:** metin, 1 numaralı giriş ve aile düzeni onaylandı (27 Aralık). Sırada ses seçimi.
 
 ## Kapı 1: Ana fikir
 - **Tek cümle:** Aile, isimleri birbirine dolanmış tek bir yumak gibidir; köpek o yumakta, kedi değil.
 - **Görsel metafor: yumak.** Nermin Teyze'nin topuzu bir yumağa dönüşür. Kafasının içinde her şey örgüdür: tepeler, gökyüzü, isimler. "Can"ı çeker, bütün aile peşinden gelir.
-- **Karakterler (öneri, onaylanacak):** Nermin Teyze anne; Can (32) ve Ece (27) çocukları; Arda (9) torunu; Boncuk köpek; Duman kedi. Sonraki videolarda da böyle kalır.
+- **Karakterler:** Nermin Teyze anne; Can (32) ve Ece (27) çocukları; Arda (9) torunu; Boncuk köpek; Duman kedi. Sonraki videolarda da böyle kalır.
 - **Espri:** "O, çağırınca geliyor." · "Kedi… sadece duyuyor." · Kedinin kendi küçük yumağıyla küsmesi.
 - **Neden geri gelsin:** Nermin Teyze'nin isim karıştırması her videoda kısa bir şaka olur. Duman'ın küskünlüğü sürer.
 - **Bizden başkası aynen yapabilir mi?** Hayır: örgü dünyası ve bu aile bize ait.
@@ -31,7 +31,7 @@
 | 7 | Soru | Sana en son kimin adıyla seslendiler? | KİMİN ADIYLA SESLENDİLER? | Boş isim yaması | 4 | 3 | 2 | 3 | 3 | 15 |
 | 8 | Görsel sürpriz | Annenin kafasında böyle duruyorsun. | KAFASINDA BÖYLESİN | Yumağa dolanmış aile | 3 | 4 | 4 | 3 | 4 | 18 |
 
-**Öneri:** 1. 2'deki örme isimler ilk saniyede havada uçar, 3'teki topuz geçiş sahnesi olur; yani üçü de videoda yaşar.
+**Seçilen:** 1 (kanal sahibi). 2'deki örme isimler ilk saniyede havada uçar, 3'teki topuz geçiş sahnesi olur; yani üçü de videoda yaşar.
 **Başlık:** Annen Seni Neden Köpeğin Adıyla Çağırıyor? 🐶 #shorts
 
 ## Kapı 3: Senaryo ve çekimler

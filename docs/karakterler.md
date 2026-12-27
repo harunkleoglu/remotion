@@ -1,6 +1,6 @@
 # Karakterler — referans ve kullanım
 
-Kanalın dört kalıcı karakteri **yarı gerçekçi stilde** (kontursuz, yumuşak ışık-gölge, ışık sol üstten) koddan çizilir.
+Kanalın kalıcı karakterleri **yarı gerçekçi stilde** (kontursuz, yumuşak ışık-gölge, ışık sol üstten) koddan çizilir.
 Karakterler düz çizim değil, **2.5B rig**: 3B iskelet + kesitler ortografik olarak izdüşürülür. Bu yüzden aynı karakter
 her açıdan (ön, 3/4, profil, arka), her pozda ve kare kare animasyonda tutarlı kalır.
 
@@ -10,6 +10,11 @@ her açıdan (ön, 3/4, profil, arka), her pozda ve kare kare animasyonda tutarl
 | Kerem | `KEREM` | 31 | Ana karakter · dalgın gündelik adam (Hayalet Titreşim) |
 | Nermin Teyze | `NERMIN` | 64 | Yan karakter · bilge komşu |
 | Arda | `ARDA` | 9 | Yan karakter · "ama neden?" çocuğu |
+| Can | `CAN` (`src/Cast/memory.ts`) | 32 | Kuru mizahlı, itirazcı oğul |
+
+## Aile (27 Aralık 2026'da onaylandı, videolar arasında değişmez)
+
+Nermin Teyze anne; **Can (32) ve Ece (27) çocukları**, **Arda (9) torunu**. Köpekleri **Boncuk** (krem tüylü, nazar boncuklu tasma), kedileri **Duman** (gri tekir, küskün); ikisi de `src/YanlisIsim/parts.tsx`. Nermin Teyze isimleri karıştırır: önce başkasını, sonra Boncuk'u, en son doğru kişiyi söyler.
 
 ## Referans sayfaları (`docs/karakterler/`)
 
