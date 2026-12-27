@@ -67,6 +67,7 @@ import { TavukKapak } from "./RawChicken/Shots";
 import { TavukKancaA, TavukKancaB, TavukKancaC } from "./RawChicken/Hooks";
 import { OdaKancaA, OdaKancaB, OdaKancaC } from "./RoomChange/Hooks";
 import { IsimDunya, IsimKancaA, IsimKancaB, IsimKancaC } from "./YanlisIsim/Hooks";
+import { ISIM_FRAMES, YanlisIsim } from "./YanlisIsim/Reel";
 import { ODA_FRAMES, OdaDegisti } from "./RoomChange/Reel";
 import { OdaKapak } from "./RoomChange/Shots";
 import { YuzukKancaA, YuzukKancaB, YuzukKancaC } from "./RingFinger/Hooks";
@@ -242,6 +243,7 @@ export const RemotionRoot: React.FC = () => {
       <Still id="TavukKancaA" component={TavukKancaA} width={1080} height={1920} />
       <Still id="TavukKancaB" component={TavukKancaB} width={1080} height={1920} />
       <Still id="TavukKancaC" component={TavukKancaC} width={1080} height={1920} />
+      <Composition id="YanlisIsim" component={YanlisIsim} durationInFrames={ISIM_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="OdaDegisti" component={OdaDegisti} durationInFrames={ODA_FRAMES} fps={30} width={1080} height={1920} />
       <Still id="OdaKapak" component={OdaKapak} width={1080} height={1920} />
       <Still id="IsimKancaA" component={IsimKancaA} width={1080} height={1920} />

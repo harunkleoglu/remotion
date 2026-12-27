@@ -92,23 +92,26 @@ const Goz: React.FC<{x: number; y: number; r: number; look?: [number, number]; i
 );
 
 /** Boncuk: krem tüylü ev köpeği, önden oturur. (0,0) çene altı/tasma; baş ~±150, gövde aşağı 330 */
-export const Boncuk: React.FC<{x: number; y: number; s?: number; look?: [number, number]; egim?: number; dil?: number; kulak?: number; pecete?: boolean; govde?: boolean}> = ({x, y, s = 1, look = [0, 0], egim = 0, dil = 1, kulak = 0, pecete, govde = true}) => {
+export const Boncuk: React.FC<{x: number; y: number; s?: number; look?: [number, number]; egim?: number; dil?: number; kulak?: number; pecete?: boolean; govde?: boolean; tasma?: boolean; kirp?: number; pati?: [number, number]; kuyruk?: number}> = ({x, y, s = 1, look = [0, 0], egim = 0, dil = 1, kulak = 0, pecete, govde = true, tasma = true, kirp = 0, pati, kuyruk}) => {
 	const T = ['#f4e3c4', '#ead3ab', '#fff4dd', '#dcc093'];
 	const K = ['#a8713f', '#8a5830', '#c18a55', '#74451f'];
 	return (
 		<g transform={`translate(${x} ${y}) scale(${s})`}>
 			<defs><radialGradient id="bn-g" cx="0.4" cy="0.3" r="0.8"><stop offset="0" stopColor="#fff" stopOpacity={0.35} /><stop offset="0.6" stopColor="#7a4b20" stopOpacity={0} /><stop offset="1" stopColor="#5a3214" stopOpacity={0.4} /></radialGradient></defs>
+			{govde && kuyruk !== undefined ? <g transform={`translate(112 300) rotate(${kuyruk})`}><path d="M0 0 C60 -10 96 -60 84 -120" stroke="#dcc093" strokeWidth={54} fill="none" strokeLinecap="round" /><Tuy cx={70} cy={-70} rx={36} ry={64} n={110} len={34} cs={T} k={23} w={8} down={-0.7} /></g> : null}
 			{govde ? <>
 				<ellipse cy={190} rx={138} ry={210} fill="#dcc093" /><Tuy cx={0} cy={180} rx={138} ry={200} n={420} len={40} cs={T} k={3} w={9} down={1.1} />
-				{[-62, 62].map((e) => <g key={e}><rect x={e - 40} y={250} width={80} height={150} rx={40} fill="#ead3ab" /><Tuy cx={e} cy={315} rx={36} ry={68} n={70} len={24} cs={T} k={7 + e} w={8} down={1.4} /><ellipse cx={e} cy={392} rx={48} ry={26} fill="#f4e3c4" /><path d={`M${e - 14} 384 v18 M${e + 14} 384 v18`} stroke="#b08d5c" strokeWidth={5} strokeLinecap="round" /></g>)}
+				{(pati ? [62] : [-62, 62]).map((e) => <g key={e}><rect x={e - 40} y={250} width={80} height={150} rx={40} fill="#ead3ab" /><Tuy cx={e} cy={315} rx={36} ry={68} n={70} len={24} cs={T} k={7 + e} w={8} down={1.4} /><ellipse cx={e} cy={392} rx={48} ry={26} fill="#f4e3c4" /><path d={`M${e - 14} 384 v18 M${e + 14} 384 v18`} stroke="#b08d5c" strokeWidth={5} strokeLinecap="round" /></g>)}
 				<ellipse cy={190} rx={150} ry={220} fill="url(#bn-g)" />
 			</> : null}
+			{/* uzatılan pati: omuzdan hedefe */}
+			{pati && govde ? <g><path d={`M-70 190 Q${(pati[0] - 70) / 2 - 10} ${Math.max(190, pati[1]) + 46} ${pati[0]} ${pati[1]}`} stroke="#ead3ab" strokeWidth={76} fill="none" strokeLinecap="round" />{[0, 0.2, 0.4, 0.6, 0.8].map((q) => { const u = 1 - q, mx = (pati[0] - 70) / 2 - 10, my = Math.max(190, pati[1]) + 46; return <Tuy key={q} cx={u * u * -70 + 2 * u * q * mx + q * q * pati[0]} cy={u * u * 190 + 2 * u * q * my + q * q * pati[1]} rx={34} ry={32} n={40} len={24} cs={T} k={51 + q * 10} w={8} down={0.6} />; })}<ellipse cx={pati[0] - 6} cy={pati[1]} rx={46} ry={36} fill="#f4e3c4" /><path d={`M${pati[0] - 40} ${pati[1] - 14} h20 M${pati[0] - 42} ${pati[1] + 8} h20`} stroke="#b08d5c" strokeWidth={5} strokeLinecap="round" /></g> : null}
 			<g transform={`rotate(${egim} 0 -20)`}>
 				{[-1, 1].map((e) => <g key={e} transform={`translate(${e * 116} ${-188}) rotate(${e * (-14 - kulak * 38)}) scale(${e} 1)`}><path d="M-34 -14 C22 -44 74 10 66 104 C62 158 14 168 -8 126 C-28 86 -50 30 -34 -14 Z" fill="#8a5830" /><Tuy cx={16} cy={66} rx={42} ry={82} n={150} len={32} cs={K} k={12 + e} w={8} down={1.5} /></g>)}
 				<ellipse cy={-118} rx={134} ry={122} fill="#ead3ab" /><Tuy cx={0} cy={-122} rx={128} ry={114} n={360} len={30} cs={T} k={5} w={8} down={-0.15} />
 				<g><ellipse cx={66} cy={-138} rx={50} ry={54} fill="#c18a55" opacity={0.5} /><Tuy cx={68} cy={-140} rx={46} ry={50} n={90} len={22} cs={K} k={15} w={6} down={-0.1} /></g>
 				<ellipse cy={-118} rx={138} ry={126} fill="url(#bn-g)" />
-				<Goz x={-56} y={-138} r={27} look={look} iris="#4a2a14" uid="bn1" /><Goz x={56} y={-138} r={27} look={look} iris="#4a2a14" uid="bn2" />
+				<Goz x={-56} y={-138} r={27} look={look} iris="#4a2a14" acik={1 - kirp} uid={`bn1${kirp.toFixed(2)}`} /><Goz x={56} y={-138} r={27} look={look} iris="#4a2a14" acik={1 - kirp} uid={`bn2${kirp.toFixed(2)}`} />
 				<Tuy cx={-58} cy={-186} rx={30} ry={8} n={18} len={26} cs={T} k={31} w={8} down={-0.8} /><Tuy cx={58} cy={-186} rx={30} ry={8} n={18} len={26} cs={K} k={33} w={7} down={-0.8} />
 				{dil > 0 ? <g><path d={`M-28 -34 C-32 ${4 + dil * 30} -16 ${22 + dil * 34} 2 ${22 + dil * 34} C20 ${22 + dil * 34} 32 ${4 + dil * 30} 28 -34 Z`} fill="#e8717c" /><path d={`M1 -28 V${6 + dil * 28}`} stroke="#c14f60" strokeWidth={5} strokeLinecap="round" /></g> : null}
 				<ellipse cx={-34} cy={-62} rx={48} ry={38} fill="#fff4dd" /><ellipse cx={34} cy={-62} rx={48} ry={38} fill="#fff4dd" />
@@ -117,36 +120,42 @@ export const Boncuk: React.FC<{x: number; y: number; s?: number; look?: [number,
 				<path d="M-34 -104 Q0 -124 34 -104 Q36 -76 0 -70 Q-36 -76 -34 -104 Z" fill="#221614" /><ellipse cx={-10} cy={-104} rx={12} ry={6} fill="#fff" opacity={0.5} />
 			</g>
 			{pecete ? <g><path d="M-92 6 Q0 44 92 6 L58 150 Q0 214 -58 150 Z" fill="#fbf4e6" /><path d="M-92 6 Q0 44 92 6 L87 28 Q0 66 -87 28 Z" fill="#c8443f" />{[-40, 0, 40].map((k) => <path key={k} d={`M${k} 60 V${168 - Math.abs(k) * 0.5}`} stroke="#c8443f" strokeWidth={5} opacity={0.5} />)}</g>
-				: <g><path d="M-100 0 Q0 52 100 0 L98 28 Q0 80 -98 28 Z" fill="#c8443f" /><g transform="translate(0 66)"><circle r={28} fill="#1f4fa8" /><circle r={17} fill="#fff" /><circle r={11} fill="#6fc0ee" /><circle r={5.5} fill="#101426" /><ellipse cx={-10} cy={-13} rx={7} ry={4} fill="#fff" opacity={0.6} /></g></g>}
+				: !tasma ? null : <g><path d="M-100 0 Q0 52 100 0 L98 28 Q0 80 -98 28 Z" fill="#c8443f" /><g transform="translate(0 66)"><circle r={28} fill="#1f4fa8" /><circle r={17} fill="#fff" /><circle r={11} fill="#6fc0ee" /><circle r={5.5} fill="#101426" /><ellipse cx={-10} cy={-13} rx={7} ry={4} fill="#fff" opacity={0.6} /></g></g>}
 		</g>
 	);
 };
 
 /** Duman: gri tekir ev kedisi, önden oturur. (0,0) çene altı; kus: küskünlük 0…1 */
-export const Duman: React.FC<{x: number; y: number; s?: number; look?: [number, number]; egim?: number; kus?: number; kuyruk?: number}> = ({x, y, s = 1, look = [0, 0], egim = 0, kus = 1, kuyruk = 0}) => {
+export const Duman: React.FC<{x: number; y: number; s?: number; look?: [number, number]; egim?: number; kus?: number; kuyruk?: number; kulak?: [number, number]; kirp?: number; arka?: boolean; govde?: boolean; kofte?: boolean; yatay?: number}> = ({x, y, s = 1, look = [0, 0], egim = 0, kus = 1, kuyruk = 0, kulak = [0, 0], kirp = 0, arka, govde = true, kofte, yatay = 1}) => {
 	const T = ['#8a91a0', '#757c8b', '#a3aab7', '#666d7b'];
 	const A = ['#f1f1ef', '#ffffff', '#dcdee2'];
 	return (
-		<g transform={`translate(${x} ${y}) scale(${s})`}>
+		<g transform={`translate(${x} ${y}) scale(${s * yatay} ${s})`}>
 			<defs><radialGradient id="dm-g" cx="0.4" cy="0.28" r="0.8"><stop offset="0" stopColor="#fff" stopOpacity={0.28} /><stop offset="0.6" stopColor="#20242e" stopOpacity={0} /><stop offset="1" stopColor="#20242e" stopOpacity={0.5} /></radialGradient></defs>
+			{govde ? <>
 			<g transform={`rotate(${kuyruk} 90 350)`}><path d="M84 356 C210 372 246 280 196 206" stroke="#666d7b" strokeWidth={50} fill="none" strokeLinecap="round" /><path d="M84 356 C210 372 246 280 196 206" stroke="#4d5361" strokeWidth={50} strokeDasharray="14 34" fill="none" /></g>
 			<path d="M-70 -10 C-140 120 -156 280 -118 376 H118 C156 280 140 120 70 -10 Z" fill="#757c8b" />
 			<Tuy cx={0} cy={190} rx={122} ry={184} n={400} len={26} cs={T} k={4} w={6.5} down={1.6} />
 			{[-1, 1].map((e) => [90, 150, 210, 270].map((q) => <path key={`${e}${q}`} d={`M${e * (106 + q * 0.09)} ${q} q${-e * 30} 6 ${-e * 52} 26`} stroke="#4d5361" strokeWidth={15} fill="none" strokeLinecap="round" opacity={0.75} />))}
-			<ellipse cy={92} rx={58} ry={96} fill="#f1f1ef" /><Tuy cx={0} cy={86} rx={54} ry={88} n={130} len={24} cs={A} k={8} w={6} down={1.6} />
-			{[-46, 46].map((e) => <g key={e}><rect x={e - 34} y={230} width={68} height={150} rx={32} fill="#8a91a0" /><Tuy cx={e} cy={296} rx={28} ry={62} n={60} len={18} cs={T} k={9 + e} w={5.5} down={1.6} /><ellipse cx={e} cy={374} rx={42} ry={23} fill="#f6f6f4" /><path d={`M${e - 12} 368 v14 M${e + 12} 368 v14`} stroke="#a9adb6" strokeWidth={4.5} strokeLinecap="round" /></g>)}
+			{arka ? null : <><ellipse cy={92} rx={58} ry={96} fill="#f1f1ef" /><Tuy cx={0} cy={86} rx={54} ry={88} n={130} len={24} cs={A} k={8} w={6} down={1.6} />
+			{[-46, 46].map((e) => <g key={e}><rect x={e - 34} y={230} width={68} height={150} rx={32} fill="#8a91a0" /><Tuy cx={e} cy={296} rx={28} ry={62} n={60} len={18} cs={T} k={9 + e} w={5.5} down={1.6} /><ellipse cx={e} cy={374} rx={42} ry={23} fill="#f6f6f4" /><path d={`M${e - 12} 368 v14 M${e + 12} 368 v14`} stroke="#a9adb6" strokeWidth={4.5} strokeLinecap="round" /></g>)}</>}
 			<path d="M-70 -10 C-140 120 -156 280 -118 376 H118 C156 280 140 120 70 -10 Z" fill="url(#dm-g)" />
+				{arka ? <path d="M0 20 V300 M-34 60 V230 M34 60 V230" stroke="#4d5361" strokeWidth={14} strokeLinecap="round" opacity={0.7} /> : null}
+			</> : null}
 			<g transform={`rotate(${egim} 0 0)`}>
-				{[-1, 1].map((e) => <g key={e} transform={`scale(${e} 1) rotate(${kus * 13} 80 -150)`}><path d="M26 -178 Q92 -262 116 -270 Q134 -204 126 -118 Z" fill="#757c8b" strokeLinejoin="round" stroke="#666d7b" strokeWidth={8} /><path d="M56 -176 Q92 -226 106 -234 Q114 -190 108 -140 Z" fill="#dba6a4" /><Tuy cx={74} cy={-160} rx={24} ry={22} n={16} len={30} cs={A} k={17} w={4} down={-1.1} /></g>)}
+				{[-1, 1].map((e) => <g key={e} transform={`scale(${e} 1) rotate(${kus * 13 + kulak[e < 0 ? 0 : 1]} 80 -150)`}><path d="M26 -178 Q92 -262 116 -270 Q134 -204 126 -118 Z" fill="#757c8b" strokeLinejoin="round" stroke="#666d7b" strokeWidth={8} />{arka ? null : <path d="M56 -176 Q92 -226 106 -234 Q114 -190 108 -140 Z" fill="#dba6a4" />}<Tuy cx={74} cy={-160} rx={24} ry={22} n={16} len={30} cs={A} k={17} w={4} down={-1.1} /></g>)}
 				<path d="M0 -206 C84 -206 136 -158 134 -92 C132 -22 66 14 0 14 C-66 14 -132 -22 -134 -92 C-136 -158 -84 -206 0 -206 Z" fill="#8a91a0" />
 				<Tuy cx={0} cy={-98} rx={122} ry={98} n={330} len={20} cs={T} k={6} w={6} down={-0.1} />
 				<path d="M0 -196 V-152 M-30 -190 L-22 -154 M30 -190 L22 -154 M-126 -92 L-92 -84 M126 -92 L92 -84 M-120 -56 L-90 -58 M120 -56 L90 -58" stroke="#4d5361" strokeWidth={12} strokeLinecap="round" />
 				<path d="M0 -206 C84 -206 136 -158 134 -92 C132 -22 66 14 0 14 C-66 14 -132 -22 -134 -92 C-136 -158 -84 -206 0 -206 Z" fill="url(#dm-g)" />
-				<Goz x={-56} y={-104} r={31} look={look} iris="#b9c94a" slit acik={1 - kus * 0.36} uid="dm1" /><Goz x={56} y={-104} r={31} look={look} iris="#b9c94a" slit acik={1 - kus * 0.36} uid="dm2" />
+				{arka ? null : <>
+				<Goz x={-56} y={-104} r={31} look={look} iris="#b9c94a" slit acik={(1 - kus * 0.36) * (1 - kirp)} uid={`dm1${kus.toFixed(2)}${kirp.toFixed(2)}`} /><Goz x={56} y={-104} r={31} look={look} iris="#b9c94a" slit acik={(1 - kus * 0.36) * (1 - kirp)} uid={`dm2${kus.toFixed(2)}${kirp.toFixed(2)}`} />
 				<ellipse cx={-26} cy={-38} rx={36} ry={28} fill="#f6f6f4" /><ellipse cx={26} cy={-38} rx={36} ry={28} fill="#f6f6f4" /><ellipse cy={-12} rx={28} ry={18} fill="#f6f6f4" />
 				<path d="M-15 -66 H15 L0 -48 Z" fill="#d98a8a" stroke="#b86a6c" strokeWidth={3} strokeLinejoin="round" />
 				<path d={`M0 -48 V-34 M0 -34 Q-14 ${-24 - kus * 12} -30 ${-28 + kus * 9} M0 -34 Q14 ${-24 - kus * 12} 30 ${-28 + kus * 9}`} stroke="#4b3436" strokeWidth={5} fill="none" strokeLinecap="round" />
 				{[-1, 1].map((e) => [-10, 4, 18].map((q) => <path key={`${e}${q}`} d={`M${e * 44} ${-40 + q * 0.5} Q${e * 110} ${-52 + q} ${e * 168} ${-46 + q * 2.1}`} stroke="#fff" strokeWidth={3} fill="none" opacity={0.85} strokeLinecap="round" />))}
+				{kofte ? <g transform="translate(0 -14)"><ellipse rx={62} ry={34} fill="#7a3d20" /><ellipse cx={-12} cy={-10} rx={38} ry={13} fill="#b56a3a" opacity={0.85} /><path d="M-26 -30 L-20 -10 L-12 -30 M26 -30 L20 -10 L12 -30" fill="#fff" stroke="#d9dbe0" strokeWidth={2} /></g> : null}
+				</>}
 			</g>
 		</g>
 	);
@@ -193,10 +202,75 @@ export const Tabak: React.FC<{x: number; y: number; s?: number; dolu?: boolean}>
 	</g>
 );
 /** Köpek maması kabı */
-export const MamaKabi: React.FC<{x: number; y: number; s?: number; t?: string}> = ({x, y, s = 1, t = 'BONCUK'}) => (
+export const MamaKabi: React.FC<{x: number; y: number; s?: number; t?: string; golge?: boolean}> = ({x, y, s = 1, t = 'BONCUK', golge = true}) => (
 	<g transform={`translate(${x} ${y}) scale(${s})`}>
-		<ellipse cy={96} rx={190} ry={36} fill="#7a5236" opacity={0.4} /><path d="M-140 -26 H140 L178 78 Q0 128 -178 78 Z" fill="#4a7fb5" /><path d="M-140 -26 H-92 L-116 98 Q-150 92 -178 78 Z" fill="#fff" opacity={0.2} /><ellipse cy={-26} rx={140} ry={34} fill="#2c5582" />
+		{golge ? <ellipse cy={96} rx={190} ry={36} fill="#7a5236" opacity={0.4} /> : null}<path d="M-140 -26 H140 L178 78 Q0 128 -178 78 Z" fill="#4a7fb5" /><path d="M-140 -26 H-92 L-116 98 Q-150 92 -178 78 Z" fill="#fff" opacity={0.2} /><ellipse cy={-26} rx={140} ry={34} fill="#2c5582" />
 		{Array.from({length: 26}, (_, i) => <ellipse key={i} cx={(rnd(i, 3) - 0.5) * 220} cy={-34 - rnd(i, 5) * 26 * (1 - Math.abs(rnd(i, 3) - 0.5) * 1.6)} rx={17} ry={12} fill={['#8a5830', '#a8713f', '#74451f'][i % 3]} />)}
 		<text y={64} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={58} letterSpacing={3} fill="#fff">{t}</text>
 	</g>
+);
+
+/** Yandan koşan gövde (kafa önden, kameraya bakar). faz: 0…1 dörtnala döngü; sağa koşar. (0,0) gövdenin ortası */
+const KosanGovde: React.FC<{faz: number; T: string[]; koyu: string; acik: string; pati: string; kalin: number; tuy: number; cizgi?: boolean; fren?: number}> = ({faz, T, koyu, acik, pati, kalin, tuy, cizgi, fren = 0}) => {
+	const a = faz * Math.PI * 2;
+	const bacak = (x0: number, p: number, arka: boolean) => {
+		const u = Math.sin(a + p) * (1 - fren), v = Math.max(0, Math.cos(a + p)) * (1 - fren);
+		const ax = x0 + u * 108 + fren * 74, ay = 168 - v * 62;
+		return <g opacity={arka ? 0.82 : 1}><path d={`M${x0} 40 Q${x0 + u * 30 + (x0 < 0 ? -34 : 22)} ${112 - v * 20} ${ax} ${ay}`} stroke={arka ? koyu : acik} strokeWidth={kalin} fill="none" strokeLinecap="round" /><ellipse cx={ax + 12} cy={ay + 8} rx={kalin * 0.62} ry={kalin * 0.4} fill={pati} /></g>;
+	};
+	return <g>{bacak(-108, 2.6, true)}{bacak(104, 0.5, true)}<ellipse rx={176} ry={84 + Math.sin(a) * 6} fill={koyu} /><Tuy cx={0} cy={-4} rx={168} ry={74} n={330} len={tuy} cs={T} k={61} w={tuy * 0.24} down={0.5} />{cizgi ? [-120, -70, -20, 30, 80].map((q) => <path key={q} d={`M${q} -78 q16 44 -6 82`} stroke="#4d5361" strokeWidth={15} fill="none" strokeLinecap="round" opacity={0.75} />) : null}{bacak(-128, 3.4, false)}{bacak(84, 0, false)}</g>;
+};
+export const KosanBoncuk: React.FC<{x: number; y: number; s?: number; faz: number; fren?: number}> = ({x, y, s = 1, faz, fren = 0}) => {
+	const a = faz * Math.PI * 2, z = Math.sin(a + 0.6) * (1 - fren);
+	return <g transform={`translate(${x} ${y - Math.max(0, z) * 34 * s}) scale(${s}) rotate(${z * 7 - fren * 9})`}>
+		<g transform={`translate(-160 -30) rotate(${Math.sin(a * 2) * 22 - 20})`}><path d="M0 0 C-60 -10 -110 -60 -96 -120" stroke="#dcc093" strokeWidth={50} fill="none" strokeLinecap="round" /><Tuy cx={-78} cy={-70} rx={38} ry={60} n={100} len={34} cs={['#f4e3c4', '#ead3ab', '#fff4dd']} k={71} w={8} down={-0.6} /></g>
+		<KosanGovde faz={faz} fren={fren} T={['#f4e3c4', '#ead3ab', '#fff4dd', '#dcc093']} koyu="#d6b987" acik="#ead3ab" pati="#f4e3c4" kalin={62} tuy={36} />
+		<Boncuk x={196} y={6} s={0.92} govde={false} tasma look={[0.7, 0]} egim={z * -8 + fren * 6} kulak={0.75 + Math.sin(a + 2) * 0.55 * (1 - fren)} dil={1} />
+	</g>;
+};
+export const KosanDuman: React.FC<{x: number; y: number; s?: number; faz: number; kofte?: boolean}> = ({x, y, s = 1, faz, kofte}) => {
+	const a = faz * Math.PI * 2, z = Math.sin(a + 0.6);
+	return <g transform={`translate(${x} ${y - Math.max(0, z) * 30 * s}) scale(${s}) rotate(${z * 6})`}>
+		<path d={`M-160 -20 C-250 -40 -270 ${-130 + z * 30} -350 ${-120 + z * 50}`} stroke="#666d7b" strokeWidth={46} fill="none" strokeLinecap="round" /><path d={`M-160 -20 C-250 -40 -270 ${-130 + z * 30} -350 ${-120 + z * 50}`} stroke="#4d5361" strokeWidth={46} strokeDasharray="14 34" fill="none" />
+		<KosanGovde faz={faz} T={['#8a91a0', '#757c8b', '#a3aab7', '#666d7b']} koyu="#6d7483" acik="#8a91a0" pati="#f6f6f4" kalin={50} tuy={26} cizgi />
+		<Duman x={190} y={-6} s={0.86} govde={false} kus={0.15} look={[0.8, -0.2]} egim={z * -6} kulak={[18, 18]} kofte={kofte} />
+	</g>;
+};
+
+/** Örgü gökyüzü, tepeler ve düğme yıldızlar. kay: tepelerin dikey kayması; isik: aile yumağının ışığı 0…1 */
+export const OrguDunya: React.FC<{f: number; isik?: number; ix?: number; iy?: number; kay?: number}> = ({f, isik = 1, ix = 540, iy = 760, kay = 0}) => (
+	<Layer>
+		<defs><Ilmek id="dn-a" y={YUN.gece} s={44} /><Ilmek id="dn-b" y={YUN.lila} s={58} /><Ilmek id="dn-c" y={{c: '#7a3f55', d: '#552a3e', l: '#a4627a'}} s={76} />
+			<radialGradient id="dn-i" gradientUnits="userSpaceOnUse" cx={ix} cy={iy} r={1150}><stop offset="0" stopColor="#ffdca0" stopOpacity={0.62 * isik} /><stop offset="0.45" stopColor="#ff9c6a" stopOpacity={0.14 * isik} /><stop offset="1" stopColor="#120a1c" stopOpacity={0.74} /></radialGradient></defs>
+		<rect x={-300} y={-600} width={1700} height={3200} fill="url(#dn-a)" />
+		{Array.from({length: 40}, (_, i) => <g key={i} transform={`translate(${(i * 397) % 1240 - 80} ${(i * 271) % 1050 - 60}) scale(${1 + (i % 4) * 0.35})`} opacity={0.45 + 0.4 * Math.sin(f / 9 + i * 1.9)}><circle r={7} fill="#ffe6b0" /><circle cx={-2.2} r={1.3} fill="#a8782e" /><circle cx={2.2} r={1.3} fill="#a8782e" /></g>)}
+		<g transform={`translate(0 ${kay})`}>
+			<path d="M-320 1240 Q-120 1130 -20 1180 Q260 1040 560 1150 T1100 1090 T1420 1160 V2700 H-320 Z" fill="#1a0f1c" opacity={0.4} transform="translate(0 -22)" /><path d="M-320 1240 Q-120 1130 -20 1180 Q260 1040 560 1150 T1100 1090 T1420 1160 V2700 H-320 Z" fill="url(#dn-b)" />
+			<path d="M-320 1560 Q-120 1470 -20 1520 Q330 1390 700 1500 T1420 1440 V2700 H-320 Z" fill="#1a0f1c" opacity={0.45} transform="translate(0 -26)" /><path d="M-320 1560 Q-120 1470 -20 1520 Q330 1390 700 1500 T1420 1440 V2700 H-320 Z" fill="url(#dn-c)" />
+		</g>
+		<rect x={-300} y={-600} width={1700} height={3200} fill="url(#dn-i)" />
+	</Layer>
+);
+
+/** Küçük, ucuz yumak (kalabalık için). yan: 0 sönük … 1 ışıklı */
+export const MiniYumak: React.FC<{x: number; y: number; r: number; cs: Yun[]; yan: number; rot?: number}> = ({x, y, r, cs, yan, rot = 0}) => (
+	<g transform={`translate(${x} ${y}) rotate(${rot})`}>
+		{yan > 0.05 ? <circle r={r * 1.9} fill="#ffcf80" opacity={0.2 * yan} /> : null}
+		<circle cx={r * 0.1} cy={r * 0.2} r={r} fill="#1a0f1c" opacity={0.4} /><circle r={r} fill={yan > 0.5 ? cs[0].c : '#4a3b58'} />
+		{[-0.62, -0.2, 0.22, 0.64].map((u, i) => <path key={u} d={`M${u * r} ${-Math.sqrt(1 - u * u) * r} Q${u * r + r * 0.5} 0 ${u * r} ${Math.sqrt(1 - u * u) * r}`} stroke={yan > 0.5 ? cs[(i + 1) % cs.length].c : '#66527f'} strokeWidth={r * 0.2} fill="none" />)}
+		{[-0.4, 0.1, 0.55].map((u, i) => <path key={u} d={`M${-Math.sqrt(1 - u * u) * r} ${u * r} Q0 ${u * r + r * 0.45} ${Math.sqrt(1 - u * u) * r} ${u * r}`} stroke={yan > 0.5 ? cs[(i + 2) % cs.length].l : '#7b6896'} strokeWidth={r * 0.17} fill="none" />)}
+	</g>
+);
+
+/** Akşam salonu: aynı duvar kâğıdı, ahşap zemin, koltuk ve kilim. ufuk: zeminin başladığı y */
+export const Salon: React.FC<{ufuk?: number; koltuk?: boolean}> = ({ufuk = 1180, koltuk}) => (
+	<>
+		<YemekOdasi blur={6} lamba={300} />
+		<Layer>
+			<defs><linearGradient id="sl-z" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8a5234" /><stop offset="1" stopColor="#5a3020" /></linearGradient><Ilmek id="sl-k" y={YUN.yesil} s={46} /></defs>
+			<rect x={-20} y={ufuk - 34} width={1120} height={36} fill="#f0dfc6" /><rect x={-20} y={ufuk} width={1120} height={800} fill="url(#sl-z)" />
+			{Array.from({length: 7}, (_, i) => <path key={i} d={`M-20 ${ufuk + 28 + i * i * 15} H1100`} stroke="#4a2616" strokeWidth={3} opacity={0.5} />)}
+			{koltuk ? <g><rect x={-60} y={ufuk - 330} width={1200} height={480} rx={90} fill="#3f6f86" /><rect x={-60} y={ufuk - 330} width={1200} height={110} rx={55} fill="#5588a0" opacity={0.7} /><rect x={-80} y={ufuk + 40} width={1240} height={240} rx={64} fill="url(#sl-k)" /><rect x={-80} y={ufuk + 40} width={1240} height={240} rx={64} fill="#1a0f1c" opacity={0.12} /></g> : null}
+		</Layer>
+	</>
 );
