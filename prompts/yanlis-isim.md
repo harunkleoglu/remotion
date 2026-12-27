@@ -1,7 +1,7 @@
 # Annen Seni Neden Köpeğin Adıyla Çağırıyor?: Video Planı (kanal ilkeleri v3)
 
 İlkeler: `docs/kanal-ilkeleri.md` · **Kompozisyon:** YanlisIsim · **Kod:** `src/YanlisIsim/` · **Ses klasörü:** public/yanlis-isim/ · **Hedef:** 40–45 sn
-**Durum:** metin, 1 numaralı giriş ve aile düzeni onaylandı (27 Aralık). Sesler üretildi (43,9 sn, 308 kredi); kanal sahibinin dinleme onayı bekleniyor, sonra sahneler.
+**Durum:** ✅ metin, sesler (308 kredi) ve sahneler onaylandı (27 Aralık); müzik ve efektler eklendi, video tamamlandı. Yayın: 29 Aralık.
 
 ## Kapı 1: Ana fikir
 - **Tek cümle:** Aile, isimleri birbirine dolanmış tek bir yumak gibidir; köpek o yumakta, kedi değil.
@@ -77,3 +77,31 @@ Yönlendirme etiketleri (`[shouting]` gibi) karakter sayılır, krediyi artırı
 ```seslendirme
 {hook} Ece! Arda! *Boncuk!* Hah, Can! {soru} Annen seni neden *köpeğin* adıyla çağırıyor? {kirgin} Anne, beni köpekle mi *karıştırdın?* {gelir} O, çağırınca *geliyor.* {topuz} Gel, kafasının *içine* girelim. {yumak} Aileyi tek bir *yumak* gibi düşün. {dolan} Senin adını çekiyor… *kardeşin* geliyor, *yeğenin* geliyor. {arastirma} Bin yedi yüzden fazla kişiye sormuşlar. İsimler en çok *aile içinde* karışıyor. {kopek} Köpeğin adı da o *yumakta.* {kedi} Peki ya *kedi?* {duman} Onunki neredeyse *hiç* karışmıyor. {neden} Araştırmacının tahmini şu: Köpek, adını duyunca *geliyor.* {duyuyor} Kedi… sadece *duyuyor.* {yorum} Seni önce *kimin* adıyla çağırıyorlar? Yorumlara yaz. {son} Bırak o *köfteyi!*
 ```
+
+## Üretim notları
+- Sahneler: `src/YanlisIsim/Shots.tsx`, sıralama `Reel.tsx`. Karışım: `scripts/synth/isim_ses.py` (kredi yok): her ismin bir notası var, birlikte aile akorunu kurarlar; Duman'ın notası akorun dışında kalır. "Peki ya kedi?" ve "sadece duyuyor"da müzik susar.
+
+## Yayın paketi
+
+**Başlık (YouTube):** Annen Seni Neden Köpeğin Adıyla Çağırıyor? 🐶 #shorts
+
+**Açıklama (YouTube):**
+"Ece! Arda! Boncuk!… Hah, Can!" Annen kardeşinin, yeğeninin, hatta köpeğin adını sayıp sana en son mu geliyor?
+
+1.700'den fazla kişinin katıldığı beş çalışmada isimler en çok aynı grubun içinde karıştı: aile üyesi aile üyesiyle, arkadaş arkadaşla. Köpeğin adı da aile isimleriyle karışıyordu. Kedininki ise neredeyse hiç.
+
+Araştırmacının tahmini: köpekler adlarına daha çok karşılık veriyor, bu yüzden adları daha sık söyleniyor. Bu bir tahmin, kanıtlanmış bir neden değil. Sonuçlar da insanların kendi anlattıklarına dayanıyor.
+
+Seni önce kimin adıyla çağırıyorlar?
+
+Kaynak: Deffler ve ark. (2016), Memory & Cognition, doi.org/10.3758/s13421-016-0613-z (PubMed) · Duke Üniversitesi haberi: today.duke.edu/2016/04/misnaming-study
+
+#nasılyani #anne #köpek #ilginçbilgiler #shorts
+
+**Instagram / TikTok:**
+Kardeşin, yeğenin, köpek… en son sen 🐶 Annen isimleri neden karıştırıyor? Seni önce kimin adıyla çağırıyorlar? Yaz 👇
+#nasılyani #anne #köpek #ilginçbilgiler #keşfet
+
+**Sabit yorum:** Seni önce kimin adıyla çağırıyorlar? Kardeşin mi, kuzenin mi, yoksa köpek mi? 👇 (Kedisiyle karıştırılan varsa özellikle yazsın 😼)
+
+**Kapak:** `docs/yanlis-isim/kapak.jpg`

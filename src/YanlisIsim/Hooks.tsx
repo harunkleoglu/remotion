@@ -20,7 +20,7 @@ const GOLGE = 'drop-shadow(0 14px 12px rgba(50,20,10,.4))';
 const Onde: React.FC<{x0: number; x1: number; y: number; children: React.ReactNode}> = ({x0, x1, y, children}) => <AbsoluteFill style={{clipPath: `inset(${y}px ${1080 - x1}px 0px ${x0}px)`}}>{children}</AbsoluteFill>;
 
 /** A · sofrada köpeğe tabak, oğluna mama kabı */
-export const IsimKancaA: React.FC = () => {
+const Sahne: React.FC<{ust?: number}> = ({ust = 200}) => {
 	resetIds();
 	const n = {x: 530, y: 610, s: 2};
 	const N = reach(NERMIN, n, {...POSES.ayakta, view: -16, lean: 4, bend: -3, head: {pitch: 8, yaw: -10, roll: -6}}, {
@@ -44,10 +44,14 @@ export const IsimKancaA: React.FC = () => {
 			<Layer filter={GOLGE}><Tabak x={262} y={1610} s={1.25} /></Layer>
 			<Onde x0={0} x1={1080} y={1460}><Actor c={CAN} pose={C.pose} x={c.x} y={c.y} s={c.s} only="arms" /></Onde>
 			<Layer filter={GOLGE}><MamaKabi x={818} y={1600} s={0.98} /></Layer>
-			<Ust /><Txt top={200} a="ANNEM BENİ" b="KÖPEKLE KARIŞTIRDI" size={92} />
+			<Ust /><Txt top={ust} a="ANNEM BENİ" b="KÖPEKLE KARIŞTIRDI" size={92} />
 		</AbsoluteFill>
 	);
 };
+
+export const IsimKancaA: React.FC = () => <Sahne />;
+/** Kapak: başlık 4:5 ve 3:4 kırpmanın içinde kalır */
+export const IsimKapak: React.FC = () => <Sahne ust={318} />;
 
 /** B · Nermin Teyze sesleniyor; isimler ağzından örgü ipiyle dizi dizi çıkıyor */
 export const IsimKancaB: React.FC = () => {
