@@ -5,6 +5,20 @@ Toplam = tutma×3 + etkileşim×3 + sağlamlık×2 + fırsat×2 (en çok 100). P
 
 | Sıra | Fikir | Tutma | Etkileşim | Sağlamlık | Fırsat | Toplam |
 |---|---|---|---|---|---|---|
+| 1 | İsim karıştırma | 6 | 9 | 8 | 7 | 75 |
+| 2 | Bardak | 9 | 7 | 9 | 3 | 72 |
+| 3 | Şarkı | 8 | 6 | 8 | 6 | 70 |
+| 4 | Tamam nokta | 6 | 9 | 6 | 4 | 65 |
+| 5 | Alnına E | 7 | 8 | 7 | 3 | 65 |
+| 6 | Uyumuyordum | 6 | 6 | 6 | 8 | 64 |
+| 7 | Esneme | 8 | 7 | 4 | 5 | 63 |
+| 8 | Renk testi | 8 | 5 | 9 | 3 | 63 |
+| 9 | Dönüş hızı | 5 | 8 | 9 | 3 | 63 |
+| 10 | Vedalaşma | 6 | 7 | 6 | 6 | 63 |
+| 11 | Para yakala | 6 | 6 | 8 | 5 | 62 |
+| 12 | On saniye | 4 | 8 | 6 | 7 | 62 |
+| 13 | Dört koltuk | 6 | 6 | 6 | 6 | 60 |
+| 14 | Dolapta yok | 7 | 6 | 4 | 6 | 59 |
 
 İlk üç, denenen beş ağırlığın dördünde ilk dörtte; yalnız tutma+etkileşim sayılınca Şarkı altıncı.
 
