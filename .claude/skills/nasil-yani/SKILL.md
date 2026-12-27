@@ -58,6 +58,7 @@ Kullanıcı "tamamla" derse 5 ve 6'yı durmadan bitir. Kredi harcayan 4. kapı i
 9. Yayından önce kullanıcıya 3 kişilik sıkılma testini hatırlat (§5c).
 10. Teslim: video, kapak, başlık, YouTube açıklaması, Instagram/TikTok metni, sabit yorum. Onaylı dosyalar `docs/<slug>/` altına.
 11. `docs/video-takip.csv`'ye satır ekle.
+12. **Drive yedeği** (kullanıcı isteği): biten video, kapak ve metinler kullanıcının Drive'ındaki "Nasıl Yani" ya da "Ev Genci Kerem" klasörüne yüklenir. Drive bağlayıcısı çağrı başına ~7,5 MB dosya alır; sığmayanı bölme, kullanıcıya söyle.
 
 Sesi kulakla dinleyemezsin. Ölçüm sonuçlarını söyle, dinlemeyi kullanıcıdan iste.
 
