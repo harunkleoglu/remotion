@@ -1,7 +1,7 @@
 # Annen Seni Neden Köpeğin Adıyla Çağırıyor?: Video Planı (kanal ilkeleri v3)
 
 İlkeler: `docs/kanal-ilkeleri.md` · **Kompozisyon:** YanlisIsim · **Kod:** `src/YanlisIsim/` · **Ses klasörü:** public/yanlis-isim/ · **Hedef:** 40–45 sn
-**Durum:** metin, 1 numaralı giriş ve aile düzeni onaylandı (27 Aralık). Sırada ses seçimi.
+**Durum:** metin, 1 numaralı giriş ve aile düzeni onaylandı (27 Aralık). Sesler üretildi (43,9 sn, 308 kredi); kanal sahibinin dinleme onayı bekleniyor, sonra sahneler.
 
 ## Kapı 1: Ana fikir
 - **Tek cümle:** Aile, isimleri birbirine dolanmış tek bir yumak gibidir; köpek o yumakta, kedi değil.
@@ -71,7 +71,8 @@
 - Boncuk ve Duman söz olmadan da oynar: kulak, kuyruk, pati, bıyık ayrı ayrı hareket eder.
 
 ## Seslendirme
-Üç ses: anlatıcı (Mustafa Silici), Nermin Teyze, Can. Yeni sesler metin onayından sonra seçilir. Her konuşmacı için tek çekim; önce `estimate_only`.
+Üç ses, `eleven_v4`, tek çekim: anlatıcı Mustafa Silici `fg8pljYEn5ahwjyOQaro` · Nermin Teyze **Ayla** `5Sv4oz4UmgctrUXTqWne` · Can **Cem** `XGmF8ef40uAmGiSNFK6y`. Birleştirme: `python3 scripts/synth/isim_montaj.py`.
+Yönlendirme etiketleri (`[shouting]` gibi) karakter sayılır, krediyi artırır: tahmini etiketli metinle al.
 
 ```seslendirme
 {hook} Ece! Arda! *Boncuk!* Hah, Can! {soru} Annen seni neden *köpeğin* adıyla çağırıyor? {kirgin} Anne, beni köpekle mi *karıştırdın?* {gelir} O, çağırınca *geliyor.* {topuz} Gel, kafasının *içine* girelim. {yumak} Aileyi tek bir *yumak* gibi düşün. {dolan} Senin adını çekiyor… *kardeşin* geliyor, *yeğenin* geliyor. {arastirma} Bin yedi yüzden fazla kişiye sormuşlar. İsimler en çok *aile içinde* karışıyor. {kopek} Köpeğin adı da o *yumakta.* {kedi} Peki ya *kedi?* {duman} Onunki neredeyse *hiç* karışmıyor. {neden} Araştırmacının tahmini şu: Köpek, adını duyunca *geliyor.* {duyuyor} Kedi… sadece *duyuyor.* {yorum} Seni önce *kimin* adıyla çağırıyorlar? Yorumlara yaz. {son} Bırak o *köfteyi!*

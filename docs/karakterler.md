@@ -14,7 +14,7 @@ her açıdan (ön, 3/4, profil, arka), her pozda ve kare kare animasyonda tutarl
 
 ## Aile (27 Aralık 2026'da onaylandı, videolar arasında değişmez)
 
-Nermin Teyze anne; **Can (32) ve Ece (27) çocukları**, **Arda (9) torunu**. Köpekleri **Boncuk** (krem tüylü, nazar boncuklu tasma), kedileri **Duman** (gri tekir, küskün); ikisi de `src/YanlisIsim/parts.tsx`. Nermin Teyze isimleri karıştırır: önce başkasını, sonra Boncuk'u, en son doğru kişiyi söyler.
+Nermin Teyze anne; **Can (32) ve Ece (27) çocukları**, **Arda (9) torunu**. Köpekleri **Boncuk** (krem tüylü, nazar boncuklu tasma), kedileri **Duman** (gri tekir, küskün); ikisi de `src/YanlisIsim/parts.tsx`. Sesler: Nermin Teyze **Ayla** `5Sv4oz4UmgctrUXTqWne`, Can **Cem** `XGmF8ef40uAmGiSNFK6y`. Nermin Teyze isimleri karıştırır: önce başkasını, sonra Boncuk'u, en son doğru kişiyi söyler.
 
 ## Referans sayfaları (`docs/karakterler/`)
 
