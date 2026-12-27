@@ -20,6 +20,7 @@ Yeni bölüm yazmadan önce bu dosya okunur, bölüm bitince güncellenir.
 3. **Kerem yalnız iş arayan biri değildir.** İşsizlik onun durumudur, konusu değil. Arkadaşları, ailesi, parası, bedeni, merakları ve utandığı anlar da vardır.
 4. **Denge:** Art arda iki bölüm iş aramak üzerine olmaz; üç bölümden en fazla biri olur. Diğerlerinde iş araması en çok bir replik ya da arka plan ayrıntısıdır.
 5. **Trajikomik kural:** Olay küçük başlar, Kerem iyi niyetle düzeltmeye çalışır, düzelttikçe büyür. Sonunda küçük bir sıcaklık kalır.
+6. **Sessiz tepki tek başına yetmez** (kullanıcı kararı, 27 Aralık 2026): Animasyonda duygu yalnız bakışla geçmiyor. Kerem'in her tepkisi bir replik, iç ses, belirgin bir beden hareketi ya da hayal görüntüsüyle verilir.
 
 ## 2. Kerem'i tanıyalım
 
