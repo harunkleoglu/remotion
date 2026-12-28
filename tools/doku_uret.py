@@ -186,8 +186,104 @@ def signs():
     text((2048, 200), (26, 22, 18), (196, 158, 92), "KARANFİL OTELİ", S, 150, "tabela", 34, 1, .75)
 
 
+def interior():
+    """Otelin içi: duvar kâğıdı, halı"""
+    yy, xx = np.mgrid[0:N, 0:N] / N
+    u, v = (xx * 4) % 1 - .5, (yy * 4 + .5 * (np.floor(xx * 4) % 2)) % 1 - .5
+    a, r = np.arctan2(v, u), np.hypot(u, v)
+    petal = ss(.03, .0, np.abs(r - .2 - .09 * np.cos(4 * a)) - .012) + ss(.03, 0, np.abs(r - .09 - .035 * np.cos(8 * a)) - .01)
+    vine = ss(.03, 0, np.abs(u - .1 * np.sin(v * 2 * np.pi)) - .008) * ss(.26, .32, r)
+    pat = np.clip(petal + vine, 0, 1) * (.55 + .45 * fnoise(101, .8))
+    fade, drip = fnoise(102, 1.7), fnoise(103, 1.3, ax=.08)
+    c = mix([.115, .16, .125], [.30, .27, .15], pat * .75) * (.75 + .5 * fnoise(104, .7))[..., None]
+    c = mix(c, [.12, .095, .06], np.clip(ss(.5, .85, drip) * .7 + ss(.55, .8, fade) * .5, 0, 1))
+    save("kagit_c", c)
+    normal("kagit_n", nd.gaussian_filter(pat * 1.5 + fnoise(105, 1.0) * 2.5, 1, mode="wrap"), .9)
+    band = ss(.40, .405, np.abs(xx - .5)) * ss(.45, .445, np.abs(xx - .5))
+    dia = ss(.18, .16, np.abs(u) + np.abs(v)) - ss(.1, .08, np.abs(u) + np.abs(v))
+    c = mix([.20, .028, .024], [.36, .25, .10], np.clip(band + dia * (np.abs(xx - .5) < .36), 0, 1) * .8)
+    c = mix(c, [.10, .06, .045], ss(.3, .75, fnoise(106, 1.4)) * ss(.35, .0, np.abs(xx - .5)) * .8)
+    save("hali_c", c * (.6 + .8 * fnoise(107, .35))[..., None])
+
+
+def newspaper():
+    W, H = 1500, 2100
+    F = "/usr/share/fonts/truetype/liberation/Liberation"
+    f = lambda n, s: ImageFont.truetype(f"{F}{n}.ttf", s)
+    im = Image.new("L", (W, H), 255); d = ImageDraw.Draw(im); K = 22
+
+    def fit(t, y, font, w, x0=70):
+        s = 300
+        while d.textlength(t, f(font, s)) > w: s -= 2
+        d.text((x0 + w / 2, y), t, fill=K, font=f(font, s), anchor="mt"); return s
+
+    def column(x, y, w, h, text, size=23):
+        ft, line, end = f("Serif-Regular", size), [], y + h
+        words = text.split()
+        i = 0
+        while y < end:
+            line = []
+            while d.textlength(" ".join(line + [words[i % len(words)]]), ft) < w: line.append(words[i % len(words)]); i += 1
+            gap = (w - sum(d.textlength(q, ft) for q in line)) / max(1, len(line) - 1); cx = x
+            for q in line: d.text((cx, y), q, fill=K, font=ft); cx += d.textlength(q, ft) + gap
+            y += size * 1.22
+
+    d.text((W / 2, 40), "BOĞAZ POSTASI", fill=K, font=f("Serif-Bold", 158), anchor="mt")
+    d.line((70, 212, W - 70, 212), K, 5); d.line((70, 268, W - 70, 268), K, 2)
+    d.text((80, 222), "GÜNLÜK SİYASİ GAZETE", fill=K, font=f("Serif-Regular", 32))
+    d.text((W / 2, 226), "15 KASIM 1979 PERŞEMBE", fill=K, font=f("Serif-Bold", 38), anchor="mt")
+    d.text((W - 80, 222), "FİYATI 10 LİRA", fill=K, font=f("Serif-Regular", 32), anchor="ra")
+    fit("YABANCI DİPLOMAT", 300, "SansNarrow-Bold" if os.path.exists(F + "SansNarrow-Bold.ttf") else "Sans-Bold", W - 140)
+    fit("OTEL ODASINDA ÖLÜ BULUNDU", 478, "SansNarrow-Bold" if os.path.exists(F + "SansNarrow-Bold.ttf") else "Sans-Bold", W - 140)
+    d.line((70, 600, W - 70, 600), K, 3)
+    # fotoğraf: Keller'in vesikalığı (tools/portre.png, kurmaca kişi), noktalı baskı
+    px, py, pw, ph = 70, 625, 640, 760
+    src = os.path.join(os.path.dirname(__file__), "portre.png")
+    g = np.asarray(Image.open(src).convert("L").resize((pw, ph)), float) / 255 if os.path.exists(src) else np.full((ph, pw), .5)
+    Y, X = np.mgrid[0:ph, 0:pw]
+    scr = (np.sin((X + Y) * np.pi / 4.2) * np.sin((X - Y) * np.pi / 4.2) + 1) / 2
+    ht = np.clip((g - scr) * 3 + .5, 0, 1) * 215 + 28
+    im.paste(Image.fromarray(nd.gaussian_filter(ht, .6).astype(np.uint8)), (px, py)); d.rectangle((px, py, px + pw, py + ph), outline=K, width=3)
+    d.text((px, py + ph + 10), "Martin Keller (44), Karanfil Oteli'ne dün akşam gelmişti.", fill=K, font=f("Serif-Italic", 25))
+    x = 745
+    d.text((x, 620), "Karanfil Oteli'nin 307 numaralı", fill=K, font=f("Serif-Bold", 44)); d.text((x, 672), "odasında esrarengiz ölüm", fill=K, font=f("Serif-Bold", 44))
+    d.rectangle((x, 742, W - 70, 868), outline=K, width=4)
+    d.text((x + 342, 805), "ÖLÜM SAATİ: 04.10", fill=K, font=f("Serif-Bold", 66), anchor="mm")
+    t = ("Dün akşam taksiyle Karanfil Oteli'ne gelen Batı Alman uyruklu diplomat Martin Keller, bu sabah 307 numaralı odada ölü bulundu. "
+         "Odada boğuşma izine rastlanmadı. Yerde kırık bir bardak bulunduğu, telefon hattının ise kesik olduğu öğrenildi. "
+         "Görgü tanıkları gece boyunca otelin önünde siyah bir otomobilin beklediğini söyledi. Yetkililer olayla ilgili açıklama yapmadı. "
+         "Keller'in otele tek bir bavulla geldiği, bavulun ise odada bulunamadığı bildirildi. ")
+    column(x, 890, 325, 480, t); column(x + 355, 890, 325, 480, t[260:] + t)
+    d.line((70, 1450, W - 70, 1450), K, 3)
+    d.text((70, 1468), "Yağış hafta sonuna kadar sürecek", fill=K, font=f("Serif-Bold", 46)); d.text((800, 1468), "Vapur seferleri iptal edildi", fill=K, font=f("Serif-Bold", 46))
+    w = "İstanbul'da üç gündür aralıksız süren sağanak yağış nedeniyle birçok semtte sokaklar su altında kaldı. Vatandaşların zorunlu olmadıkça dışarı çıkmaması istendi. Boğaz'da görüş mesafesi düştü. "
+    for i in range(4): column(70 + i * 345, 1540, 320, 520, w[i * 31:] + w)
+    a = np.asarray(im, float) / 255
+    n = np.asarray(Image.fromarray((fnoise(110, 1.5) * 255).astype(np.uint8)).resize((W, H)), float) / 255
+    fi = np.random.default_rng(111).normal(0, .02, (H, W))
+    paper = np.array([.80, .745, .62]) * (.86 + .24 * n + fi)[..., None]
+    ink = np.clip(a + (n - .5) * .12, 0, 1)
+    save("gazete", paper * (.09 + .91 * ink)[..., None], 93)
+
+
+def dials():
+    im = Image.new("RGB", (512, 512), (216, 204, 172)); d = ImageDraw.Draw(im)
+    ft = ImageFont.truetype("/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf", 62)
+    for i in range(60):
+        a = i * np.pi / 30; r = 205 if i % 5 else 192
+        d.line((256 + r * np.sin(a), 256 - r * np.cos(a), 256 + 220 * np.sin(a), 256 - 220 * np.cos(a)), (25, 20, 15), 2 if i % 5 else 7)
+    for i in range(1, 13):
+        a = i * np.pi / 6; d.text((256 + 155 * np.sin(a), 256 - 155 * np.cos(a)), str(i), (25, 20, 15), ft, anchor="mm")
+    save("kadran", np.asarray(im) / 255., 94)
+    im = Image.new("RGB", (512, 288), (150, 112, 48)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((14, 14, 498, 274), 22, outline=(52, 34, 12), width=8)
+    d.text((256, 146), "307", (30, 19, 7), ImageFont.truetype("/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf", 220), anchor="mm")
+    k = np.asarray(Image.fromarray((fnoise(120, 1.1) * 255).astype(np.uint8)).resize((512, 288))) / 255.
+    save("no307", np.asarray(im) / 255. * (.6 + .7 * k)[..., None], 94)
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     with Pool(4) as p:
-        for j in [p.apply_async(f) for f in (asphalt, plaster, brick, paving, droplets, misc, signs)]:
+        for j in [p.apply_async(f) for f in (asphalt, plaster, brick, paving, droplets, misc, signs, interior, newspaper, dials)]:
             j.get()

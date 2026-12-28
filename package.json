@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "studio": "remotion studio src/index.tsx",
-    "render": "remotion render src/index.tsx Bolum01-Otel out/bolum01-otel.mp4",
+    "render": "remotion render src/index.tsx Bolum01 out/bolum01.mp4",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

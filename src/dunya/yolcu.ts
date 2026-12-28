@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
-import {clamp, Dokular, lerp, ss, yuzey, Yigin} from './yardimci';
+import {clamp, Dokular, lerp, ss, V3, yuzey, Yigin} from './yardimci';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 
@@ -115,9 +115,16 @@ export const yolcuYap = (T: Dokular) => {
 	});
 	const eldiven = [-1, 1].map((s) => {
 		const y = new Yigin();
-		y.ekle(deri, new RoundedBoxGeometry(0.036, 0.09, 0.078, 4, 0.016), [0, -0.045, 0]);
-		for (let i = 0; i < 4; i++) y.cubuk(deri, [0, -0.08, -0.028 + i * 0.019], [-s * 0.02, -0.125, -0.026 + i * 0.018], 0.01, 0.0085, 8);
-		y.cubuk(deri, [0, -0.03, -0.035], [-s * 0.015, -0.085, -0.055], 0.011, 0.009, 8);
+		y.ekle(deri, new RoundedBoxGeometry(0.036, 0.105, 0.084, 5, 0.017), [0, -0.0525, 0]);
+		const parmak = (n: V3[], r: number) => n.forEach((q, j) => { // boğumlu, içe kıvrık
+			y.ekle(deri, new THREE.SphereGeometry(r * (1.06 - j * 0.08), 14, 10), q);
+			if (j) y.cubuk(deri, n[j - 1], q, r * (1.03 - j * 0.08), r * (0.97 - j * 0.08), 14);
+		});
+		for (let i = 0; i < 4; i++) {
+			const z = -0.0305 + i * 0.0203, l = [0.92, 1, 0.95, 0.76][i];
+			parmak([[0, -0.098, z], [-s * 0.007, -0.098 - 0.03 * l, z * 1.03], [-s * 0.021, -0.098 - 0.052 * l, z * 1.0], [-s * 0.037, -0.098 - 0.063 * l, z * 0.96]], 0.0106);
+		}
+		parmak([[-s * 0.004, -0.035, -0.036], [-s * 0.012, -0.07, -0.055], [-s * 0.02, -0.1, -0.058]], 0.0122);
 		const g = y.bitir();
 		kok.add(g);
 		return g;
@@ -176,7 +183,7 @@ export const yolcuYap = (T: Dokular) => {
 					const c = m < 1 ? A.clone().lerp(B, m) : B.clone().lerp(C, m - 1);
 					const d1 = B.clone().sub(A).normalize(), d2 = C.clone().sub(B).normalize(), d = d1.lerp(d2, ss(0.36, 0.64, q)).normalize();
 					const f = ref.clone().addScaledVector(d, -ref.dot(d)).normalize(), g = d.clone().cross(f);
-					const R = m < 1 ? lerp(r[0], r[1], m) : lerp(r[1], r[2], m - 1);
+					const R = (m < 1 ? lerp(r[0], r[1], m) : lerp(r[1], r[2], m - 1)) * (l === kol[i] ? [0.05, 0.72, 0.95][k] ?? 1 : 1); // omuz başı kapalı
 					l.kesit(k, c, g, f, R, R * 1.06, (th) => 1 + kir * Math.sin(k * 2.3 + th * 2) + kir * 0.6 * Math.sin(k * 3.7 - th));
 				}
 				l.bitir();
