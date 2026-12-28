@@ -4,10 +4,11 @@ import {useEffect, useRef, useState} from 'react';
 import {useCurrentFrame, useDelayRender, useVideoConfig} from 'remotion';
 import * as THREE from 'three';
 import {dokulariYukle} from './Film';
+import {yuru} from './dunya/hareket';
 import {yolcuYap} from './dunya/yolcu';
 
 /** Karakter masası: Keller stüdyo ışığında, bir turda her yandan. Yalnızca modeli denetlemek için. */
-const Masa: React.FC = () => {
+const Masa: React.FC<{yuruyus: boolean}> = ({yuruyus}) => {
 	const {gl, invalidate} = useThree();
 	const {width, height} = useVideoConfig();
 	const kare = useCurrentFrame();
@@ -28,7 +29,22 @@ const Masa: React.FC = () => {
 			gl.shadowMap.enabled = true;
 			gl.shadowMap.type = THREE.PCFShadowMap;
 			gl.toneMapping = THREE.ACESFilmicToneMapping;
+			if (yuruyus) {
+				const zemin = new THREE.Group(), m = new THREE.MeshStandardMaterial({color: 0x55585c}), c = new THREE.MeshStandardMaterial({color: 0xc0b090});
+				zemin.add(new THREE.Mesh(new THREE.BoxGeometry(6, 0.02, 12).translate(0, -0.01, -3), m));
+				for (let i = 0; i < 24; i++) zemin.add(new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.002, 0.012).translate(0, 0.001, 1 - i * 0.25), c));
+				const l = new THREE.DirectionalLight(0xffffff, 3);
+				l.position.set(3, 4, -2);
+				s.add(zemin, l, new THREE.HemisphereLight(0xffffff, 0x888888, 1.6));
+			}
 			ciz.current = (f) => {
+				if (yuruyus) {
+					const p = yuru(f / 24, [0, 0, 0], 0, 3.3, 0.4, 5.1);
+					y.guncelle(p);
+					k.position.set(4.6, 1.05, p.kalca.z); k.lookAt(0, 0.92, p.kalca.z);
+					gl.render(s, k);
+					return;
+				}
 				const yakin = f < 120, q = (yakin ? f : f - 120) / 120, a = q * Math.PI * 2;
 				const goz = f >= 240 ? [[0, -0.4, 0], [0.45, 0, 0], [0, 0, 1], [0, 0, 0]][(f - 240) % 4] : [0, 0, 0];
 				y.guncelle({kalca: V(0, 0.965, 0), yon: 0, egik: 0.03, bas: 0, basYon: 0, ayak: [V(-0.095, 0.09, 0), V(0.095, 0.09, 0)], ayakYon: 0, topuk: [0, 0], el: [V(-0.27, 0.9, 0), V(0.27, 0.9, 0)], bavulEgik: 0, t: 0, goz: [goz[0], goz[1]], kirp: goz[2]});
@@ -40,12 +56,12 @@ const Masa: React.FC = () => {
 			invalidate();
 			continueRender(bekle);
 		}).catch(cancelRender);
-	}, [gl, invalidate, width, height, bekle, continueRender, cancelRender]);
+	}, [gl, invalidate, width, height, yuruyus, bekle, continueRender, cancelRender]);
 	useFrame(() => ciz.current?.(kare), 1);
 	return null;
 };
 
-export const Karakter: React.FC = () => {
+export const Karakter: React.FC<{yuruyus: boolean}> = ({yuruyus}) => {
 	const {width, height} = useVideoConfig();
-	return <ThreeCanvas width={width} height={height}><Masa /></ThreeCanvas>;
+	return <ThreeCanvas width={width} height={height}><Masa yuruyus={yuruyus} /></ThreeCanvas>;
 };

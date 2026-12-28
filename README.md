@@ -19,8 +19,9 @@ npm run render -- --gl=swangle   # ekran kartı olmayan makinede
 | `src/dunya/son_islem.ts` | Ortak film görünümü (alan derinliği, bloom, renk, gren) |
 | `src/dunya/otel.ts`, `sokak.ts`, `taksi.ts`, `yolcu.ts` | Modeller (tamamı kodla üretilir) |
 | `src/dunya/zemin.ts`, `yagmur.ts` | Islak zemin yansımaları, su birikintileri, yağmur, sıçramalar |
+| `src/dunya/hareket.ts` | Yürüyüş (basacağı yer belli adımlar, ağırlık aktarma, kol sarkacı), nefes ve küçük salınımlar |
 | `src/dunya/kafa.ts` | Keller'in başı: tarama geometrisi, göz küreleri, kapaklar; bakış ve kırpma `Poz.goz` / `Poz.kirp` ile |
-| `src/Karakter.tsx` | Karakteri stüdyo ışığında döndüren denetim sahnesi (`Karakter`) |
+| `src/Karakter.tsx` | Karakteri stüdyo ışığında döndüren denetim sahnesi (`Karakter`); `Yuruyus` yürüyüşü yandan gösterir |
 | `src/Film.tsx`, `Yazilar.tsx` | Remotion bileşeni, ses kurgusu, ekran yazıları |
 | `tools/doku_uret.py` | Dokuları üretir (`public/textures`; numpy, scipy, pillow gerekir) |
 | `tools/yuz_uret.py` | Önden ve yandan referanstan (`tools/yuz`, kurmaca kişi) kafa geometrisi ve ten dokusu çıkarır |
