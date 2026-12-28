@@ -6,7 +6,7 @@ import {clamp, Dokular, lerp, ss, V3, yuzey, Yigin} from './yardimci';
 import {Poz, yolcuYap} from './yolcu';
 
 /* 1. bölümün otel içi sahneleri. Süreler bölümün başından itibaren saniye. */
-export const IC = {koridor: 22.4, levha: 31, oda: 34.5, gazete: 43, saat: 51.5, pencere: 56, son: 62};
+export const IC = {koridor: 22.4, levha: 31, oda: 34.5, gazete: 43, yuz: 51.5, saat: 55, pencere: 58.5, son: 65};
 const TUNGSTEN = 0xffa85c, NEON = 0xff2412;
 const v = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 
@@ -22,7 +22,7 @@ const yuru = (t: number, bas: V3, yon: number, s: number, D: number): Poz => {
 	}) as [THREE.Vector3, THREE.Vector3];
 	const faz = (s / (2 * L)) * Math.PI * 2, kalca = o.clone().addScaledVector(on, s).setY(o.y + 0.955 + (1 - dur) * 0.014 * Math.cos(faz * 2));
 	const el = [-1, 1].map((i) => kalca.clone().addScaledVector(sag, i * 0.27).addScaledVector(on, 0.03 + (1 - dur) * i * (i > 0 ? 0.04 : 0.15) * Math.sin(faz)).setY(kalca.y - 0.06)) as [THREE.Vector3, THREE.Vector3];
-	return {kalca, yon, egik: 0.05 + 0.03 * (1 - dur), bas: 0.08, basYon: 0, ayak, ayakYon: yon, topuk: [0, 0], el, bavulEgik: 0.03 * Math.sin(faz) * (1 - dur), t};
+	return {kalca, yon, egik: 0.05 + 0.03 * (1 - dur), bas: -0.04, basYon: 0, ayak, ayakYon: yon, topuk: [0, 0], el, bavulEgik: 0.03 * Math.sin(faz) * (1 - dur), t};
 };
 
 export const icMekanYap = (gl: THREE.WebGLRenderer, T: Dokular, W: number, H: number) => {
@@ -258,6 +258,9 @@ void main(){ vec2 d=texture2D(uD,vU*vec2(1.3,1.5)).xy*2.-1.;
 	const neon = new THREE.SpotLight(NEON, 11, 8, 0.8, 0.8, 1.5);
 	neon.position.set(1.0, 1.75, 3.2);
 	neon.target.position.set(-0.3, 0.9, -1.5);
+	const sekme = new THREE.PointLight(0xffc890, 0, 2.5, 1.8); // gazeteden yüze vuran ışık
+	sekme.position.set(GX + 0.12, MY + 0.12, GZ - 0.05);
+	oda.add(sekme);
 	const farI = new THREE.SpotLight(0xffe2b0, 0, 12, 0.65, 0.5, 1.2);
 	farI.position.set(0.4, 1.75, 5);
 	oda.add(lamba, lamba.target, tavan, tavan.target, yayilan, kapidan, kapidan.target, neon, neon.target, farI, farI.target);
@@ -316,10 +319,15 @@ void main(){ vec2 d=texture2D(uD,vU*vec2(1.3,1.5)).xy*2.-1.;
 			}
 		} else {
 			const u = disari.material as THREE.ShaderMaterial;
-			const ge = clamp((t - 58.3) / 2.6), gec = Math.sin(Math.PI * ge);
+			const ge = clamp((t - 61.1) / 2.6), gec = Math.sin(Math.PI * ge);
 			u.uniforms.uT.value = t; u.uniforms.uN.value = tit; u.uniforms.uF.value = gec * 0.45;
-			dolgu.intensity = t < IC.pencere ? 1.9 : 5;
-			neon.intensity = 11 * tit;
+			const yuzde = t >= IC.yuz && t < IC.saat; // yakın plan: ışık tek yandan, öbür yanak karanlıkta
+			sekme.intensity = yuzde ? 0.05 : 0;
+			dolgu.intensity = yuzde ? 0.9 : t < IC.pencere ? 1.9 : 5;
+			yayilan.intensity = yuzde ? 1.7 : 3.6;
+			yayilan.color.set(yuzde ? 0xffbf85 : 0xff9c50);
+			yayilan.position.set(yuzde ? 0.78 : LX + 0.1, yuzde ? 1.52 : 1.8, yuzde ? 0.62 : LZ - 0.1);
+			neon.intensity = (yuzde ? 5 : 11) * tit;
 			farI.intensity = 2 * gec;
 			farI.target.position.set(lerp(-2.4, 2.2, ge), 1.9, -1.5);
 			const kapan = ss(41.6, 43, t);
@@ -334,13 +342,24 @@ void main(){ vec2 d=texture2D(uD,vU*vec2(1.3,1.5)).xy*2.-1.;
 				const q = ss(38.2, 41.2, t); // adam yaklaşırken bakış gazeteye iner, yüz kadraj dışında kalır
 				cam([lerp(0.14, 0.12, q), lerp(1.18, 1.26, q), lerp(2.44, 2.34, q)], [lerp(-0.2, 0.06, q), lerp(1.02, 0.5, q), lerp(-2.4, 0.5, q)], 52);
 				odak = lerp(4.6, 1.35, ss(40.4, 42, t)); acik = 0.012; poz = 1.7;
-			} else if (t < IC.saat) {
+			} else if (t < IC.yuz) {
 				yolcu.kok.visible = false;
 				const a = ss(43.2, 46.2, t), b = ss(47.2, 50.8, t), F = (x: number, y: number): V3 => [GX - (x - 0.5) * GW, MY, GZ + (0.5 - y) * GH];
 				const h1 = F(0.5, 0.3), h2 = F(0.5, 0.2), h3 = F(0.72, 0.37);
 				const hx = lerp(lerp(h1[0], h2[0], a), h3[0], b), hz = lerp(lerp(h1[2], h2[2], a), h3[2], b), r = lerp(lerp(1.3, 1.06, a), 0.6, b);
 				cam([hx, MY + r, hz - r * 0.3], [hx, MY, hz], 38);
 				odak = r * 1.044; acik = 0.004; poz = 1.25;
+			} else if (t < IC.saat) {
+				// yüz: gazeteyi okur, bir kez kırpar, başını kaldırır, gözleri saate kayar
+				const p = yuru(t, [-0.06, 0, 0.2], Math.PI - 0.1, 0, 0), kalk = ss(53, 53.7, t), kay = ss(53.9, 54.05, t);
+				p.bas = lerp(-0.26, 0.02, kalk);
+				p.basYon = 0.1 * ss(54, 54.8, t);
+				p.goz = [lerp(-0.1 + 0.16 * ((t * 0.9) % 1) * (1 - kalk), 0, kalk) + 0.24 * kay, lerp(-0.3, -0.04, kalk) - 0.12 * kay];
+				p.kirp = Math.max(0, 1 - Math.abs(t - 53.8) / 0.13);
+				yolcu.guncelle(p);
+				const q = ss(IC.yuz, IC.saat, t);
+				cam([0.04, 1.585, lerp(1.16, 1.06, q)], [-0.045, 1.655, 0.25], 25);
+				odak = lerp(0.8, 0.7, q); acik = 0.004; poz = 1.55;
 			} else if (t < IC.pencere) {
 				yolcu.kok.visible = false;
 				const q = ss(IC.saat, IC.pencere, t);
@@ -348,7 +367,7 @@ void main(){ vec2 d=texture2D(uD,vU*vec2(1.3,1.5)).xy*2.-1.;
 				odak = lerp(0.4, 0.34, q); acik = 0.006; poz = 1.35;
 			} else {
 				const p = yuru(t, [-0.1, 0, 0.18], Math.PI - 0.1, 0, 0);
-				p.bas = lerp(0.42, -0.02, ss(57.4, 58.6, t)); // gazeteden pencereye başını kaldırır
+				p.bas = lerp(-0.3, 0.02, ss(60, 61.2, t)); // gazeteden pencereye başını kaldırır
 				yolcu.guncelle(p);
 				const q = ss(IC.pencere, IC.son, t);
 				cam([lerp(-1.0, -0.85, q), 1.32, lerp(-2.3, -1.95, q)], [0.12, 1.22, 1.2], 45);

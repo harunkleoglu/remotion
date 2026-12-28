@@ -1,6 +1,6 @@
 # Dikey dizi: Three.js + Remotion
 
-`Bolum01`: 1080×1920, 24 fps, 64 sn. "Yarının Gazetesi"nin ilk bölümü (hikâye: `HIKAYE.md`).
+`Bolum01`: 1080×1920, 24 fps, 67 sn. "Yarının Gazetesi"nin ilk bölümü (hikâye: `HIKAYE.md`).
 
 ```bash
 npm install
@@ -19,9 +19,12 @@ npm run render -- --gl=swangle   # ekran kartı olmayan makinede
 | `src/dunya/son_islem.ts` | Ortak film görünümü (alan derinliği, bloom, renk, gren) |
 | `src/dunya/otel.ts`, `sokak.ts`, `taksi.ts`, `yolcu.ts` | Modeller (tamamı kodla üretilir) |
 | `src/dunya/zemin.ts`, `yagmur.ts` | Islak zemin yansımaları, su birikintileri, yağmur, sıçramalar |
+| `src/dunya/kafa.ts` | Keller'in başı: tarama geometrisi, göz küreleri, kapaklar; bakış ve kırpma `Poz.goz` / `Poz.kirp` ile |
+| `src/Karakter.tsx` | Karakteri stüdyo ışığında döndüren denetim sahnesi (`Karakter`) |
 | `src/Film.tsx`, `Yazilar.tsx` | Remotion bileşeni, ses kurgusu, ekran yazıları |
 | `tools/doku_uret.py` | Dokuları üretir (`public/textures`; numpy, scipy, pillow gerekir) |
+| `tools/yuz_uret.py` | Önden ve yandan referanstan (`tools/yuz`, kurmaca kişi) kafa geometrisi ve ten dokusu çıkarır |
 | `tools/ses_uret.py` | Otel içi sesleri kurguya oturtur; yürüyüş zamanı değişirse yeniden çalıştırılır |
 
 Hareketlerin hepsi yalnızca zamana bağlıdır (`Math.random` yok); her render aynı sonucu verir.
-Ses efektleri (`public/ses`) ve gazetedeki kurmaca kişinin portresi (`tools/portre.png`) ElevenLabs ile üretildi.
+Ses efektleri (`public/ses`) ve gazetedeki kurmaca kişinin görselleri (`tools/portre.png`, `tools/yuz`) ElevenLabs ile üretildi.

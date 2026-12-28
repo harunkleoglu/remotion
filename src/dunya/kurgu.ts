@@ -4,7 +4,7 @@ import {clamp, lerp, ss, V3} from './yardimci';
 
 /* Bölümün zaman çizelgesi. Bütün hareket yalnızca t'nin (saniye) fonksiyonudur. */
 export const FPS = 24;
-export const SURE = 64;
+export const SURE = 67;
 export const DIS_SON = 22.4; // sokak sahnesinin bitişi, sonrası otelin içi
 export const KESIM = {genis: 0, yaklasma: 6, inis: 10.6, otel: 16.6};
 export const TAKSI_X = 2.1;

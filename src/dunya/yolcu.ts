@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {kafaYap} from './kafa';
 import {clamp, Dokular, lerp, ss, V3, yuzey, Yigin} from './yardimci';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -49,57 +50,106 @@ export type Poz = {
 	kalca: THREE.Vector3; yon: number; egik: number; bas: number; basYon: number;
 	ayak: [THREE.Vector3, THREE.Vector3]; ayakYon: number; topuk: [number, number];
 	el: [THREE.Vector3, THREE.Vector3]; bavulEgik: number; t: number;
+	goz?: [number, number]; kirp?: number; // bakış (yatay, dikey) ve göz kapağı
 };
+
+// gövde kesitleri: kalçadan yükseklik, yarı en, yarı derinlik, öne kayma
+const ust: [number, number, number, number][] = [
+	[0.59, 0.08, 0.08, -0.01], [0.572, 0.125, 0.094, -0.01], [0.552, 0.172, 0.108, -0.008], [0.522, 0.207, 0.12, 0], [0.475, 0.221, 0.13, 0.004],
+	[0.42, 0.219, 0.14, 0.008], [0.35, 0.212, 0.144, 0.01], [0.27, 0.204, 0.142, 0.008], [0.19, 0.194, 0.136, 0.004], [0.135, 0.184, 0.13, 0], [0.105, 0.177, 0.126, 0], [0.075, 0.187, 0.133, 0], [0.03, 0.2, 0.143, 0],
+];
 
 export const yolcuYap = (T: Dokular) => {
 	const kok = new THREE.Group();
 	const D = THREE.DoubleSide;
-	const kumas = new THREE.MeshPhysicalMaterial({color: 0x1d1a17, roughness: 0.62, normalMap: T.kumas_n, normalScale: new THREE.Vector2(0.9, 0.9), side: D, sheen: 0.35, sheenRoughness: 0.5, sheenColor: 0x57606a});
+	const kumas = new THREE.MeshPhysicalMaterial({color: 0x1d1a17, roughness: 0.62, normalMap: T.kumas_n, normalScale: new THREE.Vector2(0.5, 0.5), side: D, sheen: 0.35, sheenRoughness: 0.5, sheenColor: 0x57606a});
 	const pant = new THREE.MeshStandardMaterial({color: 0x0d0e11, roughness: 0.7, normalMap: T.kumas_n, side: D});
 	const deri = new THREE.MeshStandardMaterial({color: 0x0b0908, roughness: 0.22, side: D});
 	const sapkaM = new THREE.MeshStandardMaterial({color: 0x17130f, roughness: 0.75, normalMap: T.kumas_n, side: D});
-	const ten = new THREE.MeshStandardMaterial({color: 0x4a3024, roughness: 0.55});
-	const sac = new THREE.MeshStandardMaterial({color: 0x0c0907, roughness: 0.5});
 	const bavulM = new THREE.MeshStandardMaterial({color: 0x24140c, roughness: 0.42, normalMap: T.siva_n, normalScale: new THREE.Vector2(0.6, 0.6)});
 	const pirinc = new THREE.MeshStandardMaterial({color: 0xa07c3c, roughness: 0.3, metalness: 1});
 
-	const palto = new Loft(34, 56, kumas, [3, 4]);
-	const kol = [new Loft(15, 18, kumas, [1, 2]), new Loft(15, 18, kumas, [1, 2])];
+	const palto = new Loft(34, 72, kumas, [7, 9]);
+	const kol = [new Loft(15, 18, kumas, [2, 4]), new Loft(15, 18, kumas, [2, 4])];
 	const bacak = [new Loft(12, 18, pant, [1, 3]), new Loft(12, 18, pant, [1, 3])];
 	const kemer = new Loft(4, 40, deri);
 	[palto, kemer, ...kol, ...bacak].forEach((l) => kok.add(l.mesh));
 
-	// baş: yüz çoğunlukla gölgede; şapka ve kalkık yaka silueti belirler
-	const bas = new THREE.Group();
+	// baş ve şapka
+	const kafa = kafaYap(T), bas = kafa.kok;
 	const b = new Yigin();
-	b.ekle(ten, yuzey(28, 22, (u, v) => {
-		const th = u * Math.PI * 2, ph = v * Math.PI, y = -Math.cos(ph), r = Math.sin(ph), on = Math.sin(th);
-		const cene = y < 0 ? 1 - 0.24 * y * y - (on < 0 ? 0.1 * -y : 0) : 1;
-		return [Math.cos(th) * r * 0.074 * cene, y * 0.115, -on * r * 0.095 * cene];
-	}));
-	b.ekle(ten, new THREE.ConeGeometry(0.016, 0.05, 8), [0, -0.012, -0.1], [-0.35, 0, 0]);
-	for (const s of [-1, 1]) b.ekle(ten, new THREE.SphereGeometry(0.024, 10, 8).scale(0.4, 1.2, 0.8), [s * 0.076, -0.005, 0.008]);
-	b.ekle(sac, new THREE.SphereGeometry(0.094, 24, 16, 0, 6.3, 0, 1.95).scale(0.88, 1.12, 1.04), [0, 0.012, 0.014], [0.55, 0, 0]);
-	b.ekle(ten, new THREE.CylinderGeometry(0.05, 0.058, 0.13, 16), [0, -0.12, 0.018], [0.15, 0, 0]);
 	const egr = (th: number) => 0.022 * Math.cos(2 * th); // kenar kıvrımı
 	b.ekle(sapkaM, yuzey(48, 8, (u, v) => {
-		const th = u * Math.PI * 2, r = lerp(0.082, 0.147, v);
+		const th = u * Math.PI * 2, r = lerp(0.082, 0.14, v);
 		return [Math.cos(th) * r * 0.94, 0.058 + egr(th) * v * v - 0.012 * v * (Math.sin(th) > 0 ? 1 : 0), -Math.sin(th) * r * 1.1];
 	}));
 	b.ekle(sapkaM, yuzey(48, 16, (u, v) => {
 		const th = u * Math.PI * 2, q = v < 0.7 ? v / 0.7 : 1, ic = v < 0.7 ? 1 : 1 - (v - 0.7) / 0.3, r = (0.0835 - 0.012 * q * q) * Math.sqrt(Math.max(0, ic));
 		const x = Math.cos(th) * r * 0.94, z = -Math.sin(th) * r * 1.12;
-		return [x, 0.057 + 0.112 * q ** 0.9 - (v > 0.6 ? 0.03 * Math.exp(-((x / 0.022) ** 2)) * ss(0.6, 0.8, v) : 0) + (v >= 0.7 ? 0.006 * (1 - ic) : 0), z];
+		return [x, 0.057 + 0.096 * q ** 0.9 - (v > 0.6 ? 0.03 * Math.exp(-((x / 0.022) ** 2)) * ss(0.6, 0.8, v) : 0) + (v >= 0.7 ? 0.006 * (1 - ic) : 0), z];
 	}));
 	b.ekle(deri, yuzey(40, 2, (u, v) => { const th = u * Math.PI * 2; return [Math.cos(th) * 0.0845 * 0.94, 0.062 + v * 0.026, -Math.sin(th) * 0.0845 * 1.12]; }));
-	bas.add(b.bitir());
+	const sapka = b.bitir();
+	sapka.position.set(0, -0.004, 0.013);
+	sapka.scale.set(1.03, 1, 1.05);
+	sapka.rotation.x = 0.03;
+	bas.add(sapka);
 	kok.add(bas);
 	const yaka = new THREE.Mesh(yuzey(36, 6, (u, v) => {
 		const th = lerp(-1.15, Math.PI + 1.15, u), r = lerp(0.088, 0.104, v) * (1 + 0.03 * Math.sin(th * 5)) + 0.014 * ss(0.75, 1, v), uc = Math.sin(clamp(u, 0, 1) * Math.PI) ** 0.4;
 		return [Math.cos(th) * r * 1.05, lerp(-0.035, 0.118 * lerp(0.45, 1, uc), v), Math.sin(th) * r];
 	}), kumas);
 	yaka.castShadow = true;
+	kafa.boyun.position.set(0, -0.012, 0.012);
+	yaka.add(kafa.boyun);
 	kok.add(yaka);
+
+	// göğüs: klapalar, gömlek, kravat ve düğmeler; gövdenin eğimiyle birlikte döner
+	const gogus = new THREE.Group();
+	{
+		const uzeri = (x: number, h: number, pay: number): V3 => {
+			let i = 0;
+			while (i < ust.length - 2 && ust[i + 1][0] > h) i++;
+			const [h0, a0, b0, f0] = ust[i], [h1, a1, b1, f1] = ust[i + 1], q = clamp((h0 - h) / (h0 - h1));
+			const a = lerp(a0, a1, q), bb = lerp(b0, b1, q);
+			return [x, h, -(lerp(f0, f1, q) + bb * 1.03 * Math.sqrt(Math.max(0.05, 1 - (x / a) ** 2)) + pay)];
+		};
+		const gomlek = new THREE.MeshStandardMaterial({color: 0xaaa497, roughness: 0.85, side: D, normalMap: T.kumas_n, normalScale: new THREE.Vector2(0.25, 0.25)});
+		const kravat = new THREE.MeshPhysicalMaterial({color: 0x2a0d10, roughness: 0.45, sheen: 0.6, sheenColor: 0x7a3a3a, side: D});
+		const ic = (h: number) => lerp(-0.012, 0.062, ss(0.29, 0.6, h)); // V açıklığının kenarı
+		const g = new Yigin();
+		g.ekle(gomlek, yuzey(14, 20, (u, v) => { const h = lerp(0.29, 0.585, v), w = Math.max(0, ic(h)) + 0.012; return uzeri(lerp(-w, w, u), Math.min(h, 0.578), 0.004); }));
+		g.ekle(kravat, yuzey(8, 20, (u, v) => { const h = lerp(0.29, 0.562, v), w = Math.min(lerp(0.03, 0.016, v), Math.max(0, ic(h) + 0.006)), x = (u * 2 - 1); return uzeri(x * w, h, 0.009 + 0.006 * (1 - x * x)); }));
+		g.ekle(kravat, yuzey(16, 8, (u, v) => { const th = u * Math.PI * 2, w = lerp(0.013, 0.021, v), p = uzeri(0, 0.556, 0.012); return [Math.cos(th) * w, 0.553 + v * 0.036, lerp(p[2], -0.078, v) + Math.sin(th) * 0.011 * Math.sin(Math.PI * lerp(0.15, 0.85, v))]; }));
+		g.ekle(gomlek, yuzey(32, 5, (u, v) => { // boyun ile göğüs arası
+			const th = lerp(-1.7, 1.7, u), r = lerp(0.1, 0.064, v);
+			return [Math.sin(th) * r, lerp(0.553, 0.602, v), -Math.cos(th) * r * 1.08 + 0.004];
+		}));
+		for (const s of [-1, 1]) {
+			g.ekle(gomlek, yuzey(8, 6, (u, v) => { // gömlek yakası
+				const th = lerp(0.1 + 0.25 * (1 - v), 1.6, u), r = lerp(0.09, 0.067, v);
+				return [s * Math.sin(th) * r, lerp(0.572 - 0.022 * (1 - ss(0, 0.5, u)), 0.607, v), -Math.cos(th) * r * 1.1 + 0.002];
+			}));
+			const klapa = (v: number): [number, number, number] => { // iç kenar, dış kenar, yükseklik
+				const h = lerp(0.275, 0.588, v), cent = 0.022 * (ss(0.66, 0.68, v) * (1 - ss(0.7, 0.8, v)));
+				return [ic(h), ic(h) + 0.006 + 0.078 * ss(0, 0.62, v) - 0.03 * ss(0.68, 1, v) - 0.04 * ss(0.84, 1, v) - cent, h];
+			};
+			const yuz = (u: number, v: number, k: number): V3 => {
+				const [a, c, h] = klapa(v), x = lerp(a, c, u), kiv = 0.009 * Math.sin(Math.PI * Math.min(1, u * 1.05)) + 0.004;
+				return uzeri(s * x, Math.min(h, 0.586), 0.006 + kiv * k + (s > 0 ? 0.003 : 0));
+			};
+			g.ekle(kumas, yuzey(12, 46, (u, v) => yuz(u, v, 1)));
+			for (const h of [0.255, 0.185]) {
+				const p = uzeri(s * 0.062, h, 0.003);
+				g.ekle(deri, new THREE.CylinderGeometry(0.0125, 0.0135, 0.006, 24), p, [Math.PI / 2, 0, 0]);
+				g.ekle(deri, new THREE.TorusGeometry(0.0105, 0.0022, 8, 24), [p[0], p[1], p[2] - 0.003]);
+			}
+		}
+		// ön kapanma çizgisi
+		g.ekle(kumas, yuzey(4, 14, (u, v) => uzeri(lerp(0.004, 0.024, u), lerp(0.14, 0.29, v), 0.004 * (1 - u))));
+		gogus.add(g.bitir());
+		kok.add(gogus);
+	}
 
 	const ayakkabi = [0, 1].map(() => {
 		const y = new Yigin();
@@ -150,10 +200,6 @@ export const yolcuYap = (T: Dokular) => {
 		const diz = [0, 1].map((i) => eklem(uyluk[i], p.ayak[i], 0.445, 0.44, on.clone().addScaledVector(Y, 0.25)));
 
 		// palto: omuzlardan bele, belden diz altına
-		const ust: [number, number, number, number][] = [
-			[0.59, 0.08, 0.08, -0.01], [0.572, 0.125, 0.094, -0.01], [0.552, 0.18, 0.108, -0.008], [0.522, 0.222, 0.12, 0], [0.475, 0.238, 0.132, 0.004],
-			[0.42, 0.238, 0.144, 0.008], [0.35, 0.232, 0.15, 0.01], [0.27, 0.224, 0.15, 0.008], [0.19, 0.212, 0.145, 0.004], [0.135, 0.2, 0.14, 0], [0.105, 0.19, 0.134, 0], [0.075, 0.202, 0.142, 0], [0.03, 0.216, 0.152, 0],
-		];
 		ust.forEach(([h, a, bb, f], i) => palto.kesit(i, at(h, f), sag, govO, a * nefes, bb * nefes, (th) => 1 + 0.014 * Math.sin(th * 7 + i * 0.9) + 0.02 * Math.sin(th * 9 + 2) * ss(4, 10, i) * (1 - ss(10, 11, i)) + (i > 10 ? 0.03 * Math.sin(th * 6 + 1) : 0)));
 		const orta = diz[0].clone().add(diz[1]).multiplyScalar(0.5);
 		const acik = diz[0].clone().sub(diz[1]).length();
@@ -168,11 +214,11 @@ export const yolcuYap = (T: Dokular) => {
 			if (o.dot(on0) < 0) o.negate();
 			on0 = o;
 			const sal = 0.012 * Math.sin(p.t * 2.1 + q * 2) * q;
-			palto.kesit(ust.length + i, c.addScaledVector(sag, sal), sag, o, lerp(0.218, 0.27 + acik * 0.12, q), lerp(0.154, 0.215 + acik * 0.2, q) * lerp(1, 0.72, otur),
+			palto.kesit(ust.length + i, c.addScaledVector(sag, sal), sag, o, lerp(0.202, 0.245 + acik * 0.12, q), lerp(0.145, 0.215 + acik * 0.2, q) * lerp(1, 0.72, otur),
 				(th) => 1 + q * (0.075 * Math.sin(th * 6 + 1 + q) + 0.045 * Math.sin(th * 11 + 2)) - 0.12 * q * Math.exp(-(((th - Math.PI / 2) / 0.09) ** 2)));
 		}
 		palto.bitir();
-		[0.13, 0.12, 0.09, 0.08].forEach((h, i) => kemer.kesit(i, at(h), sag, govO, (0.2 + (i % 3 ? 0.006 : -0.004)) * nefes, (0.142 + (i % 3 ? 0.006 : -0.004)) * nefes));
+		[0.13, 0.12, 0.09, 0.08].forEach((h, i) => kemer.kesit(i, at(h), sag, govO, (0.186 + (i % 3 ? 0.006 : -0.004)) * nefes, (0.133 + (i % 3 ? 0.006 : -0.004)) * nefes));
 		kemer.bitir();
 
 		[0, 1].forEach((i) => {
@@ -189,10 +235,10 @@ export const yolcuYap = (T: Dokular) => {
 				l.bitir();
 			};
 			boru(bacak[i], 12, uyluk[i], diz[i], p.ayak[i].clone().addScaledVector(Y, 0.0), [0.082, 0.066, 0.062], on, 0.03);
-			const omuz = at(0.495).addScaledVector(sag, s * 0.18);
+			const omuz = at(0.495).addScaledVector(sag, s * 0.172);
 			p.el[i] = uzan(omuz, p.el[i]); // kol boyunu aşma
 			const dir = eklem(omuz, p.el[i], 0.3, 0.275, on.clone().negate().addScaledVector(Y, -0.4).addScaledVector(sag, s * 0.35));
-			boru(kol[i], 15, omuz, dir, p.el[i], [0.084, 0.068, 0.058], on, 0.035);
+			boru(kol[i], 15, omuz, dir, p.el[i], [0.074, 0.062, 0.053], on, 0.035);
 			const M = new THREE.Matrix4(), dd = p.el[i].clone().sub(dir).normalize().negate(), ff = on.clone().addScaledVector(dd, -on.dot(dd)).normalize().negate();
 			M.makeBasis(dd.clone().cross(ff), dd, ff);
 			eldiven[i].quaternion.setFromRotationMatrix(M);
@@ -205,6 +251,10 @@ export const yolcuYap = (T: Dokular) => {
 		yaka.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(sag, govU, govO.clone().negate()));
 		bas.position.copy(boyun).addScaledVector(Y, 0.098).addScaledVector(on, 0.022 + Math.sin(p.egik) * 0.06);
 		bas.rotation.set(p.bas - p.egik * 0.45, -p.yon - p.basYon, 0, 'YXZ');
+		kafa.goz(p.goz?.[0] ?? 0, p.goz?.[1] ?? 0, p.kirp ?? 0);
+		gogus.position.copy(p.kalca);
+		gogus.quaternion.copy(yaka.quaternion);
+		gogus.scale.set(nefes, 1, nefes);
 		bavul.position.copy(p.el[1]);
 		bavul.rotation.set(0, -p.yon, p.bavulEgik, 'YXZ');
 	};

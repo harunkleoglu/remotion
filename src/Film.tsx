@@ -15,7 +15,7 @@ export const dokulariYukle = async (gl: THREE.WebGLRenderer) => {
 		const t = await l.loadAsync(staticFile(`textures/${ad}.jpg`));
 		t.wrapS = t.wrapT = THREE.RepeatWrapping;
 		t.anisotropy = Math.min(8, gl.capabilities.getMaxAnisotropy());
-		if (!ad.endsWith('_n') && ad !== 'gurultu') t.colorSpace = THREE.SRGBColorSpace;
+		if (!ad.endsWith('_n') && !ad.endsWith('gurultu')) t.colorSpace = THREE.SRGBColorSpace;
 		return [ad, t] as const;
 	}));
 	return Object.fromEntries(e) as Dokular;
@@ -73,13 +73,13 @@ const SESLER: [string, number, number, number, number, number][] = [
 	['kapi_kapa', 15.56, 0.7, 0, 0.9, 1],
 	['taksi_gidis', 17.3, 0.9, 0.2, 5, 5.7],
 	['gerilim', 13, 0.6, 3, 8.6, 10],
-	['yagmur_ic', 21.8, 0.55, 1.2, 39, 41.4],
+	['yagmur_ic', 21.8, 0.55, 1.2, 41.5, 43.8],
 	['adim_koridor', 22.4, 0.55, 0, 8, 8.2],
 	['gicirti', 32.1, 0.7, 0, 2.2, 2.4],
 	['adim_oda', 34.5, 0.6, 0, 7.4, 8],
 	['kapi_kapa', 42.0, 0.22, 0, 0.9, 1],
-	['ajan', 42.7, 0.6, 0, 18, 20],
-	['saat', 51, 0.9, 0.4, 10.2, 11],
+	['ajan', 43.3, 0.6, 0, 18, 20],
+	['saat', 54, 0.9, 1, 10.4, 11.4],
 ];
 
 const Sesler: React.FC = () => {

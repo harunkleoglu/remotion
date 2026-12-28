@@ -22,6 +22,7 @@ export const DOKULAR = [
 	'asfalt_c', 'asfalt_n', 'siva_c', 'siva_n', 'tugla_c', 'tugla_n', 'kaldirim_c', 'kaldirim_n',
 	'damla_n', 'gurultu', 'kumas_n', 'ahsap_c', 'ahsap_n', 'taksi', 'plaka', 'tabela',
 	'kagit_c', 'kagit_n', 'hali_c', 'gazete', 'kadran', 'no307',
+	'yuz_c', 'yuz_n', 'yuz_gurultu', 'kulak_c', 'goz',
 ] as const;
 export type Dokular = Record<(typeof DOKULAR)[number], THREE.Texture>;
 

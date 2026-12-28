@@ -11,7 +11,7 @@ Haberi, devletin içinden biri önceden bastırmıştır. Kurumlar ve kişiler k
 | 3. Gazeteci | "Bana bunu bir hafta önce yazdırdılar." | Emri verenin izi bulunur. |
 | 4. 04.10 | Sabah gazete çıkar, haber aynıdır. | Fotoğraftaki adam başkasıdır: emri veren kişi. |
 
-## 1. bölüm planı (64 sn)
+## 1. bölüm planı (67 sn)
 
 | Süre | Plan |
 | --- | --- |
@@ -19,7 +19,8 @@ Haberi, devletin içinden biri önceden bastırmıştır. Kurumlar ve kişiler k
 | 22,4–31 | Koridor: Keller aralık duran kapıya yürür |
 | 31–34,5 | Yakın: 307 levhası, kapıyı iten eldiven |
 | 34,5–43 | Oda: ön planda lamba ve gazete, arkada kapıda beliren siluet |
-| 43–51,5 | Gazete: manşet, fotoğraf, tarih |
-| 51,5–56 | "04.10" satırı, ardından saat |
-| 56–62 | Keller pencereye karşı donup kalır, camdan far ışığı geçer |
-| 62–64 | Kararma ve dizi adı |
+| 43–51,5 | Gazete: manşet, fotoğraf, "04.10" |
+| 51,5–55 | Yakın: Keller'in yüzü; başını kaldırır, gözleri saate kayar |
+| 55–58,5 | Saat 20.10 |
+| 58,5–65 | Keller pencereye karşı donup kalır, camdan far ışığı geçer |
+| 65–67 | Kararma ve dizi adı |
