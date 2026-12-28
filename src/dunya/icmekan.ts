@@ -286,7 +286,9 @@ void main(){ vec2 d=texture2D(uD,vU*vec2(1.3,1.5)).xy*2.-1.;
 				const h = 0.8, ay = (a: number) => ss(a, a + 0.32, t);
 				p.basYon += 0.5 * otur(29.0, 29.6, t) * (1 - ss(29.7, 30.6, t) * 0.6);
 				p.govde = p.govde! + 0.3 * otur(29.35, 29.95, t) * (1 - ss(29.9, 30.7, t));
-				p.yon += h * ss(29.55, 30.65, t);
+				const dy = h * ss(29.55, 30.65, t);
+				p.yon += dy;
+				p.el.forEach((e) => e.sub(p.kalca).applyAxisAngle(v(0, 1, 0), -dy).add(p.kalca)); // kollar ve bavul gövdeyle döner
 				p.ayakYon = [h * ay(30.15), h * ay(29.7)];
 				p.ayak[1].y += 0.035 * Math.sin(Math.PI * clamp((t - 29.7) / 0.32));
 				p.ayak[0].y += 0.035 * Math.sin(Math.PI * clamp((t - 30.15) / 0.32));
@@ -298,11 +300,14 @@ void main(){ vec2 d=texture2D(uD,vU*vec2(1.3,1.5)).xy*2.-1.;
 			} else {
 				const it = 0.18 * ss(32.35, 32.75, t) + 0.82 * ss(33.0, 34.5, t); // kapı önce takılır, sonra açılır
 				korKapi.rotation.y = -Math.PI / 2 + 0.2 + it * 0.45;
-				const p = yuru(t, [0.26 + 0.05 * it, 0, KZ + 0.36], 1.35);
+				const p = yuru(t, [0.5 + 0.3 * it, 0, KZ + 0.4], 1.35);
 				p.egik += 0.05 * it; // iterken ağırlığını verir
 				korKapi.updateMatrixWorld();
-				const n = v(0.66, 1.42, 0.05).applyMatrix4(korKapi.matrixWorld);
+				const n = v(0.73, 1.36, 0.062).applyMatrix4(korKapi.matrixWorld);
 				p.el[0].lerp(n, otur(31.35, 32.25, t, 0.03)); p.el[0].y += 0.05 * Math.sin(Math.PI * clamp((t - 31.35) / 0.9));
+				const kn = v(0, 0, 1).transformDirection(korKapi.matrixWorld); // avuç kapıya dayanır
+				if (kn.x < 0) kn.negate();
+				p.solEl = {parmak: v(0, 1, 0).addScaledVector(kn, 0.12).add(v(0, 0, 0.22)), avuc: kn, k: ss(31.4, 32.1, t)};
 				yolcu.guncelle(p);
 				cam([-0.4, 1.66, KZ - 0.5 + 0.05 * it], [KX, 1.5, KZ + 0.1], 36);
 				odak = 1.35; acik = 0.005; poz = 1.9;

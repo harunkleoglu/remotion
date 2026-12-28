@@ -51,6 +51,7 @@ export type Poz = {
 	ayak: [THREE.Vector3, THREE.Vector3]; ayakYon: number | [number, number]; topuk: [number, number];
 	el: [THREE.Vector3, THREE.Vector3]; bavulEgik: number; t: number;
 	govde?: number; yat?: number; basYat?: number; bavulSal?: number; // omuzların kalçaya göre dönüşü, yana eğim
+	solEl?: {parmak: THREE.Vector3; avuc: THREE.Vector3; k: number}; // sol elin yönü: parmak ucu, avuç içi, ne kadar
 	goz?: [number, number]; kirp?: number; // bakış (yatay, dikey) ve göz kapağı
 };
 
@@ -246,6 +247,10 @@ export const yolcuYap = (T: Dokular) => {
 			const M = new THREE.Matrix4(), dd = p.el[i].clone().sub(dir).normalize().negate(), ff = on.clone().addScaledVector(dd, -on.dot(dd)).normalize().negate();
 			M.makeBasis(dd.clone().cross(ff), dd, ff);
 			eldiven[i].quaternion.setFromRotationMatrix(M);
+			if (!i && p.solEl) {
+				const yu = p.solEl.parmak.clone().normalize().negate(), x = p.solEl.avuc.clone().addScaledVector(yu, -p.solEl.avuc.dot(yu)).normalize();
+				eldiven[i].quaternion.slerp(new THREE.Quaternion().setFromRotationMatrix(M.makeBasis(x, yu, x.clone().cross(yu))), p.solEl.k);
+			}
 			eldiven[i].position.copy(p.el[i]);
 			ayakkabi[i].position.copy(p.ayak[i]);
 			ayakkabi[i].rotation.set(p.topuk[i], -(typeof p.ayakYon === 'number' ? p.ayakYon : p.ayakYon[i]) - s * 0.13, 0, 'YXZ');
