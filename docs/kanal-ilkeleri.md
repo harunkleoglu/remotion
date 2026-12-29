@@ -55,6 +55,8 @@ Sonra konu `docs/konu-puani.md` ile puanlanır. Puan kaba bir elemedir, tahmin d
 
 Anlatıcı sunucu değil, bunu kendi de yaşamış bir arkadaş. Önce his, sonra bilgi. Kısa cümle, somut ayrıntı, "biz" dili. Ders kitabı cümlesi, liste, jargon, vaat cümlesi ("sandığından ilginç"), özet cümlesi ve gülme etiketi yok.
 
+**Ton konuya göre seçilir:** ev ve aile konusu skeç olabilir; doğa ve bilim konusu tek anlatıcılı, sakin belgesel olur, karakterler sahnede yaşar ama atışmaz.
+
 ## 6. Kapanış: tek istek
 
 Seslendirmede **yalnız bir** istek olur. Varsayılan yorumdur: tek kelimeyle cevaplanan, taraf tutturan soru ("Sizin evde tavuk yıkanır mı?"). Yeni bölümü olan seride istek "takip et" olabilir. Diğerleri yalnız ekranda simge olarak görünür.

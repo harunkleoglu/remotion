@@ -1,17 +1,28 @@
-# Çöllerde Neden Kum Var?: Video Planı (kanal ilkeleri v3)
+# Çöller Neden Kumla Kaplı?: Video Planı (kanal ilkeleri v3)
 
 İlkeler: `docs/kanal-ilkeleri.md` · **Kompozisyon:** ColKumu · **Kod:** `src/ColKumu/` · **Ses klasörü:** public/col-kumu/ · **Hedef:** 40–45 sn
-**Durum:** araştırma ve senaryo hazır (29 Aralık); metin ve kanca onayı bekleniyor. Planlanan gün: 31 Aralık.
+**Durum:** kanal sahibi skeç hâlini beğenmedi ve belgesel ton istedi (29 Aralık). İkinci senaryo hazır; metin ve ilk kare onayı bekleniyor. Planlanan gün: 31 Aralık.
 
 ## Kapı 1: Ana fikir
-- **Tek cümle:** Rüzgâr kumu ayıklar, ama onu çöle çoğunlukla nehirler getirmiştir; çünkü çöl hep çöl değildi.
-- **Görsel metafor: evi dağıtıp giden misafir.** Nermin Teyze salonunda bir kum tepesi bulur ve suçluyu arar. Kapı açılınca salonun Sahra'ya çıktığı görülür. Rüzgâr elinde süpürgeyle ortalığı ayıklar; asıl dağıtan nehir çoktan gitmiştir.
-- **Karakterler:** Nermin Teyze (dağınıklığa dayanamaz, isimleri karıştırır), Can (suçu üstüne almaz), Boncuk (patileri kumlu).
-- **Espri:** "Ben yapmadım anne! Rüzgâr getirdi." · "Ne nehri? Çöldeyiz!" · "Nehir gitti, dağınıklığı kaldı." · Suçlu aranırken arkadan geçen kumlu Boncuk.
-- **Neden geri gelsin:** Aynı aile, Nermin Teyze'nin isim karıştırması; "Boncuk" yine en son değil, bu kez gerçekten suçlu.
-- **Bizden başkası aynen yapabilir mi?** Bilgi genel; ev içi suçlu arama kurgusu ve aile bize ait.
-- **Duygusal yay:** Suçlama → merak → yeşil Sahra'ya hayret → evdeki dağınıklığa gülme.
-- **Konu puanı (üretimden önce):** İddia 2 · Dene 1 · Şaşırtma 5 · Gönderme 3 = **53**. Çıplak soru hâliyle Gönderme 2 → 49; aile kurgusu ve "dağıtıp giden kim?" sorusu bu yüzden eklendi. Haftalık dağılımda **serbest deneme**.
+- **Tek cümle:** Kayaların sıcak ve soğukta çatladığı doğru, ama çöl kumunun çoğunu eski nehirler taşıdı, rüzgâr da yığdı.
+- **Ton:** sakin, sinematik belgesel. **Tek ses: anlatıcı.** Skeç, atışma ve suçlu arama yok.
+- **Görsel metafor: tek bir deve yolculuğu.** Nermin Teyze ile Can devenin üstünde çölü geçer. Yol ilerledikçe zaman da değişir: gündüz → gece → binlerce yıl önceki yeşil Sahra → bugünkü kum tepeleri. Deve hiç durmaz, dünya etrafında değişir.
+- **Karakterler:** konuşmazlar ama donuk durmazlar: gündüz yelpazelenir, gece battaniyeye sarılır, su aygırını görünce eğilip bakarlar. Boncuk heybeden başını çıkarır.
+- **Mizah:** küçük ve sessiz: Boncuk heybede dili dışarıda; gece devenin üstünde üç kişilik battaniye.
+- **Bizden başkası aynen yapabilir mi?** Bilgi genel; "duyduğun bilgi yarı doğru" yapısı, kesintisiz yolculuk ve kadro bize ait.
+- **Duygusal yay:** tanıdık bilgi → "yetmiyor" → yeşil Sahra'ya hayret → bakışı değişmiş çöl.
+- **Konu puanı (üretimden önce):** İddia 3 · Dene 1 · Şaşırtma 5 · Gönderme 2 = **56**. Haftalık dağılımda serbest deneme.
+
+## Kontrol edilen bilgi: "Kuma, sıcaklık farkıyla ufalanan kayalar yol açıyor"
+**Sonuç: kısmen doğru, ana neden değil.**
+
+| Parça | Durum | Dayanak |
+|---|---|---|
+| Kuru hava ve açık gökyüzü gece gündüz farkını büyütür | Doğru; hava 20–30 °C, kaya yüzeyi daha da fazla oynayabilir | https://en.wikipedia.org/wiki/Desert |
+| Bu fark kayaları çatlatır | Olabilir; uzun süre tartışıldı. 1930'larda fırın deneyinde yüzlerce yıla denk döngüde çatlak oluşmadı; yeni saha ölçümleri güneşin kayayı yönlü ısıtmasıyla çatlattığını destekliyor | Eppes, https://serc.carleton.edu/vignettes/collection/58368.html |
+| Çöl kumu böyle oluşur | Yetersiz; kurak yerde aşınma bütün kumu açıklayacak kadar hızlı değil, kumun neredeyse tamamı başka yerden gelmiş | https://earthsky.org/earth/how-did-the-sand-in-the-desert-get-there/ |
+
+Not: McFadden ve ark. 2005 ile Eppes ve ark. makalelerinin PDF'leri açılamadı; ikisi de yazarın kendi özet sayfasından okundu.
 
 ## Bilgi sınırları
 **Kesin (asıl metin okundu):**
@@ -23,55 +34,54 @@
 
 **Ayrıntı:** Sahra kumu büyük ölçüde çok eski kumtaşlarından, defalarca yeniden işlenerek gelir (Pastore ve ark. 2021, https://discovery.ucl.ac.uk/10125947/1/Sahara.pdf). Bu yüzden videoda "kayalardan kopan kum" denir.
 
-**Söylenmeyecek:** "Kumun hepsini nehirler getirdi" · "Kumu son yeşil dönem getirdi" (kum çok daha eski) · "Rüzgâr hiç kum yapmaz" · "Çöl eskiden denizdi, kum deniz kumu" · bütün çöller için tek açıklama.
+**Söylenmeyecek:** "Kayaların ufalandığı bilgisi yanlış" (kısmen doğru) · "Kumun hepsini nehirler getirdi" · "Kumu son yeşil dönem getirdi" (kum çok daha eski) · "Çöl eskiden denizdi" · bütün çöller için tek açıklama.
 
 ## Kapı 2: Kanca atölyesi
 
 | # | Tür | İlk cümle | Ekran yazısı | İlk kare | Kendini görme | Merak | Sessiz test | Hız | Vaat | Toplam |
 |---|---|---|---|---|---|---|---|---|---|---|
-| **1** | Görsel sürpriz | Kim döktü bu kumu buraya? | ÇÖLE KUMU KİM DÖKTÜ? | Salonun ortasında dev kum tepesi; elinde süpürge Nermin Teyze, tepeye gömülü Can | 4 | 5 | 5 | 5 | 5 | **24** |
-| **2** | Ters köşe | Çöldeki kum çölden çıkmadı. | BU KUM BURALI DEĞİL | Elinde valizle çöle inen kum tanesi | 2 | 5 | 4 | 5 | 5 | **21** |
-| **3** | Görsel sürpriz | Burası Sahra Çölü. | BURASI SAHRA ÇÖLÜ | Yemyeşil göl, su aygırı, şaşkın Can | 2 | 5 | 5 | 4 | 4 | **20** (en iyi kareyi erken verir) |
-| 4 | An | Plajdan döndün, ayakkabından kum döküldü. | AYAKKABINDAN ÇÖL DÖKÜLDÜ | Ters çevrilmiş ayakkabı | 5 | 3 | 3 | 3 | 2 | 16 |
-| 5 | An | Anne, çölü süpürüyorum, bitmiyor. | ÇÖLÜ SÜPÜRÜYORUM | Süpürgeyle Can, ucu görünmeyen kum | 4 | 3 | 5 | 4 | 3 | 19 |
-| 6 | Ters köşe | Çöllerin çoğunda kum yok. | ÇÖLLERİN ÇOĞUNDA KUM YOK | Taşlık çölde plaj havlusu | 2 | 5 | 3 | 5 | 3 | 18 |
-| 7 | Soru | Çöllerde neden kum var? | ÇÖLLERDE NEDEN KUM VAR? | Tepede tek başına soru soran Can | 2 | 4 | 3 | 5 | 5 | 19 |
-| 8 | Soru | Bu kadar kum nereden geldi? | BU KADAR KUM NEREDEN? | Kum saatinden dökülen çöl | 2 | 4 | 3 | 4 | 5 | 18 |
+| **1** | Soru | Çöller neden kumla kaplı? | ÇÖLLER NEDEN KUMLA KAPLI? | Dev kum tepesinin sırtında deve, üstünde Nermin Teyze ile Can; ön planda rüzgârla akan taneler | 3 | 4 | 5 | 5 | 5 | **22** |
+| **2** | Görsel sürpriz | Bu kumun altında bir nehir var. | KUMUN ALTINDA NEHİR VAR | Kesit: üstte deve, altında gömülü nehir yatağı | 2 | 5 | 5 | 5 | 4 | **21** (cevabın yarısını erken verir) |
+| **3** | Ters köşe | Çöldeki kum çölden çıkmadı. | BU KUM BURALI DEĞİL | Avuçtan dökülen kum, arkada deve | 2 | 5 | 4 | 5 | 5 | **21** |
+| 4 | Görsel sürpriz | Burası Sahra Çölü. | BURASI SAHRA ÇÖLÜ | Yeşil göl kıyısında deve ve su aygırı | 2 | 5 | 5 | 4 | 4 | 20 (en iyi kareyi erken verir) |
+| 5 | Ters köşe | Kayalar kuma dönüşmedi. | KAYALAR KUMA DÖNÜŞMEDİ | Gece çatlayan kaya | 2 | 4 | 3 | 5 | 3 | 17 (fazla iddialı) |
+| 6 | An | Gündüz kavruldun, gece dondun. | GÜNDÜZ 45, GECE 0 | Yarısı gündüz yarısı gece deve | 3 | 3 | 4 | 4 | 2 | 16 |
+| 7 | An | Avucuna bir tutam çöl al. | AVUCUNDA ÇÖL VAR | Avuç içinde kum taneleri | 3 | 3 | 3 | 4 | 3 | 16 |
+| 8 | Soru | Bu kadar kum nereden geldi? | BU KADAR KUM NEREDEN? | Ufka kadar kum tepeleri | 2 | 4 | 4 | 4 | 5 | 19 |
 
-**Öneri:** 1. Konu sorusu hemen ikinci cümlede, ekran yazısı 0. karede konuyu söyler.
-**Başlık:** Çöllerdeki Kumu Kim Döktü? 🏜️ #shorts
+**Öneri:** 1. Soru, başlık ve ilk kare birebir aynı.
+**Başlık:** Çöller Neden Kumla Kaplı? 🏜️ #shorts
 
 ## Kapı 3: Senaryo ve çekimler
 
-| İşaret | Kim · söz | Görüntü | Kamera |
+| İşaret | Anlatıcı | Görüntü | Kamera |
 |---|---|---|---|
-| hook | **Nermin:** Kim döktü bu kumu buraya? | Salonda dev kum tepesi, Nermin Teyze süpürgeyle; Can tepeden yalnız başı ve terliğiyle çıkıyor | Geniş, tepeye itiş |
-| soru | **Anlatıcı:** Çöllerde neden kum var? | Duvarlar dört yana devrilir, salonun Sahra'nın ortasında olduğu görülür | Hızla geri çekilme |
-| suclu | **Can:** Ben yapmadım anne! Rüzgâr getirdi. | Can elini kaldırıp gökyüzünü gösterir, terliği kumda kalır | Can yakın |
-| ruzgar | **Anlatıcı:** Rüzgâr daha çok ayıklıyor. İnce tozu uzaklara uçuruyor, kumu yığıp bırakıyor. | Rüzgâr dev bir süpürge gibi geçer: toz bulut olur, kum taneleri zıplayarak ilerler, çakıllar kalır | Zemin hizası, tanelerle birlikte takip |
-| kim | Peki kumu buraya kim getirdi? Çoğunlukla nehirler. | Kumda ayak izi gibi kıvrılan ıslak bir iz belirir | İzi tepeden izleme |
-| itiraz | **Can:** Ne nehri? Çöldeyiz! | Can bardağını ters çevirir, tek damla düşer | Bel plan, damlaya iniş |
-| yesil | **Anlatıcı:** Çöl hep çöl değildi. Sahra'da göller, nehirler, hatta su aygırları vardı. | **Videonun en iyi karesi:** damlanın düştüğü yerden yeşil yayılır, göl dolar, su aygırı Can'ın tam yanında çıkar | Tek kesintisiz geniş açılma |
-| serdi | Nehirler, kayalardan kopan kumu taşıyıp serdi. | Nehir dağdan kum taşıyan bir halı gibi açılır | Akışla birlikte alçak uçuş |
-| kurudu | Sonra yağmur kesildi. Nehir gitti, dağınıklığı kaldı. | Yeşil solar, su çekilir, kum kalır; Nermin Teyze eli belinde bakar | Yavaş durma, kısa sessizlik |
-| beste | Üstelik çöllerin yalnızca beşte biri kumla kaplı. | Kuş bakışı çöl kilimi: beş parçadan biri kum, kalanı taş ve kaya | Kuş bakışı |
-| yorum | Sizin evde dağıtıp giden kim? Yorumlara yaz. | Salon geri gelir; kumda kocaman bir "KİM?" | Yazıya yaklaşma |
-| son | **Nermin:** Ece! Arda! Boncuk! Sil o patileri! | Boncuk kumlu patileriyle halıdan geçip silkelenir, kum yeniden tepe olur → ilk kare | Hızlı takip, döngü |
+| hook | Çöller neden kumla kaplı? | Gün doğumunda dev kum tepesi; sırtında deve, Nermin Teyze ve Can. Taneler ön planda akar | Taneden geniş plana tek açılma |
+| iddia | Kayalar ufalanıp kuma dönüşüyor diye duymuş olabilirsin. | Deve dev bir kayanın gölgesinden geçer; Can elini taşa sürer | Yandan takip |
+| gunduz | Hava kuru, gökyüzü açık. Gündüz kavuruyor, gece üşütüyor. | Güneş hızla batar, yıldızlar döner; yelpaze yerine battaniye gelir | Sabit ufuk, hızlanan gökyüzü |
+| catlak | Kaya ısınınca genleşiyor, soğuyunca büzülüyor. Sonunda çatlıyor. | Kaya yüzeyinde ince bir çizgi ilerler, bir parça kopar | Kayaya makro |
+| ama | Ama kurak yerde bu çok yavaş. Onca kuma yetmiyor. | Kopan parça minik bir yığın olur; kamera kalkar, arkada sonsuz tepeler | Makrodan kuş bakışına |
+| yesil | Sahra bir zamanlar yeşildi. Gölleri, nehirleri, su aygırları vardı. | **Videonun en iyi karesi:** devenin adımıyla kum çimene döner, göl dolar, su aygırı başını çıkarır | Deveyle birlikte uzun kaydırma |
+| nehir | Kumun çoğunu nehirler, uzaktaki kayalardan taşıdı. | Suyun içinde yuvarlanan kum taneleri; dağdan ovaya uzanan nehir | Su altı, tanelerle birlikte |
+| ruzgar | Nehirler kuruyunca rüzgâr ince tozu uçurdu, kumu tepe tepe yığdı. | Su çekilir, yatak çatlar; toz bulut olur, kum zıplayarak tepeye dönüşür | Zemin hizasından yükseliş |
+| cevap | Yani bu tepeler, eski nehirlerin mirası. | Deve tepenin sırtında; kumun altında eski nehir yatağı ince bir ışıkla belirir | Geniş kesit |
+| beste | Üstelik çöllerin yalnızca beşte biri kum. | Kuş bakışı: kum denizi biter, uçsuz bucaksız çakıl ve kaya başlar | Yükselen kuş bakışı |
+| yorum | Sen hangisini duymuştun: kaya mı, nehir mi? Yorumlara yaz. | Bir yanda kaya, bir yanda nehir yatağı; deve ortadan geçip ilk tepeye çıkar | İlk kareye bağlanan takip |
 
 ### Tutma haritası
 
 | Saniye | Bu videoda |
 |---|---|
-| 0–2 | Salonda kum tepesi, suçlu aranıyor |
-| 2–5 | Duvarlar devrilir, konu sorusu |
-| 5–13 | Can'ın savunması, zıplayan kum taneleri |
-| 13–28 | "Çoğunlukla nehirler" → "Çöldeyiz!" → yeşil Sahra ve su aygırı |
-| 28–37 | Yağmur kesilir, dağınıklık kalır; beşte bir sürprizi |
-| Son 5–6 | Tek istek, kumlu Boncuk, döngü |
+| 0–2 | Dev kum tepesi, deve, konu sorusu |
+| 2–5 | İzleyicinin duyduğu açıklama |
+| 5–13 | Gündüzden geceye geçiş, kayanın çatlaması |
+| 13–28 | "Onca kuma yetmiyor" → yeşil Sahra ve su aygırı |
+| 28–37 | Nehrin kuruması, tepelerin yükselmesi, kumun altındaki nehir |
+| Son 5–6 | Beşte bir sürprizi, tek istek, döngü |
 
 ## Seslendirme
-Üç ses, `eleven_v4`, tek çekim: anlatıcı Mustafa Silici, Nermin Teyze Ayla, Can Cem (kimlikler `docs/karakterler.md` ve `prompts/yanlis-isim.md`). Tahmin etiketli metinle alınır.
+Tek ses: Mustafa Silici `fg8pljYEn5ahwjyOQaro`, `eleven_v4`, tek çekim; sakin belgesel anlatımı.
 
 ```seslendirme
-{hook} Kim döktü bu *kumu* buraya? {soru} Çöllerde neden *kum* var? {suclu} Ben yapmadım anne! *Rüzgâr* getirdi. {ruzgar} Rüzgâr daha çok *ayıklıyor.* İnce tozu uzaklara uçuruyor, kumu yığıp bırakıyor. {kim} Peki kumu buraya *kim* getirdi? Çoğunlukla *nehirler.* {itiraz} Ne nehri? *Çöldeyiz!* {yesil} Çöl hep çöl değildi. Sahra'da göller, nehirler, hatta *su aygırları* vardı. {serdi} Nehirler, kayalardan kopan kumu taşıyıp serdi. {kurudu} Sonra yağmur kesildi. Nehir gitti, *dağınıklığı* kaldı. {beste} Üstelik çöllerin yalnızca *beşte biri* kumla kaplı. {yorum} Sizin evde dağıtıp giden *kim?* Yorumlara yaz. {son} Ece! Arda! *Boncuk!* Sil o patileri!
+{hook} Çöller neden *kumla* kaplı? {iddia} Kayalar ufalanıp kuma dönüşüyor diye *duymuş* olabilirsin. {gunduz} Hava kuru, gökyüzü açık. Gündüz kavuruyor, gece *üşütüyor.* {catlak} Kaya ısınınca genleşiyor, soğuyunca büzülüyor. Sonunda *çatlıyor.* {ama} Ama kurak yerde bu çok yavaş. Onca kuma *yetmiyor.* {yesil} Sahra bir zamanlar *yeşildi.* Gölleri, nehirleri, su aygırları vardı. {nehir} Kumun çoğunu *nehirler,* uzaktaki kayalardan taşıdı. {ruzgar} Nehirler kuruyunca rüzgâr ince tozu uçurdu, kumu *tepe tepe* yığdı. {cevap} Yani bu tepeler, eski nehirlerin *mirası.* {beste} Üstelik çöllerin yalnızca *beşte biri* kum. {yorum} Sen hangisini duymuştun: *kaya* mı, *nehir* mi? Yorumlara yaz.
 ```
