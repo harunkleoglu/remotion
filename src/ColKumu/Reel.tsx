@@ -6,7 +6,7 @@ import {CHUNKS, T, VO_END} from './timing';
 
 export const COL_FRAMES = reelFrames(VO_END);
 export const ColKumu: React.FC = () => (
-	<ShortReel dir="col-kumu" voice="voiceover.mp3" music={null} chunks={CHUNKS} duration={COL_FRAMES} vignette={0.25} shots={[
+	<ShortReel dir="col-kumu" voice="karisim.mp3" music={null} chunks={CHUNKS} duration={COL_FRAMES} vignette={0.25} shots={[
 		{at: 0, node: <Hook />}, {at: T.iddia, node: <Iddia />}, {at: T.gunduz, node: <Gunduz />}, {at: T.catlak, node: <Catlak />}, {at: T.ama, node: <Ama />}, {at: T.yesil, node: <Yesil />},
 		{at: T.nehir, node: <Nehir />}, {at: T.ruzgar, node: <Ruzgar />}, {at: T.piramit, node: <Piramitler />}, {at: T.beste, node: <Beste />}, {at: T.yorum, node: <Yorum />},
 	]} />

@@ -1,7 +1,7 @@
 # Çöller Neden Kumla Kaplı?: Video Planı (kanal ilkeleri v3)
 
 İlkeler: `docs/kanal-ilkeleri.md` · **Kompozisyon:** ColKumu · **Kod:** `src/ColKumu/` · **Ses klasörü:** public/col-kumu/ · **Hedef:** 40–45 sn
-**Durum:** belgesel metin onaylandı, seslendirildi (41,4 sn, 288 kredi, 30 Aralık). Yolcular Can ve Ece. Kanal sahibinin sesi dinlemesi bekleniyor, sonra sahneler. Planlanan gün: 31 Aralık.
+**Durum:** ses onaylandı; sahneler, müzik ve efektler hazır (`src/ColKumu/`, `scripts/synth/col_ses.py`). Planlanan gün: 31 Aralık.
 
 ## Kapı 1: Ana fikir
 - **Tek cümle:** Kayaların sıcak ve soğukta çatladığı doğru, ama çöl kumunun çoğunu eski nehirler taşıdı, rüzgâr da yığdı.
@@ -90,3 +90,26 @@ Tek ses: Mustafa Silici `fg8pljYEn5ahwjyOQaro`, `eleven_v4`, tek çekim; sakin b
 ```seslendirme
 {hook} Çöller neden *kumla* kaplı? {iddia} Kayalar ufalanıp kuma dönüşüyor diye *duymuş* olabilirsin. {gunduz} Gündüz kavuruyor, gece *üşütüyor.* {catlak} Kaya genleşip büzülüyor, sonunda *çatlıyor.* {ama} Ama bu çok yavaş. Onca kuma *yetmiyor.* {yesil} Sahra bir zamanlar *yeşildi.* Gölleri, nehirleri, *su aygırları* vardı. {nehir} Kumun çoğunu *nehirler,* uzaktaki kayalardan taşıdı. {ruzgar} Sonra nehirler kurudu. Rüzgâr tozu uçurdu, kumu *tepe tepe* yığdı. {piramit} *Piramitlerin* yanından bile nehir geçiyordu. Şimdi toprağın ve kumun altında. {beste} Üstelik çöllerin yalnızca *beşte biri* kum. {yorum} Sen hangisini duymuştun: *kaya* mı, *nehir* mi? Yorumlara yaz.
 ```
+
+## Yayın paketi
+
+**Başlık (YouTube):** Çöller Neden Kumla Kaplı? 🏜️ #shorts
+
+**Açıklama (YouTube):**
+Kayalar gündüz ısınıp gece soğuyor, sonunda çatlayıp kuma dönüşüyor diye duymuş olabilirsin. Bu gerçekten oluyor ama çok yavaş. Çöllerdeki onca kumun asıl hikâyesinde nehirler ve rüzgâr var.
+
+Sahra bir zamanlar göller, nehirler ve su aygırlarıyla dolu yeşil bir yerdi. Kumun çoğunu, daha yağışlı dönemlerde akan nehirler uzaktaki kayalardan taşıdı. Nehirler kuruyunca rüzgâr ince tozu uzaklara uçurdu, ağır kumu tepeler hâlinde yığdı. Üstelik çöllerin yalnızca yaklaşık beşte biri kum; gerisi çoğunlukla çakıl ve kaya.
+
+Sen hangisini duymuştun: kaya mı, nehir mi?
+
+Kaynaklar: USGS (çöl yüzeyleri ve rüzgâr) · EarthSky (çöl kumunun kökeni) · Drake ve ark. 2011, doi.org/10.1073/pnas.1012231108 (yeşil Sahra) · Sheisha ve ark. 2022, doi.org/10.1073/pnas.2202530119 ve Ghoneim ve ark. 2024, doi.org/10.1038/s43247-024-01379-7 (piramitlerin yanındaki eski Nil kolları)
+
+#nasılyani #çöl #sahra #piramitler #shorts
+
+**Instagram / TikTok:**
+Çöllerdeki onca kum nereden geldi? 🏜️ İpucu: Sahra'da bir zamanlar su aygırları yüzüyordu 🦛 Sen hangisini duymuştun: kaya mı, nehir mi? Yaz 👇
+#nasılyani #çöl #sahra #piramitler #keşfet
+
+**Sabit yorum:** Sen hangisini duymuştun: kaya mı, nehir mi? 👇 (Bu arada deve gerçekten burun deliklerini kapatabiliyor 🐪)
+
+**Kapak:** `docs/col-kumu/kapak.jpg`

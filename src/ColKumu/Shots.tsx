@@ -130,8 +130,8 @@ export const Catlak: React.FC = () => {
 	const f = useCurrentFrame();
 	resetIds();
 	const a = k30(8.56, T.catlak), b = k30(9.12, T.catlak), s = k30(10, T.catlak);
-	// iki yavaş, sonra gittikçe hızlanan gündüz–gece
-	const isi = f < b ? easeInOut(range(f, a, a + 10)) : f < s ? 1 - 2 * easeInOut(range(f, b, b + 10)) : f < CAT ? -Math.cos(((f - s) / (CAT - s)) * Math.PI * 3) : 1 - range(f, CAT + 8, CAT + 24);
+	// gündüz genleşir, gece büzülür, yeniden ısınırken çatlar
+	const isi = f < b ? easeInOut(range(f, a, a + 10)) : f < s ? 1 - 2 * easeInOut(range(f, b, b + 10)) : f < CAT ? -Math.cos(((f - s) / (CAT - s)) * Math.PI) : 1 - range(f, CAT + 8, CAT + 24);
 	const gece = Math.max(0, -isi), k = range(f, CAT - 1, CAT + 7), sar = impulse(f, CAT), urk = easeOut(range(f, CAT + 1, CAT + 6));
 	const sx = 1.34 * (1 + isi * 0.075), sy = 1.34 * (1 + isi * 0.045), i = ISIK.ogle;
 	return (
@@ -199,7 +199,7 @@ export const Yesil: React.FC = () => {
 	if (f < su) {
 		return (
 			<AbsoluteFill>
-				<Kadraj f={f} plan={[[0, 52, 1, 540, 960, 960, 1.05], [52, k30(17.7, T.yesil), 1.3, 500, 860, 900, 1.38], [k30(17.7, T.yesil), su, 1.5, 800, 1080, 860, 1.38]]}>
+				<Kadraj f={f} plan={[[0, 52, 1, 540, 960, 960, 1.05], [52, k30(17.7, T.yesil), 1.3, 500, 860, 900, 1.38], [k30(17.7, T.yesil), su, 1.2, 700, 1040, 900, 1.12]]}>
 					<Gok i={i} /><Layer><Gunes x={260} y={350} r={64} /><Kumullar i={i} kay={yol} /><Zemin y={1150} r={i.yakin} sirt={i.sirt} kay={yol * 0.6} /></Layer>
 					<AbsoluteFill style={{clipPath: `ellipse(${w * 1300}px ${w * 1500}px at 860px 1010px)`}}>
 						<Layer><YesilDunya f={f} kay={yol} />
@@ -243,7 +243,7 @@ export const Nehir: React.FC = () => {
 	const dalga = (y: number, a: number, h = 9) => `M-200 ${y} ` + Array.from({length: 15}, (_, i) => `Q${-150 + i * 100} ${y + (i % 2 ? h : -h) * Math.sin(f / 9 + a + i * 0.4)} ${-100 + i * 100} ${y}`).join(' ');
 	return (
 		<AbsoluteFill>
-			<Kadraj f={f} plan={[[0, uz, 1, 540, 960, 960, 1.07], [uz, ta, 2.05, 330, 800, 860, 2.2], [ta, 300, 1.25, 600, 1130, 960, 1.36]]}>
+			<Kadraj f={f} plan={[[0, uz, 1, 540, 960, 960, 1.07], [uz, ta, 2.05, 280, 800, 860, 2.2], [ta, 300, 1.25, 600, 1130, 960, 1.36]]}>
 				<Layer>
 					<defs><linearGradient id="ck-na" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3f94d2" /><stop offset="1" stopColor="#dff2ea" /></linearGradient><linearGradient id="ck-nb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7fd0dc" /><stop offset="0.4" stopColor="#3a96b4" /><stop offset="1" stopColor="#1c5a7c" /></linearGradient><linearGradient id="ck-nk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#c98a5c" /><stop offset="1" stopColor="#8a5138" /></linearGradient></defs>
 					<rect x={-100} y={-100} width={1300} height={1100} fill="url(#ck-na)" /><Gunes x={850} y={300} r={66} />
@@ -254,7 +254,7 @@ export const Nehir: React.FC = () => {
 					{/* dağdan kopup nehre düşen taşlar */}
 					{Array.from({length: 10}, (_, j) => { const u = ((f + j * 7) % 50) / 50, x = mix(240 - (j % 3) * 26, 178, Math.min(1, u * 2.4)) + Math.max(0, u - 0.42) * (60 + 360 * u), y = u < 0.42 ? mix(560, 700, (u / 0.42) ** 2) : mix(700, 886, (u - 0.42) / 0.58), r = mix(17, 6, u); return <path key={j} d={`M${-r} ${r * 0.5} L${-r * 0.3} ${-r} L${r} ${-r * 0.4} L${r * 0.7} ${r} Z`} fill={['#c98454', '#8a4f36', '#e0a26c'][j % 3]} transform={`translate(${x} ${y}) rotate(${f * 14 + j * 50})`} />; })}
 					<path d="M430 890 C600 850 860 846 1300 850 V960 H300 Z" fill="#6aa84c" />{[640, 800, 1050].map((x, j) => <Akasya key={x} x={x} y={862} s={0.34 + j * 0.03} />)}
-					<Deve x={520 + f * 1.4} y={886} s={0.3} yol={yol * 0.67} f={f} can={{expr: KEYIF, bas: {pitch: 14}}} ece={{expr: MERAK, bas: {pitch: 14, yaw: -10}}} bas={{goz: 0.8, bak: [0, 0.8]}} boyun={[0, 30, 8]} />
+					<Deve x={650 + f * 1.4} y={886} s={0.3} yol={yol * 0.67} f={f} can={{expr: KEYIF, bas: {pitch: 14}}} ece={{expr: MERAK, bas: {pitch: 14, yaw: -10}}} bas={{goz: 0.8, bak: [0, 0.8]}} boyun={[0, 30, 8]} />
 					{/* su altı */}
 					<path d={`${dalga(SY, 0)} V2000 H-200 Z`} fill="url(#ck-nb)" />
 					<g opacity={0.2} fill="#eafcff">{[80, 380, 640, 930].map((x, j) => <path key={x} d={`M${x + Math.sin(f / 20 + j) * 30} ${SY} l90 0 l${-110 - j * 14} 640 l-130 0 Z`} />)}</g>
