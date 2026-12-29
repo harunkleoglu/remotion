@@ -1,5 +1,5 @@
 """Gazete satırlarının net yakın planları (3D render gerekmez).
-Kullanım: gazete_yakin.py <çıktı klasörü>  →  kesik/ bardak/ araba/ foto/ altında PNG kareler (24 fps)"""
+Kullanım: gazete_yakin.py <çıktı klasörü>  →  kesik/ bardak/ araba/ bogusma/ foto/ altında PNG kareler (24 fps)"""
 import os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -83,6 +83,7 @@ if __name__ == "__main__":
     is_ = sys.argv[2]
     if is_ == "kesik": m = orta("telefon", "olduğu"); plan(s, "kesik", 2.4, (m[0] - 20, m[1]), m, 1950, 1800, odak=.03)
     if is_ == "bardak": m = orta("Yerde", "bulunduğu,"); plan(s, "bardak", 2.4, (m[0] + 10, m[1]), m, 1950, 1810, odak=.03)
+    if is_ == "bogusma": m = orta("Odada", "rastlanmadı."); plan(s, "bogusma", 3.3, (m[0] - 10, m[1]), m, 2020, 1890, odak=.03)
     if is_ == "araba": m = orta("boyunca", "söyledi."); plan(s, "araba", 2.6, (m[0], m[1]), (m[0] + 10, m[1] + 20), 1950, 1820, odak=.052)
     if is_ == "foto":
         g = Image.open(os.path.join(KOK, "public/textures/gazete.jpg")).convert("RGB")

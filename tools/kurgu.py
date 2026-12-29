@@ -192,4 +192,4 @@ def goruntu():
                     "-map", "[b]", *ort, "-crf", "25", "-b:a", "192k", IS + "/bolum01-kurgu-paylasim.mp4"], check=True)
 
 
-{"ses": miks, "goruntu": goruntu}[ADIM]()
+if __name__ == "__main__": {"ses": miks, "goruntu": goruntu}[ADIM]()

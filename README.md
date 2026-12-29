@@ -16,7 +16,14 @@ python3 tools/gazete_yakin.py <yakın> kesik|bardak|araba|foto [sn]
 python3 tools/kurgu.py <sahneler> <yakın> <iş> ses
 python3 tools/kurgu.py <sahneler> <yakın> <iş> goruntu
 ```
-Konuşma, efekt ve müzik `public/ses/kurgu/` içindedir (ElevenLabs).
+Konuşma, efekt ve müzik `public/ses/kurgu/` içindedir; kaynakları `KAYNAKLAR.md` dosyasında.
+
+2. bölüm (`SENARYO-02.md`, sahneler `src/dunya/bolum2.ts`):
+```
+tools/render2.sh out/b2                              # planları render alır, biten planı atlar
+python3 tools/gazete_yakin.py <yakın> bogusma
+python3 tools/kurgu2.py out/b2 <yakın> <iş> ses      # sonra: goruntu
+```
 
 ## Nerede ne var?
 

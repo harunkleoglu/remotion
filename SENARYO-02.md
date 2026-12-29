@@ -1,6 +1,6 @@
 # 2. Bölüm: Misafir
 
-Tek mekân (307), iki kişi, yaklaşık 85 saniye. **Gerilim:** Gazete bavulun altındadır, bir köşesi dışarıdadır. İzleyici görür, Albay görmez. Albay'ın yüzü hiç gösterilmez.
+Tek mekân (307), iki kişi, yaklaşık 72 saniye (kesin süreler `tools/kurgu2.py` içinde). **Gerilim:** Gazete bavulun altındadır, bir köşesi dışarıdadır. İzleyici görür, Albay görmez. Albay'ın yüzü hiç gösterilmez.
 
 | Sn | Görüntü | Söz |
 | --- | --- | --- |

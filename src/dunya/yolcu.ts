@@ -66,7 +66,7 @@ export const yolcuYap = (T: Dokular, albay = false) => {
 	const kok = new THREE.Group();
 	const D = THREE.DoubleSide;
 	const kumas = new THREE.MeshPhysicalMaterial({color: albay ? 0x5d5953 : 0x1d1a17, roughness: 0.62, normalMap: T.kumas_n, normalScale: new THREE.Vector2(0.5, 0.5), side: D, sheen: 0.35, sheenRoughness: 0.5, sheenColor: 0x57606a});
-	const pant = new THREE.MeshStandardMaterial({color: 0x0d0e11, roughness: 0.7, normalMap: T.kumas_n, side: D});
+	const pant = new THREE.MeshStandardMaterial({color: albay ? 0x5d5953 : 0x0d0e11, roughness: 0.7, normalMap: T.kumas_n, side: D});
 	const deri = new THREE.MeshStandardMaterial({color: 0x0b0908, roughness: 0.22, side: D});
 	const sapkaM = new THREE.MeshStandardMaterial({color: albay ? 0x45423d : 0x17130f, roughness: 0.75, normalMap: T.kumas_n, side: D});
 	const bavulM = new THREE.MeshStandardMaterial({color: 0x24140c, roughness: 0.42, normalMap: T.kumas_n, normalScale: new THREE.Vector2(0.35, 0.35)});

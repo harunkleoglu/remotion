@@ -75,7 +75,7 @@ export const bolum2Yap = (gl: THREE.WebGLRenderer, T: Dokular, W: number, H: num
 			kapi.rotation.y = -0.02 - 1.75 * ac; isik.kapidan.intensity = 85 * ac;
 			isik.dolgu.intensity = 1.3;
 			keller.guncelle(yuru(t, [0.2, 0, 0.3], -0.3)); bavulMasada(0);
-			const p = yuru(t + 5, [PX + 0.04, 0, -2.8], B); p.bas -= 0.06; albay.guncelle(p);
+			const p = yuru(t + 5, [PX + 0.04, 0, -2.92], B); p.bas -= 0.06; albay.guncelle(p); albay.kok.visible = ac > 0.01;
 			const q = ss(0, P2.bavul, t);
 			cam([lerp(0.1, 0.02, q), 1.4, lerp(2.25, 2.05, q)], [lerp(-0.72, -0.8, q), 1.12, -2.5], 44);
 			odak = lerp(1.9, 5.0, ss(3.6, 5, t)); acik = 0.011;
@@ -133,8 +133,8 @@ export const bolum2Yap = (gl: THREE.WebGLRenderer, T: Dokular, W: number, H: num
 			cam([KX - 0.42, 0.12, KZ - 0.85], [KX - 0.02, 0.1, KZ + 0.05], 34);
 			odak = 0.9; acik = 0.008; poz = 1.8;
 		} else if (t < P2.kaldir) { // eşikte durur, odaya bakar
-			kapi.rotation.y = -1.77; isik.kapidan.intensity = 85; isik.dolgu.intensity = 1.3;
-			const p = yuru(t + 5, [PX + 0.05, 0, -2.75], B); p.basYon += -0.45 * otur(62, 63.2, t) + 0.75 * otur(63.8, 65.4, t) - 0.3 * otur(66, 66.8, t); albay.guncelle(p);
+			const kp = ss(68.3, 69.6, t); kapi.rotation.y = lerp(-1.77, -0.02, kp); isik.kapidan.intensity = 85 * (1 - ss(0.75, 1, kp)); isik.dolgu.intensity = 1.3;
+			const p = yuru(t + 5, [PX + 0.05, 0, -2.88], B); albay.kok.visible = kp < 0.98; p.basYon += -0.45 * otur(62, 63.2, t) + 0.75 * otur(63.8, 65.4, t) - 0.3 * otur(66, 66.8, t); albay.guncelle(p);
 			keller.guncelle(yuru(t, [0.12, 0, 0.55], -0.4)); bavulMasada(0);
 			const q = ss(P2.esik, P2.kaldir, t);
 			cam([lerp(-0.3, -0.45, q), 0.42, lerp(1.0, 0.55, q)], [lerp(-0.85, -0.93, q), 1.25, -2.7], 42);
