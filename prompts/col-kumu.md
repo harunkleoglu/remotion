@@ -1,7 +1,7 @@
 # Çöller Neden Kumla Kaplı?: Video Planı (kanal ilkeleri v3)
 
 İlkeler: `docs/kanal-ilkeleri.md` · **Kompozisyon:** ColKumu · **Kod:** `src/ColKumu/` · **Ses klasörü:** public/col-kumu/ · **Hedef:** 40–45 sn
-**Durum:** ses onaylandı; sahneler, müzik ve efektler hazır (`src/ColKumu/`, `scripts/synth/col_ses.py`). Planlanan gün: 31 Aralık.
+**Durum:** tamamlandı, `docs/col-kumu/`. Planlanan gün: 31 Aralık. Henüz yayınlanmadı.
 
 ## Kapı 1: Ana fikir
 - **Tek cümle:** Kayaların sıcak ve soğukta çatladığı doğru, ama çöl kumunun çoğunu eski nehirler taşıdı, rüzgâr da yığdı.
