@@ -120,9 +120,10 @@ Görevli, Keller adını söylemeden anahtarı uzatır. Keller odada kendi ölü
 - **Kapanış:** Kapı çalınır. "Bay Keller… Misafiriniz geldi."
 
 ### 2. Misafir (20.30)
-Gelen, Albay'dır. Nazik, güven verici. Telefonu kendisinin kestirdiğini söyler: "Dinleniyordunuz." Dosyayı ister. Keller hayatında ilk kez teslimatı geciktirir: "Belge yolda, 04.00'te burada olur."
-- **Karar:** Müttefikine yalan söyler.
-- **Kapanış:** Albay kırık camın üstünden geçerken odaya bakar: "Boğuşma izine rastlanmadı. Güzel." Bu, haberdeki cümlenin aynısıdır.
+Keller kapı açılmadan gazeteyi bavulun altına saklar; bir köşesi dışarıda kalır. Gelen, yakasında karanfil olan Albay'dır: nazik, güven verici. Kapıyı kendi anahtarıyla açar, telefonu kendisinin kestirdiğini söyler. Dosyayı ister. Keller hayatında ilk kez teslimatı geciktirir: "Belge yolda. Saat dörtte burada olur."
+- **Karar:** Güvenmesi gereken adama yalan söyler.
+- **Kapanış:** Albay kırıkların üstünden geçer, eşikte durup odaya bakar: "Boğuşma izine rastlanmadı. Güzel." Gazeteyi hiç görmemiştir ama haberdeki cümleyi kelimesi kelimesine söylemiştir.
+- **Senaryo:** `SENARYO-02.md`
 
 ### 3. Altı Sayfa (21.40)
 Keller dosyayı açar. Altı prova, altı ölüm, hepsi 04.10. Yedincisini yanına koyar. Damgalar, haberlerin olaydan önce basıldığını gösterir. İhsan çay getirir.

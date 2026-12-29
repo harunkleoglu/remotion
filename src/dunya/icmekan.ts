@@ -171,7 +171,7 @@ export const icMekanYap = (gl: THREE.WebGLRenderer, T: Dokular, W: number, H: nu
 
 	// masa lambası, bardak, küllük, çalar saat, telefon
 	const LX = MX + 0.44, LZ = MZ + 0.16;
-	const saat = new THREE.Group();
+	const saat = new THREE.Group(), bardakM = new THREE.Group(); // bardak ayrı durur: 1. bölümün sonunda kırılır
 	const ibre: THREE.Object3D[] = [];
 	{
 		const d = new Yigin();
@@ -187,8 +187,10 @@ export const icMekanYap = (gl: THREE.WebGLRenderer, T: Dokular, W: number, H: nu
 		d.ekle(pirinc, new THREE.TorusGeometry(0.038, 0.004, 8, 30), [tx - 0.015, MY + 0.082, tz - 0.07], [-0.75, 0.25, 0]);
 		// küllük ve sönmüş izmarit
 		const cam = new THREE.MeshPhysicalMaterial({color: 0xaab8b4, roughness: 0.05, transparent: true, opacity: 0.12, side: D, envMapIntensity: 2.5, depthWrite: false});
-		d.ekle(cam, new THREE.LatheGeometry([[0, 0.004], [0.03, 0.004], [0.034, 0.02], [0.036, 0.1], [0.033, 0.1], [0.031, 0.02], [0, 0.014]].map(([a, b]) => new THREE.Vector2(a, b)), 32), [MX + 0.27, MY, MZ - 0.17]);
-		oda.add(d.bitir());
+		const by = new Yigin();
+		by.ekle(cam, new THREE.LatheGeometry([[0, 0.004], [0.03, 0.004], [0.034, 0.02], [0.036, 0.1], [0.033, 0.1], [0.031, 0.02], [0, 0.014]].map(([a, b]) => new THREE.Vector2(a, b)), 32), [MX + 0.27, MY, MZ - 0.17]);
+		bardakM.add(by.bitir());
+		oda.add(d.bitir(), bardakM);
 		const s = new Yigin();
 		s.ekle(pirinc, new THREE.CylinderGeometry(0.058, 0.058, 0.04, 40, 1, false).rotateX(Math.PI / 2), [0, 0.075, 0.002]);
 		s.ekle(pirinc, new THREE.TorusGeometry(0.056, 0.006, 10, 40), [0, 0.075, -0.02]);
@@ -396,5 +398,8 @@ void main(){ vec2 d=texture2D(uD,vU*vec2(1.3,1.5)).xy*2.-1.;
 			z.ciz();
 		},
 		birak() { zincir.kor.birak(); zincir.oda.birak(); },
+		/** Sonraki bölümler odayı kendi kurucularıyla kullanır (bkz. bolum2.ts) */
+		oda: {sahne: oda, kam, zincir: zincir.oda, kapi: odaKapi, yolcu, ibre, disari, bardak: bardakM, isik: {lamba, tavan, yayilan, kapidan, neon, dolgu, sekme}, yer: {PX, MX, MZ, MY, LX, LZ, GX, GZ, GW, GH}},
+		hazirla() { if (hazir) return; hazir = true; kur(45); yolcu.kok.visible = false; cevreOrt(oda, v(0, 1.3, 0)); },
 	};
 };

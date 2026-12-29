@@ -20,7 +20,8 @@ const izgara = (nu: number, nv: number, p: (i: number, j: number) => V3, uv: (i:
 	return g;
 };
 
-export const kafaYap = (T: Dokular) => {
+/** `golgede`: yüz şapkanın gölgesinde kalır, seçilmez */
+export const kafaYap = (T: Dokular, golgede = false) => {
 	const kok = new THREE.Group(), golge = (m: THREE.Mesh) => { m.castShadow = m.receiveShadow = true; kok.add(m); return m; };
 	const {nu, nv, e0, e1, cy, cz, r} = veri;
 	const ten = new THREE.MeshPhysicalMaterial({map: T.yuz_c, normalMap: T.yuz_n, normalScale: new THREE.Vector2(0.75, 0.75), roughnessMap: T.yuz_gurultu, roughness: 1, sheen: 0.25, sheenRoughness: 0.5, sheenColor: 0x6b2a1c});
@@ -82,6 +83,7 @@ export const kafaYap = (T: Dokular) => {
 		kok.add(o);
 		return {top, kapak};
 	});
+	if (golgede) kok.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.MeshPhysicalMaterial | undefined; if (m?.color) { m.color.multiplyScalar(0.045); m.envMapIntensity = 0.1; if (m.clearcoat) m.clearcoat = 0; if (m.sheen) m.sheen = 0; } });
 	return {
 		kok,
 		boyun, // başla dönmez, gövdeye bağlanır

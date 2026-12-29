@@ -61,14 +61,15 @@ const ust: [number, number, number, number][] = [
 	[0.42, 0.219, 0.14, 0.008], [0.35, 0.212, 0.144, 0.01], [0.27, 0.204, 0.142, 0.008], [0.19, 0.194, 0.136, 0.004], [0.135, 0.184, 0.13, 0], [0.105, 0.177, 0.126, 0], [0.075, 0.187, 0.133, 0], [0.03, 0.2, 0.143, 0],
 ];
 
-export const yolcuYap = (T: Dokular) => {
+/** `albay`: açık gri palto, yakada kırmızı karanfil, bavul yerine şemsiye */
+export const yolcuYap = (T: Dokular, albay = false) => {
 	const kok = new THREE.Group();
 	const D = THREE.DoubleSide;
-	const kumas = new THREE.MeshPhysicalMaterial({color: 0x1d1a17, roughness: 0.62, normalMap: T.kumas_n, normalScale: new THREE.Vector2(0.5, 0.5), side: D, sheen: 0.35, sheenRoughness: 0.5, sheenColor: 0x57606a});
+	const kumas = new THREE.MeshPhysicalMaterial({color: albay ? 0x5d5953 : 0x1d1a17, roughness: 0.62, normalMap: T.kumas_n, normalScale: new THREE.Vector2(0.5, 0.5), side: D, sheen: 0.35, sheenRoughness: 0.5, sheenColor: 0x57606a});
 	const pant = new THREE.MeshStandardMaterial({color: 0x0d0e11, roughness: 0.7, normalMap: T.kumas_n, side: D});
 	const deri = new THREE.MeshStandardMaterial({color: 0x0b0908, roughness: 0.22, side: D});
-	const sapkaM = new THREE.MeshStandardMaterial({color: 0x17130f, roughness: 0.75, normalMap: T.kumas_n, side: D});
-	const bavulM = new THREE.MeshStandardMaterial({color: 0x24140c, roughness: 0.42, normalMap: T.siva_n, normalScale: new THREE.Vector2(0.6, 0.6)});
+	const sapkaM = new THREE.MeshStandardMaterial({color: albay ? 0x45423d : 0x17130f, roughness: 0.75, normalMap: T.kumas_n, side: D});
+	const bavulM = new THREE.MeshStandardMaterial({color: 0x24140c, roughness: 0.42, normalMap: T.kumas_n, normalScale: new THREE.Vector2(0.35, 0.35)});
 	const pirinc = new THREE.MeshStandardMaterial({color: 0xa07c3c, roughness: 0.3, metalness: 1});
 
 	const palto = new Loft(34, 72, kumas, [7, 9]);
@@ -78,7 +79,7 @@ export const yolcuYap = (T: Dokular) => {
 	[palto, kemer, ...kol, ...bacak].forEach((l) => kok.add(l.mesh));
 
 	// baş ve şapka
-	const kafa = kafaYap(T), bas = kafa.kok;
+	const kafa = kafaYap(T, albay), bas = kafa.kok;
 	const b = new Yigin();
 	const egr = (th: number) => 0.022 * Math.cos(2 * th); // kenar kıvrımı
 	b.ekle(sapkaM, yuzey(48, 8, (u, v) => {
@@ -117,7 +118,7 @@ export const yolcuYap = (T: Dokular) => {
 			return [x, h, -(lerp(f0, f1, q) + bb * 1.03 * Math.sqrt(Math.max(0.05, 1 - (x / a) ** 2)) + pay)];
 		};
 		const gomlek = new THREE.MeshStandardMaterial({color: 0xaaa497, roughness: 0.85, side: D, normalMap: T.kumas_n, normalScale: new THREE.Vector2(0.25, 0.25)});
-		const kravat = new THREE.MeshPhysicalMaterial({color: 0x2a0d10, roughness: 0.45, sheen: 0.6, sheenColor: 0x7a3a3a, side: D});
+		const kravat = new THREE.MeshPhysicalMaterial({color: albay ? 0x0c0d10 : 0x2a0d10, roughness: 0.45, sheen: 0.6, sheenColor: 0x7a3a3a, side: D});
 		const ic = (h: number) => lerp(-0.012, 0.062, ss(0.29, 0.6, h)); // V açıklığının kenarı
 		const g = new Yigin();
 		g.ekle(gomlek, yuzey(14, 20, (u, v) => { const h = lerp(0.375, 0.585, v), w = Math.max(0, ic(h)) + 0.008; return uzeri(lerp(-w, w, u), Math.min(h, 0.578), 0.004); }));
@@ -149,6 +150,16 @@ export const yolcuYap = (T: Dokular) => {
 		}
 		// ön kapanma çizgisi
 		g.ekle(kumas, yuzey(4, 14, (u, v) => uzeri(lerp(0.004, 0.024, u), lerp(0.14, 0.29, v), 0.004 * (1 - u))));
+		if (albay) { // karanfil: iç içe, kenarı dişli taç yapraklar
+			const kirmizi = new THREE.MeshPhysicalMaterial({color: 0x8c0509, roughness: 0.75, side: D, sheen: 0.5, sheenColor: 0xd83a30}), yesil = new THREE.MeshStandardMaterial({color: 0x24401f, roughness: 0.7});
+			const [cx, cy, cz] = uzeri(-0.082, 0.468, 0.022);
+			for (let k = 0; k < 9; k++) g.ekle(kirmizi, yuzey(220, 14, (u, v) => {
+				const th = u * Math.PI * 2, R = 0.0275 - k * 0.0024, dal = Math.sin(th * 6 + k * 1.9 + 1.1 * Math.sin(th * 3 + k * 2.3)) + 0.35 * Math.sin(th * 13 + k * 3.1 + Math.sin(th * 4)), r = R * v * (1 + 0.1 * v * v * Math.sin(th * 5 + k * 2.4 + 0.6 * Math.sin(th * 2 + k))) + v ** 8 * 0.0005 * Math.sin(th * 47 + k);
+				return [cx + Math.cos(th) * r, cy + Math.sin(th) * r, cz - 0.004 - k * 0.0019 - v * v * (0.0005 + k * 0.0019) - dal * v ** 2.4 * 0.0032];
+			}));
+			g.cubuk(yesil, [cx, cy, cz + 0.004], [cx + 0.008, cy - 0.07, cz + 0.002], 0.0055, 0.0022, 10);
+			g.ekle(yesil, new THREE.SphereGeometry(0.0095, 14, 10).scale(1, 1.3, 0.8), [cx + 0.001, cy - 0.012, cz + 0.003]);
+		}
 		gogus.add(g.bitir());
 		kok.add(gogus);
 	}
@@ -183,10 +194,17 @@ export const yolcuYap = (T: Dokular) => {
 	});
 	const bavul = new THREE.Group();
 	const y = new Yigin();
+	if (albay) { // kapalı, ıslak şemsiye
+		const kat = new THREE.MeshStandardMaterial({color: 0x08090b, roughness: 0.28, normalMap: T.kumas_n, side: D});
+		y.ekle(kat, yuzey(40, 24, (u, v) => { const th = u * Math.PI * 2, r = lerp(0.034, 0.007, v ** 1.2) * (1 + 0.16 * Math.sin(th * 8 + v * 5)) * ss(-0.02, 0.05, v); return [Math.cos(th) * r, lerp(-0.13, -0.78, v), Math.sin(th) * r]; }));
+		y.cubuk(pirinc, [0, -0.78, 0], [0, -0.835, 0], 0.005, 0.003, 10).cubuk(deri, [0, -0.13, 0], [0, 0.0, 0], 0.0085, 0.0085, 14);
+		y.ekle(deri, new THREE.TorusGeometry(0.034, 0.0095, 10, 24, Math.PI).rotateY(Math.PI / 2), [0, 0, -0.034]).ekle(deri, new THREE.TorusGeometry(0.03, 0.006, 8, 24).rotateX(Math.PI / 2), [0, -0.3, 0]);
+	} else {
 	y.ekle(bavulM, new RoundedBoxGeometry(0.155, 0.34, 0.5, 5, 0.022), [0, -0.31, 0]);
 	for (const z of [-0.17, 0.17]) y.ekle(deri, new RoundedBoxGeometry(0.163, 0.348, 0.034, 2, 0.006), [0, -0.31, z]).kutu(pirinc, [0.012, 0.05, 0.045], [-0.082, -0.22, z]).kutu(pirinc, [0.012, 0.05, 0.045], [0.082, -0.22, z]);
 	y.ekle(deri, new THREE.TorusGeometry(0.06, 0.011, 8, 20, Math.PI).scale(1, 0.75, 1), [0, -0.135, 0], [0, Math.PI / 2, 0]);
 	for (const a of [-1, 1]) for (const c of [-1, 1]) for (const e of [-1, 1]) y.ekle(pirinc, new RoundedBoxGeometry(0.04, 0.045, 0.045, 3, 0.014), [a * 0.0605, -0.31 + c * 0.15, e * 0.2305]);
+	}
 	bavul.add(y.bitir());
 	kok.add(bavul);
 
@@ -267,5 +285,5 @@ export const yolcuYap = (T: Dokular) => {
 		bavul.position.copy(p.el[1]);
 		bavul.rotation.set(p.bavulSal ?? 0, -p.yon, p.bavulEgik, 'YXZ');
 	};
-	return {kok, guncelle};
+	return {kok, guncelle, bavul};
 };

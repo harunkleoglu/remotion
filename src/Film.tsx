@@ -4,6 +4,7 @@ import {useEffect, useLayoutEffect, useRef, useState} from 'react';
 import {AbsoluteFill, Audio, interpolate, Sequence, staticFile, useCurrentFrame, useDelayRender, useVideoConfig} from 'remotion';
 import * as THREE from 'three';
 import {dunyaYap} from './dunya/dunya';
+import {bolum2Yap} from './dunya/bolum2';
 import {icMekanYap} from './dunya/icmekan';
 import {DIS_SON} from './dunya/kurgu';
 import {Dokular, DOKULAR} from './dunya/yardimci';
@@ -22,11 +23,12 @@ export const dokulariYukle = async (gl: THREE.WebGLRenderer) => {
 };
 
 /** Mekânlar ilk gerektiğinde kurulur; her render sekmesi yalnız çizdiği mekânı yükler. */
-const bolumYap = (gl: THREE.WebGLRenderer, T: Dokular, W: number, H: number) => {
+const bolumYap = (gl: THREE.WebGLRenderer, T: Dokular, W: number, H: number, bolum: number) => {
 	gl.shadowMap.enabled = true;
 	gl.shadowMap.type = THREE.PCFShadowMap;
 	gl.shadowMap.autoUpdate = false;
 	gl.toneMapping = THREE.ACESFilmicToneMapping;
+	if (bolum === 2) return bolum2Yap(gl, T, W, H);
 	let dis: ReturnType<typeof dunyaYap> | null = null, ic: ReturnType<typeof icMekanYap> | null = null;
 	return {
 		ciz: (t: number) => (t < DIS_SON ? (dis ??= dunyaYap(gl, T, W, H)) : (ic ??= icMekanYap(gl, T, W, H))).ciz(t),
@@ -34,7 +36,7 @@ const bolumYap = (gl: THREE.WebGLRenderer, T: Dokular, W: number, H: number) => 
 	};
 };
 
-const Sahne: React.FC = () => {
+const Sahne: React.FC<{bolum: number; anlar?: number[]}> = ({bolum, anlar}) => {
 	const {gl, invalidate} = useThree();
 	const {width, height, fps} = useVideoConfig();
 	const frame = useCurrentFrame();
@@ -48,11 +50,11 @@ const Sahne: React.FC = () => {
 		let iptal = false, d: ReturnType<typeof bolumYap> | null = null;
 		dokulariYukle(gl).then((T) => {
 			if (iptal) return;
-			d = bolumYap(gl, T, width, height);
+			d = bolumYap(gl, T, width, height, bolum);
 			setDunya(d);
 		}).catch(cancelRender);
 		return () => { iptal = true; d?.birak(); };
-	}, [gl, width, height, cancelRender]);
+	}, [gl, width, height, bolum, cancelRender]);
 
 	useLayoutEffect(() => {
 		if (!dunya) return;
@@ -61,7 +63,7 @@ const Sahne: React.FC = () => {
 	}, [dunya, invalidate, continueRender, bekle]);
 
 	// öncelik 1: çizimi R3F yerine kendi efekt zincirimiz yapar
-	useFrame(() => dunya?.ciz(kare.current / fps), 1);
+	useFrame(() => dunya?.ciz(anlar?.[kare.current] ?? kare.current / fps), 1);
 	return null;
 };
 
@@ -99,10 +101,22 @@ export const Film: React.FC = () => {
 	return (
 		<AbsoluteFill style={{backgroundColor: 'black'}}>
 			<ThreeCanvas width={width} height={height} dpr={1} gl={{antialias: false, powerPreference: 'high-performance'}}>
-				<Sahne />
+				<Sahne bolum={1} />
 			</ThreeCanvas>
 			<Yazilar />
 			<Sesler />
+		</AbsoluteFill>
+	);
+};
+
+/** 2. bölümün görüntüsü; konuşma ve yazılar kurguda eklenir. `anlar`: yalnız bu saniyelerin kareleri (deneme) */
+export const Film2: React.FC<{anlar?: number[]}> = ({anlar}) => {
+	const {width, height} = useVideoConfig();
+	return (
+		<AbsoluteFill style={{backgroundColor: 'black'}}>
+			<ThreeCanvas width={width} height={height} dpr={1} gl={{antialias: false, powerPreference: 'high-performance'}}>
+				<Sahne bolum={2} anlar={anlar} />
+			</ThreeCanvas>
 		</AbsoluteFill>
 	);
 };
