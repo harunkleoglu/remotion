@@ -106,7 +106,8 @@ def miks():
     tik = np.random.default_rng(1).normal(0, 1, int(.012 * SR)) * np.exp(-np.linspace(0, 6, int(.012 * SR))); koy(efekt, np.stack([tik] * 2, 1) * .09, kes)
     ton = suz(np.stack([np.sign(np.sin(2 * np.pi * 425 * t)) * .5 + np.sin(2 * np.pi * 425 * t)] * 2, 1), [380, 2400], "band") * ((t % .5) < .25)[:, None]
     koy(efekt, zarf(ton, .01, .05)[:int((B("bardak") - kes - .3) * SR)] * .014, kes + .22)       # kesik hat
-    cam = oku(SES + "kurgu/cam.wav"); koy(efekt, yanki(tepe(cam, -5), .55, .14, 9000), B("bardak") - .02)
+    kir, dok = (oku(SES + f"kurgu/cam_{ad}.ogg") for ad in ("kirilma", "dokulme"))      # gerçek kayıt (CC0): kırılma, ardından yere saçılan parçalar
+    koy(efekt, yanki(tepe(zarf(kir, .001, .08), -5), .55, .14, 9000), B("bardak") - .02); koy(efekt, yanki(tepe(zarf(dok, .02, .15), -15), .55, .14, 9000), B("bardak", .5))
     motor = suz(oku(SES + "taksi_gelis.mp3"), 420, "low"); m = motor[-int(5 * SR):]
     koy(efekt, tepe(zarf(m, 1.6, .5), -17), B("pencere", 1.6)); koy(efekt, tepe(zarf(suz(oku(SES + "kapi_kapa.mp3"), 700, "low"), .005, .2), -17), B("araba", 1.35))
     koy(efekt, yanki(zarf(tepe(al("vurus", 2.28, 3.8), -6), .004, .2), .8, .25, 3000), B("yuz2", .28))   # dosyada üçer vuruşluk üç grup var; yalnız biri
