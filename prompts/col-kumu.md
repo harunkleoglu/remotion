@@ -32,9 +32,11 @@ Not: McFadden ve ark. 2005 ile Eppes ve ark. makalelerinin PDF'leri açılamadı
 - Yeşil Sahra'da birbirine bağlı göller, nehirler ve su aygırları vardı. Drake ve ark. 2011, PNAS, https://doi.org/10.1073/pnas.1012231108
 - Moritanya'da kumun altında gömülü büyük bir eski nehir ağı radarla bulundu. Skonieczny ve ark. 2015 (PubMed), https://doi.org/10.1038/ncomms9751
 
+- Piramitler: Gize'nin yanından Nil'in bugün kurumuş Khufu kolu geçiyordu (Sheisha ve ark. 2022, PubMed, https://doi.org/10.1073/pnas.2202530119, özet okundu). 31 piramidin yakınından geçen 64 km'lik Ahramat kolu bugün tarla ve çöl altında (Ghoneim ve ark. 2024, https://doi.org/10.1038/s43247-024-01379-7, yalnız arama özeti okundu).
+
 **Ayrıntı:** Sahra kumu büyük ölçüde çok eski kumtaşlarından, defalarca yeniden işlenerek gelir (Pastore ve ark. 2021, https://discovery.ucl.ac.uk/10125947/1/Sahara.pdf). Bu yüzden videoda "kayalardan kopan kum" denir.
 
-**Söylenmeyecek:** "Kayaların ufalandığı bilgisi yanlış" (kısmen doğru) · "Kumun hepsini nehirler getirdi" · "Kumu son yeşil dönem getirdi" (kum çok daha eski) · "Çöl eskiden denizdi" · bütün çöller için tek açıklama.
+**Söylenmeyecek:** "Kayaların ufalandığı bilgisi yanlış" (kısmen doğru) · "Kumun hepsini nehirler getirdi" · "Kumu son yeşil dönem getirdi" (kum çok daha eski) · "Piramitlerin çevresindeki kumu bu Nil kolu getirdi" · "Nil kurudu" (yalnız bir kolu) · "Çöl eskiden denizdi" · bütün çöller için tek açıklama.
 
 ## Kapı 2: Kanca atölyesi
 
@@ -56,17 +58,20 @@ Not: McFadden ve ark. 2005 ile Eppes ve ark. makalelerinin PDF'leri açılamadı
 
 | İşaret | Anlatıcı | Görüntü | Kamera |
 |---|---|---|---|
-| hook | Çöller neden kumla kaplı? | Gün doğumunda dev kum tepesi; sırtında deve, Can ve Ece. Taneler ön planda akar | Taneden geniş plana tek açılma |
+| hook | Çöller neden kumla kaplı? | Gün doğumu, dev kum tepesinin sırtında deve, Can ve Ece; deve kameraya dönüp uzun kirpiklerini kırpar | Kum tanesinden geniş plana tek açılma |
 | iddia | Kayalar ufalanıp kuma dönüşüyor diye duymuş olabilirsin. | Deve dev bir kayanın gölgesinden geçer; Can elini taşa sürer | Yandan takip |
-| gunduz | Hava kuru, gökyüzü açık. Gündüz kavuruyor, gece üşütüyor. | Güneş hızla batar, yıldızlar döner; yelpaze yerine battaniye gelir | Sabit ufuk, hızlanan gökyüzü |
-| catlak | Kaya ısınınca genleşiyor, soğuyunca büzülüyor. Sonunda çatlıyor. | Kaya yüzeyinde ince bir çizgi ilerler, bir parça kopar | Kayaya makro |
-| ama | Ama kurak yerde bu çok yavaş. Onca kuma yetmiyor. | Kopan parça minik bir yığın olur; kamera kalkar, arkada sonsuz tepeler | Makrodan kuş bakışına |
-| yesil | Sahra bir zamanlar yeşildi. Gölleri, nehirleri, su aygırları vardı. | **Videonun en iyi karesi:** devenin adımıyla kum çimene döner, göl dolar, su aygırı başını çıkarır | Deveyle birlikte uzun kaydırma |
-| nehir | Kumun çoğunu nehirler, uzaktaki kayalardan taşıdı. | Suyun içinde yuvarlanan kum taneleri; dağdan ovaya uzanan nehir | Su altı, tanelerle birlikte |
-| ruzgar | Nehirler kuruyunca rüzgâr ince tozu uçurdu, kumu tepe tepe yığdı. | Su çekilir, yatak çatlar; toz bulut olur, kum zıplayarak tepeye dönüşür | Zemin hizasından yükseliş |
-| cevap | Yani bu tepeler, eski nehirlerin mirası. | Deve tepenin sırtında; kumun altında eski nehir yatağı ince bir ışıkla belirir | Geniş kesit |
+| gunduz | Gündüz kavuruyor, gece üşütüyor. | Güneş hızla batar, yıldızlar döner; yelpaze gider, tek battaniyeyi çekiştirirler | Sabit ufuk, hızlanan gökyüzü |
+| catlak | Kaya genleşip büzülüyor, sonunda çatlıyor. | Gece sessizliğinde "ÇAT!"; deve irkilir, bir parça kopar | Kayaya makro, sarsıntı |
+| ama | Ama bu çok yavaş. Onca kuma yetmiyor. | Minik kum yığını; kamera yükselir, sonsuz tepeler | Makrodan kuş bakışına |
+| yesil | Sahra bir zamanlar yeşildi. Gölleri, nehirleri, su aygırları vardı. | Ufukta serap; Ece elini uzatır, **serap gerçek olur**: çimen, göl, palmiye. **En iyi kare:** su aygırı ile deve burun buruna | Deveyle birlikte uzun kaydırma |
+| nehir | Kumun çoğunu nehirler, uzaktaki kayalardan taşıdı. | Suyun içinde yuvarlanan parlak taneler; dağdan ovaya uzanan nehir | Su altı, tanelerle birlikte |
+| ruzgar | Sonra nehirler kurudu. Rüzgâr tozu uçurdu, kumu tepe tepe yığdı. | Deve ağzında son çimenle kalakalır; kum fırtınası gelir, burun deliklerini kapatır, ekranı kum kaplar | Fırtınanın içine giriş |
+| piramit | Piramitlerin yanından bile nehir geçiyordu. Şimdi toprağın ve kumun altında. | Fırtına dağılır, **piramitler belirir**; kumun altından ışıklı eski nehir yükselir, taş taşıyan tekneler geçip kaybolur | Alçaktan yükselen vinç hareketi |
 | beste | Üstelik çöllerin yalnızca beşte biri kum. | Kuş bakışı: kum denizi biter, uçsuz bucaksız çakıl ve kaya başlar | Yükselen kuş bakışı |
 | yorum | Sen hangisini duymuştun: kaya mı, nehir mi? Yorumlara yaz. | Bir yanda kaya, bir yanda nehir yatağı; deve ortadan geçip ilk tepeye çıkar | İlk kareye bağlanan takip |
+
+**Atmosfer:** her durağın ayrı ışığı var: gün doğumu turuncusu · öğle beyazı · yıldızlı lacivert · yeşil Sahra · bakır rengi fırtına · altın piramit ışığı. Müzikte ud ve vurmalılar (kodla), gece neredeyse sessiz, yeşil Sahra'da su ve kuş sesi, fırtınada uğultu düşük tutulur.
+**Eğlence deveden gelir:** kirpik kırpma, çatlayan kayaya irkilme, su aygırıyla bakışma, ağzında çimenle kalma, fırtınada burnunu kapatma (develer burun deliklerini kapatabilir ve çift sıra kirpikleri vardır: https://en.wikipedia.org/wiki/Dromedary).
 
 ### Tutma haritası
 
@@ -76,12 +81,12 @@ Not: McFadden ve ark. 2005 ile Eppes ve ark. makalelerinin PDF'leri açılamadı
 | 2–5 | İzleyicinin duyduğu açıklama |
 | 5–13 | Gündüzden geceye geçiş, kayanın çatlaması |
 | 13–28 | "Onca kuma yetmiyor" → yeşil Sahra ve su aygırı |
-| 28–37 | Nehrin kuruması, tepelerin yükselmesi, kumun altındaki nehir |
+| 28–37 | Kum fırtınası, piramitler, kumun altından yükselen nehir |
 | Son 5–6 | Beşte bir sürprizi, tek istek, döngü |
 
 ## Seslendirme
 Tek ses: Mustafa Silici `fg8pljYEn5ahwjyOQaro`, `eleven_v4`, tek çekim; sakin belgesel anlatımı.
 
 ```seslendirme
-{hook} Çöller neden *kumla* kaplı? {iddia} Kayalar ufalanıp kuma dönüşüyor diye *duymuş* olabilirsin. {gunduz} Hava kuru, gökyüzü açık. Gündüz kavuruyor, gece *üşütüyor.* {catlak} Kaya ısınınca genleşiyor, soğuyunca büzülüyor. Sonunda *çatlıyor.* {ama} Ama kurak yerde bu çok yavaş. Onca kuma *yetmiyor.* {yesil} Sahra bir zamanlar *yeşildi.* Gölleri, nehirleri, su aygırları vardı. {nehir} Kumun çoğunu *nehirler,* uzaktaki kayalardan taşıdı. {ruzgar} Nehirler kuruyunca rüzgâr ince tozu uçurdu, kumu *tepe tepe* yığdı. {cevap} Yani bu tepeler, eski nehirlerin *mirası.* {beste} Üstelik çöllerin yalnızca *beşte biri* kum. {yorum} Sen hangisini duymuştun: *kaya* mı, *nehir* mi? Yorumlara yaz.
+{hook} Çöller neden *kumla* kaplı? {iddia} Kayalar ufalanıp kuma dönüşüyor diye *duymuş* olabilirsin. {gunduz} Gündüz kavuruyor, gece *üşütüyor.* {catlak} Kaya genleşip büzülüyor, sonunda *çatlıyor.* {ama} Ama bu çok yavaş. Onca kuma *yetmiyor.* {yesil} Sahra bir zamanlar *yeşildi.* Gölleri, nehirleri, *su aygırları* vardı. {nehir} Kumun çoğunu *nehirler,* uzaktaki kayalardan taşıdı. {ruzgar} Sonra nehirler kurudu. Rüzgâr tozu uçurdu, kumu *tepe tepe* yığdı. {piramit} *Piramitlerin* yanından bile nehir geçiyordu. Şimdi toprağın ve kumun altında. {beste} Üstelik çöllerin yalnızca *beşte biri* kum. {yorum} Sen hangisini duymuştun: *kaya* mı, *nehir* mi? Yorumlara yaz.
 ```
