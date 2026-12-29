@@ -117,7 +117,7 @@ Her bölümün bir olayı, Keller'in verdiği bir karar ve somut bir kapanış s
 ### 1. Gazete (20.10)
 Görevli, Keller adını söylemeden anahtarı uzatır. Keller odada kendi ölüm haberini bulur. Telefondaki ses uyarır: "Belgeyi kimseye vermeyin. Sekiz saatiniz var." Hat kesilir, bardak kırılır: haberdeki iki ayrıntı gerçekleşmiştir. Aşağıda siyah bir araba durur.
 - **Karar:** Dosyayı bavuldan alıp paltosuna saklar.
-- **Kapanış:** Kapı çalınır. "Herr Keller… Misafiriniz geldi."
+- **Kapanış:** Kapı çalınır. "Bay Keller… Misafiriniz geldi."
 
 ### 2. Misafir (20.30)
 Gelen, Albay'dır. Nazik, güven verici. Telefonu kendisinin kestirdiğini söyler: "Dinleniyordunuz." Dosyayı ister. Keller hayatında ilk kez teslimatı geciktirir: "Belge yolda, 04.00'te burada olur."

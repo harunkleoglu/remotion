@@ -29,7 +29,7 @@ SOZ = [
     ("k_ic", 0, 3.85, B("saat0", .75), "ic", -18.5, "Kendi ölüm haberimi okuduğumda\nsaat sekizi on geçiyordu."),
     ("k_ic", 4.92, 9.4, B("sokak", 5.75), "ic", -18.5, "Bavulumda bir zarf vardı.\nKuralım basitti: Ne taşıdığını sorma."),
     ("k_ic", 10.22, 12.4, B("otel", 2.1), "ic", -18.5, "Aynı otel, on yedi yıl sonra."),
-    ("ihsan", 0, 2.02, B("koridor", .55), "lobi", -21, "– Üç yüz yedi, Herr Keller."),
+    ("ihsan_bay", 0, 2.1, B("koridor", .55), "lobi", -21, "– Üç yüz yedi, Bay Keller."),
     ("k_diyalog", 0, 1.15, B("koridor", 2.95), "lobi", -21, "– Adımı söylemedim."),
     ("ihsan", 3.1, 5.05, B("koridor", 4.6), "lobi", -21, "– Öğleden sonra aramıştınız efendim."),
     ("k_diyalog", 2.62, 4.02, B("koridor", 6.95), "lobi", -21, "– Ben kimseyi aramadım."),
@@ -37,7 +37,7 @@ SOZ = [
     ("nejat", 0, 1.36, B("foto", 1.0), "hat", -23, "– Gazeteyi okudunuz mu?"),
     ("k_diyalog", 5.15, 6.11, B("foto", 2.85), "oda", -20, "– Kimsiniz?"),
     ("nejat", 2.58, 5.48, B("foto", 4.35), "hat", -23, "– Belgeyi kimseye vermeyin.\nSekiz saatiniz var."),
-    ("ihsan", 5.83, 8.5, B("son", 1.35), "kapi", -21, "– Herr Keller… Misafiriniz geldi."),
+    ("ihsan_bay", 3.2, 5.76, B("son", 1.35), "kapi", -21, "– Bay Keller… Misafiriniz geldi."),
 ]
 
 
@@ -176,7 +176,7 @@ def goruntu():
     for q, (_, a, b, yer, _, _, m) in enumerate(SOZ):
         yazi(f"y{q}", [(s, "Bold", 50, KREM) for s in m.split("\n")], 1430); ust.append((f"y{q}", yer - .05, yer + max(b - a, 1.3) + .35, .12))
     yazi("bolum", [("1. BÖLÜM: GAZETE", "Regular", 42, KREM)], 1165, False); ust.append(("bolum", B("baslik", .45), B("baslik", 1.9), .35))
-    yazi("sonraki", [("2. BÖLÜM", "Regular", 46, (190, 182, 164, 255)), ("MİSAFİR", "Bold", 104, KREM)], 850, False); ust.append(("sonraki", B("son", 5.85), SURE - .05, .35))
+    yazi("sonraki", [("DEVAM EDECEK", "Bold", 84, KREM), ("Gelecek bölüm: Misafir", "Regular", 46, (190, 182, 164, 255))], 860, False); ust.append(("sonraki", B("son", 5.85), SURE - .05, .35))
     for q, (ad, a, b, g) in enumerate(ust):
         i = ekle("-loop", "1", "-framerate", str(FPS), "-t", f"{b - a:.3f}", "-i", f"{IS}/{ad}.png")
         fl.append(f"[{i}:v]format=rgba,fade=in:st=0:d={g}:alpha=1,fade=out:st={b - a - g:.3f}:d={g}:alpha=1,setpts=PTS+{a:.3f}/TB[u{q}]")
