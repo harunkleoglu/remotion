@@ -9,6 +9,15 @@ npm run render      # out/bolum01.mp4
 npm run render -- --gl=swangle   # ekran kartı olmayan makinede
 ```
 
+## Kurgu
+Render alınmış sahnelerden konuşmalı bölümü kurar, 3D render gerekmez:
+```
+python3 tools/gazete_yakin.py <yakın> kesik|bardak|araba|foto [sn]
+python3 tools/kurgu.py <sahneler> <yakın> <iş> ses
+python3 tools/kurgu.py <sahneler> <yakın> <iş> goruntu
+```
+Konuşma, efekt ve müzik `public/ses/kurgu/` içindedir (ElevenLabs).
+
 ## Nerede ne var?
 
 | Dosya | İçerik |
