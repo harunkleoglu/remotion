@@ -1,7 +1,7 @@
 # Çöller Neden Kumla Kaplı?: Video Planı (kanal ilkeleri v3)
 
 İlkeler: `docs/kanal-ilkeleri.md` · **Kompozisyon:** ColKumu · **Kod:** `src/ColKumu/` · **Ses klasörü:** public/col-kumu/ · **Hedef:** 40–45 sn
-**Durum:** kanal sahibi skeç hâlini beğenmedi ve belgesel ton istedi (29 Aralık). İkinci senaryo hazır; Nermin Teyze kanal sahibinin isteğiyle çıkarıldı; metin ve ilk kare onayı bekleniyor. Planlanan gün: 31 Aralık.
+**Durum:** belgesel metin onaylandı, seslendirildi (41,4 sn, 288 kredi, 30 Aralık). Yolcular Can ve Ece. Kanal sahibinin sesi dinlemesi bekleniyor, sonra sahneler. Planlanan gün: 31 Aralık.
 
 ## Kapı 1: Ana fikir
 - **Tek cümle:** Kayaların sıcak ve soğukta çatladığı doğru, ama çöl kumunun çoğunu eski nehirler taşıdı, rüzgâr da yığdı.
