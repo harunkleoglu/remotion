@@ -48,7 +48,7 @@ def miks():
     yakin = lambda x, m=.5, o=.2, tp=4000: yanki(x, m, o, tp)
     vurus = lambda: zarf(oku(SES + "kurgu/vurus.mp3", 2.28, 1.52), .004, .2)
     koy(efekt, yanki(tepe(vurus(), -8), .8, .25, 3000), B("bavul", .1))
-    koy(efekt, yakin(tepe(suz(oku(SES + "kapi_kapa.mp3"), [120, 900], "band")[:int(.4 * SR)], -20)), B("bavul", 1.38))     # bavul masaya iner
+    koy(efekt, yakin(tepe(suz(oku(SES + "kapi_kapa.mp3"), [120, 900], "band")[:int(.4 * SR)], -28)), B("bavul", 1.38))     # bavul masaya iner
     koy(efekt, yanki(tepe(zarf(oku(SES + "kurgu/anahtar.mp3", .7, 1.6), .01, .2), -13), .7, .25, 4000), B("kapi", -.2))
     koy(efekt, yanki(tepe(zarf(oku(SES + "gicirti.mp3", .1, 2.6), .05, .3), -15), .8, .25, 4500), B("kapi", 1.75))
     adim = oku(KOK + "/tools/ses/adim.mp3"); kes = [3.3, 5.06, 6.75, 5.87, 4.18]
@@ -81,8 +81,8 @@ def miks():
                              (B("omuz", 4), .9), (B("kirik"), .9), (B("kirik", 1.2), .3), (B("esik", 2.8), .8), (B("esik", 3.05), 0), (B("esik", 8.6), 0), (B("kaldir", 2.6), .5), (B("bogusma", .2), 1.2), (B("bogusma", 3.1), 1.3), (B("son"), 0), (SURE, 0)))
     muzik[:N] = suz(mz, 45, "high") * (egri * duck)[:, None] * 10 ** (-9 / 20)
     x = zarf(duzey(suz(mz[int(60 * SR):int(63 * SR)], 900, "low"), -27), .02, 1.6); koy(muzik, x, B("son", .9))
-    y = yatak[:N] + efekt[:N] + soz[:N] + muzik[:N]
-    y = np.where(np.abs(y) > .75, np.sign(y) * (.75 + .2 * np.tanh((np.abs(y) - .75) / .2)), y); y[-int(.5 * SR):] *= np.linspace(1, 0, int(.5 * SR))[:, None]
+    y = (yatak[:N] + efekt[:N] + soz[:N] + muzik[:N]) * .96
+    y = np.where(np.abs(y) > .65, np.sign(y) * (.65 + .2 * np.tanh((np.abs(y) - .65) / .2)), y); y[-int(.5 * SR):] *= np.linspace(1, 0, int(.5 * SR))[:, None]
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ac", "2", "-ar", str(SR), "-i", "-", IS + "/ses2.wav"], input=y.astype(np.float32).tobytes(), check=True)
     lu = lambda x, a, b: 20 * np.log10(np.sqrt((x[int(a * SR):int(b * SR)] ** 2).mean()) + 1e-9)
     bant = lambda x: suz(x, [300, 4000], "band"); A, C = bant(soz[:N]), bant(yatak[:N] + efekt[:N] + muzik[:N])
