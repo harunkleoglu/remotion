@@ -1,14 +1,14 @@
 # Çöller Neden Kumla Kaplı?: Video Planı (kanal ilkeleri v3)
 
 İlkeler: `docs/kanal-ilkeleri.md` · **Kompozisyon:** ColKumu · **Kod:** `src/ColKumu/` · **Ses klasörü:** public/col-kumu/ · **Hedef:** 40–45 sn
-**Durum:** kanal sahibi skeç hâlini beğenmedi ve belgesel ton istedi (29 Aralık). İkinci senaryo hazır; metin ve ilk kare onayı bekleniyor. Planlanan gün: 31 Aralık.
+**Durum:** kanal sahibi skeç hâlini beğenmedi ve belgesel ton istedi (29 Aralık). İkinci senaryo hazır; Nermin Teyze kanal sahibinin isteğiyle çıkarıldı; metin ve ilk kare onayı bekleniyor. Planlanan gün: 31 Aralık.
 
 ## Kapı 1: Ana fikir
 - **Tek cümle:** Kayaların sıcak ve soğukta çatladığı doğru, ama çöl kumunun çoğunu eski nehirler taşıdı, rüzgâr da yığdı.
 - **Ton:** sakin, sinematik belgesel. **Tek ses: anlatıcı.** Skeç, atışma ve suçlu arama yok.
-- **Görsel metafor: tek bir deve yolculuğu.** Nermin Teyze ile Can devenin üstünde çölü geçer. Yol ilerledikçe zaman da değişir: gündüz → gece → binlerce yıl önceki yeşil Sahra → bugünkü kum tepeleri. Deve hiç durmaz, dünya etrafında değişir.
-- **Karakterler:** konuşmazlar ama donuk durmazlar: gündüz yelpazelenir, gece battaniyeye sarılır, su aygırını görünce eğilip bakarlar. Boncuk heybeden başını çıkarır.
-- **Mizah:** küçük ve sessiz: Boncuk heybede dili dışarıda; gece devenin üstünde üç kişilik battaniye.
+- **Görsel metafor: tek bir deve yolculuğu.** Can ile Ece devenin üstünde çölü geçer. Yol ilerledikçe zaman da değişir: gündüz → gece → binlerce yıl önceki yeşil Sahra → bugünkü kum tepeleri. Deve hiç durmaz, dünya etrafında değişir.
+- **Karakterler:** konuşmazlar ama donuk durmazlar: gündüz yelpazelenir, gece battaniyeye sarılır, su aygırını görünce eğilip bakarlar.
+- **Mizah:** küçük ve sessiz: gece ikisi tek battaniyeyi çekiştirir; deve ağzında çimenle yeşil Sahra'dan çıkar.
 - **Bizden başkası aynen yapabilir mi?** Bilgi genel; "duyduğun bilgi yarı doğru" yapısı, kesintisiz yolculuk ve kadro bize ait.
 - **Duygusal yay:** tanıdık bilgi → "yetmiyor" → yeşil Sahra'ya hayret → bakışı değişmiş çöl.
 - **Konu puanı (üretimden önce):** İddia 3 · Dene 1 · Şaşırtma 5 · Gönderme 2 = **56**. Haftalık dağılımda serbest deneme.
@@ -40,7 +40,7 @@ Not: McFadden ve ark. 2005 ile Eppes ve ark. makalelerinin PDF'leri açılamadı
 
 | # | Tür | İlk cümle | Ekran yazısı | İlk kare | Kendini görme | Merak | Sessiz test | Hız | Vaat | Toplam |
 |---|---|---|---|---|---|---|---|---|---|---|
-| **1** | Soru | Çöller neden kumla kaplı? | ÇÖLLER NEDEN KUMLA KAPLI? | Dev kum tepesinin sırtında deve, üstünde Nermin Teyze ile Can; ön planda rüzgârla akan taneler | 3 | 4 | 5 | 5 | 5 | **22** |
+| **1** | Soru | Çöller neden kumla kaplı? | ÇÖLLER NEDEN KUMLA KAPLI? | Dev kum tepesinin sırtında deve, üstünde Can ile Ece; ön planda rüzgârla akan taneler | 3 | 4 | 5 | 5 | 5 | **22** |
 | **2** | Görsel sürpriz | Bu kumun altında bir nehir var. | KUMUN ALTINDA NEHİR VAR | Kesit: üstte deve, altında gömülü nehir yatağı | 2 | 5 | 5 | 5 | 4 | **21** (cevabın yarısını erken verir) |
 | **3** | Ters köşe | Çöldeki kum çölden çıkmadı. | BU KUM BURALI DEĞİL | Avuçtan dökülen kum, arkada deve | 2 | 5 | 4 | 5 | 5 | **21** |
 | 4 | Görsel sürpriz | Burası Sahra Çölü. | BURASI SAHRA ÇÖLÜ | Yeşil göl kıyısında deve ve su aygırı | 2 | 5 | 5 | 4 | 4 | 20 (en iyi kareyi erken verir) |
@@ -56,7 +56,7 @@ Not: McFadden ve ark. 2005 ile Eppes ve ark. makalelerinin PDF'leri açılamadı
 
 | İşaret | Anlatıcı | Görüntü | Kamera |
 |---|---|---|---|
-| hook | Çöller neden kumla kaplı? | Gün doğumunda dev kum tepesi; sırtında deve, Nermin Teyze ve Can. Taneler ön planda akar | Taneden geniş plana tek açılma |
+| hook | Çöller neden kumla kaplı? | Gün doğumunda dev kum tepesi; sırtında deve, Can ve Ece. Taneler ön planda akar | Taneden geniş plana tek açılma |
 | iddia | Kayalar ufalanıp kuma dönüşüyor diye duymuş olabilirsin. | Deve dev bir kayanın gölgesinden geçer; Can elini taşa sürer | Yandan takip |
 | gunduz | Hava kuru, gökyüzü açık. Gündüz kavuruyor, gece üşütüyor. | Güneş hızla batar, yıldızlar döner; yelpaze yerine battaniye gelir | Sabit ufuk, hızlanan gökyüzü |
 | catlak | Kaya ısınınca genleşiyor, soğuyunca büzülüyor. Sonunda çatlıyor. | Kaya yüzeyinde ince bir çizgi ilerler, bir parça kopar | Kayaya makro |
