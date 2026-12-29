@@ -26,14 +26,14 @@ B = lambda ad, s=0.: BAS[ad] + s
 
 # konuşmalar: dosya, kaynakta baş–son, kurguda yer, mekân, düzey (dB), altyazı
 SOZ = [
-    ("k_ic", 0, 3.85, B("saat0", .75), "ic", -18.5, "Kendi ölüm haberimi okuduğumda\nsaat sekizi on geçiyordu."),
-    ("k_ic", 4.92, 9.4, B("sokak", 5.75), "ic", -18.5, "Bavulumda bir zarf vardı.\nKuralım basitti: Ne taşıdığını sorma."),
-    ("k_ic", 10.22, 12.4, B("otel", 2.1), "ic", -18.5, "Aynı otel, on yedi yıl sonra."),
-    ("ihsan_bay", 0, 2.1, B("koridor", .55), "lobi", -21, "– Üç yüz yedi, Bay Keller."),
-    ("k_diyalog", 0, 1.15, B("koridor", 2.95), "lobi", -21, "– Adımı söylemedim."),
-    ("ihsan", 3.1, 5.05, B("koridor", 4.6), "lobi", -21, "– Öğleden sonra aramıştınız efendim."),
-    ("k_diyalog", 2.62, 4.02, B("koridor", 6.95), "lobi", -21, "– Ben kimseyi aramadım."),
-    ("k_ic", 13.15, 14.52, B("gazete", 1.1), "ic", -18.5, "Yarının gazetesi."),
+    ("k_ic", 0, 3.85, B("saat0", .75), "ic", -15.5, "Kendi ölüm haberimi okuduğumda\nsaat sekizi on geçiyordu."),
+    ("k_ic", 4.92, 9.4, B("sokak", 5.75), "ic", -15.5, "Bavulumda bir zarf vardı.\nKuralım basitti: Ne taşıdığını sorma."),
+    ("k_ic", 10.22, 12.4, B("otel", 2.1), "ic", -15.5, "Aynı otel, on yedi yıl sonra."),
+    ("ihsan_bay", 0, 2.1, B("koridor", .55), "lobi", -19, "– Üç yüz yedi, Bay Keller."),
+    ("k_diyalog", 0, 1.15, B("koridor", 2.95), "lobi", -19, "– Adımı söylemedim."),
+    ("ihsan", 3.1, 5.05, B("koridor", 4.6), "lobi", -19, "– Öğleden sonra aramıştınız efendim."),
+    ("k_diyalog", 2.62, 4.02, B("koridor", 6.95), "lobi", -19, "– Ben kimseyi aramadım."),
+    ("k_ic", 13.15, 14.52, B("gazete", 1.1), "ic", -15.5, "Yarının gazetesi."),
     ("nejat", 0, 1.36, B("foto", 1.0), "hat", -23, "– Gazeteyi okudunuz mu?"),
     ("k_diyalog", 5.15, 6.11, B("foto", 2.85), "oda", -20, "– Kimsiniz?"),
     ("nejat", 2.58, 5.48, B("foto", 4.35), "hat", -23, "– Belgeyi kimseye vermeyin.\nSekiz saatiniz var."),
@@ -98,7 +98,7 @@ def miks():
         m = int((b - a) * SR); koy(yatak, zarf(ic[SR:SR + m], .08, .1 if b < B("son") else 1.6) * min(oran, 1.2), a, 1)
     al = lambda ad, a, b: oku(SES + f"kurgu/{ad}.mp3", a, b - a)
     tepe = lambda x, db: x / np.abs(x).max() * 10 ** (db / 20)
-    anahtar = al("anahtar", .5, 2.1); koy(efekt, yanki(tepe(zarf(anahtar, .01, .2), -14), 1.4, .3, 3500), B("koridor", .02))
+    anahtar = al("anahtar", .5, 2.1); koy(efekt, yanki(tepe(zarf(anahtar, .01, .2), -17), 1.4, .3, 3500), B("koridor", -.95))
     zil = tepe(zarf(al("telefon", 0, 1.75), .005, .1), -11)
     koy(efekt, yanki(zil, .8, .25, 5000), B("saat", .7)); koy(efekt, yanki(zil, .8, .25, 5000), B("saat", 2.45))
     ahize = al("telefon", 4.75, 5.25); koy(efekt, tepe(zarf(ahize), -13), B("foto", .22))
@@ -106,12 +106,10 @@ def miks():
     tik = np.random.default_rng(1).normal(0, 1, int(.012 * SR)) * np.exp(-np.linspace(0, 6, int(.012 * SR))); koy(efekt, np.stack([tik] * 2, 1) * .09, kes)
     ton = suz(np.stack([np.sign(np.sin(2 * np.pi * 425 * t)) * .5 + np.sin(2 * np.pi * 425 * t)] * 2, 1), [380, 2400], "band") * ((t % .5) < .25)[:, None]
     koy(efekt, zarf(ton, .01, .05)[:int((B("bardak") - kes - .3) * SR)] * .014, kes + .22)       # kesik hat
-    cam = al("bardak", 0, 3.0); vur = np.argmax(np.abs(cam[:, 0]) > .2 * np.abs(cam).max()) / SR
-    koy(efekt, yanki(tepe(cam, -7), .7, .22, 6000), B("bardak") - vur)
+    cam = oku(SES + "kurgu/cam.wav"); koy(efekt, yanki(tepe(cam, -5), .55, .14, 9000), B("bardak") - .02)
     motor = suz(oku(SES + "taksi_gelis.mp3"), 420, "low"); m = motor[-int(5 * SR):]
     koy(efekt, tepe(zarf(m, 1.6, .5), -17), B("pencere", 1.6)); koy(efekt, tepe(zarf(suz(oku(SES + "kapi_kapa.mp3"), 700, "low"), .005, .2), -17), B("araba", 1.35))
-    v = [al("vurus", *p) for p in ((0, 1.1), (2.28, 3.6), (5.32, 6.6))]
-    for q, x in enumerate(v): koy(efekt, yanki(zarf(tepe(x, -8 + q), .004, .15), .8, .25, 3000), B("yuz2", .28) + q * .72)
+    koy(efekt, yanki(zarf(tepe(al("vurus", 2.28, 3.8), -6), .004, .2), .8, .25, 3000), B("yuz2", .28))   # dosyada üçer vuruşluk üç grup var; yalnız biri
     tok = al("tokmak", 1.0, 5.0); koy(efekt, yanki(tepe(zarf(tok, .01, .2), -13), .6, .25, 5000), B("son", 4.15))
     for ad, a, b, yer, m, db, _ in SOZ: x = mekan(duzey(zarf(al(ad, a, b), .015, .05), db), m); koy(soz, duzey(x, db) if m == "hat" else x, yer)
     # müzik: sessizliğin altında; zil, kopan hat ve kapı vuruşunda tamamen susar
@@ -121,15 +119,20 @@ def miks():
     mz = mz * np.interp(T, np.arange(len(zr)) * k / SR + .005, np.clip((.07 / zr) ** .6, .4, 5))[:, None]
     egri = np.interp(T, *zip((0, 0), (1.2, .8), (B("sokak"), 1), (B("koridor", -.5), 1), (B("koridor", .5), .7), (B("kapi"), .9), (B("gazete"), 1), (B("saat", .5), 1), (B("saat", 1.), .25), (B("foto"), .25), (B("foto", 2), .75),
                           (kes - .05, .95), (kes + .1, 0), (B("bardak", .6), 0), (B("pencere", .8), .9), (B("araba"), 1.15), (B("yuz2", .1), 1.15), (B("yuz2", .3), 0), (B("son", 5.9), 0), (B("son", 6.0), .0), (SURE, 0)))
-    g = np.convolve(np.abs(soz[:N]).mean(1), np.ones(SR // 4) / (SR // 4), "same"); duck = 1 - .4 * np.clip(g / .03, 0, 1)
+    cek, duck = np.ones(N), np.ones(N)                                 # yağmur, motor ve müzik cümleden önce çekilir, bitince döner
+    for _, a, b, yer, m, _, _ in SOZ:
+        w = np.interp(T, (yer - .45, yer - .05, yer + b - a + .1, yer + b - a + .8), (0, 1, 1, 0)); cek = np.minimum(cek, 1 - (.84 if m == "ic" else .65) * w); duck = np.minimum(duck, 1 - .45 * w)
     muzik[:N] = suz(mz, 45, "high") * (egri * duck)[:, None] * 10 ** (-9 / 20)
-    yatak[:N] *= (1 - .6 * np.clip(g / .03, 0, 1))[:, None]             # konuşurken yağmur ve motor geri çekilir
+    yatak[:N] *= cek[:, None]
     son = np.zeros((N, 2)); x = duzey(suz(mz[int(80 * SR):int(83.5 * SR)], 900, "low"), -27); i = int(B("son", 5.85) * SR); x = zarf(x, .02, 1.6)[:N - i]; son[i:i + len(x)] = x
     y = yatak[:N] + efekt[:N] + soz[:N] + muzik[:N] + son
     y = np.where(np.abs(y) > .75, np.sign(y) * (.75 + .2 * np.tanh((np.abs(y) - .75) / .2)), y)
     y[-int(.4 * SR):] *= np.linspace(1, 0, int(.4 * SR))[:, None]
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ac", "2", "-ar", str(SR), "-i", "-", IS + "/ses.wav"], input=y.astype(np.float32).tobytes(), check=True)
     lu = lambda x, a, b: 20 * np.log10(np.sqrt((x[int(a * SR):int(b * SR)] ** 2).mean()) + 1e-9)
+    bant = lambda x: suz(x, [300, 4000], "band")
+    A, C = bant(soz[:N]), bant(yatak[:N] + efekt[:N] + muzik[:N])
+    for ad, a, b, yer, *_, m in SOZ: print(f"  konuşma/ortam farkı {lu(A, yer, yer + b - a) - lu(C, yer, yer + b - a):5.1f} dB  {m[:40]!r}")
     print(f"süre {SURE:.2f} sn, {KARE} kare, tepe {20 * np.log10(np.abs(y).max()):.1f} dB")
     for ad, _, _, k in PLAN: a, b = BAS[ad], BAS[ad] + k / FPS; print(f"{ad:9s} {a:6.2f}  yatak {lu(yatak, a, b):6.1f}  müzik {lu(muzik, a, b):6.1f}  efekt {lu(efekt, a, b):6.1f}  söz {lu(soz, a, b):6.1f}")
 
