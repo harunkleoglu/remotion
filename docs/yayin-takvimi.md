@@ -4,8 +4,8 @@
 >
 > | Gün | Video | Durum |
 > |---|---|---|
-> | 28 Ara Pzt | Çiğ tavuk | ✅ hazır |
-> | 29 Ara Sal | Annen seni neden köpeğin adıyla çağırıyor? | ✅ hazır |
+> | 28 Ara Pzt | Çiğ tavuk | yayında |
+> | 29 Ara Sal | Annen seni neden köpeğin adıyla çağırıyor? | yayında |
 > | 30 Ara Çar | Yıllar neden hızlanıyor | ✅ hazır |
 > | 31 Ara Per | Çöller neden kumla kaplı? | hazır ✅ |
 > | 1 Oca Cum → | **boş** | haftalık 7 konu birlikte seçilecek |
