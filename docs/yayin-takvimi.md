@@ -6,9 +6,10 @@
 > |---|---|---|
 > | 28 Ara Pzt | Çiğ tavuk | yayında |
 > | 29 Ara Sal | Annen seni neden köpeğin adıyla çağırıyor? | yayında |
-> | 30 Ara Çar | Yıllar neden hızlanıyor | ✅ hazır |
-> | 31 Ara Per | Çöller neden kumla kaplı? | hazır ✅ |
-> | 1 Oca Cum → | **boş** | haftalık 7 konu birlikte seçilecek |
+> | 30 Ara Çar | – | yayın yok |
+> | 31 Ara Per | Yıllar neden hızlanıyor | yayında |
+> | 1 Oca Cum | Çöller neden kumla kaplı? | ✅ hazır, kanalda henüz yok |
+> | 2 Oca Cmt → | **boş** | haftalık 7 konu birlikte seçilecek |
 >
 > - Haftalık dağılım: 4 ev ve aile halleri · 2 kendin dene · 1 serbest.
 > - Kredi (27 Ara): Starter hesapta 25.205 kaldı, 15 Ocak'ta yenileniyor, aylık 32.316. Video başına ~700 ile günlük tempoya yeter. Ücretsiz hesapta 801 kaldı; yeni sesler Starter hesapta üretilir.

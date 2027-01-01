@@ -74,3 +74,7 @@ Toplam = tutma×3 + etkileşim×3 + sağlamlık×2 + fırsat×2 (en çok 100). P
 39. Ortalamanın yarısı: "0-100 arası bir sayı yaz. Ortalamanın yarısına en yakın olan kazanır." 25, 12, 6 diye çöker. Kazanan sonraki videoda.
 40. Alnına E: "Parmağınla alnına büyük bir E çiz. Düşünme, hemen!" Bazısı kendine, bazısı karşısındakine göre çizer. O anki bakış açısı, kişilik testi değil. Yorum: "Sağa çizdim, eşim sola."
 41. Arkadaşların popüler: "Arkadaşlarının senden çok arkadaşı var, kanıtlayabilirim." Sınıf ağı; popüler kişi herkesin ortalamasını şişirir. Yorum: "5 kişiden 4'ü."
+
+## Beden meydan okumaları (1 Ocak 2027, öneri; kaynaklar senaryodan önce doğrulanacak)
+Ölçüt: eşyasız ya da evde olanla, kısa sürede bedende hissedilen sonuç. Ayakla daire + 6, 27 Aralık taramasında zayıf çıktığı için geri plana alındı.
+1. Kolun kendi kendine kalkacak (kapı kasası). 2. Gözünün oynadığını aynada göremezsin. 3. Yerdeki parayı alamazsın (topuklar duvarda). 4. Kendini gıdıklayamazsın. 5. Kaç burnun var (çapraz parmak). 6. Kulağını tıka, o uğultu ne? 7. Suda parmaklar neden buruşur?
