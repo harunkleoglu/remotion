@@ -106,6 +106,7 @@ import { B4Sahne6, B4SAHNE6_FRAMES } from "./EvGenci/B4Sahne6";
 import { P1Cartoon, P2Editorial, P3Anime, P4Story, P5Pixel } from "./Styles2D/People";
 import { StilDuz, StilCizgi, StilKagit, StilRiso, StilSuluboya } from "./Styles2D/Styles";
 import { HayaletTitresimReel, DURATION as HAYALETTITRESIM_DUR } from "./Phantom/Reel";
+import { BurusukParmakReel, DURATION as BURUSUKPARMAK_DUR } from "./Burusuk/Reel";
 // KIT:IMPORTS (scripts/kit/new.py buraya ekler)
 import * as Bit from "./BitFlip/constants";
 import * as Meat from "./Meat/constants";
@@ -298,6 +299,7 @@ export const RemotionRoot: React.FC = () => {
       <Still id="KarakterKesit" component={Cutout} width={900} height={1400} defaultProps={{ id: "ece", pose: "ayakta" as const, view: 0 as number | undefined, expr: undefined as number | undefined }} />
       <Still id="HayaletTitresimKapak" component={PhantomThumbnail} width={1080} height={1920} />
       <Composition id="HayaletTitresim" component={HayaletTitresimReel} durationInFrames={HAYALETTITRESIM_DUR} fps={30} width={1080} height={1920} />
+      <Composition id="BurusukParmak" component={BurusukParmakReel} durationInFrames={BURUSUKPARMAK_DUR} fps={30} width={1080} height={1920} />
       {/* KIT:COMPOSITIONS (scripts/kit/new.py buraya ekler) */}
       <Folder name="Elements">
         <Composition
