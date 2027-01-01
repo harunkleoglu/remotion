@@ -9,7 +9,8 @@
 > | 30 Ara Çar | – | yayın yok |
 > | 31 Ara Per | Yıllar neden hızlanıyor | yayında |
 > | 1 Oca Cum | Çöller neden kumla kaplı? | ✅ hazır, kanalda henüz yok |
-> | 2 Oca Cmt → | **boş** | haftalık 7 konu birlikte seçilecek |
+> | 2 Oca Cmt | Parmakların suda neden buruşur? | ✅ hazır, kanalda henüz yok |
+> | 3 Oca Paz → | **boş** | haftalık 7 konu birlikte seçilecek |
 >
 > - Haftalık dağılım: 4 ev ve aile halleri · 2 kendin dene · 1 serbest.
 > - Kredi (27 Ara): Starter hesapta 25.205 kaldı, 15 Ocak'ta yenileniyor, aylık 32.316. Video başına ~700 ile günlük tempoya yeter. Ücretsiz hesapta 801 kaldı; yeni sesler Starter hesapta üretilir.

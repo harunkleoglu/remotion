@@ -66,7 +66,7 @@ const Basinda: React.FC<{f: number; expr: Expression; el: AvucProps; blink?: num
 const Damlalar: React.FC<{h: AvucProps; f: number; n?: number}> = ({h, f, n = 5}) => <g>{Array.from({length: n}, (_, i) => { const q = ((f + i * 9) % 30) / 30, p = nokta((h.el ?? EL)[i % 5], 0.35, i % 2 ? 0.9 : -0.9), e = ekran(h, p); return <Damla key={i} x={e[0]} y={e[1] + q * q * 560} r={11 * (1 - q * 0.3)} o={q < 0.9 ? 1 : 0} />; })}</g>;
 
 // ---------------------------------------------------------------- 1 · buruşuk parmaklar
-export const Hook: React.FC<{cover?: boolean}> = ({cover}) => {
+export const Hook: React.FC = () => {
 	const f = useCurrentFrame();
 	resetIds('ilk');
 	const sal = Math.sin(f / 7);
@@ -78,7 +78,20 @@ export const Hook: React.FC<{cover?: boolean}> = ({cover}) => {
 				<Basinda f={f} expr={SASKIN} el={el} blink={blinkAt(f, 20)} ekstra={<Layer><Damlalar h={el} f={f + 12} /></Layer>} />
 			</Cam></Kadraj>
 			<Ust />
-			{cover ? null : <Txt top={196} a="PARMAKLARIN SUDA" b="NEDEN BURUŞUR?" size={98} />}
+			<Txt top={196} a="PARMAKLARIN SUDA" b="NEDEN BURUŞUR?" size={98} />
+		</AbsoluteFill>
+	);
+};
+
+/** Kapak: başlık 3:4 ve 4:5 kırpmanın içinde */
+export const BurusukKapak: React.FC = () => {
+	resetIds('kpk');
+	const el: AvucProps = {x: 270, y: 1150, s: 720, rot: -5, k: 1, kolAt: 285, islak: 1};
+	return (
+		<AbsoluteFill style={{background: '#8d5b3c'}}>
+			<Kadraj f={0} plan={[[0, 9, 1.34, 398, 800, 1075, 1.34]]}><Basinda f={12} expr={SASKIN} el={el} sal={0} ekstra={<Layer><Damlalar h={el} f={9} /></Layer>} /></Kadraj>
+			<AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(46,22,8,0.9) 0%, rgba(46,22,8,0.72) 27%, rgba(46,22,8,0) 41%)'}} />
+			<Txt top={330} a="PARMAKLARIN SUDA" b="NEDEN BURUŞUR?" size={102} />
 		</AbsoluteFill>
 	);
 };

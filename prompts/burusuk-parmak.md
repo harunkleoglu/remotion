@@ -39,3 +39,28 @@
 ```seslendirme
 {hook} Parmakların *suda* neden buruşur? {sis} Su çekip *şişiyor* sanıyorsun, değil mi? {test} Ama *siniri* çalışmayan bir parmak, suda buruşmuyor. {doktor} Doktorlar bunu *sinir* *testi* olarak bile kullanıyor. {emir} Yani emri su değil, *sinirlerin* veriyor. {damar} Parmak ucundaki damarlar *daralıyor,* içerisi biraz küçülüyor. Deri de bol geliyor. {balon} Havası inen bir *balon* gibi. {neden} Peki neden? Belki *lastik* izi gibi, suyu kenara atsın diye. {bilye} Bir deneyde buruşuk parmaklar, ıslak *bilyeleri* daha hızlı taşıdı. {fark} Başka bir deneyde ise hiç *fark* çıkmadı. {yorum} Seninki *kaç* dakikada buruşuyor? Dene, yorumlara yaz.
 ```
+
+## Yayın paketi
+
+Başlık (YouTube): Parmakların Suda Neden Buruşur? 🖐️💧 #shorts
+
+Açıklama (YouTube):
+Parmakların suda şişmiyor, tam tersi: içi biraz küçülüyor. Üst deri su çekse de, siniri çalışmayan bir parmak normal şekilde buruşmuyor. Yani asıl işi sinirlerin yapıyor: parmak ucundaki damarlar daralıyor, deri bol geliyor.
+
+Peki ne işe yarıyor? Belki ıslak şeyleri daha iyi tutmaya. Bir deneyde buruşuk parmaklar sudaki bilyeleri daha hızlı taşıdı, daha kalabalık bir başka deneyde hiç fark çıkmadı. Yani bu kısmı henüz kesin değil.
+
+Seninki kaç dakikada buruşuyor? Dene, yorumlara yaz.
+
+Not: Bu video bir sağlık testi değil. Parmakların buruşmuyorsa bundan kendi başına sonuç çıkarma, aklına takılırsa hekime sor.
+
+Kaynaklar: Sinir testi: Tsai ve Kirkham 2005, doi.org/10.1016/j.jhsb.2004.12.010 · Wilder-Smith 2015, doi.org/10.1016/j.clinph.2014.08.007 · Damarların daralması: Wilder-Smith ve Chow 2003, doi.org/10.1002/mus.10323 · Bilye deneyi: Kareklas ve ark. 2013, doi.org/10.1098/rsbl.2012.0999 · Fark bulamayan deney: Haseleu ve ark. 2014, doi.org/10.1371/journal.pone.0084949
+
+#nasılyani #parmak #beden #ilginçbilgiler #shorts
+
+Instagram / TikTok:
+Parmakların suda şişmiyor, tam tersi 🖐️💧 Emri de su değil, sinirlerin veriyor. Seninki kaç dakikada buruşuyor? Dene, yaz 👇
+#nasılyani #parmak #beden #ilginçbilgiler #keşfet
+
+Sabit yorum: Kaç dakika sürdü? 👇 (Can 20 dakikadır bulaşık yıkıyor, eldivenler çekmecedeydi 🧤)
+
+Kapak: docs/burusuk-parmak/kapak.jpg
