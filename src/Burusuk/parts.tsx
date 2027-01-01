@@ -12,7 +12,7 @@ const bell = (x: number, c: number, w: number) => Math.exp(-(((x - c) / w) ** 2)
 const P = (pts: V2[]) => 'M' + pts.map((p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' L');
 
 /** Doktor: yaşlıca, gözlüklü, beyaz önlük */
-export const DOKTOR: CharacterSpec = {...MERT, id: 'doktor', age: '58', colors: {...MERT.colors, hair: '#b8b3ab', hairSh: '#8b867e', hairHi: '#dedad2', brow: '#8f8a82', top: '#f4f6f8', topSh: '#bcc8d2', innerSh: '#8fb3c8', skin: '#e0ae8a', skinSh: '#b47d5c'}, inner: '#a9cfe2', glasses: '#39424c', stubble: 0.05, seams: '#cdd6de'};
+export const DOKTOR: CharacterSpec = {...MERT, id: 'doktor', age: '58', colors: {...MERT.colors, hair: '#b8b3ab', hairSh: '#8b867e', hairHi: '#dedad2', brow: '#8f8a82', top: '#f4f6f8', topSh: '#bcc8d2', bottom: '#eef2f5', bottomSh: '#bcc8d2', innerSh: '#8fb3c8', skin: '#e0ae8a', skinSh: '#b47d5c'}, inner: '#a9cfe2', glasses: '#39424c', stubble: 0.05, seams: '#cdd6de'};
 
 // ---------------------------------------------------------------- avuç içi el (bilek 0,0 · orta parmak ucu yaklaşık 0,-1000)
 export type Parmak = {b: V2; a: number; L: number; r: number; bend: number};
@@ -137,7 +137,7 @@ export const Avuc: React.FC<AvucProps> = ({x, y, s, rot = 0, flip, el = EL, k, s
 			{cam ? <path d={hepsi} fill="#8fd0ff" opacity={0.2 * cam} stroke="#bfe6ff" strokeWidth={7} /> : null}
 			{ic}
 			{/* sıvanmış kazak */}
-			{kolAt < 900 ? <><S d={`M-176 ${kolAt} Q0 ${kolAt + 46} 176 ${kolAt} L220 ${kolAt + 760} H-220 Z`} fill={kol} sh={kolSh} off={[-24, -10]} blur={22} /><path d={`M-180 ${kolAt - 8} Q0 ${kolAt + 42} 180 ${kolAt - 8} L186 ${kolAt + 62} Q0 ${kolAt + 116} -186 ${kolAt + 62} Z`} fill={kol} /><path d={`M-184 ${kolAt + 62} Q0 ${kolAt + 114} 184 ${kolAt + 62}`} fill="none" stroke={kolSh} strokeWidth={12} /></> : null}
+			{kolAt < 900 ? <><S d={`M-176 ${kolAt} Q0 ${kolAt + 46} 176 ${kolAt} L236 ${kolAt + 2600} H-236 Z`} fill={kol} sh={kolSh} off={[-24, -10]} blur={22} /><path d={`M-180 ${kolAt - 8} Q0 ${kolAt + 42} 180 ${kolAt - 8} L186 ${kolAt + 62} Q0 ${kolAt + 116} -186 ${kolAt + 62} Z`} fill={kol} /><path d={`M-184 ${kolAt + 62} Q0 ${kolAt + 114} 184 ${kolAt + 62}`} fill="none" stroke={kolSh} strokeWidth={12} /></> : null}
 		</g>
 	);
 };
@@ -306,7 +306,7 @@ export const Balon: React.FC<{x: number; y: number; s?: number; k: number; rot?:
 				{k > 0.05 ? Array.from({length: 17}, (_, i) => {
 					const alt = i < 11, u = alt ? -1 + i / 5 : -1 + (i - 11) / 2.5, L = alt ? 0.45 + 0.5 * rnd(i, 4) : 0.34 + 0.3 * rnd(i, 4);
 					const q: V2[] = Array.from({length: 12}, (_, j) => { const v = (j / 11) * L; return alt ? [u * (10 + 190 * Math.sin(v * 1.5)) * 0.8 + Math.sin(v * 9 + i * 1.7) * 6, 196 - v * 250] : [u * (30 + 150 * v) + Math.sin(v * 9 + i) * 6, -168 + v * 210]; });
-					return <g key={i} opacity={clamp(k * 1.3)}><path d={mercek(q.map(([a, b]) => [a + 8, b + 1]), 5 * k)} fill="#ff9d94" opacity={0.75} /><path d={mercek(q, 4 * k)} fill="#8a1420" opacity={0.8} /></g>;
+					return <g key={i} opacity={clamp(k * 1.3)}><path d={mercek(q.map(([a, b]) => [a + 8, b + 1]), 3.6 * k)} fill="#ff8a82" opacity={0.6} /><path d={mercek(q, 3.4 * k)} fill="#96202a" opacity={0.8} /></g>;
 				}) : null}
 			</g>
 		</g>

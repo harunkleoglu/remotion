@@ -42,7 +42,7 @@ const Tezgah: React.FC = () => (
 const Basinda: React.FC<{f: number; expr: Expression; el: AvucProps; blink?: number; yaw?: number; talk?: number; sal?: number; egil?: number; sol?: V2; ekstra?: React.ReactNode; arka?: React.ReactNode}> = ({f, expr, el, blink = 0, yaw = -12, talk = 0, sal = Math.sin(f / 8) * 2.2, egil = 0, sol, ekstra, arka}) => {
 	const n = Math.sin(f / 13) * 3;
 	const C = reach(CAN, C0, {...POSES.ayakta, view: -6, lean: 4 + egil, shrug: 2 + Math.sin(f / 13), head: {pitch: 5, yaw, roll: -3 + Math.sin(f / 17) * 2}}, {
-		r: {p: [el.x + 40, 1320], z: 110, hand: 'fist', pole: [0.9, 0.5, -0.3]}, l: sol ? {p: sol, z: 130, hand: 'open', pole: [0.9, 0.6, -0.3], dir: [-0.8, -0.1, 0.6], palm: [0, -1, 0.3]} : {p: [770, 1318 + Math.sin(f / 5) * 8], z: 110, hand: 'relaxed', pole: [0.8, 0.4, -0.4]},
+		r: {p: [el.x + 14, 1150], z: 50, hand: 'fist', pole: [0.9, 0.5, -0.3]}, l: sol ? {p: sol, z: 130, hand: 'open', pole: [0.9, 0.6, -0.3], dir: [-0.8, -0.1, 0.6], palm: [0, -1, 0.3]} : {p: [770, 1318 + Math.sin(f / 5) * 8], z: 110, hand: 'relaxed', pole: [0.8, 0.4, -0.4]},
 	});
 	return (
 		<>
@@ -359,8 +359,8 @@ const Masabasi: React.FC<Yaris> = ({f, can, ece, cExpr, eExpr, kol = 0, cYaw = 0
 	const c = yol(can, KX.can, KVX.can - 30), e = yol(ece, KX.ece, KVX.ece + 30);
 	const kal = (p: V2, hedef: V2): V2 => [mix(p[0], hedef[0], kol), mix(p[1], hedef[1], kol)];
 	const zip = kol * Math.abs(Math.sin(f / 3.4)) * 22;
-	const Cp = reach(CAN, A, {...POSES.ayakta, view: 10, lean: 9 * (1 - kol), shrug: omuz * 15, head: {pitch: 9 * (1 - kol), yaw: cYaw, roll: Math.sin(f / 5) * 2}}, omuz ? {r: {p: [130, 950], z: 90, hand: 'open', pole: [0.9, 0.8, -0.2], dir: [0.8, -0.3, 0.5]}, l: {p: [486, 950], z: 90, hand: 'open', pole: [0.9, 0.8, -0.2], dir: [0.8, -0.3, 0.5]}} : {l: {p: kal(c.p, [470, 470 - zip]), z: 110, hand: kol > 0.3 ? 'fist' : 'relaxed', pole: [0.8, 0.5, -0.3]}, r: {p: kal([120, 1120], [130, 480 - zip]), z: 90, hand: kol > 0.3 ? 'fist' : 'relaxed', pole: [0.9, 0.5, -0.3]}});
-	const Ep = reach(ECE, B, {...POSES.ayakta, view: -10, lean: 9, shrug: omuz * 15, head: {pitch: 9 - omuz * 7, yaw: eYaw, roll: -Math.sin(f / 5.5) * 2}}, omuz ? {r: {p: [598, 980], z: 90, hand: 'open', pole: [0.9, 0.8, -0.2], dir: [0.8, -0.3, 0.5]}, l: {p: [950, 980], z: 90, hand: 'open', pole: [0.9, 0.8, -0.2], dir: [0.8, -0.3, 0.5]}} : {r: {p: e.p, z: 110, hand: 'relaxed', pole: [0.8, 0.5, -0.3]}, l: {p: [966, 1120], z: 90, hand: 'relaxed', pole: [0.9, 0.5, -0.3]}});
+	const Cp = reach(CAN, A, {...POSES.ayakta, view: 10, lean: 9 * (1 - kol), shrug: omuz * 15, head: {pitch: 9 * (1 - kol), yaw: cYaw, roll: Math.sin(f / 5) * 2}}, omuz ? {r: {p: [130, 990 - omuz * 40], z: 90, hand: 'open', pole: [0.9, 0.8, -0.2], dir: [0.8, -0.3, 0.5]}, l: {p: [486, 990 - omuz * 40], z: 90, hand: 'open', pole: [0.9, 0.8, -0.2], dir: [0.8, -0.3, 0.5]}} : {l: {p: kal(c.p, [470, 470 - zip]), z: 110, hand: kol > 0.3 ? 'fist' : 'relaxed', pole: [0.8, 0.5, -0.3]}, r: {p: kal([120, 1120], [130, 480 - zip]), z: 90, hand: kol > 0.3 ? 'fist' : 'relaxed', pole: [0.9, 0.5, -0.3]}});
+	const Ep = reach(ECE, B, {...POSES.ayakta, view: -10, lean: 9, shrug: omuz * 15, head: {pitch: 9 - omuz * 7, yaw: eYaw, roll: -Math.sin(f / 5.5) * 2}}, omuz ? {r: {p: [598, 1020 - omuz * 40], z: 90, hand: 'open', pole: [0.9, 0.8, -0.2], dir: [0.8, -0.3, 0.5]}, l: {p: [950, 1020 - omuz * 40], z: 90, hand: 'open', pole: [0.9, 0.8, -0.2], dir: [0.8, -0.3, 0.5]}} : {r: {p: e.p, z: 110, hand: 'relaxed', pole: [0.8, 0.5, -0.3]}, l: {p: [966, 1120], z: 90, hand: 'relaxed', pole: [0.9, 0.5, -0.3]}});
 	const kalan = (n: number) => Math.max(0, 11 - Math.floor(n + 0.5)), dolu = (n: number) => Math.min(11, Math.floor(n + 0.03));
 	const kucuk = (x: number, n: number, t: number) => Array.from({length: n}, (_, i) => <Bilye key={i} x={x - 92 + (i % 5) * 46 + (Math.floor(i / 5) % 2) * 22} y={MASA + 46 - Math.floor(i / 5) * 40} r={23} i={i + t} rot={i * 50} />);
 	const kav = (x: number, n: number, t: number) => Array.from({length: n}, (_, i) => <Bilye key={i} x={x - 42 + (i % 3) * 42 + (Math.floor(i / 3) % 2 ? 0 : 0)} y={MASA + 44 - Math.floor(i / 3) * 40} r={22} i={i + t} rot={i * 70} />);
@@ -420,7 +420,7 @@ export const Fark: React.FC = () => {
 	const b = f >= BERABER;
 	const n = Math.min(11, 5 + f / 6.2);
 	return (
-		<AbsoluteFill><Kadraj f={f} plan={[[0, BERABER - 8, 1.27, 540, 1060, 940, 1.27], [BERABER - 8, 400, 1.15, 540, 1040, 960, 1.18]]}><Masabasi f={f + 40} can={b ? 11 : n} ece={b ? 11 : n} sure={[0, 0]} cExpr={b ? E('Hmm', 1.05, [2.2, 0.2], [-6, -3, 1, 0], 'side') : HIRS} eExpr={b ? E('Hmm', 1.05, [-2.2, 0.2], [-5, -5, 1, 0], 'side') : HIRS} omuz={b ? 1 : 0} cYaw={b ? 20 : 0} eYaw={b ? -20 : 0} /><Etiket /></Kadraj>
+		<AbsoluteFill><Kadraj f={f} plan={[[0, BERABER - 8, 1.27, 540, 1060, 940, 1.27], [BERABER - 8, 400, 1.15, 540, 1040, 960, 1.18]]}><Masabasi f={f + 40} can={b ? 11 : n} ece={b ? 11 : n} sure={[0, 0]} cExpr={b ? E('Hmm', 1.05, [2.2, 0.2], [-6, -3, 1, 0], 'side') : HIRS} eExpr={b ? E('Hmm', 1.05, [-2.2, 0.2], [-5, -5, 1, 0], 'side') : HIRS} omuz={b ? 0.35 + 0.65 * pop(f, BERABER - 1) * (0.86 + 0.14 * Math.cos((f - BERABER) / 3.4)) : 0} cYaw={b ? 20 : 0} eYaw={b ? -20 : 0} /><Etiket /></Kadraj>
 			{b ? <Pill y={196} t="BERABERE" bg="#fff" size={88} a={pop(f, BERABER)} /> : null}
 		</AbsoluteFill>
 	);
@@ -438,7 +438,7 @@ export const Yorum: React.FC = () => {
 	const kb = easeInOut(range(f, 4, 44));
 	const g = easeOut(range(f, DENE - 2, DENE + 12)), don = range(f, DENE + 12, DENE + 17);
 	const el: AvucProps = {x: 262, y: 1150, s: 680, rot: -4 + Math.sin(f / 7) * 2.4, k: kb, kolAt: 285, islak: 1, el: oynat(EL, [0, 1, 2, 3, 4].map((i) => Math.sin(f / 5 + i * 0.9) * 2))};
-	const Ex = {x: mix(1450, 925, g), y: 590 + Math.sin(f / 12) * 3, s: 2.25};
+	const Ex = {x: mix(1450, 925, g), y: 590 + Math.sin(f / 12) * 3 - Math.abs(Math.sin(f * 0.5)) * 22 * (1 - g), s: 2.25};
 	const ep: V2 = [Ex.x - 205, 1085 + Math.sin(f / 5) * 6];
 	const Ep = reach(ECE, Ex, {...POSES.ayakta, view: -22, lean: 3, head: {pitch: 3, yaw: -10, roll: 5}}, {r: {p: ep, z: 120, hand: 'fist', pole: [0.9, 0.8, -0.2]}});
 	const ece = <Actor c={ECE} pose={Ep.pose} expr={MUZIP} blink={blinkAt(f, DENE + 26)} x={Ex.x} y={Ex.y} s={Ex.s} />;
